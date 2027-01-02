@@ -1,0 +1,351 @@
+{
+  "questions": [
+    {
+      "id": "sk-key",
+      "text": "Ce îi spune argumentul `key` lui `sorted()`?",
+      "options": [
+        "Câte dintre elemente să păstreze",
+        "Care element trebuie să fie primul",
+        "La ce să se uite când compară",
+        "Ce nume primește lista nouă"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "sk-len",
+      "text": "Ce afișează?",
+      "code": "cuvinte = [\"cometa\", \"soare\", \"asteroid\"]\nprint(sorted(cuvinte, key=len))",
+      "options": [
+        "['asteroid', 'cometa', 'soare']",
+        "['cometa', 'soare', 'asteroid']",
+        "[3, 5, 8]",
+        "['soare', 'cometa', 'asteroid']"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "sk-no-brackets",
+      "text": "De ce scriem `key=len` și nu `key=len()`?",
+      "options": [
+        "len() merge doar pe liste",
+        "Parantezele ar sorta de două ori",
+        "E mai scurt, merg amândouă",
+        "Dăm funcția în sine, iar sorted() o apelează"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "sk-capitals",
+      "text": "Ce afișează?",
+      "code": "nume = [\"ada\", \"Zara\", \"Ben\"]\nprint(sorted(nume))",
+      "options": [
+        "['Ben', 'Zara', 'ada']",
+        "['ada', 'Ben', 'Zara']",
+        "['Zara', 'ada', 'Ben']",
+        "['ada', 'Zara', 'Ben']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-changed",
+      "text": "Sortăm cu `key=lambda n: n.lower()`. Ce se întâmplă cu numele din rezultat?",
+      "options": [
+        "Rămân cum au fost scrise",
+        "Sunt toate cu litere mici",
+        "Își pierd toate prima literă",
+        "Devin numere, câte unul pentru fiecare nume"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-tie",
+      "text": "Ce afișează?",
+      "code": "piloti = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)]\nfor r in sorted(piloti, key=lambda r: (r[1], r[0])):\n    print(r[0])",
+      "options": ["Ada\nKai\nBen", "Kai\nBen\nAda", "Ben\nKai\nAda", "Ada\nBen\nKai"],
+      "answer": 3
+    },
+    {
+      "id": "sk-tuple-key",
+      "text": "O cheie returnează un tuplu. Când se uită Python la a doua valoare din el?",
+      "options": [
+        "Mereu, înaintea primei",
+        "Doar când primele sunt egale",
+        "Doar când e mai mare decât prima",
+        "Niciodată: e ignorată"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sk-sort-none",
+      "text": "`punctaje.sort()` schimbă lista. Ce returnează?",
+      "code": "punctaje = [7, 2, 9]\nprint(punctaje.sort())",
+      "options": ["Lista sortată", "Cel mai mare element", "None", "Lista veche"],
+      "answer": 2
+    },
+    {
+      "id": "sk-old-list",
+      "text": "Pe care listă o lasă `sorted()` cum era?",
+      "code": "punctaje = [7, 2, 9]\nnoua = sorted(punctaje)\nprint(punctaje)",
+      "options": ["[2, 7, 9]", "[7, 2, 9]", "[9, 7, 2]", "[9, 2, 7]"],
+      "answer": 1
+    },
+    {
+      "id": "sk-reverse",
+      "text": "Ce face `reverse=True` în `sorted()`?",
+      "options": [
+        "Întoarce ordinea sortată",
+        "Întoarce fiecare cuvânt",
+        "Anulează ultima sortare",
+        "Schimbă și lista veche"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-fastest",
+      "text": "Vrem cea mai rapidă navă prima. Care linie face asta?",
+      "code": "nave = [{\"nume\": \"Vega\", \"viteza\": 12}, {\"nume\": \"Iute\", \"viteza\": 30}]",
+      "options": [
+        "sorted(nave, key=lambda s: s[\"viteza\"])",
+        "sorted(nave, key=\"viteza\", reverse=True)",
+        "sorted(nave, key=lambda s: s[\"viteza\"], reverse=True)",
+        "sorted(nave, reverse=True)[\"viteza\"]"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "sk-by-length",
+      "text": "Cu `key=len`, ce valori compară Python pentru `[\"luna\", \"soare\"]`?",
+      "options": ["\"l\" și \"s\"", "4 și 5", "0 și 1", "\"luna\" și \"soare\""],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "sk-basic",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{v}}, key={{k}}))",
+      "values": [
+        { "v": "numere", "x": "-9, 4, -1", "k": "lambda n: n * n" },
+        { "v": "temperaturi", "x": "12, 37, 21", "k": "lambda t: t % 10" },
+        { "v": "coduri", "x": "\"b2\", \"c9\", \"a5\"", "k": "lambda c: c[1]" }
+      ],
+      "mistakes": [
+        [", key={{k}}", ""],
+        ["sorted({{v}}, key={{k}})", "{{v}}"],
+        ["key={{k}}", "key={{k}}, reverse=True"],
+        ["{{v}}, key={{k}}", "{{v}}, reverse=True"]
+      ]
+    },
+    {
+      "id": "sk-dicts",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [\n    {\"nume\": \"{{a}}\", \"{{k}}\": {{x}}},\n    {\"nume\": \"{{b}}\", \"{{k}}\": {{y}}},\n    {\"nume\": \"{{c}}\", \"{{k}}\": {{z}}},\n]\nfor x in sorted({{v}}, key=lambda s: s[\"{{k}}\"]):\n    print(x[\"nume\"])",
+      "values": [
+        {
+          "v": "nave",
+          "k": "viteza",
+          "a": "Vega",
+          "x": 12,
+          "b": "Apollo",
+          "y": 30,
+          "c": "Speranta",
+          "z": 5
+        },
+        {
+          "v": "echipaj",
+          "k": "varsta",
+          "a": "Mia",
+          "x": 41,
+          "b": "Ken",
+          "y": 29,
+          "c": "Ada",
+          "z": 36
+        },
+        {
+          "v": "camere",
+          "k": "etaj",
+          "a": "laborator",
+          "x": 3,
+          "b": "sala",
+          "y": 1,
+          "c": "hangar",
+          "z": 2
+        }
+      ],
+      "mistakes": [
+        ["lambda s: s[\"{{k}}\"]", "lambda s: s[\"nume\"]"],
+        ["s[\"{{k}}\"])", "s[\"{{k}}\"], reverse=True)"],
+        ["sorted({{v}}, key=lambda s: s[\"{{k}}\"])", "{{v}}"]
+      ]
+    },
+    {
+      "id": "sk-holds",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "{{v}} = [{{x}}]\nrezultat = {{v}}[:]\nrezultat.sort(key=lambda n: {{e}}{{r}})",
+      "values": [
+        {
+          "v": "piloti",
+          "x": "(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)",
+          "e": "n[1]",
+          "r": "",
+          "o": "n[0]"
+        },
+        { "v": "numere", "x": "-5, 2, 3, -1", "e": "n * n", "r": "", "o": "n" },
+        {
+          "v": "echipe",
+          "x": "(\"rosu\", 3), (\"albastru\", 9), (\"verde\", 1)",
+          "e": "n[1]",
+          "r": ", reverse=True",
+          "o": "n[0]"
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        [": {{e}}{{r}}", ": {{o}}{{r}}"],
+        [": {{e}}{{r}}", ": {{o}}"],
+        ["rezultat.sort(key=lambda n: {{e}}{{r}})", "rezultat.append(0)"],
+        ["rezultat.sort(", "rezultat = rezultat.sort("],
+        ["{{v}}[:]", "{{v}}[1:]"]
+      ]
+    },
+    {
+      "id": "sk-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{v}}, key=___))",
+      "values": [
+        {
+          "v": "piloti",
+          "x": "(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 61)",
+          "a": "lambda n: n[1]",
+          "b": "lambda n: n[0]",
+          "c": "n[1]",
+          "d": "lambda n: -n[1]"
+        },
+        {
+          "v": "niveluri",
+          "x": "3, 8, 5",
+          "a": "lambda n: -n",
+          "b": "lambda n: n",
+          "c": "-n",
+          "d": "lambda n: n * n"
+        },
+        {
+          "v": "nume",
+          "x": "\"Zoe\", \"ben\", \"Ada\"",
+          "a": "lambda n: n.lower()",
+          "b": "lambda n: n",
+          "c": "n.lower()",
+          "d": "len"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "sk-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = sorted({{v}}, key=lambda p: p[1])\nfor {{a}}, {{b}} in {{w}}:\n    print({{a}}, {{b}})\nprint(len({{v}}))",
+      "values": [
+        {
+          "v": "piloti",
+          "x": "(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)",
+          "w": "ordine",
+          "a": "n",
+          "b": "t"
+        },
+        {
+          "v": "camere",
+          "x": "(\"laborator\", 3), (\"sala\", 1), (\"hangar\", 2)",
+          "w": "noua",
+          "a": "r",
+          "b": "f"
+        },
+        {
+          "v": "produse",
+          "x": "(\"franghie\", 12), (\"lampa\", 30), (\"bormasina\", 25)",
+          "w": "rezultat",
+          "a": "i",
+          "b": "c"
+        }
+      ],
+      "bug": ["lambda p: p[1]", "lambda p: p[0]"]
+    },
+    {
+      "id": "sk-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = {{e}}\nprint({{w}}[{{i}}])",
+      "values": [
+        { "v": "numere", "x": "7, 2, 9", "w": "noua", "e": "numere.sort()", "i": 0 },
+        {
+          "v": "piloti",
+          "x": "(\"Kai\", 50), (\"Ada\", 42)",
+          "w": "ordine",
+          "e": "sorted(piloti, key=lambda r: r[2])",
+          "i": 0
+        },
+        {
+          "v": "nave",
+          "x": "{\"nume\": \"Vega\", \"viteza\": 12}",
+          "w": "rezultat",
+          "e": "sorted(nave, key=lambda s: s[\"varsta\"])",
+          "i": 0
+        }
+      ],
+      "wrong": ["TypeError", "IndexError", "KeyError", "NameError", "ValueError"]
+    },
+    {
+      "id": "sk-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{v}}, key={{k}}, reverse=True))",
+      "values": [
+        { "v": "marimi", "x": "4, 11, 7", "k": "lambda n: n" },
+        { "v": "coduri", "x": "\"x3\", \"z1\", \"y2\"", "k": "lambda c: c[1]" },
+        { "v": "numere", "x": "-6, 2, 5", "k": "lambda n: n * n" }
+      ],
+      "mistakes": [
+        [", reverse=True", ""],
+        ["sorted({{v}}, key={{k}}, reverse=True)", "{{v}}"],
+        ["sorted({{v}}, key={{k}}, reverse=True)", "{{v}}.sort(reverse=True)"],
+        ["sorted({{v}}, key={{k}}, reverse=True)", "{{v}}[::-1]"]
+      ]
+    },
+    {
+      "id": "sk-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\n___\nprint({{v}})",
+      "values": [
+        { "v": "punctaje", "x": "7, 2, 9", "k": "reverse=True", "o": "[2, 9, 7]" },
+        { "v": "temperaturi", "x": "-8, 3, 5", "k": "key=lambda n: n * n", "o": "" },
+        { "v": "citiri", "x": "14, 30, 22", "k": "reverse=True", "o": "" }
+      ],
+      "answer": "{{v}}.sort({{k}})",
+      "wrong": ["sorted({{v}}, {{k}})", "{{v}} = {{v}}.sort({{k}})", "{{v}}.sort()"]
+    },
+    {
+      "id": "sk-last",
+      "kind": "prints",
+      "text": "Cine vine ultimul? Ce afișează?",
+      "code": "{{v}} = [{{x}}]\nordine = sorted({{v}}, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
+      "values": [
+        { "v": "piloti", "x": "(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)" },
+        { "v": "echipaj", "x": "(\"Mia\", 3), (\"Ken\", 8), (\"Tom\", 8), (\"Zoe\", 1)" },
+        { "v": "echipe", "x": "(\"rosu\", 7), (\"albastru\", 7), (\"verde\", 4)" },
+        { "v": "orase", "x": "(\"Oslo\", 2), (\"Rome\", 9), (\"Cairo\", 5)" }
+      ],
+      "mistakes": [
+        ["ordine[-1][0]", "ordine[0][0]"],
+        ["ordine[-1][0]", "ordine[-1]"],
+        ["ordine[-1][0]", "ordine[-2][0]"],
+        ["ordine[-1][0]", "ordine[-1][1]"]
+      ]
+    }
+  ]
+}

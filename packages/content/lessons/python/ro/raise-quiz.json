@@ -1,0 +1,436 @@
+{
+  "questions": [
+    {
+      "id": "ra-what",
+      "text": "Ce face `raise`?",
+      "options": [
+        "Prinde o eroare și o ascunde",
+        "Mărește un număr",
+        "Afișează un mesaj și merge mai departe",
+        "Aruncă o eroare din codul nostru"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ra-after",
+      "text": "O funcție aruncă o eroare și nimeni nu o prinde. Ce se întâmplă?",
+      "options": [
+        "Funcția returnează None",
+        "Programul sare la linia următoare",
+        "Funcția rulează din nou, de la început",
+        "Programul se oprește"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ra-why",
+      "text": "De ce aruncăm o eroare la o valoare greșită, în loc să mergem mai departe?",
+      "options": [
+        "Erorile fac programul mai rapid",
+        "Dacă am merge mai departe, am da un răspuns greșit",
+        "Python cere fiecărei funcții să arunce una",
+        "Valoarea e apoi reparată de Python"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ra-write",
+      "text": "Care linie aruncă o eroare cu mesajul nostru?",
+      "options": [
+        "raise \"prea mare\"",
+        "ValueError.raise(\"prea mare\")",
+        "raise ValueError(\"prea mare\")",
+        "return ValueError(\"prea mare\")"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ra-value",
+      "text": "Viteza e un număr, dar e negativă. Ce eroare se potrivește?",
+      "options": ["TypeError", "NameError", "ValueError", "IndexError"],
+      "answer": 2
+    },
+    {
+      "id": "ra-type",
+      "text": "Viteza trebuie să fie un număr, dar am primit cuvântul \"repede\". Ce eroare se potrivește?",
+      "options": ["KeyError", "ValueError", "IndexError", "TypeError"],
+      "answer": 3
+    },
+    {
+      "id": "ra-as",
+      "text": "Ce e `e` în `except ValueError as e:`?",
+      "options": [
+        "Eroarea prinsă",
+        "Linia unde s-a întâmplat",
+        "Valoarea care era greșită",
+        "Numele funcției"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-message",
+      "text": "Cum obținem mesajul erorii `e` ca string?",
+      "options": ["e()", "str(e)", "message(e)", "e[0:]"],
+      "answer": 1
+    },
+    {
+      "id": "ra-who",
+      "text": "Cine decide ce se întâmplă după ce o funcție aruncă o eroare?",
+      "options": [
+        "Codul care apelează funcția",
+        "Funcția însăși",
+        "Cine a scris Python",
+        "Prima linie din program"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bare",
+      "text": "Ce face `raise` singur într-un bloc `except`?",
+      "options": [
+        "Încheie blocul fără eroare",
+        "Rulează încă o dată blocul try",
+        "Aruncă din nou aceeași eroare",
+        "Aruncă o eroare nouă, fără nume"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ra-line",
+      "text": "Ce afișează?",
+      "code": "try:\n    raise ValueError(\"prea mare\")\n    print(\"dupa\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["dupa", "prea mare", "prea mare\ndupa", "ValueError"],
+      "answer": 1
+    },
+    {
+      "id": "ra-other",
+      "text": "Funcția aruncă un TypeError, iar noi am scris doar `except ValueError:`. Ce se întâmplă?",
+      "options": [
+        "Programul se oprește cu TypeError",
+        "Rulează blocul except",
+        "TypeError devine ValueError",
+        "Nu apare nimic și programul merge mai departe"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "ra-loop",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\nfor valoare in [{{x}}]:\n    try:\n        print({{f}}(valoare))\n    except ValueError as e:\n        print(e)",
+      "values": [
+        {
+          "f": "seteaza_viteza",
+          "p": "viteza",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negativ",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "verifica_varsta",
+          "p": "varsta",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "prea mare",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "incarca",
+          "p": "kilograme",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "prea greu",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        },
+        {
+          "f": "zboara",
+          "p": "combustibil",
+          "o": "<",
+          "r": ">",
+          "k": 10,
+          "m": "putin",
+          "x": "80, 15, 4",
+          "a": 15,
+          "b": 4
+        }
+      ],
+      "mistakes": [
+        ["{{p}} {{o}} {{k}}", "{{p}} {{r}} {{k}}"],
+        ["print(e)", "print(\"ValueError\")"],
+        ["print(e)", "print(valoare, e)"],
+        ["        print(e)", "        pass"]
+      ]
+    },
+    {
+      "id": "ra-stop",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\ntry:\n    print({{f}}({{a}}))\n    print({{f}}({{b}}))\n    print(\"final\")\nexcept ValueError as e:\n    print(e)",
+      "values": [
+        {
+          "f": "seteaza_viteza",
+          "p": "viteza",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negativ",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "verifica_varsta",
+          "p": "varsta",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "prea mare",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "incarca",
+          "p": "kilograme",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "prea greu",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        }
+      ],
+      "mistakes": [
+        ["print(e)", "print(e)\n    print(\"final\")"],
+        ["    print({{f}}({{b}}))\n", ""],
+        ["    print({{f}}({{a}}))\n", ""]
+      ]
+    },
+    {
+      "id": "ra-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def imparte({{p}}, oameni):\n    if not isinstance(oameni, int):\n        raise TypeError(\"numar intreg\")\n    if oameni < 0:\n        raise ValueError(\"negativ\")\n    return {{p}} / oameni\n\nprint({{e}})",
+      "values": [
+        { "p": "pret", "e": "imparte(60, \"doi\")" },
+        { "p": "kilograme", "e": "imparte(12, -3)" },
+        { "p": "locuri", "e": "imparte(40, 0)" },
+        { "p": "combustibil", "e": "imprate(90, 3)" }
+      ],
+      "wrong": ["TypeError", "ValueError", "ZeroDivisionError", "NameError", "IndexError"]
+    },
+    {
+      "id": "ra-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        ___ ValueError(\"{{m}}\")\n    return {{p}}\n\ntry:\n    print({{f}}({{b}}))\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "values": [
+        {
+          "f": "verifica_varsta",
+          "p": "varsta",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "prea mare",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "incarca",
+          "p": "kilograme",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "prea greu",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        },
+        {
+          "f": "zboara",
+          "p": "combustibil",
+          "o": "<",
+          "r": ">",
+          "k": 10,
+          "m": "putin",
+          "x": "80, 15, 4",
+          "a": 15,
+          "b": 4
+        }
+      ],
+      "answer": "raise",
+      "wrong": ["return", "except", "try"]
+    },
+    {
+      "id": "ra-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        ___\n\ntry:\n    {{f}}({{b}})\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "values": [
+        {
+          "f": "seteaza_viteza",
+          "p": "viteza",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negativ",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "verifica_varsta",
+          "p": "varsta",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "prea mare",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "incarca",
+          "p": "kilograme",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "prea greu",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        }
+      ],
+      "answer": "raise ValueError(\"{{m}}\")",
+      "wrong": [
+        "return ValueError(\"{{m}}\")",
+        "print(ValueError(\"{{m}}\"))",
+        "raise TypeError(\"{{m}}\")"
+      ]
+    },
+    {
+      "id": "ra-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\nfor valoare in [{{x}}]:\n    try:\n        print({{f}}(valoare))\n    except ValueError as e:\n        print(\"refuzat:\", e)",
+      "values": [
+        {
+          "f": "sari",
+          "p": "inaltime",
+          "o": ">",
+          "r": "<",
+          "k": 3,
+          "m": "prea inalt",
+          "x": "1, 9, 2"
+        },
+        {
+          "f": "seteaza_nivel",
+          "p": "nivel",
+          "o": "<",
+          "r": ">",
+          "k": 1,
+          "m": "prea mic",
+          "x": "4, 0, 7"
+        },
+        {
+          "f": "verifica_locuri",
+          "p": "locuri",
+          "o": ">",
+          "r": "<",
+          "k": 60,
+          "m": "prea multe",
+          "x": "90, 12, 33"
+        }
+      ],
+      "bug": ["{{p}} {{o}} {{k}}", "{{p}} {{r}} {{k}}"]
+    },
+    {
+      "id": "ra-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\ntry:\n    print({{f}}({{b}}))\nexcept ValueError as e:\n    print(e)",
+      "values": [
+        {
+          "f": "seteaza_viteza",
+          "p": "viteza",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negativ",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "incarca",
+          "p": "kilograme",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "prea greu",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        },
+        {
+          "f": "zboara",
+          "p": "combustibil",
+          "o": "<",
+          "r": ">",
+          "k": 10,
+          "m": "putin",
+          "x": "80, 15, 4",
+          "a": 15,
+          "b": 4
+        }
+      ],
+      "mistakes": [
+        ["        raise ValueError(\"{{m}}\")", "        return \"ValueError\""],
+        ["except ValueError as e", "except TypeError as e"],
+        ["{{p}} {{o}} {{k}}", "{{p}} {{r}} {{k}}"]
+      ]
+    },
+    {
+      "id": "ra-again",
+      "kind": "prints",
+      "text": "O eroare e aruncată din nou. Ce afișează?",
+      "code": "try:\n    try:\n        int(\"{{t}}\")\n    except ValueError:\n        print(\"{{a}}\")\n        raise\n    print(\"{{c}}\")\nexcept ValueError:\n    print(\"{{b}}\")",
+      "values": [
+        { "t": "cinci", "a": "notat", "b": "afara", "c": "gata" },
+        { "t": "zece", "a": "vazut", "b": "prins", "c": "apoi" },
+        { "t": "doi", "a": "jurnal", "b": "ajutor", "c": "urmatorul" }
+      ],
+      "mistakes": [
+        ["        raise", "        pass"],
+        ["        print(\"{{a}}\")\n", ""],
+        ["        raise", "        print(\"{{c}}\")\n        raise"]
+      ]
+    },
+    {
+      "id": "ra-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def verifica(n):\n    if n > {{k}}:\n        raise ValueError(\"prea mare\")\n    if n % 2 == 1:\n        raise ValueError(\"impar\")\n    return \"ok\"\n\ntry:\n    print(verifica(int(input())))\nexcept ValueError as e:\n    print(e)",
+      "values": [
+        { "k": 10, "a": 7, "b": 8, "c": 11, "d": 13 },
+        { "k": 20, "a": 25, "b": 19, "c": 20, "d": 7 }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

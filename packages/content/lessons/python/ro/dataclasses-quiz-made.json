@@ -1,0 +1,270 @@
+{
+  "note": "Made by npm run make:quiz from the templates in dataclasses-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "da-show-2dfdf2",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lada:\n    eticheta: str\n    greutate: int = 10\n\nprint(Lada(\"unelte\"))",
+      "options": [
+        "Lada(eticheta='unelte', greutate=10)",
+        "Lada(eticheta='unelte', greutate=0)",
+        "Lada(unelte, 10)",
+        "unelte 10"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-show-811e9b",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Nava:\n    nume: str\n    rapida: bool = False\n\nprint(Nava(\"Fulger\", rapida=True))",
+      "options": [
+        "Nava(nume='Fulger', rapida=True)",
+        "Nava(nume='Fulger', rapida=False)",
+        "Nava(Fulger, True)",
+        "Fulger True"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-show-29ce9b",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Camera:\n    locuri: int\n    etaj: int = 1\n\nprint(Camera(20))",
+      "options": [
+        "Camera(locuri=20, etaj=1)",
+        "Camera(locuri=1, etaj=20)",
+        "Camera(20, 1)",
+        "20 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-show-f3d2e1",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    nivel: int = 1\n\nprint(Elev(\"Mia\", 6))",
+      "options": [
+        "Elev(nume='Mia', nivel=6)",
+        "Elev(nume='Mia', nivel=1)",
+        "Elev(Mia, 6)",
+        "Mia 6"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-sorted-53cecf",
+      "text": "Ce conține `result` la final?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Lada:\n    greutate: int\n    eticheta: str\n\nlucruri = [Lada(40, \"mancare\"), Lada(5, \"unelte\"), Lada(40, \"carti\")]\nrezultat = [i.eticheta for i in sorted(lucruri)]",
+      "options": [
+        "['unelte', 'carti', 'mancare']",
+        "['mancare', 'unelte', 'carti']",
+        "['mancare', 'carti', 'unelte']",
+        "['carti', 'mancare', 'unelte']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-sorted-9850be",
+      "text": "Ce conține `result` la final?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Camera:\n    etaj: int\n    nume: str\n\nlucruri = [Camera(2, \"sala\"), Camera(3, \"hangar\"), Camera(2, \"mare\")]\nrezultat = [i.nume for i in sorted(lucruri)]",
+      "options": [
+        "['mare', 'sala', 'hangar']",
+        "['sala', 'hangar', 'mare']",
+        "['hangar', 'sala', 'mare']",
+        "['hangar', 'mare', 'sala']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-sorted-c07e68",
+      "text": "Ce conține `result` la final?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Elev:\n    nivel: int\n    nume: str\n\nlucruri = [Elev(4, \"Mia\"), Elev(9, \"Ada\"), Elev(4, \"Ken\")]\nrezultat = [i.nume for i in sorted(lucruri)]",
+      "options": [
+        "['Ken', 'Mia', 'Ada']",
+        "['Mia', 'Ada', 'Ken']",
+        "['Ada', 'Mia', 'Ken']",
+        "['Ada', 'Ken', 'Mia']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-same-ad1740",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Planeta:\n    nume: str\n    luni: int\n\nprima = Planeta(\"Marte\", 2)\na_doua = Planeta(\"Marte\", 2)\nprint(prima == a_doua, prima is a_doua)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "da-same-9d01f9",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Bilet:\n    pret: int\n    numar: int\n\nprima = Bilet(15, 3)\na_doua = Bilet(3, 15)\nprint(prima == a_doua, prima is a_doua)",
+      "options": ["False False", "True False", "False True", "True True"],
+      "answer": 0
+    },
+    {
+      "id": "da-same-56cc2c",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Punct:\n    x: int\n    y: int\n\nprima = Punct(4, 7)\na_doua = Punct(4, 7)\nprint(prima == a_doua, prima is a_doua)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "da-method-a805e1",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Cutie:\n    latime: int\n    inaltime: int\n\n    def arie(self):\n        return self.latime * self.inaltime\n\nprint(Cutie(6, 7).arie())",
+      "options": ["42", "13", "6", "7"],
+      "answer": 0
+    },
+    {
+      "id": "da-method-9dff7d",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Bilet:\n    pret: int\n    numar: int\n\n    def total(self):\n        return self.pret * self.numar\n\nprint(Bilet(12, 5).total())",
+      "options": ["60", "7", "12", "5"],
+      "answer": 0
+    },
+    {
+      "id": "da-method-f16dfe",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Comanda:\n    total: int\n    pret: int\n\n    def rest(self):\n        return self.total - self.pret\n\nprint(Comanda(50, 18).rest())",
+      "options": ["32", "68", "50", "18"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-ea4217",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass Planeta:\n    nume: str\n    luni: int\n\nprint(Planeta(\"Terra\", 1).luni)",
+      "output": "1",
+      "options": ["dataclass", "dataclasses", "class", "planeta"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-6c1a23",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass Carte:\n    nume: str\n    pagini: int\n\nprint(Carte(\"Dune\", 412).pagini)",
+      "output": "412",
+      "options": ["dataclass", "dataclasses", "class", "carte"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-14ce61",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass Nava:\n    nume: str\n    viteza: int\n\nprint(Nava(\"Speranta\", 12).viteza)",
+      "output": "12",
+      "options": ["dataclass", "dataclasses", "class", "nava"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-line-d47f62",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lada:\n    eticheta: str\n    ___\n\nprint(Lada(\"mancare\").greutate, Lada(\"mancare\", 40).greutate)",
+      "output": "10 40",
+      "options": ["greutate: int = 10", "greutate: int", "greutate = 10", "self.greutate = 10"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-line-26dd52",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lampa:\n    culoare: str\n    ___\n\nprint(Lampa(\"rosie\").lumina, Lampa(\"rosie\", 8).lumina)",
+      "output": "5 8",
+      "options": ["lumina: int = 5", "lumina: int", "lumina = 5", "self.lumina = 5"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-line-69f0e1",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    ___\n\nprint(Elev(\"Kai\").puncte, Elev(\"Kai\", 70).puncte)",
+      "output": "0 70",
+      "options": ["puncte: int = 0", "puncte: int", "puncte = 0", "self.puncte = 0"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-92db3f",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lada:\n    eticheta: str\n    greutate: int\n\nprima = Lada(\"mancare\")\nprint(prima)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-2601ad",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Planeta:\n    nume: str\n    luni: int\n\nmarte = Planeta(\"Marte\", 2)\nprint(marte.greutate)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-c55896",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Camera:\n    nume: str\n    locuri: int\n\ncamera = Camera(\"laborator\", 6)\nprint(locuri)",
+      "options": ["NameError", "TypeError", "AttributeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-6aa964",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Nava:\n    nume: str\n    viteza: int\n\nsperanta = Nava(\"Speranta\", 12)\nprint(speranta < Nava(\"Fulger\", 30))",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-bad-2eb6c1",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lada:\n    eticheta: str\n    greutate: int\n\n    def grea(self):\n        return self.greutate < 30\n\nlada = Lada(\"mancare\", 45)\nprint(lada)\nprint(lada.grea())",
+      "output": "Lada(eticheta='mancare', greutate=45)\nTrue",
+      "options": [
+        "return self.greutate < 30",
+        "greutate: int",
+        "eticheta: str",
+        "lada = Lada(\"mancare\", 45)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-bad-10e063",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Carte:\n    nume: str\n    pagini: int\n\n    def lunga(self):\n        return self.pagini < 400\n\ncarte = Carte(\"Momo\", 300)\nprint(carte)\nprint(carte.lunga())",
+      "output": "Carte(nume='Momo', pagini=300)\nFalse",
+      "options": [
+        "return self.pagini < 400",
+        "carte = Carte(\"Momo\", 300)",
+        "print(carte)",
+        "print(carte.lunga())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-bad-b15fe0",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Camera:\n    nume: str\n    locuri: int\n\n    def mare(self):\n        return self.locuri < 50\n\ncamera = Camera(\"sala\", 80)\nprint(camera)\nprint(camera.mare())",
+      "output": "Camera(nume='sala', locuri=80)\nTrue",
+      "options": [
+        "return self.locuri < 50",
+        "locuri: int",
+        "nume: str",
+        "camera = Camera(\"sala\", 80)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-which-9e9c8a",
+      "text": "Care program afișează asta?",
+      "output": "Elev(nume='Ada', puncte=90)",
+      "options": [
+        "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    puncte: int\n\nprint(Elev(\"Ada\", 90))",
+        "from dataclasses import dataclass\n\nclass Elev:\n    nume: str\n    puncte: int\n\nprint(Elev(\"Ada\", 90))",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    puncte: int\n\nprint(\"Ada\", 90)",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Elev:\n    nume: str\n    puncte: int\n\nprint(Elev)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-which-c61f41",
+      "text": "Care program afișează asta?",
+      "output": "Punct(x=3, y=8)",
+      "options": [
+        "from dataclasses import dataclass\n\n@dataclass\nclass Punct:\n    x: int\n    y: int\n\nprint(Punct(3, 8))",
+        "from dataclasses import dataclass\n\nclass Punct:\n    x: int\n    y: int\n\nprint(Punct(3, 8))",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Punct:\n    x: int\n    y: int\n\nprint(3, 8)",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Punct:\n    x: int\n    y: int\n\nprint(Punct)"
+      ],
+      "answer": 0
+    }
+  ]
+}

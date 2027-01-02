@@ -1,0 +1,245 @@
+{
+  "note": "Made by npm run make:quiz from the templates in overriding-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ov-two-9a6f51",
+      "text": "What does this print?",
+      "code": "class Animal:\n    def sound(self):\n        return \"hm\"\n\nclass Dog(Animal):\n    def sound(self):\n        return \"woof\"\n\nprint(Animal().sound(), Dog().sound())",
+      "options": ["hm woof", "woof hm", "hm hm", "woof woof"],
+      "answer": 0
+    },
+    {
+      "id": "ov-two-186750",
+      "text": "What does this print?",
+      "code": "class Ticket:\n    def cost(self):\n        return 20\n\nclass KidTicket(Ticket):\n    def cost(self):\n        return 8\n\nprint(Ticket().cost(), KidTicket().cost())",
+      "options": ["20 8", "8 20", "20 20", "8 8"],
+      "answer": 0
+    },
+    {
+      "id": "ov-two-ba216a",
+      "text": "What does this print?",
+      "code": "class Robot:\n    def job(self):\n        return \"waits\"\n\nclass Cleaner(Robot):\n    def job(self):\n        return \"cleans\"\n\nprint(Robot().job(), Cleaner().job())",
+      "options": ["waits cleans", "cleans waits", "waits waits", "cleans cleans"],
+      "answer": 0
+    },
+    {
+      "id": "ov-two-fd24b9",
+      "text": "What does this print?",
+      "code": "class Lamp:\n    def color(self):\n        return \"white\"\n\nclass RedLamp(Lamp):\n    def color(self):\n        return \"red\"\n\nprint(Lamp().color(), RedLamp().color())",
+      "options": ["white red", "red white", "white white", "red red"],
+      "answer": 0
+    },
+    {
+      "id": "ov-more-cf6d94",
+      "text": "What does this print?",
+      "code": "class Ticket:\n    def cost(self):\n        return 30\n\nclass VipTicket(Ticket):\n    def cost(self):\n        return super().cost() + 25\n\nprint(VipTicket().cost())",
+      "options": ["55", "25", "30", "60"],
+      "answer": 0
+    },
+    {
+      "id": "ov-more-48a673",
+      "text": "What does this print?",
+      "code": "class Module:\n    def text(self):\n        return \"online\"\n\nclass SolarPanel(Module):\n    def text(self):\n        return super().text() + \", power\"\n\nprint(SolarPanel().text())",
+      "options": ["online, power", ", power", "online", "onlineonline"],
+      "answer": 0
+    },
+    {
+      "id": "ov-more-a20296",
+      "text": "What does this print?",
+      "code": "class Ship:\n    def speed(self):\n        return 40\n\nclass Racer(Ship):\n    def speed(self):\n        return super().speed() + 35\n\nprint(Racer().speed())",
+      "options": ["75", "35", "40", "80"],
+      "answer": 0
+    },
+    {
+      "id": "ov-list-e72249",
+      "text": "What is in `result` at the end?",
+      "code": "class Animal:\n    def sound(self):\n        return \"hm\"\n\nclass Cat(Animal):\n    def sound(self):\n        return \"meow\"\n\nclass Fish(Animal):\n    pass\n\nresult = [i.sound() for i in [Cat(), Fish(), Animal()]]",
+      "options": [
+        "['meow', 'hm', 'hm']",
+        "['hm', 'hm', 'hm']",
+        "['meow', 'meow', 'hm']",
+        "['meow', 'meow', 'meow']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-list-ff1e0f",
+      "text": "What is in `result` at the end?",
+      "code": "class Ticket:\n    def cost(self):\n        return 15\n\nclass KidTicket(Ticket):\n    def cost(self):\n        return 5\n\nclass VipTicket(Ticket):\n    pass\n\nresult = [i.cost() for i in [KidTicket(), VipTicket(), Ticket()]]",
+      "options": ["[5, 15, 15]", "[15, 15, 15]", "[5, 5, 15]", "[5, 5, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "ov-list-d302bb",
+      "text": "What is in `result` at the end?",
+      "code": "class Robot:\n    def job(self):\n        return \"waits\"\n\nclass Cook(Robot):\n    def job(self):\n        return \"cooks\"\n\nclass Cleaner(Robot):\n    pass\n\nresult = [i.job() for i in [Cook(), Cleaner(), Robot()]]",
+      "options": [
+        "['cooks', 'waits', 'waits']",
+        "['waits', 'waits', 'waits']",
+        "['cooks', 'cooks', 'waits']",
+        "['cooks', 'cooks', 'cooks']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-str-a9aba5",
+      "text": "What does this print?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return self.name\n\nclass Pilot(Person):\n    def __str__(self):\n        return \"captain \" + super().__str__()\n\nprint(Person(\"Mia\"))\nprint(Pilot(\"Ada\"))",
+      "options": ["Mia\ncaptain Ada", "Mia\nAda", "Mia\nAda captain", "Mia\ncaptain"],
+      "answer": 0
+    },
+    {
+      "id": "ov-str-7d8697",
+      "text": "What does this print?",
+      "code": "class Alarm:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return self.name\n\nclass FireAlarm(Alarm):\n    def __str__(self):\n        return super().__str__() + \": fire\"\n\nprint(Alarm(\"Gym\"))\nprint(FireAlarm(\"Lab\"))",
+      "options": ["Gym\nLab: fire", "Gym\nLab", "Gym\nfire: Lab", "Gym\n: fire"],
+      "answer": 0
+    },
+    {
+      "id": "ov-str-8a4285",
+      "text": "What does this print?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return self.name\n\nclass Truck(Vehicle):\n    def __str__(self):\n        return super().__str__().upper()\n\nprint(Vehicle(\"vw\"))\nprint(Truck(\"man\"))",
+      "options": ["vw\nMAN", "vw\nman", "vw\nMan", "vw\nm"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-17ca6f",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Box:\n    def price(self):\n        return 10\n\nclass GiftBox(Box):\n    def price(self):\n        return ___.price() + 4\n\nprint(GiftBox().price())",
+      "output": "14",
+      "options": ["super()", "self", "Box", "super"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-cc1681",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Alarm:\n    def message(self):\n        return \"alarm\"\n\nclass FireAlarm(Alarm):\n    def message(self):\n        return ___.message() + \": fire\"\n\nprint(FireAlarm().message())",
+      "output": "alarm: fire",
+      "options": ["super()", "self", "Alarm", "super"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-60aa00",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Ship:\n    def speed(self):\n        return 100\n\nclass Racer(Ship):\n    def speed(self):\n        return ___.speed() + 60\n\nprint(Racer().speed())",
+      "output": "160",
+      "options": ["super()", "self", "Ship", "super"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-line-a338e4",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Animal:\n    def sound(self):\n        return \"hm\"\n\nclass Cat(Animal):\n    ___\n        return \"meow\"\n\nprint(Cat().sound())",
+      "output": "meow",
+      "options": ["def sound(self):", "def sounds(self):", "def Sound(self):", "def sound():"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-line-246889",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Robot:\n    def job(self):\n        return \"waits\"\n\nclass Cook(Robot):\n    ___\n        return \"cooks\"\n\nprint(Cook().job())",
+      "output": "cooks",
+      "options": ["def job(self):", "def jobs(self):", "def Job(self):", "def job():"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-line-b11c7f",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Lamp:\n    def color(self):\n        return \"white\"\n\nclass RedLamp(Lamp):\n    ___\n        return \"red\"\n\nprint(RedLamp().color())",
+      "output": "red",
+      "options": ["def color(self):", "def colors(self):", "def Color(self):", "def color():"],
+      "answer": 0
+    },
+    {
+      "id": "ov-bad-ab4ee6",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Ticket:\n    def cost(self):\n        return 30\n\nclass VipTicket(Ticket):\n    def cost(self):\n        return super().cost() - 25\n\nprint(Ticket().cost())\nprint(VipTicket().cost())",
+      "output": "30\n55",
+      "options": [
+        "return super().cost() - 25",
+        "class VipTicket(Ticket):",
+        "return 30",
+        "class Ticket:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-bad-b6e5d7",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Ship:\n    def speed(self):\n        return 70\n\nclass Racer(Ship):\n    def speed(self):\n        return super().speed() - 20\n\nprint(Ship().speed())\nprint(Racer().speed())",
+      "output": "70\n90",
+      "options": ["return super().speed() - 20", "class Racer(Ship):", "return 70", "class Ship:"],
+      "answer": 0
+    },
+    {
+      "id": "ov-bad-abc9e2",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Box:\n    def price(self):\n        return 12\n\nclass GiftBox(Box):\n    def price(self):\n        return super().price() - 5\n\nprint(Box().price())\nprint(GiftBox().price())",
+      "output": "12\n17",
+      "options": [
+        "return super().price() - 5",
+        "class GiftBox(Box):",
+        "print(Box().price())",
+        "print(GiftBox().price())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-error-ae982d",
+      "text": "Which error stops this program?",
+      "code": "class Alarm:\n    def sound(self):\n        return \"beep\"\n\nclass FireAlarm(Alarm):\n    def sound(self):\n        return super().message()\n\nprint(FireAlarm().sound())",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ov-error-e9e1e2",
+      "text": "Which error stops this program?",
+      "code": "class Ticket:\n    def cost(self):\n        return 30\n\nclass VipTicket(Ticket):\n    def cost(self):\n        return super().cost() + \"5\"\n\nprint(VipTicket().cost())",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ov-error-fbc0b2",
+      "text": "Which error stops this program?",
+      "code": "class Robot:\n    def job(self):\n        return \"waits\"\n\nclass Cleaner(Robot):\n    def job(self):\n        return job() + \"!\"\n\nprint(Cleaner().job())",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ov-which-39044d",
+      "text": "Which program shows this?",
+      "output": "hm\nwoof",
+      "options": [
+        "class Animal:\n    def sound(self):\n        return \"hm\"\n\nclass Dog(Animal):\n    def sound(self):\n        return \"woof\"\n\nfor i in [Animal(), Dog()]:\n    print(i.sound())",
+        "class Animal:\n    def sound(self):\n        return \"hm\"\n\nclass Dog(Animal):\n    def sound(self):\n        return \"woof\"\n\nfor i in [Dog(), Animal()]:\n    print(i.sound())",
+        "class Animal:\n    def sound(self):\n        return \"hm\"\n\nclass Dog(Animal):\n    def sound(self):\n        return super().sound()\n\nfor i in [Animal(), Dog()]:\n    print(i.sound())",
+        "class Animal:\n    def sound(self):\n        return \"hm\"\n\nclass Dog(Animal):\n    def sound(self):\n        return \"woof\"\n\nfor i in [Animal(), Dog()]:\n    print(sound(i))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-which-c069be",
+      "text": "Which program shows this?",
+      "output": "fast\nslow",
+      "options": [
+        "class Vehicle:\n    def speed(self):\n        return \"fast\"\n\nclass Truck(Vehicle):\n    def speed(self):\n        return \"slow\"\n\nfor i in [Vehicle(), Truck()]:\n    print(i.speed())",
+        "class Vehicle:\n    def speed(self):\n        return \"fast\"\n\nclass Truck(Vehicle):\n    def speed(self):\n        return \"slow\"\n\nfor i in [Truck(), Vehicle()]:\n    print(i.speed())",
+        "class Vehicle:\n    def speed(self):\n        return \"fast\"\n\nclass Truck(Vehicle):\n    def speed(self):\n        return super().speed()\n\nfor i in [Vehicle(), Truck()]:\n    print(i.speed())",
+        "class Vehicle:\n    def speed(self):\n        return \"fast\"\n\nclass Truck(Vehicle):\n    def speed(self):\n        return \"slow\"\n\nfor i in [Vehicle(), Truck()]:\n    print(speed(i))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-which-999a7b",
+      "text": "Which program shows this?",
+      "output": "40\n90",
+      "options": [
+        "class Tree:\n    def cost(self):\n        return 40\n\nclass Oak(Tree):\n    def cost(self):\n        return 90\n\nfor i in [Tree(), Oak()]:\n    print(i.cost())",
+        "class Tree:\n    def cost(self):\n        return 40\n\nclass Oak(Tree):\n    def cost(self):\n        return 90\n\nfor i in [Oak(), Tree()]:\n    print(i.cost())",
+        "class Tree:\n    def cost(self):\n        return 40\n\nclass Oak(Tree):\n    def cost(self):\n        return super().cost()\n\nfor i in [Tree(), Oak()]:\n    print(i.cost())",
+        "class Tree:\n    def cost(self):\n        return 40\n\nclass Oak(Tree):\n    def cost(self):\n        return 90\n\nfor i in [Tree(), Oak()]:\n    print(cost(i))"
+      ],
+      "answer": 0
+    }
+  ]
+}

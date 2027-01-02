@@ -1,0 +1,286 @@
+{
+  "note": "Made by npm run make:quiz from the templates in json-files-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "js-text-8ca6a7",
+      "text": "What does this print?",
+      "code": "import json\n\nship = {\"fuel\": 40, \"ready\": True}\nprint(json.dumps(ship))",
+      "options": [
+        "{\"fuel\": 40, \"ready\": true}",
+        "{'fuel': 40, 'ready': True}",
+        "{\"fuel\": 40, \"ready\": True}",
+        "{'fuel': 40, 'ready': true}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-text-1a34a9",
+      "text": "What does this print?",
+      "code": "import json\n\ndoor = {\"locked\": False}\nprint(json.dumps(door))",
+      "options": [
+        "{\"locked\": false}",
+        "{'locked': False}",
+        "{\"locked\": False}",
+        "{'locked': false}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-text-b9a011",
+      "text": "What does this print?",
+      "code": "import json\n\nteam = {\"captain\": \"Ada\", \"robot\": None}\nprint(json.dumps(team))",
+      "options": [
+        "{\"captain\": \"Ada\", \"robot\": null}",
+        "{'captain': 'Ada', 'robot': None}",
+        "{\"captain\": \"Ada\", \"robot\": None}",
+        "{'captain': 'Ada', 'robot': null}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-text-43b834",
+      "text": "What does this print?",
+      "code": "import json\n\nsettings = {\"sound\": True, \"volume\": 7}\nprint(json.dumps(settings))",
+      "options": [
+        "{\"sound\": true, \"volume\": 7}",
+        "{'sound': True, 'volume': 7}",
+        "{\"sound\": True, \"volume\": 7}",
+        "{'sound': true, 'volume': 7}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-round-1421d0",
+      "text": "What is in `back` at the end?",
+      "code": "import json\n\ntext = json.dumps((4, 5))\nback = json.loads(text)",
+      "options": ["[4, 5]", "(4, 5)", "'[4, 5]'", "'(4, 5)'"],
+      "answer": 0
+    },
+    {
+      "id": "js-round-779b25",
+      "text": "What is in `back` at the end?",
+      "code": "import json\n\ntext = json.dumps({1: \"red\", 2: \"blue\"})\nback = json.loads(text)",
+      "options": [
+        "{'1': 'red', '2': 'blue'}",
+        "{1: 'red', 2: 'blue'}",
+        "'{\"1\": \"red\", \"2\": \"blue\"}'",
+        "\"{1: 'red', 2: 'blue'}\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-round-8761a5",
+      "text": "What is in `back` at the end?",
+      "code": "import json\n\ntext = json.dumps({\"point\": (3, 8)})\nback = json.loads(text)",
+      "options": [
+        "{'point': [3, 8]}",
+        "{'point': (3, 8)}",
+        "'{\"point\": [3, 8]}'",
+        "\"{'point': (3, 8)}\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-get-9a5d00",
+      "text": "What does this print?",
+      "code": "import json\n\ntext = '{\"ship\": \"Vega\", \"crew\": [\"Ada\", \"Kai\"]}'\ndata = json.loads(text)\nprint(data[\"crew\"][1])",
+      "options": ["Kai", "Ada", "['Ada', 'Kai']", "Vega"],
+      "answer": 0
+    },
+    {
+      "id": "js-get-dde7c3",
+      "text": "What does this print?",
+      "code": "import json\n\ntext = '{\"planet\": \"Mars\", \"moons\": [22, 12]}'\ndata = json.loads(text)\nprint(data[\"moons\"][0])",
+      "options": ["22", "12", "[22, 12]", "Mars"],
+      "answer": 0
+    },
+    {
+      "id": "js-get-ca5f06",
+      "text": "What does this print?",
+      "code": "import json\n\ntext = '{\"member\": \"Mia\", \"steps\": [300, 450, 120]}'\ndata = json.loads(text)\nprint(data[\"steps\"][2])",
+      "options": ["120", "450", "[300, 450, 120]", "Mia"],
+      "answer": 0
+    },
+    {
+      "id": "js-file-a7eaba",
+      "text": "What does this print?",
+      "code": "import json\n\nscores = {\"Ada\": 12}\nwith open(\"scores.json\", \"w\") as f:\n    json.dump(scores, f)\nscores[\"Ada\"] = 30\nwith open(\"scores.json\") as f:\n    loaded = json.load(f)\nprint(loaded)",
+      "options": ["{'Ada': 12}", "{'Ada': 30}", "False", "['Ada']"],
+      "answer": 0
+    },
+    {
+      "id": "js-file-ded729",
+      "text": "What does this print?",
+      "code": "import json\n\nstock = {\"rice\": 5, \"tea\": 2}\nwith open(\"stock.json\", \"w\") as f:\n    json.dump(stock, f)\nstock[\"salt\"] = 1\nwith open(\"stock.json\") as f:\n    loaded = json.load(f)\nprint(loaded)",
+      "options": [
+        "{'rice': 5, 'tea': 2}",
+        "{'rice': 5, 'tea': 2, 'salt': 1}",
+        "False",
+        "{'salt': 1}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-file-7ed609",
+      "text": "What does this print?",
+      "code": "import json\n\nseats = {\"lab\": 4, \"gym\": 20}\nwith open(\"seats.json\", \"w\") as f:\n    json.dump(seats, f)\nseats[\"gym\"] = 25\nwith open(\"seats.json\") as f:\n    loaded = json.load(f)\nprint(loaded)",
+      "options": ["{'lab': 4, 'gym': 20}", "{'lab': 4, 'gym': 25}", "False", "{'gym': 25}"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-6b10f8",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import json\n\ntext = '{\"level\": 3}'\nresult = json.___\nprint(result[\"level\"] + 1)",
+      "output": "4",
+      "options": ["loads(text)", "load(text)", "dumps(text)", "dump(text)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-1f48a3",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import json\n\ncolors = [\"red\", \"blue\"]\nresult = json.___\nprint(result)",
+      "output": "[\"red\", \"blue\"]",
+      "options": ["dumps(colors)", "dump(colors)", "loads(colors)", "load(colors)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-1cf70d",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import json\n\ntext = '[10, 20, 30]'\nresult = json.___\nprint(result[2])",
+      "output": "30",
+      "options": ["loads(text)", "load(text)", "dumps(text)", "list(text)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-16b88e",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import json\n\nship = {\"ready\": True}\nresult = json.___\nprint(result)",
+      "output": "{\"ready\": true}",
+      "options": ["dumps(ship)", "dump(ship)", "loads(ship)", "load(ship)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-line-bf7940",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import json\n\nplayer = {\"name\": \"Ada\", \"level\": 2}\nwith open(\"player.json\", \"w\") as f:\n    ___\nwith open(\"player.json\") as f:\n    print(json.load(f))",
+      "output": "{'name': 'Ada', 'level': 2}",
+      "options": [
+        "json.dump(player, f)",
+        "json.dump(f, player)",
+        "json.dumps(player, f)",
+        "f.write(player)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-line-2e1977",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import json\n\nrooms = [\"lab\", \"gym\"]\nwith open(\"rooms.json\", \"w\") as f:\n    ___\nwith open(\"rooms.json\") as f:\n    print(json.load(f))",
+      "output": "['lab', 'gym']",
+      "options": [
+        "json.dump(rooms, f)",
+        "json.dump(f, rooms)",
+        "json.dumps(rooms, f)",
+        "f.write(rooms)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-line-3c7119",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import json\n\nbattery = {\"robot\": 80}\nwith open(\"battery.json\", \"w\") as f:\n    ___\nwith open(\"battery.json\") as f:\n    print(json.load(f))",
+      "output": "{'robot': 80}",
+      "options": [
+        "json.dump(battery, f)",
+        "json.dump(f, battery)",
+        "json.dumps(battery, f)",
+        "f.write(battery)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-bad-27df5e",
+      "text": "Which line stops this program from printing this?",
+      "code": "import json\n\ntext = '{\"name\": \"Kai\", \"level\": 4}'\ndata = json.loads(text)\ndata[\"level\"] = 1\nprint(len(data))\nprint(json.dumps(data))",
+      "output": "2\n{\"name\": \"Kai\", \"level\": 5}",
+      "options": [
+        "data[\"level\"] = 1",
+        "data = json.loads(text)",
+        "text = '{\"name\": \"Kai\", \"level\": 4}'",
+        "print(len(data))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-bad-43dd30",
+      "text": "Which line stops this program from printing this?",
+      "code": "import json\n\ntext = '{\"fuel\": 50, \"crew\": 3}'\ndata = json.loads(text)\ndata[\"fuel\"] = 20\nprint(len(data))\nprint(json.dumps(data))",
+      "output": "2\n{\"fuel\": 70, \"crew\": 3}",
+      "options": [
+        "data[\"fuel\"] = 20",
+        "data = json.loads(text)",
+        "print(len(data))",
+        "print(json.dumps(data))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-bad-41fcca",
+      "text": "Which line stops this program from printing this?",
+      "code": "import json\n\ntext = '{\"tea\": 6, \"rice\": 9}'\ndata = json.loads(text)\ndata[\"rice\"] = 5\nprint(len(data))\nprint(json.dumps(data))",
+      "output": "2\n{\"tea\": 6, \"rice\": 14}",
+      "options": [
+        "data[\"rice\"] = 5",
+        "data = json.loads(text)",
+        "print(len(data))",
+        "print(json.dumps(data))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-error-f57fc9",
+      "text": "Which error stops this program?",
+      "code": "import json\n\ndata = {1: \"red\"}\nback = json.loads(json.dumps(data))\nprint(back[1])",
+      "options": ["KeyError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "js-error-184f66",
+      "text": "Which error stops this program?",
+      "code": "import json\n\ndata = {\"level\": 3}\nprint(json.dumps(data) + 1)",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "js-error-6802eb",
+      "text": "Which error stops this program?",
+      "code": "import json\n\ndata = {\"light\": True}\nprint(dumps(data))",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "js-lines-57b2d9",
+      "text": "Which program shows this?",
+      "output": "{\n  \"name\": \"Mia\",\n  \"age\": 12\n}",
+      "options": [
+        "import json\n\ndata = {\"name\": \"Mia\", \"age\": 12}\nprint(json.dumps(data, indent=2))",
+        "import json\n\ndata = {\"name\": \"Mia\", \"age\": 12}\nprint(json.dumps(data))",
+        "import json\n\ndata = {\"name\": \"Mia\", \"age\": 12}\nprint(data)",
+        "import json\n\ndata = {\"name\": \"Mia\", \"age\": 12}\nprint(json.loads(data))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-lines-73b4f5",
+      "text": "Which program shows this?",
+      "output": "{\n  \"volume\": 5,\n  \"light\": false\n}",
+      "options": [
+        "import json\n\ndata = {\"volume\": 5, \"light\": False}\nprint(json.dumps(data, indent=2))",
+        "import json\n\ndata = {\"volume\": 5, \"light\": False}\nprint(json.dumps(data))",
+        "import json\n\ndata = {\"volume\": 5, \"light\": False}\nprint(data)",
+        "import json\n\ndata = {\"volume\": 5, \"light\": False}\nprint(json.loads(data))"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "questions": [
+    {
+      "id": "cl-what",
+      "text": "Ce e o clasă?",
+      "options": [
+        "O listă cu multe obiecte",
+        "Un fișier cu cod Python",
+        "Un plan pentru un fel de lucru",
+        "O valoare care nu se schimbă niciodată"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cl-make",
+      "text": "Clasa `Nava` există. Care linie face o navă nouă?",
+      "options": [
+        "speranta = Nava()",
+        "speranta = class Nava",
+        "Nava = speranta()",
+        "speranta = nou(Nava)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-attribute",
+      "text": "Ce e un atribut?",
+      "options": [
+        "Numele unei clase",
+        "O funcție care face obiecte",
+        "Locul unui obiect într-o listă",
+        "O valoare ținută pe un obiect"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "cl-set",
+      "text": "Care linie îi dă obiectului `speranta` viteza 12?",
+      "options": [
+        "speranta.viteza = 12",
+        "speranta[\"viteza\"] = 12",
+        "viteza.speranta = 12",
+        "speranta(viteza) = 12"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-pass",
+      "text": "Ce înseamnă `pass` într-o clasă?",
+      "options": [
+        "Sari peste toată clasa asta",
+        "Nimic aici deocamdată",
+        "Clasa e gata și închisă",
+        "Treci la următorul obiect"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "cl-type",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    pass\n\nsperanta = Nava()\nprint(type(speranta))",
+      "options": ["Nava", "<class '__main__.Nava'>", "<class 'dict'>", "speranta"],
+      "answer": 1
+    },
+    {
+      "id": "cl-missing",
+      "text": "Obiectul nu a primit niciun echipaj. Ce se întâmplă?",
+      "code": "class Nava:\n    pass\n\nsperanta = Nava()\nsperanta.nume = \"Speranta\"\nprint(speranta.echipaj)",
+      "options": ["None", "0", "echipaj", "AttributeError"],
+      "answer": 3
+    },
+    {
+      "id": "cl-many",
+      "text": "Câte obiecte putem face dintr-o clasă?",
+      "options": ["Doar unul", "Câte vrem", "Câte unul pentru fiecare atribut", "Cel mult două"],
+      "answer": 1
+    },
+    {
+      "id": "cl-capital",
+      "text": "Cum scriem numele unei clase, din obișnuință?",
+      "options": [
+        "Cu litere mici, ca nava",
+        "În ghilimele, ca \"nava\"",
+        "Cu prima literă mare, ca Nava",
+        "Cu un număr, ca nava1"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cl-other",
+      "text": "Schimbăm `fulger.viteza`. Ce se întâmplă cu `speranta.viteza`, dacă amândouă vin din `Nava`?",
+      "options": [
+        "Se schimbă și ea",
+        "Se întoarce la 0",
+        "Rămâne la fel",
+        "E ștearsă de pe obiect"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cl-list",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    pass\n\nsperanta = Nava()\nsperanta.viteza = 12\nfulger = Nava()\nfulger.viteza = 30\nflota = [speranta, fulger]\nprint(flota[1].viteza)",
+      "options": ["12", "42", "2", "30"],
+      "answer": 3
+    },
+    {
+      "id": "cl-vs-dict",
+      "text": "La un dicționar scriem `nava[\"viteza\"]`. Cum citim același lucru de la un obiect?",
+      "options": ["nava.viteza", "nava(viteza)", "nava->viteza", "viteza.nava"],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "cl-two",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}}.{{k}} = {{y}}\n{{b}}.{{k}} += {{z}}\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        { "C": "Nava", "a": "speranta", "b": "fulger", "k": "viteza", "x": 12, "y": 30, "z": 5 },
+        { "C": "Robot", "a": "rob", "b": "bip", "k": "energie", "x": 80, "y": 50, "z": 20 },
+        { "C": "Planeta", "a": "marte", "b": "terra", "k": "luni", "x": 2, "y": 1, "z": 3 },
+        { "C": "Carte", "a": "prima", "b": "a_doua", "k": "pagini", "x": 90, "y": 200, "z": 10 }
+      ],
+      "mistakes": [
+        ["{{a}}.{{k}}, {{b}}.{{k}}", "{{b}}.{{k}}, {{a}}.{{k}}"],
+        ["+= {{z}}", "= {{z}}"],
+        ["{{b}}.{{k}} += {{z}}", "{{a}}.{{k}} += {{z}}"]
+      ]
+    },
+    {
+      "id": "cl-alias",
+      "kind": "prints",
+      "text": "Cele două nume sunt ale aceluiași obiect. Ce afișează?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}} = {{a}}\n{{b}}.{{k}} = {{y}}\nprint({{a}}.{{k}})",
+      "values": [
+        { "C": "Lampa", "a": "prima", "b": "a_doua", "k": "lumina", "x": 3, "y": 7 },
+        { "C": "Caine", "a": "rex", "b": "caine", "k": "varsta", "x": 4, "y": 5 },
+        { "C": "Cana", "a": "cana", "b": "obiect", "k": "marime", "x": "\"mica\"", "y": "\"mare\"" }
+      ],
+      "mistakes": [
+        ["{{b}} = {{a}}", "{{b}} = {{C}}()"],
+        ["print({{a}}.{{k}})", "print({{x}}, {{y}})"],
+        ["print({{a}}.{{k}})", "print({{x}} + {{y}})"]
+      ]
+    },
+    {
+      "id": "cl-fleet",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{C}}:\n    pass\n\ndef fa(nume, valoare):\n    obiect = {{C}}()\n    obiect.nume = nume\n    obiect.{{k}} = valoare\n    return obiect\n\nobiecte = [{{x}}]\nrezultat = [i.nume for i in obiecte if i.{{k}} > {{t}}]",
+      "values": [
+        {
+          "C": "Nava",
+          "k": "viteza",
+          "x": "fa(\"Speranta\", 12), fa(\"Fulger\", 30), fa(\"Vega\", 21)",
+          "t": 20
+        },
+        {
+          "C": "Camera",
+          "k": "locuri",
+          "x": "fa(\"laborator\", 4), fa(\"sala\", 40), fa(\"bar\", 15)",
+          "t": 10
+        },
+        {
+          "C": "Planeta",
+          "k": "luni",
+          "x": "fa(\"Mars\", 2), fa(\"Venus\", 0), fa(\"Pluto\", 5)",
+          "t": 1
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["> {{t}}", "< {{t}}"],
+        ["i.nume for", "i.{{k}} for"],
+        [" if i.{{k}} > {{t}}", ""]
+      ]
+    },
+    {
+      "id": "cl-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{a}}.{{k}} = {{x}}\nprint({{e}})",
+      "values": [
+        { "C": "Nava", "a": "speranta", "k": "viteza", "x": 12, "e": "speranta.nume" },
+        { "C": "Robot", "a": "rob", "k": "nume", "x": "\"Rob\"", "e": "rob.nume + 1" },
+        { "C": "Lampa", "a": "prima", "k": "lumina", "x": 5, "e": "lumina" },
+        { "C": "Carte", "a": "prima", "k": "pagini", "x": "[3, 8]", "e": "prima.pagini[2]" }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "cl-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    pass\n\n___\n{{a}}.{{k}} = {{x}}\nprint({{a}}.{{k}} + 1)",
+      "values": [
+        { "C": "Nava", "c": "nava", "a": "speranta", "k": "viteza", "x": 40 },
+        { "C": "Caine", "c": "caine", "a": "rex", "k": "varsta", "x": 6 },
+        { "C": "Planeta", "c": "planet", "a": "terra", "k": "luni", "x": 1 }
+      ],
+      "answer": "{{a}} = {{C}}()",
+      "wrong": ["{{a}} = {{c}}()", "{{C}} = {{a}}()", "{{a}} = class({{C}})"]
+    },
+    {
+      "id": "cl-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    pass\n\ndef fa(valoare):\n    {{v}} = {{C}}()\n    {{v}}.{{k}} = valoare\n    return ___\n\nprint(fa({{x}}).{{k}})",
+      "values": [
+        { "C": "Nava", "v": "nava", "k": "viteza", "x": 25 },
+        { "C": "Cana", "v": "cana", "k": "marime", "x": "\"mare\"" },
+        { "C": "Caine", "v": "caine", "k": "varsta", "x": 3 }
+      ],
+      "answer": "{{v}}",
+      "wrong": ["{{C}}", "valoare", "{{v}}.{{k}}"]
+    },
+    {
+      "id": "cl-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{C}}:\n    pass\n\ndef fa(nume, {{k}}):\n    obiect = {{C}}()\n    obiect.nume = nume\n    obiect.{{k}} = {{k}}\n    return obiect\n\n{{a}} = fa({{x}})\nprint({{a}}.nume, {{a}}.{{k}})",
+      "values": [
+        { "C": "Nava", "k": "viteza", "a": "fulger", "x": "\"Fulger\", 30" },
+        { "C": "Carte", "k": "pagini", "a": "prima", "x": "\"Dune\", 412" },
+        { "C": "Camera", "k": "locuri", "a": "sala", "x": "\"sala\", 50" }
+      ],
+      "bug": ["obiect.{{k}} = {{k}}", "obiect.{{k}} = nume"]
+    },
+    {
+      "id": "cl-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}}.{{k}} = {{y}}\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        { "C": "Robot", "a": "rob", "b": "bip", "k": "energie", "x": 40, "y": 10 },
+        { "C": "Nava", "a": "speranta", "b": "fulger", "k": "echipaj", "x": 3, "y": 9 },
+        {
+          "C": "Lampa",
+          "a": "prima",
+          "b": "a_doua",
+          "k": "lumina",
+          "x": "\"rosie\"",
+          "y": "\"albastra\""
+        }
+      ],
+      "mistakes": [
+        ["{{b}} = {{C}}()", "{{b}} = {{a}}"],
+        ["{{b}}.{{k}} = {{y}}", "{{a}}.{{k}} = {{y}}"],
+        ["print({{a}}.{{k}}, {{b}}.{{k}})", "print({{b}}.{{k}}, {{a}}.{{k}})"]
+      ]
+    },
+    {
+      "id": "cl-is",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}} = {{m}}\n{{b}}.{{k}} = {{x}}\nprint({{a}} is {{b}}, {{a}}.{{k}} == {{b}}.{{k}})",
+      "values": [
+        { "C": "Cana", "a": "vechi", "b": "nou", "k": "marime", "x": 3, "m": "Cana()" },
+        { "C": "Nava", "a": "speranta", "b": "nava", "k": "viteza", "x": 15, "m": "speranta" }
+      ],
+      "mistakes": [
+        [" is ", " is not "],
+        [" == ", " != "],
+        [
+          "{{a}} is {{b}}, {{a}}.{{k}} == {{b}}.{{k}}",
+          "{{a}} is not {{b}}, {{a}}.{{k}} != {{b}}.{{k}}"
+        ]
+      ]
+    }
+  ]
+}

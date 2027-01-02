@@ -1,0 +1,260 @@
+{
+  "note": "Made by npm run make:quiz from the templates in read-lines-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "rl-sum-726a65",
+      "text": "Ce afișează?",
+      "code": "total = 0\nwith open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"12\\n7\\n30\\n\")\nwith open(\"scoruri.txt\") as f:\n    for linie in f:\n        total += int(linie)\nprint(total)",
+      "options": ["49", "3", "30", "5"],
+      "answer": 0
+    },
+    {
+      "id": "rl-sum-32ae33",
+      "text": "Ce afișează?",
+      "code": "total = 0\nwith open(\"greutati.txt\", \"w\") as f:\n    f.write(\"100\\n25\\n\")\nwith open(\"greutati.txt\") as f:\n    for linie in f:\n        total += int(linie)\nprint(total)",
+      "options": ["125", "2", "25", "5"],
+      "answer": 0
+    },
+    {
+      "id": "rl-sum-1d0da7",
+      "text": "Ce afișează?",
+      "code": "total = 0\nwith open(\"temperaturi.txt\", \"w\") as f:\n    f.write(\"18\\n21\\n20\\n\")\nwith open(\"temperaturi.txt\") as f:\n    for linie in f:\n        total += int(linie)\nprint(total)",
+      "options": ["59", "3", "20", "6"],
+      "answer": 0
+    },
+    {
+      "id": "rl-sum-d5e328",
+      "text": "Ce afișează?",
+      "code": "total = 0\nwith open(\"locuri.txt\", \"w\") as f:\n    f.write(\"40\\n6\\n14\\n\")\nwith open(\"locuri.txt\") as f:\n    for linie in f:\n        total += int(linie)\nprint(total)",
+      "options": ["60", "3", "14", "5"],
+      "answer": 0
+    },
+    {
+      "id": "rl-kept-c06e82",
+      "text": "Ce conține `kept` la final?",
+      "code": "pastrate = []\nwith open(\"pasi.txt\", \"w\") as f:\n    f.write(\"trezire\\n\\n# vechi\\nlansare\\n\")\nwith open(\"pasi.txt\") as f:\n    for linie in f:\n        linie = linie.strip()\n        if linie == \"\" or linie.startswith(\"#\"):\n            continue\n        pastrate.append(linie)",
+      "options": [
+        "['trezire', 'lansare']",
+        "['trezire', '', 'lansare']",
+        "['trezire', '# vechi', 'lansare']",
+        "['trezire']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-kept-3ab643",
+      "text": "Ce conține `kept` la final?",
+      "code": "pastrate = []\nwith open(\"meniu.txt\", \"w\") as f:\n    f.write(\"supa\\n# plan\\norez\\n\\nceai\\n\")\nwith open(\"meniu.txt\") as f:\n    for linie in f:\n        linie = linie.strip()\n        if linie == \"\" or linie.startswith(\"#\"):\n            continue\n        pastrate.append(linie)",
+      "options": [
+        "['supa', 'orez', 'ceai']",
+        "['supa', 'orez', '', 'ceai']",
+        "['supa', '# plan', 'orez', 'ceai']",
+        "['supa']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-kept-dec138",
+      "text": "Ce conține `kept` la final?",
+      "code": "pastrate = []\nwith open(\"culori.txt\", \"w\") as f:\n    f.write(\"rosu\\n\\n\\n# albastru\\nverde\\n\")\nwith open(\"culori.txt\") as f:\n    for linie in f:\n        linie = linie.strip()\n        if linie == \"\" or linie.startswith(\"#\"):\n            continue\n        pastrate.append(linie)",
+      "options": [
+        "['rosu', 'verde']",
+        "['rosu', '', '', 'verde']",
+        "['rosu', '# albastru', 'verde']",
+        "['rosu']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-list-33e843",
+      "text": "Ce conține `lines` la final?",
+      "code": "with open(\"echipaj.txt\", \"w\") as f:\n    f.write(\"Ada\\nMia\\n\")\nwith open(\"echipaj.txt\") as f:\n    linii = f.readlines()",
+      "options": ["['Ada\\n', 'Mia\\n']", "['Ada', 'Mia']", "'Ada\\nMia\\n'", "'Ada\\n'"],
+      "answer": 0
+    },
+    {
+      "id": "rl-list-ccfc50",
+      "text": "Ce conține `lines` la final?",
+      "code": "with open(\"camere.txt\", \"w\") as f:\n    f.write(\"laborator\\nsala\\n\")\nwith open(\"camere.txt\") as f:\n    linii = f.readlines()",
+      "options": [
+        "['laborator\\n', 'sala\\n']",
+        "['laborator', 'sala']",
+        "'laborator\\nsala\\n'",
+        "'laborator\\n'"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-list-f4a224",
+      "text": "Ce conține `lines` la final?",
+      "code": "with open(\"coduri.txt\", \"w\") as f:\n    f.write(\"40\\n50\\n\")\nwith open(\"coduri.txt\") as f:\n    linii = f.readlines()",
+      "options": ["['40\\n', '50\\n']", "['40', '50']", "'40\\n50\\n'", "'40\\n'"],
+      "answer": 0
+    },
+    {
+      "id": "rl-where-270fe2",
+      "text": "Ce afișează?",
+      "code": "with open(\"jurnal.txt\", \"w\") as f:\n    f.write(\"pornire\\nproblema\\noprire\\n\")\nwith open(\"jurnal.txt\") as f:\n    for numar, linie in enumerate(f, start=1):\n        if \"problema\" in linie:\n            print(numar, linie.strip())",
+      "options": ["2 problema", "1 problema", "problema 2", "problema"],
+      "answer": 0
+    },
+    {
+      "id": "rl-where-eb79cf",
+      "text": "Ce afișează?",
+      "code": "with open(\"planete.txt\", \"w\") as f:\n    f.write(\"Venus\\nPamant\\nMarte\\n\")\nwith open(\"planete.txt\") as f:\n    for numar, linie in enumerate(f, start=0):\n        if \"Marte\" in linie:\n            print(numar, linie.strip())",
+      "options": ["2 Marte", "3 Marte", "Marte 2", "Marte"],
+      "answer": 0
+    },
+    {
+      "id": "rl-where-15c5b3",
+      "text": "Ce afișează?",
+      "code": "with open(\"pasi.txt\", \"w\") as f:\n    f.write(\"trezire\\nmasa\\nsalvare\\nlansare\\n\")\nwith open(\"pasi.txt\") as f:\n    for numar, linie in enumerate(f, start=1):\n        if \"salvare\" in linie:\n            print(numar, linie.strip())",
+      "options": ["3 salvare", "2 salvare", "salvare 3", "salvare"],
+      "answer": 0
+    },
+    {
+      "id": "rl-pairs-55428d",
+      "text": "Ce afișează?",
+      "code": "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"Ada 12\\nAlan 7\\nKai 30\\n\")\nwith open(\"scoruri.txt\") as f:\n    for linie in f:\n        nume, puncte = linie.split()\n        if int(puncte) > 10:\n            print(nume)",
+      "options": ["Ada\nKai", "Alan", "12\n30", "Ada\nAlan\nKai"],
+      "answer": 0
+    },
+    {
+      "id": "rl-pairs-c685b6",
+      "text": "Ce afișează?",
+      "code": "with open(\"stoc.txt\", \"w\") as f:\n    f.write(\"orez 4\\nceai 9\\nlapte 2\\n\")\nwith open(\"stoc.txt\") as f:\n    for linie in f:\n        nume, cantitate = linie.split()\n        if int(cantitate) > 3:\n            print(nume)",
+      "options": ["orez\nceai", "lapte", "4\n9", "orez\nceai\nlapte"],
+      "answer": 0
+    },
+    {
+      "id": "rl-pairs-83f5b7",
+      "text": "Ce afișează?",
+      "code": "with open(\"greutati.txt\", \"w\") as f:\n    f.write(\"Mia 41\\nKen 38\\nIda 40\\n\")\nwith open(\"greutati.txt\") as f:\n    for linie in f:\n        nume, kilograme = linie.split()\n        if int(kilograme) > 40:\n            print(nume)",
+      "options": ["Mia", "Ken", "41", "Mia\nKen\nIda"],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-8643d3",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"echipaj.txt\", \"w\") as f:\n    f.write(\"Ken\\nAda\\n\")\nwith open(\"echipaj.txt\") as f:\n    for linie in ___:\n        print(linie.strip())",
+      "output": "Ken\nAda",
+      "options": ["f", "f.read()", "f.readline()", "\"echipaj.txt\""],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-ce0338",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"meniu.txt\", \"w\") as f:\n    f.write(\"lapte\\npaine\\n\")\nwith open(\"meniu.txt\") as f:\n    for linie in ___:\n        print(linie.strip().upper())",
+      "output": "LAPTE\nPAINE",
+      "options": ["f", "f.read()", "f.readline()", "\"meniu.txt\""],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-f75d14",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"camere.txt\", \"w\") as f:\n    f.write(\"hangar\\nlaborator\\n\")\nwith open(\"camere.txt\") as f:\n    for linie in ___:\n        print(linie.strip(), \"ok\")",
+      "output": "hangar ok\nlaborator ok",
+      "options": ["f", "f.read()", "f.readline()", "\"camere.txt\""],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-line-61f3b6",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"Ada 5\\nMia 8\\n\")\nwith open(\"scoruri.txt\") as f:\n    for linie in f:\n        ___\n        print(nume, int(puncte) + 1)",
+      "output": "Ada 6\nMia 9",
+      "options": [
+        "nume, puncte = linie.split()",
+        "nume, puncte = linie",
+        "nume = linie.split()",
+        "puncte, nume = linie.split()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-line-a60847",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"stoc.txt\", \"w\") as f:\n    f.write(\"supa 20\\nceai 15\\n\")\nwith open(\"stoc.txt\") as f:\n    for linie in f:\n        ___\n        print(nume, int(cantitate) + 10)",
+      "output": "supa 30\nceai 25",
+      "options": [
+        "nume, cantitate = linie.split()",
+        "nume, cantitate = linie",
+        "nume = linie.split()",
+        "cantitate, nume = linie.split()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-line-c460a2",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"locuri.txt\", \"w\") as f:\n    f.write(\"laborator 4\\nsala 30\\n\")\nwith open(\"locuri.txt\") as f:\n    for linie in f:\n        ___\n        print(nume, int(locuri) + 2)",
+      "output": "laborator 6\nsala 32",
+      "options": [
+        "nume, locuri = linie.split()",
+        "nume, locuri = linie",
+        "nume = linie.split()",
+        "locuri, nume = linie.split()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-bad-e2a097",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "total = 0\nwith open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"Kai 9\\nIda 14\\n\")\nwith open(\"scoruri.txt\") as f:\n    for linie in f:\n        nume, puncte = linie.split()\n        total = int(puncte)\nprint(total)",
+      "output": "23",
+      "options": [
+        "total = int(puncte)",
+        "nume, puncte = linie.split()",
+        "with open(\"scoruri.txt\") as f:",
+        "f.write(\"Kai 9\\nIda 14\\n\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-bad-cd1828",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "total = 0\nwith open(\"greutati.txt\", \"w\") as f:\n    f.write(\"orez 5\\npaine 2\\nlapte 3\\n\")\nwith open(\"greutati.txt\") as f:\n    for linie in f:\n        nume, kilograme = linie.split()\n        total = int(kilograme)\nprint(total)",
+      "output": "10",
+      "options": [
+        "total = int(kilograme)",
+        "nume, kilograme = linie.split()",
+        "with open(\"greutati.txt\") as f:",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-bad-cceb6f",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "total = 0\nwith open(\"stoc.txt\", \"w\") as f:\n    f.write(\"rosu 11\\nalbastru 6\\n\")\nwith open(\"stoc.txt\") as f:\n    for linie in f:\n        nume, cantitate = linie.split()\n        total = int(cantitate)\nprint(total)",
+      "output": "17",
+      "options": [
+        "total = int(cantitate)",
+        "nume, cantitate = linie.split()",
+        "with open(\"stoc.txt\") as f:",
+        "f.write(\"rosu 11\\nalbastru 6\\n\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-error-ba8fde",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"stoc.txt\", \"w\") as f:\n    f.write(\"orez 5\\nceai multe\\n\")\nwith open(\"stoc.txt\") as f:\n    linii = f.readlines()\nfor linie in linii:\n    nume, cantitate = linie.split()\n    print(int(cantitate))",
+      "options": ["ValueError", "IndexError", "TypeError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rl-error-6cc4d8",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"echipaj.txt\", \"w\") as f:\n    f.write(\"Ada\\nKai\\n\")\nwith open(\"echipaj.txt\") as f:\n    linii = f.readlines()\nprint(linii[2])",
+      "options": ["IndexError", "ValueError", "TypeError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rl-error-9ab63a",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"temperaturi.txt\", \"w\") as f:\n    f.write(\"21\\n19\\n\")\nwith open(\"temperaturi.txt\") as f:\n    linii = f.readlines()\nprint(linii[0] + 1)",
+      "options": ["TypeError", "ValueError", "IndexError", "KeyError"],
+      "answer": 0
+    }
+  ]
+}

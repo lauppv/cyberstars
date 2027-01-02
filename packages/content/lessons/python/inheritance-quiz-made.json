@@ -1,0 +1,240 @@
+{
+  "note": "Made by npm run make:quiz from the templates in inheritance-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ih-both-e72272",
+      "text": "What does this print?",
+      "code": "class Module:\n    def __init__(self, name):\n        self.name = name\n\n    def report(self):\n        return self.name + \" is online\"\n\nclass SolarPanel(Module):\n    def energy(self, n):\n        return n * 5\n\npanel = SolarPanel(\"Panel\")\nprint(panel.report(), panel.energy(4))",
+      "options": ["Panel is online 20", "Panel is online 9", "20 Panel is online", "Panel 20"],
+      "answer": 0
+    },
+    {
+      "id": "ih-both-6c83ef",
+      "text": "What does this print?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        return self.name + \" eats\"\n\nclass Bird(Animal):\n    def fly(self, n):\n        return n * 10\n\nbird = Bird(\"Crow\")\nprint(bird.eat(), bird.fly(3))",
+      "options": ["Crow eats 30", "Crow eats 13", "30 Crow eats", "Crow 30"],
+      "answer": 0
+    },
+    {
+      "id": "ih-both-e101d6",
+      "text": "What does this print?",
+      "code": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\n    def move(self):\n        return self.name + \" moves\"\n\nclass Cleaner(Robot):\n    def clean(self, n):\n        return n * 2\n\ncleaner = Cleaner(\"Bip\")\nprint(cleaner.move(), cleaner.clean(7))",
+      "options": ["Bip moves 14", "Bip moves 9", "14 Bip moves", "Bip 14"],
+      "answer": 0
+    },
+    {
+      "id": "ih-both-a7b1f2",
+      "text": "What does this print?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\n    def move(self):\n        return self.name + \" moves\"\n\nclass Truck(Vehicle):\n    def load(self, n):\n        return n * 20\n\ntruck = Truck(\"Big\")\nprint(truck.move(), truck.load(6))",
+      "options": ["Big moves 120", "Big moves 26", "120 Big moves", "Big 120"],
+      "answer": 0
+    },
+    {
+      "id": "ih-kind-3eae90",
+      "text": "What does this print?",
+      "code": "class Module:\n    pass\n\nclass SolarPanel(Module):\n    pass\n\ndock = Module()\npanel = SolarPanel()\nprint(isinstance(panel, Module), isinstance(dock, SolarPanel))",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "ih-kind-5214d8",
+      "text": "What does this print?",
+      "code": "class Animal:\n    pass\n\nclass Bird(Animal):\n    pass\n\ndog = Animal()\nbird = Bird()\nprint(isinstance(dog, Bird), isinstance(bird, Animal))",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "ih-kind-78269a",
+      "text": "What does this print?",
+      "code": "class Vehicle:\n    pass\n\nclass Truck(Vehicle):\n    pass\n\nbike = Vehicle()\ntruck = Truck()\nprint(isinstance(truck, Truck), isinstance(truck, Vehicle))",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "ih-has-8af345",
+      "text": "What does this print?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n    def hello(self):\n        return self.name + \" says\"\n\nclass Pilot(Person):\n    def fly(self, n):\n        return n * 100\n\ncook = Person(\"A\")\npilot = Pilot(\"B\")\nprint(hasattr(cook, \"fly\"), hasattr(pilot, \"hello\"))",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "ih-has-b84199",
+      "text": "What does this print?",
+      "code": "class Tool:\n    def __init__(self, name):\n        self.name = name\n\n    def move(self):\n        return self.name + \" moves\"\n\nclass Saw(Tool):\n    def cut(self, n):\n        return n * 2\n\nhammer = Tool(\"A\")\nsaw = Saw(\"B\")\nprint(hasattr(saw, \"cut\"), hasattr(hammer, \"cut\"))",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "ih-has-aca49f",
+      "text": "What does this print?",
+      "code": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\n    def move(self):\n        return self.name + \" moves\"\n\nclass Cleaner(Robot):\n    def clean(self, n):\n        return n * 3\n\nrobot = Robot(\"A\")\ncleaner = Cleaner(\"B\")\nprint(hasattr(robot, \"name\"), hasattr(cleaner, \"name\"))",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "ih-pick-a3b0af",
+      "text": "What is in `result` at the end?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Bird(Animal):\n    pass\n\nitems = [Bird(\"Crow\"), Animal(\"Cat\"), Bird(\"Owl\")]\nresult = [i.name for i in items if isinstance(i, Bird)]",
+      "options": ["['Crow', 'Owl']", "['Crow', 'Cat', 'Owl']", "['Cat']", "['C', 'O']"],
+      "answer": 0
+    },
+    {
+      "id": "ih-pick-978482",
+      "text": "What is in `result` at the end?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    pass\n\nitems = [Vehicle(\"Bike\"), Truck(\"Van\"), Truck(\"Big\")]\nresult = [i.name for i in items if isinstance(i, Truck)]",
+      "options": ["['Van', 'Big']", "['Bike', 'Van', 'Big']", "['Bike']", "['V', 'B']"],
+      "answer": 0
+    },
+    {
+      "id": "ih-pick-e8ccad",
+      "text": "What is in `result` at the end?",
+      "code": "class Module:\n    def __init__(self, name):\n        self.name = name\n\nclass SolarPanel(Module):\n    pass\n\nitems = [Module(\"Lab\"), SolarPanel(\"A1\"), SolarPanel(\"A2\")]\nresult = [i.name for i in items if isinstance(i, SolarPanel)]",
+      "options": ["['A1', 'A2']", "['Lab', 'A1', 'A2']", "['Lab']", "['A', 'A']"],
+      "answer": 0
+    },
+    {
+      "id": "ih-error-26300b",
+      "text": "Which error stops this program?",
+      "code": "class Module:\n    def __init__(self, name):\n        self.name = name\n\n    def report(self):\n        return self.name + \" is online\"\n\nclass SolarPanel(Module):\n    def energy(self, n):\n        return n * 5\n\ndock = Module(\"Dock\")\nprint(dock.energy(2))",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ih-error-7ddbda",
+      "text": "Which error stops this program?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        return self.name + \" eats\"\n\nclass Bird(Animal):\n    def fly(self, n):\n        return n * 10\n\nbird = Bird()\nprint(bird.fly(2))",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ih-error-4df9fb",
+      "text": "Which error stops this program?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\n    def move(self):\n        return self.name + \" moves\"\n\nclass Truck(vehicle):\n    def load(self, n):\n        return n * 20\n\ntruck = Truck(\"Big\")\nprint(truck.load(2))",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ih-error-30ddea",
+      "text": "Which error stops this program?",
+      "code": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\n    def move(self):\n        return self.name + \" moves\"\n\nclass Cleaner(Robot):\n    def clean(self, n):\n        return n * 3\n\nrobot = Robot(\"Bip\")\nprint(robot.clean(2))",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ih-gap-6d9063",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Person:\n    def hello(self):\n        return \"hello\"\n\nclass Pilot(___):\n    pass\n\nprint(Pilot().hello())",
+      "output": "hello",
+      "options": ["Person", "Pilot", "person", "self"],
+      "answer": 0
+    },
+    {
+      "id": "ih-gap-23948a",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Animal:\n    def eat(self):\n        return \"eats\"\n\nclass Cat(___):\n    pass\n\nprint(Cat().eat())",
+      "output": "eats",
+      "options": ["Animal", "Cat", "animal", "self"],
+      "answer": 0
+    },
+    {
+      "id": "ih-gap-9c88be",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Tool:\n    def cut(self):\n        return \"works\"\n\nclass Saw(___):\n    pass\n\nprint(Saw().cut())",
+      "output": "works",
+      "options": ["Tool", "Saw", "tool", "self"],
+      "answer": 0
+    },
+    {
+      "id": "ih-gap-line-8be921",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Module:\n    def __init__(self, name):\n        self.name = name\n\n___\n    def energy(self, n):\n        return n * 5\n\npanel = SolarPanel(\"A1\")\nprint(panel.name, panel.energy(3))",
+      "output": "A1 15",
+      "options": [
+        "class SolarPanel(Module):",
+        "class SolarPanel:",
+        "class Module(SolarPanel):",
+        "def SolarPanel(Module):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-gap-line-6b0d52",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\n___\n    def fly(self, n):\n        return n * 100\n\npilot = Pilot(\"Ada\")\nprint(pilot.name, pilot.fly(3))",
+      "output": "Ada 300",
+      "options": [
+        "class Pilot(Person):",
+        "class Pilot:",
+        "class Person(Pilot):",
+        "def Pilot(Person):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-gap-line-bbe666",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\n___\n    def clean(self, n):\n        return n * 4\n\ncleaner = Cleaner(\"Bip\")\nprint(cleaner.name, cleaner.clean(3))",
+      "output": "Bip 12",
+      "options": [
+        "class Cleaner(Robot):",
+        "class Cleaner:",
+        "class Robot(Cleaner):",
+        "def Cleaner(Robot):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-bad-1b5ca7",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Animal:\n    pass\n\nclass Bird(Animal):\n    pass\n\nitems = [Bird(), Animal(), Animal()]\nresult = 0\nfor i in items:\n    if isinstance(i, Animal):\n        result += 1\nprint(len(items), result)",
+      "output": "3 1",
+      "options": ["if isinstance(i, Animal):", "for i in items:", "result = 0", "result += 1"],
+      "answer": 0
+    },
+    {
+      "id": "ih-bad-6e2c85",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Vehicle:\n    pass\n\nclass Truck(Vehicle):\n    pass\n\nitems = [Truck(), Vehicle(), Vehicle(), Truck()]\nresult = 0\nfor i in items:\n    if isinstance(i, Vehicle):\n        result += 1\nprint(len(items), result)",
+      "output": "4 2",
+      "options": [
+        "if isinstance(i, Vehicle):",
+        "for i in items:",
+        "result += 1",
+        "print(len(items), result)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-bad-b77cb7",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Module:\n    pass\n\nclass SolarPanel(Module):\n    pass\n\nitems = [Module(), SolarPanel(), SolarPanel(), Module(), Module()]\nresult = 0\nfor i in items:\n    if isinstance(i, Module):\n        result += 1\nprint(len(items), result)",
+      "output": "5 2",
+      "options": ["if isinstance(i, Module):", "for i in items:", "result = 0", "result += 1"],
+      "answer": 0
+    },
+    {
+      "id": "ih-which-47c030",
+      "text": "Which program shows this?",
+      "output": "eats",
+      "options": [
+        "class Animal:\n    def eat(self):\n        return \"eats\"\n\nclass Cat(Animal):\n    pass\n\nanimal = Cat()\nprint(animal.eat())",
+        "class Animal:\n    def eat(self):\n        return \"eats\"\n\nclass Cat:\n    pass\n\nanimal = Cat()\nprint(animal.eat())",
+        "class Animal:\n    def eat(self):\n        return \"eats\"\n\nclass Cat(Animal):\n    pass\n\nanimal = Cat\nprint(animal.eat())",
+        "class Animal:\n    def eat(self):\n        return \"eats\"\n\nclass Cat(Animal):\n    pass\n\nanimal = Cat()\nprint(eat(animal))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-which-a5f9a7",
+      "text": "Which program shows this?",
+      "output": "moves",
+      "options": [
+        "class Robot:\n    def move(self):\n        return \"moves\"\n\nclass Cleaner(Robot):\n    pass\n\ncleaner = Cleaner()\nprint(cleaner.move())",
+        "class Robot:\n    def move(self):\n        return \"moves\"\n\nclass Cleaner:\n    pass\n\ncleaner = Cleaner()\nprint(cleaner.move())",
+        "class Robot:\n    def move(self):\n        return \"moves\"\n\nclass Cleaner(Robot):\n    pass\n\ncleaner = Cleaner\nprint(cleaner.move())",
+        "class Robot:\n    def move(self):\n        return \"moves\"\n\nclass Cleaner(Robot):\n    pass\n\ncleaner = Cleaner()\nprint(move(cleaner))"
+      ],
+      "answer": 0
+    }
+  ]
+}

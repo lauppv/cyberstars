@@ -1,0 +1,270 @@
+{
+  "note": "Made by npm run make:quiz from the templates in own-exceptions-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ow-loop-f4bc71",
+      "text": "What does this print?",
+      "code": "class NotEnoughFuel(Exception):\n    pass\n\ndef launch(n):\n    if n < 100:\n        raise NotEnoughFuel(f\"need 100, have {n}\")\n    return \"launched\"\n\nfor n in [40, 150]:\n    try:\n        print(launch(n))\n    except NotEnoughFuel as e:\n        print(e)",
+      "options": [
+        "need 100, have 40\nlaunched",
+        "launched\nneed 100, have 150",
+        "NotEnoughFuel\nlaunched",
+        "launched\nlaunched"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-loop-1fc82f",
+      "text": "What does this print?",
+      "code": "class NotEnoughMoney(Exception):\n    pass\n\ndef buy(n):\n    if n < 30:\n        raise NotEnoughMoney(f\"need 30, have {n}\")\n    return \"bought\"\n\nfor n in [50, 12]:\n    try:\n        print(buy(n))\n    except NotEnoughMoney as e:\n        print(e)",
+      "options": [
+        "bought\nneed 30, have 12",
+        "need 30, have 50\nbought",
+        "bought\nNotEnoughMoney",
+        "bought\nbought"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-loop-e74cc9",
+      "text": "What does this print?",
+      "code": "class TooFewPeople(Exception):\n    pass\n\ndef start(n):\n    if n < 4:\n        raise TooFewPeople(f\"need 4, have {n}\")\n    return \"started\"\n\nfor n in [3, 6]:\n    try:\n        print(start(n))\n    except TooFewPeople as e:\n        print(e)",
+      "options": [
+        "need 4, have 3\nstarted",
+        "started\nneed 4, have 6",
+        "TooFewPeople\nstarted",
+        "started\nstarted"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-loop-990ceb",
+      "text": "What does this print?",
+      "code": "class LowBattery(Exception):\n    pass\n\ndef drive(n):\n    if n < 20:\n        raise LowBattery(f\"need 20, have {n}\")\n    return \"moving\"\n\nfor n in [80, 5]:\n    try:\n        print(drive(n))\n    except LowBattery as e:\n        print(e)",
+      "options": [
+        "moving\nneed 20, have 5",
+        "need 20, have 80\nmoving",
+        "moving\nLowBattery",
+        "moving\nmoving"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-family-a930a3",
+      "text": "What does this print?",
+      "code": "class StationError(Exception):\n    pass\n\nclass NotEnoughFuel(StationError):\n    pass\n\nclass DockClosed(StationError):\n    pass\n\ntry:\n    raise NotEnoughFuel()\nexcept NotEnoughFuel:\n    print(\"tanker\")\nexcept StationError:\n    print(\"captain\")\nprint(\"end\")",
+      "options": ["tanker\nend", "captain\nend", "end", "tanker\ncaptain\nend"],
+      "answer": 0
+    },
+    {
+      "id": "ow-family-125b1b",
+      "text": "What does this print?",
+      "code": "class GameError(Exception):\n    pass\n\nclass NoLives(GameError):\n    pass\n\nclass BadMove(GameError):\n    pass\n\ntry:\n    raise BadMove()\nexcept NoLives:\n    print(\"lives\")\nexcept GameError:\n    print(\"game\")\nprint(\"end\")",
+      "options": ["game\nend", "lives\nend", "end", "lives\ngame\nend"],
+      "answer": 0
+    },
+    {
+      "id": "ow-family-e494c7",
+      "text": "What does this print?",
+      "code": "class ShopError(Exception):\n    pass\n\nclass SoldOut(ShopError):\n    pass\n\nclass ShopClosed(ShopError):\n    pass\n\ntry:\n    raise ShopError()\nexcept SoldOut:\n    print(\"sold\")\nexcept ShopError:\n    print(\"shop\")\nprint(\"end\")",
+      "options": ["shop\nend", "sold\nend", "end", "sold\nshop\nend"],
+      "answer": 0
+    },
+    {
+      "id": "ow-first-1ccffa",
+      "text": "The parent error comes first here. What does this print?",
+      "code": "class StationError(Exception):\n    pass\n\nclass DockClosed(StationError):\n    pass\n\ntry:\n    raise DockClosed(\"closed\")\nexcept StationError as e:\n    print(\"station:\", e)\nexcept DockClosed as e:\n    print(\"dock:\", e)",
+      "options": ["station: closed", "dock: closed", "station: closed\ndock: closed", "closed"],
+      "answer": 0
+    },
+    {
+      "id": "ow-first-ec28d9",
+      "text": "The parent error comes first here. What does this print?",
+      "code": "class GameError(Exception):\n    pass\n\nclass NoLives(GameError):\n    pass\n\ntry:\n    raise NoLives(\"empty\")\nexcept GameError as e:\n    print(\"game:\", e)\nexcept NoLives as e:\n    print(\"lives:\", e)",
+      "options": ["game: empty", "lives: empty", "game: empty\nlives: empty", "empty"],
+      "answer": 0
+    },
+    {
+      "id": "ow-first-cee471",
+      "text": "The parent error comes first here. What does this print?",
+      "code": "class ShopError(Exception):\n    pass\n\nclass SoldOut(ShopError):\n    pass\n\ntry:\n    raise SoldOut(\"late\")\nexcept ShopError as e:\n    print(\"shop:\", e)\nexcept SoldOut as e:\n    print(\"sold:\", e)",
+      "options": ["shop: late", "sold: late", "shop: late\nsold: late", "late"],
+      "answer": 0
+    },
+    {
+      "id": "ow-keeps-cb4af8",
+      "text": "What is in `result` at the end?",
+      "code": "class NotEnoughFuel(Exception):\n    def __init__(self, missing):\n        super().__init__(\"low\")\n        self.missing = missing\n\ntry:\n    raise NotEnoughFuel(25)\nexcept NotEnoughFuel as e:\n    result = e.missing + 10",
+      "options": ["35", "25", "'low'", "'NotEnoughFuel'"],
+      "answer": 0
+    },
+    {
+      "id": "ow-keeps-7e241e",
+      "text": "What is in `result` at the end?",
+      "code": "class TooSlow(Exception):\n    def __init__(self, seconds):\n        super().__init__(\"late\")\n        self.seconds = seconds\n\ntry:\n    raise TooSlow(12)\nexcept TooSlow as e:\n    result = e.seconds * 2",
+      "options": ["24", "12", "'late'", "'TooSlow'"],
+      "answer": 0
+    },
+    {
+      "id": "ow-keeps-a6dc86",
+      "text": "What is in `result` at the end?",
+      "code": "class TooHeavy(Exception):\n    def __init__(self, kilos):\n        super().__init__(\"heavy\")\n        self.kilos = kilos\n\ntry:\n    raise TooHeavy(80)\nexcept TooHeavy as e:\n    result = e.kilos - 50",
+      "options": ["30", "80", "'heavy'", "'TooHeavy'"],
+      "answer": 0
+    },
+    {
+      "id": "ow-error-2068cc",
+      "text": "Which error stops this program?",
+      "code": "class NotEnoughFuel(Exception):\n    def __init__(self, missing):\n        super().__init__(\"low\")\n        self.missing = missing\n\ntry:\n    raise NotEnoughFuel()\nexcept NotEnoughFuel as e:\n    print(e.missing)",
+      "options": ["TypeError", "AttributeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ow-error-2c3d65",
+      "text": "Which error stops this program?",
+      "code": "class TooHeavy(Exception):\n    def __init__(self, kilos):\n        super().__init__(\"heavy\")\n        print(kilos)\n\ntry:\n    raise TooHeavy(80)\nexcept TooHeavy as e:\n    print(e.kilos)",
+      "options": ["AttributeError", "TypeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ow-error-3bd21a",
+      "text": "Which error stops this program?",
+      "code": "class TooSlow(Exception):\n    def __init__(self, seconds):\n        super().__init__(\"late\")\n        self.seconds = seconds\n\ntry:\n    raise ToSlow(12)\nexcept TooSlow as e:\n    print(e.seconds)",
+      "options": ["NameError", "TypeError", "AttributeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-88d054",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class DockClosed(___):\n    pass\n\ntry:\n    raise DockClosed(\"closed\")\nexcept DockClosed as e:\n    print(\"refused:\", e)",
+      "output": "refused: closed",
+      "options": ["Exception", "Error", "DockClosed", "str"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-0a26ee",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class NoLives(___):\n    pass\n\ntry:\n    raise NoLives(\"empty\")\nexcept NoLives as e:\n    print(\"refused:\", e)",
+      "output": "refused: empty",
+      "options": ["Exception", "Error", "NoLives", "str"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-c43ded",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class TooHeavy(___):\n    pass\n\ntry:\n    raise TooHeavy(\"heavy\")\nexcept TooHeavy as e:\n    print(\"refused:\", e)",
+      "output": "refused: heavy",
+      "options": ["Exception", "Error", "TooHeavy", "str"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-line-ad800a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class LowBattery(Exception):\n    pass\n\ntry:\n    raise LowBattery(\"low\")\n___\n    print(\"refused:\", e)",
+      "output": "refused: low",
+      "options": [
+        "except LowBattery as e:",
+        "except LowBattery:",
+        "except ValueError as e:",
+        "except e as LowBattery:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-line-31d3c1",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class SoldOut(Exception):\n    pass\n\ntry:\n    raise SoldOut(\"sold\")\n___\n    print(\"refused:\", e)",
+      "output": "refused: sold",
+      "options": [
+        "except SoldOut as e:",
+        "except SoldOut:",
+        "except ValueError as e:",
+        "except e as SoldOut:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-line-74e219",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class TooFewPeople(Exception):\n    pass\n\ntry:\n    raise TooFewPeople(\"people\")\n___\n    print(\"refused:\", e)",
+      "output": "refused: people",
+      "options": [
+        "except TooFewPeople as e:",
+        "except TooFewPeople:",
+        "except ValueError as e:",
+        "except e as TooFewPeople:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-bad-40a4d2",
+      "text": "Which line stops this program from printing this?",
+      "code": "class NotEnoughMoney(Exception):\n    pass\n\ndef pay(money, price):\n    if money < price:\n        raise NotEnoughMoney(money - price)\n    return \"ok\"\n\ntry:\n    print(pay(20, 35))\nexcept NotEnoughMoney as e:\n    print(\"missing:\", e)",
+      "output": "missing: 15",
+      "options": [
+        "raise NotEnoughMoney(money - price)",
+        "return \"ok\"",
+        "try:",
+        "print(pay(20, 35))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-bad-3de366",
+      "text": "Which line stops this program from printing this?",
+      "code": "class NotEnoughFuel(Exception):\n    pass\n\ndef launch(fuel, limit):\n    if fuel < limit:\n        raise NotEnoughFuel(fuel - limit)\n    return \"ok\"\n\ntry:\n    print(launch(60, 100))\nexcept NotEnoughFuel as e:\n    print(\"missing:\", e)",
+      "output": "missing: 40",
+      "options": [
+        "raise NotEnoughFuel(fuel - limit)",
+        "return \"ok\"",
+        "try:",
+        "print(launch(60, 100))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-bad-ebadd3",
+      "text": "Which line stops this program from printing this?",
+      "code": "class TooFewPeople(Exception):\n    pass\n\ndef start(people, limit):\n    if people < limit:\n        raise TooFewPeople(people - limit)\n    return \"ok\"\n\ntry:\n    print(start(3, 8))\nexcept TooFewPeople as e:\n    print(\"missing:\", e)",
+      "output": "missing: 5",
+      "options": ["raise TooFewPeople(people - limit)", "pass", "return \"ok\"", "try:"],
+      "answer": 0
+    },
+    {
+      "id": "ow-which-11e11b",
+      "text": "Which program shows this?",
+      "output": "DockClosed - dock 2",
+      "options": [
+        "class StationError(Exception):\n    pass\n\nclass DockClosed(StationError):\n    pass\n\ntry:\n    raise DockClosed(\"dock 2\")\nexcept StationError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class StationError(Exception):\n    pass\n\nclass DockClosed(StationError):\n    pass\n\ntry:\n    raise StationError(\"dock 2\")\nexcept StationError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class StationError(Exception):\n    pass\n\nclass DockClosed(Exception):\n    pass\n\ntry:\n    raise DockClosed(\"dock 2\")\nexcept StationError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class StationError(Exception):\n    pass\n\nclass DockClosed(StationError):\n    pass\n\ntry:\n    raise DockClosed(\"dock 2\")\nexcept StationError as e:\n    print(e, \"-\", type(e).__name__)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-which-4786b3",
+      "text": "Which program shows this?",
+      "output": "BadMove - move 7",
+      "options": [
+        "class GameError(Exception):\n    pass\n\nclass BadMove(GameError):\n    pass\n\ntry:\n    raise BadMove(\"move 7\")\nexcept GameError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class GameError(Exception):\n    pass\n\nclass BadMove(GameError):\n    pass\n\ntry:\n    raise GameError(\"move 7\")\nexcept GameError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class GameError(Exception):\n    pass\n\nclass BadMove(Exception):\n    pass\n\ntry:\n    raise BadMove(\"move 7\")\nexcept GameError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class GameError(Exception):\n    pass\n\nclass BadMove(GameError):\n    pass\n\ntry:\n    raise BadMove(\"move 7\")\nexcept GameError as e:\n    print(e, \"-\", type(e).__name__)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-which-fe9a63",
+      "text": "Which program shows this?",
+      "output": "ShopClosed - late",
+      "options": [
+        "class ShopError(Exception):\n    pass\n\nclass ShopClosed(ShopError):\n    pass\n\ntry:\n    raise ShopClosed(\"late\")\nexcept ShopError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class ShopError(Exception):\n    pass\n\nclass ShopClosed(ShopError):\n    pass\n\ntry:\n    raise ShopError(\"late\")\nexcept ShopError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class ShopError(Exception):\n    pass\n\nclass ShopClosed(Exception):\n    pass\n\ntry:\n    raise ShopClosed(\"late\")\nexcept ShopError as e:\n    print(type(e).__name__, \"-\", e)",
+        "class ShopError(Exception):\n    pass\n\nclass ShopClosed(ShopError):\n    pass\n\ntry:\n    raise ShopClosed(\"late\")\nexcept ShopError as e:\n    print(e, \"-\", type(e).__name__)"
+      ],
+      "answer": 0
+    }
+  ]
+}

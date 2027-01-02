@@ -1,0 +1,328 @@
+{
+  "questions": [
+    {
+      "id": "co-get",
+      "text": "What does this print?",
+      "code": "moons = {\"Earth\": 1, \"Mars\": 2}\nprint(moons.get(\"Mars\", 0))\nprint(moons.get(\"Venus\", 0))",
+      "options": ["2\n0", "2\nNone", "2\nKeyError", "0\n0"],
+      "answer": 0
+    },
+    {
+      "id": "co-get-what",
+      "text": "What is the 0 for in `stock.get(\"fuel\", 0)`?",
+      "options": [
+        "It comes back when the key is missing",
+        "It sets the value of the key to 0",
+        "It is the position we start reading from",
+        "It removes the key"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-counter",
+      "text": "What does `Counter` do with a list?",
+      "options": [
+        "Adds up all the items",
+        "Counts how many times each item is there",
+        "Gives each item a number",
+        "Counts only the items that are there more than once"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "co-missing",
+      "text": "The item was never there. What does this print?",
+      "code": "from collections import Counter\n\nvotes = Counter([\"pizza\", \"soup\", \"pizza\"])\nprint(votes[\"cake\"])",
+      "options": ["1", "None", "0", "KeyError"],
+      "answer": 2
+    },
+    {
+      "id": "co-most",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\nvotes = Counter([\"pizza\", \"soup\", \"pizza\"])\nprint(votes.most_common(1))",
+      "options": ["['pizza']", "{'pizza': 2}", "[('pizza', 2), ('soup', 1)]", "[('pizza', 2)]"],
+      "answer": 3
+    },
+    {
+      "id": "co-tie",
+      "text": "Two items have the same count. Which comes first in `most_common()`?",
+      "options": [
+        "The one that comes first in the alphabet",
+        "The one that was seen last",
+        "The shorter one of the two",
+        "The one seen first"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "co-default-list",
+      "text": "What does `defaultdict(list)` do with a key it has never seen?",
+      "options": [
+        "Stops the program with a KeyError",
+        "Gives back None for that key",
+        "Makes a list of all the keys",
+        "Gives it an empty list"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "co-default-int",
+      "text": "What does this print?",
+      "code": "from collections import defaultdict\n\ntotals = defaultdict(int)\ntotals[\"rice\"] += 5\ntotals[\"rice\"] += 3\nprint(totals[\"rice\"])",
+      "options": ["3", "8", "5", "0"],
+      "answer": 1
+    },
+    {
+      "id": "co-group",
+      "text": "We want to group words by their first letter. What fits best?",
+      "options": ["defaultdict(int)", "Counter(list)", "defaultdict(list)", "defaultdict(word[0])"],
+      "answer": 2
+    },
+    {
+      "id": "co-one-line",
+      "text": "`counts` is a normal dictionary. Which line adds 1 to the count of `word`, even the first time?",
+      "options": [
+        "counts[word] = counts[word] + 1",
+        "counts[word] = counts.get(word, 1)",
+        "counts[word] = counts.get(word, 0) + 1",
+        "counts.get(word, 0) + 1"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "co-string",
+      "text": "A `Counter` can read a string too. What does this print?",
+      "code": "from collections import Counter\n\nprint(Counter(\"banana\")[\"a\"])",
+      "options": ["6", "3", "2", "1"],
+      "answer": 1
+    },
+    {
+      "id": "co-dict",
+      "text": "Why do we write `print(dict(totals))` for a `defaultdict`?",
+      "options": [
+        "So it prints like a normal dictionary",
+        "So its keys are sorted",
+        "So the values can change",
+        "So it forgets its old keys"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "co-count",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\n{{v}} = [{{x}}]\ncounts = Counter({{v}})\nprint(counts[{{k}}], len(counts))",
+      "values": [
+        {
+          "v": "colors",
+          "x": "\"red\", \"blue\", \"red\", \"green\", \"red\"",
+          "k": "\"red\"",
+          "j": "\"blue\""
+        },
+        { "v": "rolls", "x": "6, 2, 6, 1, 2, 5", "k": "6", "j": "5" },
+        {
+          "v": "orders",
+          "x": "\"tea\", \"milk\", \"tea\", \"tea\", \"tea\"",
+          "k": "\"tea\"",
+          "j": "\"milk\""
+        }
+      ],
+      "mistakes": [
+        ["counts[{{k}}]", "counts[{{j}}]"],
+        ["len(counts)", "len({{v}})"],
+        ["counts[{{k}}], len(counts)", "len(counts), counts[{{k}}]"],
+        ["counts[{{k}}]", "{{k}}"]
+      ]
+    },
+    {
+      "id": "co-common",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\n{{v}} = Counter({{x}})\nprint({{v}}.most_common({{n}}))",
+      "values": [
+        { "v": "letters", "x": "\"banana\"", "n": 2 },
+        {
+          "v": "votes",
+          "x": "[\"soup\", \"salad\", \"soup\", \"cake\", \"soup\", \"salad\"]",
+          "n": 1
+        },
+        { "v": "visits", "x": "[\"lab\", \"gym\", \"lab\", \"gym\", \"lab\"]", "n": 2 }
+      ],
+      "mistakes": [
+        ["{{v}}.most_common({{n}})", "dict({{v}})"],
+        ["{{v}}.most_common({{n}})", "list({{v}})"],
+        ["{{v}}.most_common({{n}})", "{{v}}.most_common({{n}} + 1)"],
+        ["{{v}}.most_common({{n}})", "{{v}}.most_common({{n}})[0]"]
+      ]
+    },
+    {
+      "id": "co-get-holds",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "{{v}} = {{d}}\nresult = {{v}}.get(\"{{k}}\", {{e}})",
+      "values": [
+        { "v": "stock", "d": "{\"fuel\": 40, \"water\": 25}", "k": "food", "e": 0, "j": "fuel" },
+        { "v": "ages", "d": "{\"Ada\": 36, \"Alan\": 41}", "k": "Alan", "e": 0, "j": "Ada" },
+        { "v": "seats", "d": "{\"lab\": 4, \"gym\": 30}", "k": "dock", "e": -1, "j": "lab" }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["{{v}}.get(\"{{k}}\", {{e}})", "{{v}}.get(\"{{k}}x\")"],
+        ["{{v}}.get(\"{{k}}\", {{e}})", "{{v}}.get(\"{{j}}\", {{e}})"],
+        ["{{v}}.get(\"{{k}}\", {{e}})", "\"{{k}}\""],
+        ["{{v}}.get(\"{{k}}\", {{e}})", "{{v}}.get(\"{{k}}x\", {{e}})"]
+      ]
+    },
+    {
+      "id": "co-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from collections import defaultdict\n\n{{g}} = defaultdict(___)\nfor k, v in [{{x}}]:\n    {{g}}[k]{{do}}\nprint(dict({{g}}))",
+      "values": [
+        {
+          "g": "totals",
+          "x": "(\"rice\", 5), (\"salt\", 1), (\"rice\", 3)",
+          "do": " += v",
+          "a": "int",
+          "b": "list",
+          "c": "0",
+          "d": "dict"
+        },
+        {
+          "g": "groups",
+          "x": "(\"red\", \"Ada\"), (\"blue\", \"Kai\"), (\"red\", \"Mia\")",
+          "do": ".append(v)",
+          "a": "list",
+          "b": "int",
+          "c": "[]",
+          "d": "dict"
+        },
+        {
+          "g": "scores",
+          "x": "(\"Ada\", 7), (\"Ada\", 9)",
+          "do": ".append(v)",
+          "a": "list",
+          "b": "int",
+          "c": "[]",
+          "d": "str"
+        },
+        {
+          "g": "points",
+          "x": "(\"red\", 2), (\"blue\", 4), (\"blue\", 4)",
+          "do": " += v",
+          "a": "int",
+          "b": "list",
+          "c": "0",
+          "d": "str"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "co-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{x}}]\ncounts = {}\nfor word in {{v}}:\n    counts[word] = counts.get(word, 0) + 1\nprint(len({{v}}))\nprint(counts)",
+      "values": [
+        { "v": "votes", "x": "\"soup\", \"pizza\", \"soup\"" },
+        { "v": "colors", "x": "\"red\", \"red\", \"blue\", \"red\"" },
+        { "v": "tickets", "x": "\"gym\", \"lab\", \"gym\", \"gym\"" }
+      ],
+      "bug": ["counts.get(word, 0) + 1", "counts.get(word, 1)"]
+    },
+    {
+      "id": "co-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{i}}\n\n{{v}} = {{d}}\n{{e}}\nprint({{v}})",
+      "values": [
+        {
+          "i": "from collections import Counter",
+          "v": "stock",
+          "d": "{\"fuel\": 40}",
+          "e": "stock[\"water\"] += 5"
+        },
+        {
+          "i": "import collections",
+          "v": "votes",
+          "d": "Counter([\"soup\", \"cake\"])",
+          "e": "votes[\"soup\"] += 1"
+        },
+        {
+          "i": "from collections import defaultdict",
+          "v": "groups",
+          "d": "defaultdict(list)",
+          "e": "groups[\"red\"] += 1"
+        }
+      ],
+      "wrong": ["KeyError", "NameError", "TypeError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "co-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "from collections import defaultdict\n\n{{v}} = [{{x}}]\n{{g}} = defaultdict(list)\nfor word in {{v}}:\n    {{g}}[{{k}}].append(word)\nprint(dict({{g}}))",
+      "values": [
+        {
+          "v": "names",
+          "x": "\"Ada\", \"Kai\", \"Alan\"",
+          "g": "by_letter",
+          "k": "word[0]",
+          "j": "word[-1]"
+        },
+        {
+          "v": "names",
+          "x": "\"Ada\", \"Grace\", \"Ken\"",
+          "g": "by_length",
+          "k": "len(word)",
+          "j": "word[1]"
+        },
+        {
+          "v": "colors",
+          "x": "\"red\", \"blue\", \"green\"",
+          "g": "groups",
+          "k": "len(word)",
+          "j": "word[0]"
+        }
+      ],
+      "mistakes": [
+        ["[{{k}}].append(word)", "[{{j}}].append(word)"],
+        ["[{{k}}].append(word)", "[word].append({{k}})"],
+        ["[{{k}}].append(word)", "[{{k}}] = word"]
+      ]
+    },
+    {
+      "id": "co-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from collections import Counter\n\n{{v}} = [{{x}}]\n___\nprint(counts[{{k}}])",
+      "values": [
+        { "v": "rolls", "x": "3, 5, 3, 3", "k": 3 },
+        { "v": "votes", "x": "\"cake\", \"soup\", \"cake\"", "k": "\"cake\"" },
+        {
+          "v": "visits",
+          "x": "\"lab\", \"dock\", \"lab\", \"gym\", \"lab\", \"lab\"",
+          "k": "\"lab\""
+        }
+      ],
+      "answer": "counts = Counter({{v}})",
+      "wrong": ["counts = Counter()", "counts = {{v}}.count({{k}})", "counts = Counter[{{v}}]"]
+    },
+    {
+      "id": "co-top",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\ncounts = Counter(\"{{w}}\")\ntop = counts.most_common(1)[0]\nprint(top[0], top[1])",
+      "values": [{ "w": "radar" }, { "w": "mississippi" }, { "w": "balloon" }],
+      "mistakes": [
+        ["most_common(1)[0]", "most_common(2)[1]"],
+        ["top[0], top[1]", "top[1], top[0]"],
+        ["top[0], top[1]", "top[0]"],
+        ["top[0], top[1]", "top[1]"]
+      ]
+    }
+  ]
+}

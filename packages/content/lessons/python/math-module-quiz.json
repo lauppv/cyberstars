@@ -1,0 +1,265 @@
+{
+  "questions": [
+    {
+      "id": "ma-ceil",
+      "text": "What does `math.ceil()` do?",
+      "options": [
+        "Always rounds down",
+        "Goes to the nearest whole number",
+        "Takes the decimals only",
+        "Always rounds up"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ma-floor-ceil",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(math.floor(7.9))\nprint(math.ceil(7.1))",
+      "options": ["8\n7", "7\n7", "7\n8", "8\n8"],
+      "answer": 2
+    },
+    {
+      "id": "ma-sqrt",
+      "text": "What does this print? Look at the type of the number",
+      "code": "import math\n\nprint(math.sqrt(81))",
+      "options": ["9.0", "9", "81", "40.5"],
+      "answer": 0
+    },
+    {
+      "id": "ma-buses",
+      "text": "41 people go in buses with 20 seats each. Which line counts the buses we need?",
+      "options": [
+        "math.floor(41 / 20)",
+        "math.ceil(41 / 20)",
+        "round(41 / 20)",
+        "math.ceil(20 / 41)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ma-whole",
+      "text": "The number is whole already. What does `ceil` give?",
+      "code": "import math\n\nprint(math.ceil(8.0))",
+      "options": ["9", "7", "8", "8.0"],
+      "answer": 2
+    },
+    {
+      "id": "ma-hypot",
+      "text": "What does `math.hypot(3, 4)` give?",
+      "options": [
+        "The sum of 3 and 4",
+        "3 to the power of 4",
+        "The bigger of the two",
+        "The straight distance from (0, 0) to (3, 4)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ma-pythagoras",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(math.sqrt(3 * 3 + 4 * 4))",
+      "options": ["5.0", "7.0", "25.0", "12.0"],
+      "answer": 0
+    },
+    {
+      "id": "ma-equal",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(0.1 + 0.2 == 0.3)\nprint(math.isclose(0.1 + 0.2, 0.3))",
+      "options": ["True\nTrue", "False\nTrue", "True\nFalse", "False\nFalse"],
+      "answer": 1
+    },
+    {
+      "id": "ma-why-close",
+      "text": "Why do we compare numbers with a dot using `math.isclose()`?",
+      "options": [
+        "They are not always exact",
+        "The == sign works only on strings",
+        "It makes the program run faster",
+        "It rounds them to whole numbers"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-pi",
+      "text": "Which line prints pi with two decimals?",
+      "options": [
+        "print(f\"{math.pi:2}\")",
+        "print(f\"{math.pi:.2f}\")",
+        "print(math.pi(2))",
+        "print(math.floor(math.pi))"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ma-round",
+      "text": "How is `round(7.9)` different from `math.floor(7.9)`?",
+      "options": [
+        "round gives 7, floor gives 8",
+        "Both give 8",
+        "round gives 8, floor gives 7",
+        "Both give 7"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ma-need",
+      "text": "For which job do we need `math.ceil()`?",
+      "options": [
+        "Finding the biggest number in a list",
+        "Counting only the boxes that are full",
+        "Showing a price with two decimals",
+        "Counting the boxes that hold all the books"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "ma-round-p",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(math.{{f}}({{x}}))",
+      "values": [
+        { "f": "ceil", "g": "floor", "x": "4.2", "y": "4.0" },
+        { "f": "floor", "g": "ceil", "x": "9.8", "y": "10.0" },
+        { "f": "ceil", "g": "floor", "x": "12.01", "y": "12.0" },
+        { "f": "floor", "g": "ceil", "x": "2.5", "y": "3.0" }
+      ],
+      "mistakes": [
+        ["math.{{f}}(", "math.{{g}}("],
+        ["print(math.{{f}}({{x}}))", "print({{x}})"],
+        ["print(math.{{f}}({{x}}))", "print(math.{{g}}({{x}}) / 1)"],
+        ["print(math.{{f}}({{x}}))", "print(math.{{f}}({{x}}) / 1)"]
+      ]
+    },
+    {
+      "id": "ma-need-p",
+      "kind": "holds",
+      "text": "What is in `{{r}}` at the end?",
+      "code": "import math\n\n{{a}} = {{x}}\n{{b}} = {{y}}\n{{r}} = math.{{f}}({{a}} / {{b}})",
+      "values": [
+        { "a": "items", "x": 25, "b": "per_box", "y": 10, "r": "boxes", "f": "ceil", "g": "floor" },
+        {
+          "a": "liters",
+          "x": 70,
+          "b": "per_tank",
+          "y": 20,
+          "r": "full",
+          "f": "floor",
+          "g": "ceil"
+        },
+        { "a": "pages", "x": 9, "b": "sheets", "y": 2, "r": "needed", "f": "ceil", "g": "floor" },
+        { "a": "people", "x": 100, "b": "seats", "y": 30, "r": "buses", "f": "ceil", "g": "floor" }
+      ],
+      "variable": "{{r}}",
+      "mistakes": [
+        ["math.{{f}}(", "math.{{g}}("],
+        ["math.{{f}}({{a}} / {{b}})", "{{a}} % {{b}}"],
+        ["math.{{f}}({{a}} / {{b}})", "{{a}} - {{b}}"],
+        ["math.{{f}}({{a}} / {{b}})", "{{a}} * {{b}}"]
+      ]
+    },
+    {
+      "id": "ma-sqrt-p",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import math\n\n{{a}} = {{x}}\nprint(math.sqrt({{a}}))",
+      "values": [
+        { "a": "area", "x": 49, "h": 7 },
+        { "a": "total", "x": 100, "h": 10 },
+        { "a": "area", "x": 16, "h": 4 },
+        { "a": "total", "x": 36, "h": 6 }
+      ],
+      "mistakes": [
+        ["math.sqrt({{a}})", "{{a}} / 2"],
+        ["math.sqrt({{a}})", "math.floor(math.sqrt({{a}}))"],
+        ["math.sqrt({{a}})", "{{a}} * {{a}}"]
+      ]
+    },
+    {
+      "id": "ma-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import math\n\nprint([___(n) for n in [{{x}}]])",
+      "values": [
+        { "x": "2.1, 5.9", "a": "math.ceil", "b": "math.floor", "c": "round", "d": "ceil" },
+        { "x": "3.7, 8.2", "a": "math.floor", "b": "math.ceil", "c": "round", "d": "floor" },
+        { "x": "4, 25", "a": "math.sqrt", "b": "math.ceil", "c": "round", "d": "sqrt" },
+        { "x": "1.5, 6.4", "a": "math.ceil", "b": "math.floor", "c": "math.sqrt", "d": "ceil" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "ma-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "import math\n\n{{a}} = {{x}}\n{{b}} = {{y}}\n{{r}} = math.ceil({{a}} / {{b}})\nprint({{a}}, {{b}})\nprint({{r}})",
+      "values": [
+        { "a": "people", "x": 45, "b": "seats", "y": 20, "r": "buses" },
+        { "a": "bottles", "x": 13, "b": "per_box", "y": 6, "r": "boxes" },
+        { "a": "weight", "x": 250, "b": "per_crate", "y": 40, "r": "needed" }
+      ],
+      "bug": ["math.ceil(", "math.floor("]
+    },
+    {
+      "id": "ma-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{i}}\n\n{{a}} = {{x}}\nprint({{e}})",
+      "values": [
+        { "i": "import math", "a": "side", "x": 9, "e": "sqrt(side)" },
+        { "i": "import math", "a": "total", "x": "\"12.5\"", "e": "math.ceil(total)" },
+        { "i": "import math", "a": "seats", "x": 0, "e": "math.floor(50 / seats)" }
+      ],
+      "wrong": ["NameError", "TypeError", "ZeroDivisionError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ma-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "import math\n\n{{a}} = {{x}}\n{{b}} = {{y}}\nprint(math.hypot({{a}}, {{b}}))",
+      "values": [
+        { "a": "width", "x": 6, "b": "height", "y": 8 },
+        { "a": "width", "x": 5, "b": "height", "y": 12 },
+        { "a": "width", "x": 8, "b": "height", "y": 15 }
+      ],
+      "mistakes": [
+        ["math.hypot({{a}}, {{b}})", "math.sqrt({{a}} + {{b}})"],
+        ["math.hypot({{a}}, {{b}})", "{{a}} + {{b}}"],
+        ["math.hypot({{a}}, {{b}})", "math.sqrt({{a}}) + math.sqrt({{b}})"]
+      ]
+    },
+    {
+      "id": "ma-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import math\n\nprice = {{x}}\n___\nprint(result)",
+      "values": [
+        {
+          "x": "19.2",
+          "a": "result = math.ceil(price)",
+          "b": "result = math.floor(price)",
+          "c": "result = ceil(price)",
+          "d": "result = round(price)"
+        },
+        {
+          "x": "7.9",
+          "a": "result = math.floor(price)",
+          "b": "result = math.ceil(price)",
+          "c": "result = floor(price)",
+          "d": "result = round(price)"
+        },
+        {
+          "x": "36",
+          "a": "result = math.sqrt(price)",
+          "b": "result = math.ceil(price)",
+          "c": "result = sqrt(price)",
+          "d": "result = price / 2"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "questions": [
+    {
+      "id": "me-what",
+      "text": "What is a method?",
+      "options": [
+        "A value kept on an object",
+        "A list of all the objects",
+        "Another word for a class",
+        "A function written in a class"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "me-self",
+      "text": "We call `clicks.add()`. What is `self` inside `add`?",
+      "options": [
+        "The whole class Counter",
+        "The number of calls",
+        "The object clicks",
+        "Nothing, as the brackets are empty"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "me-param",
+      "text": "What is the first parameter of every method we write?",
+      "options": ["self", "name", "class", "object"],
+      "answer": 0
+    },
+    {
+      "id": "me-twice",
+      "text": "What does this print?",
+      "code": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self):\n        self.count += 1\n\nclicks = Counter()\nclicks.add()\nclicks.add()\nprint(clicks.count)",
+      "options": ["1", "0", "2", "3"],
+      "answer": 2
+    },
+    {
+      "id": "me-call",
+      "text": "The method is `def pay(self, price):`. How do we call it on `wallet`?",
+      "options": ["pay(wallet.4)", "wallet.pay(4)", "wallet.pay(self, 4)", "self.pay(4)"],
+      "answer": 1
+    },
+    {
+      "id": "me-inside",
+      "text": "Inside a method, how do we call another method of the same object?",
+      "options": ["pay(5)", "class.pay(5)", "pay.self(5)", "self.pay(5)"],
+      "answer": 3
+    },
+    {
+      "id": "me-no-self",
+      "text": "In `add` we write `count += 1` and not `self.count += 1`. What is wrong?",
+      "options": [
+        "The attribute grows two times",
+        "Nothing, both lines do the same",
+        "Python looks for a plain variable, not for the attribute",
+        "The class gets a new name"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "me-known",
+      "text": "Which of these calls a method we used long before writing classes?",
+      "options": ["len(crew)", "crew.append(\"Ada\")", "crew[0]", "print(crew)"],
+      "answer": 1
+    },
+    {
+      "id": "me-rule",
+      "text": "The wallet has a method `pay()` that says no when the money is not enough. Why take money only through it?",
+      "options": [
+        "The rule is checked every time",
+        "The method is faster than a minus sign",
+        "Attributes cannot be read from outside",
+        "Python prints each payment"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-separate",
+      "text": "Two wallets come from one class. Ada pays 4. What about the money of Alan?",
+      "options": [
+        "They go down by 4 too",
+        "They go up by 4 instead",
+        "They go down to zero",
+        "They stay the same"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "me-return",
+      "text": "The method gives back a result. What does this print?",
+      "code": "class Box:\n    def __init__(self, size):\n        self.size = size\n\n    def double(self):\n        return self.size * 2\n\nprint(Box(5).double())",
+      "options": ["10", "5", "7", "None"],
+      "answer": 0
+    },
+    {
+      "id": "me-none",
+      "text": "The method has no `return`. What does this print?",
+      "code": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self):\n        self.count += 1\n\nprint(Counter().add())",
+      "options": ["1", "None", "0", "True"],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "me-adds",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def add(self, n):\n        self.{{k}} += n\n\n{{o}} = {{C}}({{x}})\n{{o}}.add({{y}})\n{{o}}.add({{z}})\nprint({{o}}.{{k}})",
+      "values": [
+        { "C": "Score", "k": "points", "o": "score", "x": 10, "y": 5, "z": 20 },
+        { "C": "Bank", "k": "coins", "o": "bank", "x": 100, "y": 30, "z": 7 },
+        { "C": "Tank", "k": "fuel", "o": "tank", "x": 40, "y": 12, "z": 3 },
+        { "C": "Lamp", "k": "light", "o": "lamp", "x": 2, "y": 5, "z": 6 }
+      ],
+      "mistakes": [
+        ["+= n", "= n"],
+        ["+= n", "+= 1"],
+        ["{{o}}.add({{z}})\n", ""]
+      ]
+    },
+    {
+      "id": "me-pay",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def use(self, n):\n        if n > self.{{k}}:\n            return False\n        self.{{k}} -= n\n        return True\n\n{{o}} = {{C}}({{x}})\nprint({{o}}.use({{y}}), {{o}}.{{k}})",
+      "values": [
+        { "C": "Tank", "k": "fuel", "o": "tank", "x": 50, "y": 20 },
+        { "C": "Wallet", "k": "money", "o": "wallet", "x": 12, "y": 15 },
+        { "C": "Battery", "k": "level", "o": "battery", "x": 90, "y": 35 }
+      ],
+      "mistakes": [
+        ["n > self", "n < self"],
+        ["self.{{k}} -= n\n        ", ""],
+        ["print({{o}}", "print(not {{o}}"],
+        ["            return False", "            self.{{k}} = 0\n            return False"]
+      ]
+    },
+    {
+      "id": "me-both",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def add(self, n):\n        self.{{k}} += n\n\nfirst = {{C}}({{x}})\nsecond = {{C}}({{y}})\nfirst.add({{z}})\nresult = [first.{{k}}, second.{{k}}]",
+      "values": [
+        { "C": "Wallet", "k": "money", "x": 10, "y": 3, "z": 5 },
+        { "C": "Robot", "k": "energy", "x": 60, "y": 20, "z": 15 },
+        { "C": "Ship", "k": "speed", "x": 7, "y": 9, "z": 4 }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["first.add", "second.add"],
+        ["first.add({{z}})", "first.add(0)"],
+        ["first.add({{z}})", "first.add({{z}})\nsecond.add({{z}})"]
+      ]
+    },
+    {
+      "id": "me-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def {{d}}:\n        {{l}}\n\n{{o}} = {{C}}({{x}})\n{{o}}.{{c}}",
+      "values": [
+        {
+          "C": "Robot",
+          "k": "energy",
+          "d": "walk(self)",
+          "l": "self.energy -= 1",
+          "o": "rob",
+          "x": 50,
+          "c": "cook()"
+        },
+        {
+          "C": "Counter",
+          "k": "count",
+          "d": "add(n)",
+          "l": "print(n)",
+          "o": "clicks",
+          "x": 0,
+          "c": "add(2)"
+        },
+        {
+          "C": "Box",
+          "k": "size",
+          "d": "double(self)",
+          "l": "print(size * 2)",
+          "o": "box",
+          "x": 8,
+          "c": "double()"
+        },
+        {
+          "C": "Trip",
+          "k": "km",
+          "d": "average(self, hours)",
+          "l": "print(self.km / hours)",
+          "o": "trip",
+          "x": 120,
+          "c": "average(0)"
+        }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "ZeroDivisionError", "IndexError"]
+    },
+    {
+      "id": "me-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def double(self):\n        return ___ * 2\n\n{{o}} = {{C}}({{x}})\nprint({{o}}.double())",
+      "values": [
+        { "C": "Box", "k": "size", "o": "box", "x": 7 },
+        { "C": "Wallet", "k": "money", "o": "wallet", "x": 15 },
+        { "C": "Plant", "k": "height", "o": "plant", "x": 30 }
+      ],
+      "answer": "self.{{k}}",
+      "wrong": ["{{k}}", "self", "{{k}}.self"]
+    },
+    {
+      "id": "me-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    def __init__(self):\n        self.{{k}} = []\n\n    def {{m}}(self, {{i}}):\n        ___\n\n{{o}} = {{C}}()\n{{o}}.{{m}}({{x}})\nprint({{o}}.{{k}})",
+      "values": [
+        { "C": "Team", "k": "members", "m": "add", "i": "member", "o": "team", "x": "\"Ada\"" },
+        { "C": "Ship", "k": "cargo", "m": "load", "i": "item", "o": "hope", "x": "\"water\"" },
+        { "C": "List", "k": "tasks", "m": "add", "i": "task", "o": "first", "x": "\"cook\"" }
+      ],
+      "answer": "self.{{k}}.append({{i}})",
+      "wrong": ["{{k}}.append({{i}})", "self.append({{i}})", "self.{{k}} = {{i}}"]
+    },
+    {
+      "id": "me-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def use(self, n):\n        self.{{k}} -= n\n\n{{o}} = {{C}}({{x}})\n{{o}}.use({{y}})\n{{o}}.use({{z}})\nprint({{o}}.{{k}})",
+      "values": [
+        { "C": "Battery", "k": "level", "o": "battery", "x": 100, "y": 30, "z": 25 },
+        { "C": "Tank", "k": "fuel", "o": "tank", "x": 60, "y": 10, "z": 15 },
+        { "C": "Wallet", "k": "money", "o": "wallet", "x": 45, "y": 5, "z": 12 }
+      ],
+      "bug": ["-= n", "= n"]
+    },
+    {
+      "id": "me-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{C}}:\n    def __init__(self):\n        self.{{k}} = 0\n\n    def add(self, n):\n        self.{{k}} += n\n\n    def add_twice(self, n):\n        self.add(n)\n        self.add(n)\n\n{{o}} = {{C}}()\n{{o}}.add_twice({{x}})\nprint({{o}}.{{k}})",
+      "values": [
+        { "C": "Score", "k": "points", "o": "score", "x": 6 },
+        { "C": "Bank", "k": "coins", "o": "bank", "x": 25 },
+        { "C": "Counter", "k": "count", "o": "clicks", "x": 3 }
+      ],
+      "mistakes": [
+        ["self.add(n)\n        self.add(n)", "add(n)\n        add(n)"],
+        ["self.add(n)\n        self.add(n)", "self.add(n)"],
+        ["def add_twice(self, n)", "def add_twice(n)"]
+      ]
+    },
+    {
+      "id": "me-grow",
+      "kind": "prints",
+      "text": "The method changes the object and gives back the new value. What does this print?",
+      "code": "class Plant:\n    def __init__(self, height):\n        self.height = height\n\n    def grow(self):\n        self.height {{o}}\n        return self.height\n\nplant = Plant({{x}})\nprint(plant.grow(), plant.grow())",
+      "values": [
+        { "x": 5, "o": "*= 2" },
+        { "x": 10, "o": "+= 3" }
+      ],
+      "mistakes": [
+        ["plant.grow(), plant.grow()", "plant.grow(), plant.height"],
+        ["plant.grow(), plant.grow()", "plant.height, plant.grow()"],
+        ["plant.grow(), plant.grow()", "plant.height, plant.height"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "questions": [
+    {
+      "id": "kw-stars",
+      "text": "Ce fac două steluțe în `def arata(**detalii):`?",
+      "options": [
+        "Prind valorile date în ordine",
+        "Ridică valoarea la putere",
+        "Prind valorile date cu nume",
+        "Fac două copii ale fiecărei valori"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "kw-type",
+      "text": "În ce pune `**detalii` valorile?",
+      "options": ["Un dicționar", "Un tuplu", "O listă cu toate numele", "Un string"],
+      "answer": 0
+    },
+    {
+      "id": "kw-show",
+      "text": "Ce afișează?",
+      "code": "def arata(**detalii):\n    print(detalii)\n\narata(varsta=36, oras=\"Londra\")",
+      "options": [
+        "('varsta', 'oras')",
+        "(36, 'Londra')",
+        "{'varsta': 36, 'oras': 'Londra'}",
+        "{36: 'varsta', 'Londra': 'oras'}"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "kw-pair",
+      "text": "În apelul `ecuson(\"Ada\", punte=3)`, ce devin `punte` și 3 în `**detalii`?",
+      "options": [
+        "punte e valoarea, 3 e cheia",
+        "Două elemente, unul după altul",
+        "Se păstrează doar 3",
+        "punte e cheia, 3 e valoarea"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "kw-empty",
+      "text": "Apelul nu dă nimic. Ce afișează?",
+      "code": "def arata(**detalii):\n    print(detalii)\n\narata()",
+      "options": ["()", "None", "[]", "{}"],
+      "answer": 3
+    },
+    {
+      "id": "kw-loop",
+      "text": "Ce afișează?",
+      "code": "def ecuson(nume, **detalii):\n    for cheie, valoare in detalii.items():\n        print(cheie, valoare)\n\necuson(\"Ada\", rol=\"inginer\", punte=3)",
+      "options": ["rol\npunte", "inginer\n3", "rol inginer\npunte 3", "Ada rol\nAda punte"],
+      "answer": 2
+    },
+    {
+      "id": "kw-spread",
+      "text": "Ce fac două steluțe în apelul `ecuson(\"Alan\", **date)`?",
+      "options": [
+        "Fac din fiecare pereche a dicționarului un argument cu nume",
+        "Dau tot dicționarul ca o singură valoare",
+        "Dau doar cheile, în ordine",
+        "Golesc dicționarul"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-len",
+      "text": "Câte perechi sunt în `detalii`? Ce afișează?",
+      "code": "def ecuson(nume, **detalii):\n    print(len(detalii))\n\necuson(\"Ada\", rol=\"pilot\", punte=1)",
+      "options": ["3", "2", "1", "5"],
+      "answer": 1
+    },
+    {
+      "id": "kw-order",
+      "text": "O funcție are toate cele trei feluri de parametri. În ce ordine?",
+      "options": [
+        "Normali, *args, **kwargs",
+        "**kwargs, *args, apoi cei normali",
+        "*args, **kwargs, apoi cei normali",
+        "Merge la fel în orice ordine"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-all",
+      "text": "Unde ajunge fiecare valoare? Ce afișează?",
+      "code": "def jurnal(eveniment, *numere, **etichete):\n    print(eveniment, numere, etichete)\n\njurnal(\"andocare\", 4, 7, nava=\"Hope\")",
+      "options": [
+        "andocare [4, 7] ['nava', 'Hope']",
+        "andocare (4, 7) {'nava': 'Hope'}",
+        "andocare 4 7 Hope",
+        "('andocare', 4, 7) {'nava': 'Hope'}"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "kw-read",
+      "text": "Care linie afișează rolul în funcție?",
+      "code": "def ecuson(nume, **detalii):\n    ___\n\necuson(\"Ada\", rol=\"pilot\")",
+      "options": [
+        "print(detalii.rol)",
+        "print(detalii[\"rol\"][0])",
+        "print(detalii[0])",
+        "print(detalii[\"rol\"])"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "kw-in-order",
+      "text": "Parcurgem `detalii.items()`. În ce ordine vin perechile?",
+      "options": [
+        "În ordinea alfabetică a tuturor cheilor",
+        "În ordinea în care au fost date",
+        "De la cea mai mică valoare la cea mai mare",
+        "De fiecare dată într-o altă ordine"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "kw-prints",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}(**{{d}}):\n    print({{d}})\n\n{{f}}({{a}}={{x}}, {{b}}={{y}})",
+      "values": [
+        { "f": "arata", "d": "detalii", "a": "planeta", "x": "\"Marte\"", "b": "luni", "y": 2 },
+        { "f": "comanda", "d": "optiuni", "a": "marime", "x": "\"mare\"", "b": "bucati", "y": 3 },
+        {
+          "f": "face",
+          "d": "setari",
+          "a": "sunet",
+          "x": "\"pornit\"",
+          "b": "lumina",
+          "y": "\"oprit\""
+        }
+      ],
+      "mistakes": [
+        ["print({{d}})", "print(list({{d}}))"],
+        ["print({{d}})", "print(list({{d}}.values()))"],
+        ["print({{d}})", "print(len({{d}}))"]
+      ]
+    },
+    {
+      "id": "kw-loop-p",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{n}})\n    for k, v in {{d}}.items():\n        print(k, v)\n\n{{f}}({{x}}, {{a}}={{y}}, {{b}}={{z}})",
+      "values": [
+        {
+          "f": "fisa",
+          "n": "nume",
+          "d": "detalii",
+          "x": "\"Mia\"",
+          "a": "rol",
+          "y": "\"medic\"",
+          "b": "nivel",
+          "z": 4
+        },
+        {
+          "f": "jurnal",
+          "n": "eveniment",
+          "d": "etichete",
+          "x": "\"aterizare\"",
+          "a": "zi",
+          "y": 12,
+          "b": "nava",
+          "z": "\"Hope\""
+        },
+        {
+          "f": "comanda",
+          "n": "produs",
+          "d": "optiuni",
+          "x": "\"lampa\"",
+          "a": "culoare",
+          "y": "\"rosu\"",
+          "b": "marime",
+          "z": "\"mare\""
+        }
+      ],
+      "mistakes": [
+        ["print(k, v)", "print(v)"],
+        ["print(k, v)", "print(k)"],
+        ["print({{n}})", "print({{d}})"]
+      ]
+    },
+    {
+      "id": "kw-holds",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    return {{d}}\n\nrezultat = {{f}}({{x}}, {{a}}={{y}}{{more}})",
+      "values": [
+        {
+          "f": "ecuson",
+          "n": "nume",
+          "d": "detalii",
+          "x": "\"Ada\"",
+          "a": "punte",
+          "y": 3,
+          "more": ""
+        },
+        {
+          "f": "jurnal",
+          "n": "eveniment",
+          "d": "etichete",
+          "x": "\"andocare\"",
+          "a": "camera",
+          "y": "\"laborator\"",
+          "more": ", zi=5"
+        },
+        {
+          "f": "comanda",
+          "n": "produs",
+          "d": "optiuni",
+          "x": "\"combustibil\"",
+          "a": "bucati",
+          "y": 8,
+          "more": ""
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["return {{d}}", "return {{n}}"],
+        ["return {{d}}", "return ({{n}}, {{d}})"],
+        ["return {{d}}", "return list({{d}})"],
+        ["return {{d}}", "return {{d}}[\"{{a}}\"]"]
+      ]
+    },
+    {
+      "id": "kw-gap-def",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}({{n}}, ___):\n    print({{n}}, {{d}})\n\n{{f}}({{x}}, {{a}}={{y}})",
+      "values": [
+        { "f": "ecuson", "n": "nume", "d": "detalii", "x": "\"Alan\"", "a": "punte", "y": 1 },
+        {
+          "f": "jurnal",
+          "n": "eveniment",
+          "d": "etichete",
+          "x": "\"aterizare\"",
+          "a": "nava",
+          "y": "\"Hope\""
+        },
+        {
+          "f": "comanda",
+          "n": "produs",
+          "d": "optiuni",
+          "x": "\"lampa\"",
+          "a": "culoare",
+          "y": "\"verde\""
+        }
+      ],
+      "answer": "**{{d}}",
+      "wrong": ["*{{d}}", "{{d}}", "{{a}}"]
+    },
+    {
+      "id": "kw-gap-call",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{n}}, len({{d}}))\n\n{{i}} = {{dict}}\n{{f}}({{x}}, ___)",
+      "values": [
+        {
+          "f": "ecuson",
+          "n": "nume",
+          "d": "detalii",
+          "i": "date",
+          "dict": "{\"rol\": \"pilot\", \"punte\": 1}",
+          "x": "\"Grace\""
+        },
+        {
+          "f": "comanda",
+          "n": "produs",
+          "d": "optiuni",
+          "i": "setari",
+          "dict": "{\"culoare\": \"rosu\", \"marime\": \"mare\", \"bucati\": 2}",
+          "x": "\"lampa\""
+        },
+        {
+          "f": "jurnal",
+          "n": "eveniment",
+          "d": "etichete",
+          "i": "date",
+          "dict": "{\"zi\": 9, \"nava\": \"Vega\"}",
+          "x": "\"andocare\""
+        }
+      ],
+      "answer": "**{{i}}",
+      "wrong": ["*{{i}}", "{{i}}", "date={{i}}"]
+    },
+    {
+      "id": "kw-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{n}})\n    for k, v in {{d}}.items():\n        print(k, v)\n\n{{i}} = {{dict}}\n{{f}}({{x}}, **{{i}})",
+      "values": [
+        {
+          "f": "ecuson",
+          "n": "nume",
+          "d": "detalii",
+          "i": "date",
+          "dict": "{\"rol\": \"pilot\", \"punte\": 1}",
+          "x": "\"Alan\""
+        },
+        {
+          "f": "fisa",
+          "n": "camera",
+          "d": "stoc",
+          "i": "punctaje",
+          "dict": "{\"apa\": 40, \"mancare\": 12}",
+          "x": "\"laborator\""
+        },
+        {
+          "f": "rezerva",
+          "n": "nume",
+          "d": "optiuni",
+          "i": "date",
+          "dict": "{\"locuri\": 2, \"geam\": True}",
+          "x": "\"Mia\""
+        }
+      ],
+      "bug": ["{{f}}({{x}}, **{{i}})", "{{f}}({{x}}, {{i}})"]
+    },
+    {
+      "id": "kw-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{e}})\n\n{{f}}({{x}}, {{a}}={{y}})",
+      "values": [
+        {
+          "f": "ecuson",
+          "n": "nume",
+          "d": "detalii",
+          "e": "detalii[\"punte\"]",
+          "x": "\"Ada\"",
+          "a": "rol",
+          "y": "\"pilot\""
+        },
+        {
+          "f": "jurnal",
+          "n": "eveniment",
+          "d": "etichete",
+          "e": "eveniment + etichete[\"zi\"]",
+          "x": "\"andocare\"",
+          "a": "zi",
+          "y": 5
+        },
+        {
+          "f": "comanda",
+          "n": "produs",
+          "d": "optiuni",
+          "e": "culoare",
+          "x": "\"lampa\"",
+          "a": "culoare",
+          "y": "\"rosu\""
+        }
+      ],
+      "wrong": ["KeyError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "kw-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "def {{f}}(*{{a}}, **{{b}}):\n    print({{a}}, {{b}})\n\n{{f}}({{x}}, {{k}}={{y}})",
+      "values": [
+        {
+          "f": "jurnal",
+          "a": "numere",
+          "b": "etichete",
+          "x": "4, 7",
+          "k": "nava",
+          "y": "\"Hope\"",
+          "z": "4"
+        },
+        {
+          "f": "arata",
+          "a": "numere",
+          "b": "detalii",
+          "x": "1, 2, 3",
+          "k": "marime",
+          "y": 8,
+          "z": "1"
+        },
+        {
+          "f": "face",
+          "a": "numere",
+          "b": "optiuni",
+          "x": "\"rosu\", 5",
+          "k": "viteza",
+          "y": 30,
+          "z": "\"rosu\""
+        }
+      ],
+      "mistakes": [
+        ["{{x}}, {{k}}={{y}}", "{{x}}, {{y}}"],
+        ["print({{a}}, {{b}})", "print({{b}}, {{a}})"],
+        ["print({{a}}, {{b}})", "print({{a}}, list({{b}}))"]
+      ]
+    },
+    {
+      "id": "kw-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}(**{{d}}):\n    ___\n        print(k, v)\n\n{{f}}({{a}}={{x}}, {{b}}={{y}})",
+      "values": [
+        { "f": "arata", "d": "detalii", "a": "varsta", "x": 36, "b": "oras", "y": "\"Londra\"" },
+        { "f": "stoc", "d": "optiuni", "a": "combustibil", "x": 40, "b": "apa", "y": 25 },
+        { "f": "fisa", "d": "detalii", "a": "rol", "x": "\"bucatar\"", "b": "punte", "y": 2 }
+      ],
+      "answer": "for k, v in {{d}}.items():",
+      "wrong": ["for k, v in {{d}}:", "for k in {{d}}.items():", "for v, k in {{d}}.items():"]
+    },
+    {
+      "id": "kw-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def ecuson(**detalii):\n    print(detalii)\n\necuson(rol=input(), punte=int(input()))",
+      "values": [{ "a": "pilot\n3", "b": "3\npilot", "c": "pilot\n4", "d": "bucatar\n3" }],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "note": "Made by npm run make:quiz from the templates in kwargs-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "kw-prints-4d6756",
+      "text": "What does this print?",
+      "code": "def show(**details):\n    print(details)\n\nshow(planet=\"Mars\", moons=2)",
+      "options": ["{'planet': 'Mars', 'moons': 2}", "['planet', 'moons']", "['Mars', 2]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "kw-prints-f01f01",
+      "text": "What does this print?",
+      "code": "def order(**options):\n    print(options)\n\norder(size=\"big\", count=3)",
+      "options": ["{'size': 'big', 'count': 3}", "['size', 'count']", "['big', 3]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "kw-prints-e47283",
+      "text": "What does this print?",
+      "code": "def make(**settings):\n    print(settings)\n\nmake(sound=\"on\", light=\"off\")",
+      "options": ["{'sound': 'on', 'light': 'off'}", "['sound', 'light']", "['on', 'off']", "2"],
+      "answer": 0
+    },
+    {
+      "id": "kw-loop-p-0386b6",
+      "text": "What does this print?",
+      "code": "def card(name, **details):\n    print(name)\n    for k, v in details.items():\n        print(k, v)\n\ncard(\"Mia\", role=\"doctor\", level=4)",
+      "options": [
+        "Mia\nrole doctor\nlevel 4",
+        "Mia\ndoctor\n4",
+        "Mia\nrole\nlevel",
+        "{'role': 'doctor', 'level': 4}\nrole doctor\nlevel 4"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-loop-p-56f77a",
+      "text": "What does this print?",
+      "code": "def log(event, **tags):\n    print(event)\n    for k, v in tags.items():\n        print(k, v)\n\nlog(\"landing\", day=12, ship=\"Hope\")",
+      "options": [
+        "landing\nday 12\nship Hope",
+        "landing\n12\nHope",
+        "landing\nday\nship",
+        "{'day': 12, 'ship': 'Hope'}\nday 12\nship Hope"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-loop-p-a75c98",
+      "text": "What does this print?",
+      "code": "def order(item, **options):\n    print(item)\n    for k, v in options.items():\n        print(k, v)\n\norder(\"lamp\", color=\"red\", size=\"big\")",
+      "options": [
+        "lamp\ncolor red\nsize big",
+        "lamp\nred\nbig",
+        "lamp\ncolor\nsize",
+        "{'color': 'red', 'size': 'big'}\ncolor red\nsize big"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-holds-57dd8d",
+      "text": "What is in `result` at the end?",
+      "code": "def badge(name, **details):\n    return details\n\nresult = badge(\"Ada\", deck=3)",
+      "options": ["{'deck': 3}", "'Ada'", "('Ada', {'deck': 3})", "['deck']"],
+      "answer": 0
+    },
+    {
+      "id": "kw-holds-db346a",
+      "text": "What is in `result` at the end?",
+      "code": "def log(event, **tags):\n    return tags\n\nresult = log(\"dock\", room=\"lab\", day=5)",
+      "options": [
+        "{'room': 'lab', 'day': 5}",
+        "'dock'",
+        "('dock', {'room': 'lab', 'day': 5})",
+        "['room', 'day']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-holds-00c174",
+      "text": "What is in `result` at the end?",
+      "code": "def order(item, **options):\n    return options\n\nresult = order(\"fuel\", count=8)",
+      "options": ["{'count': 8}", "'fuel'", "('fuel', {'count': 8})", "['count']"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-def-45af89",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def badge(name, ___):\n    print(name, details)\n\nbadge(\"Alan\", deck=1)",
+      "output": "Alan {'deck': 1}",
+      "options": ["**details", "*details", "details", "deck"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-def-8a7ce3",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def log(event, ___):\n    print(event, tags)\n\nlog(\"landing\", ship=\"Hope\")",
+      "output": "landing {'ship': 'Hope'}",
+      "options": ["**tags", "*tags", "tags", "ship"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-def-c0902c",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def order(item, ___):\n    print(item, options)\n\norder(\"lamp\", color=\"green\")",
+      "output": "lamp {'color': 'green'}",
+      "options": ["**options", "*options", "options", "color"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-call-ea62ea",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def badge(name, **details):\n    print(name, len(details))\n\ninfo = {\"role\": \"pilot\", \"deck\": 1}\nbadge(\"Grace\", ___)",
+      "output": "Grace 2",
+      "options": ["**info", "*info", "info", "info=info"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-call-b1b336",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def order(item, **options):\n    print(item, len(options))\n\nsettings = {\"color\": \"red\", \"size\": \"big\", \"count\": 2}\norder(\"lamp\", ___)",
+      "output": "lamp 3",
+      "options": ["**settings", "*settings", "settings", "info=settings"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-call-6b86bf",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def log(event, **tags):\n    print(event, len(tags))\n\ninfo = {\"day\": 9, \"ship\": \"Vega\"}\nlog(\"dock\", ___)",
+      "output": "dock 2",
+      "options": ["**info", "*info", "info", "info=info"],
+      "answer": 0
+    },
+    {
+      "id": "kw-bad-c6cc10",
+      "text": "Which line stops this program from printing this?",
+      "code": "def badge(name, **details):\n    print(name)\n    for k, v in details.items():\n        print(k, v)\n\ninfo = {\"role\": \"pilot\", \"deck\": 1}\nbadge(\"Alan\", info)",
+      "output": "Alan\nrole pilot\ndeck 1",
+      "options": [
+        "badge(\"Alan\", info)",
+        "info = {\"role\": \"pilot\", \"deck\": 1}",
+        "print(k, v)",
+        "print(name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-bad-bf8400",
+      "text": "Which line stops this program from printing this?",
+      "code": "def card(room, **stock):\n    print(room)\n    for k, v in stock.items():\n        print(k, v)\n\nscores = {\"water\": 40, \"food\": 12}\ncard(\"lab\", scores)",
+      "output": "lab\nwater 40\nfood 12",
+      "options": [
+        "card(\"lab\", scores)",
+        "scores = {\"water\": 40, \"food\": 12}",
+        "print(k, v)",
+        "print(room)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-bad-2d16dd",
+      "text": "Which line stops this program from printing this?",
+      "code": "def book(name, **options):\n    print(name)\n    for k, v in options.items():\n        print(k, v)\n\ninfo = {\"seats\": 2, \"window\": True}\nbook(\"Mia\", info)",
+      "output": "Mia\nseats 2\nwindow True",
+      "options": [
+        "book(\"Mia\", info)",
+        "info = {\"seats\": 2, \"window\": True}",
+        "print(k, v)",
+        "print(name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-error-eb498b",
+      "text": "Which error stops this program?",
+      "code": "def badge(name, **details):\n    print(details[\"deck\"])\n\nbadge(\"Ada\", role=\"pilot\")",
+      "options": ["KeyError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "kw-error-fbbbb9",
+      "text": "Which error stops this program?",
+      "code": "def log(event, **tags):\n    print(event + tags[\"day\"])\n\nlog(\"dock\", day=5)",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "kw-error-153ef1",
+      "text": "Which error stops this program?",
+      "code": "def order(item, **options):\n    print(color)\n\norder(\"lamp\", color=\"red\")",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "kw-which-e96527",
+      "text": "Which program shows this?",
+      "output": "(4, 7) {'ship': 'Hope'}",
+      "options": [
+        "def log(*numbers, **tags):\n    print(numbers, tags)\n\nlog(4, 7, ship=\"Hope\")",
+        "def log(*numbers, **tags):\n    print(numbers, tags)\n\nlog(4, 7, \"Hope\")",
+        "def log(*numbers, **tags):\n    print(tags, numbers)\n\nlog(4, 7, ship=\"Hope\")",
+        "def log(*numbers, **tags):\n    print(numbers, list(tags))\n\nlog(4, 7, ship=\"Hope\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-which-93ee47",
+      "text": "Which program shows this?",
+      "output": "(1, 2, 3) {'size': 8}",
+      "options": [
+        "def show(*numbers, **details):\n    print(numbers, details)\n\nshow(1, 2, 3, size=8)",
+        "def show(*numbers, **details):\n    print(numbers, details)\n\nshow(1, 2, 3, 8)",
+        "def show(*numbers, **details):\n    print(details, numbers)\n\nshow(1, 2, 3, size=8)",
+        "def show(*numbers, **details):\n    print(numbers, list(details))\n\nshow(1, 2, 3, size=8)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-which-bfe4cf",
+      "text": "Which program shows this?",
+      "output": "('red', 5) {'speed': 30}",
+      "options": [
+        "def make(*numbers, **options):\n    print(numbers, options)\n\nmake(\"red\", 5, speed=30)",
+        "def make(*numbers, **options):\n    print(numbers, options)\n\nmake(\"red\", 5, 30)",
+        "def make(*numbers, **options):\n    print(options, numbers)\n\nmake(\"red\", 5, speed=30)",
+        "def make(*numbers, **options):\n    print(numbers, list(options))\n\nmake(\"red\", 5, speed=30)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-line-e85e67",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def show(**details):\n    ___\n        print(k, v)\n\nshow(age=36, city=\"London\")",
+      "output": "age 36\ncity London",
+      "options": [
+        "for k, v in details.items():",
+        "for k, v in details:",
+        "for k in details.items():",
+        "for v, k in details.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-line-afef46",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def stock(**options):\n    ___\n        print(k, v)\n\nstock(fuel=40, water=25)",
+      "output": "fuel 40\nwater 25",
+      "options": [
+        "for k, v in options.items():",
+        "for k, v in options:",
+        "for k in options.items():",
+        "for v, k in options.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-line-418fee",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def card(**details):\n    ___\n        print(k, v)\n\ncard(role=\"cook\", deck=2)",
+      "output": "role cook\ndeck 2",
+      "options": [
+        "for k, v in details.items():",
+        "for k, v in details:",
+        "for k in details.items():",
+        "for v, k in details.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-input-df2023",
+      "text": "What did the user type?",
+      "code": "def badge(**details):\n    print(details)\n\nbadge(role=input(), deck=int(input()))",
+      "output": "{'role': 'pilot', 'deck': 3}",
+      "options": ["pilot\n3", "3\npilot", "pilot\n4", "cook\n3"],
+      "answer": 0
+    }
+  ]
+}

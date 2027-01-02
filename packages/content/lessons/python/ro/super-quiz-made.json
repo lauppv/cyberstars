@@ -1,0 +1,270 @@
+{
+  "note": "Made by npm run make:quiz from the templates in super-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "su-clean-7e1884",
+      "text": "Ce afișează?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume.upper()\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        super().__init__(nume)\n        self.ore = ore\n\nada = Pilot(\"Ada\", 300)\nprint(ada.nume, ada.ore)",
+      "options": ["ADA 300", "Ada 300", "300 ADA", "ADA"],
+      "answer": 0
+    },
+    {
+      "id": "su-clean-cc8440",
+      "text": "Ce afișează?",
+      "code": "class Modul:\n    def __init__(self, nume):\n        self.nume = \"Modul \" + nume\n\nclass Laborator(Modul):\n    def __init__(self, nume, locuri):\n        super().__init__(nume)\n        self.locuri = locuri\n\nlaborator = Laborator(\"B2\", 6)\nprint(laborator.nume, laborator.locuri)",
+      "options": ["Modul B2 6", "B2 6", "6 Modul B2", "Modul B2"],
+      "answer": 0
+    },
+    {
+      "id": "su-clean-3730b9",
+      "text": "Ce afișează?",
+      "code": "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume.lower()\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        super().__init__(nume)\n        self.incarcatura = incarcatura\n\ncamion = Camion(\"Volvo\", 18)\nprint(camion.nume, camion.incarcatura)",
+      "options": ["volvo 18", "Volvo 18", "18 volvo", "volvo"],
+      "answer": 0
+    },
+    {
+      "id": "su-clean-3f0cd6",
+      "text": "Ce afișează?",
+      "code": "class Animal:\n    def __init__(self, nume):\n        self.nume = nume + \"!\"\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        super().__init__(nume)\n        self.varsta = varsta\n\nrex = Caine(\"Rex\", 4)\nprint(rex.nume, rex.varsta)",
+      "options": ["Rex! 4", "Rex 4", "4 Rex!", "Rex!"],
+      "answer": 0
+    },
+    {
+      "id": "su-has-9606c2",
+      "text": "Ce afișează?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        print(\"ok\")\n        self.ore = ore\n\npilot = Pilot(\"Kai\", 120)\nprint(hasattr(pilot, \"nume\"), pilot.ore)",
+      "options": ["ok\nFalse 120", "ok\nTrue 120", "ok\n120", "ok\nKai 120"],
+      "answer": 0
+    },
+    {
+      "id": "su-has-4e843d",
+      "text": "Ce afișează?",
+      "code": "class Robot:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Aspirator(Robot):\n    def __init__(self, nume, camere):\n        super().__init__(nume)\n        self.camere = camere\n\naspirator = Aspirator(\"Bip\", 5)\nprint(hasattr(aspirator, \"nume\"), aspirator.camere)",
+      "options": ["True 5", "False 5", "5", "Bip 5"],
+      "answer": 0
+    },
+    {
+      "id": "su-has-6620da",
+      "text": "Ce afișează?",
+      "code": "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pasare(Animal):\n    def __init__(self, nume, aripi):\n        pass\n        self.aripi = aripi\n\npasare = Pasare(\"Kiwi\", 2)\nprint(hasattr(pasare, \"nume\"), pasare.aripi)",
+      "options": ["False 2", "True 2", "2", "Kiwi 2"],
+      "answer": 0
+    },
+    {
+      "id": "su-list-2ef049",
+      "text": "Ce conține `result` la final?",
+      "code": "class Trusa:\n    def __init__(self):\n        self.unelte = [\"ciocan\"]\n\nclass TrusaMare(Trusa):\n    def __init__(self):\n        super().__init__()\n        self.unelte.append(\"fierastrau\")\n\nrezultat = TrusaMare().unelte",
+      "options": [
+        "['ciocan', 'fierastrau']",
+        "['fierastrau']",
+        "['ciocan']",
+        "['fierastrau', 'ciocan']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-list-97b4af",
+      "text": "Ce conține `result` la final?",
+      "code": "class Echipa:\n    def __init__(self):\n        self.membri = [\"bucatar\", \"doctor\"]\n\nclass Echipaj(Echipa):\n    def __init__(self):\n        super().__init__()\n        self.membri.append(\"capitan\")\n\nrezultat = Echipaj().membri",
+      "options": [
+        "['bucatar', 'doctor', 'capitan']",
+        "['capitan']",
+        "['bucatar', 'doctor']",
+        "['capitan', 'bucatar', 'doctor']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-list-0b9318",
+      "text": "Ce conține `result` la final?",
+      "code": "class Modul:\n    def __init__(self):\n        self.lucruri = [\"apa\", \"mancare\"]\n\nclass Laborator(Modul):\n    def __init__(self):\n        super().__init__()\n        self.lucruri.append(\"harta\")\n\nrezultat = Laborator().lucruri",
+      "options": [
+        "['apa', 'mancare', 'harta']",
+        "['harta']",
+        "['apa', 'mancare']",
+        "['harta', 'apa', 'mancare']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-error-49fb9a",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        print(ore)\n        self.ore = ore\n\nada = Pilot(\"Ada\", 300)\nprint(ada.nume)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-error-69e87f",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        super().__init__()\n        self.incarcatura = incarcatura\n\ncamion = Camion(\"Volvo\", 18)\nprint(camion.nume)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-error-5b23be",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pasare(Animal):\n    def __init__(self, nume, aripi):\n        super().__init__(varsta)\n        self.aripi = aripi\n\npasare = Pasare(\"Kiwi\", 2)\nprint(pasare.nume)",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-error-708177",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Robot:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Aspirator(Robot):\n    def __init__(self, nume, camere):\n        super().__init__(nume, camere)\n        self.camere = camere\n\naspirator = Aspirator(\"Bip\", 5)\nprint(aspirator.nume)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-6fafe5",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        ___.__init__(nume)\n        self.ore = ore\n\nada = Pilot(\"Ada\", 300)\nprint(ada.nume, ada.ore)",
+      "output": "Ada 300",
+      "options": ["super()", "super", "self", "Persoana"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-566d69",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        ___.__init__(nume)\n        self.incarcatura = incarcatura\n\ncamion = Camion(\"Volvo\", 18)\nprint(camion.nume, camion.incarcatura)",
+      "output": "Volvo 18",
+      "options": ["super()", "super", "self", "Vehicul"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-ed1b0c",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        ___.__init__(nume)\n        self.varsta = varsta\n\nrex = Caine(\"Rex\", 4)\nprint(rex.nume, rex.varsta)",
+      "output": "Rex 4",
+      "options": ["super()", "super", "self", "Animal"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-line-6e0b2a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        ___\n        self.ore = ore\n\nada = Pilot(\"Ada\", 300)\nprint(ada.ore, ada.nume)",
+      "output": "300 Ada",
+      "options": [
+        "super().__init__(nume)",
+        "super().__init__()",
+        "super(nume)",
+        "super().__init__(self, nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-line-0cb9ac",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        ___\n        self.incarcatura = incarcatura\n\ncamion = Camion(\"Volvo\", 18)\nprint(camion.incarcatura, camion.nume)",
+      "output": "18 Volvo",
+      "options": [
+        "super().__init__(nume)",
+        "super().__init__()",
+        "super(nume)",
+        "super().__init__(self, nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-line-756537",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        ___\n        self.varsta = varsta\n\nrex = Caine(\"Rex\", 4)\nprint(rex.varsta, rex.nume)",
+      "output": "4 Rex",
+      "options": [
+        "super().__init__(nume)",
+        "super().__init__()",
+        "super(nume)",
+        "super().__init__(self, nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-bad-ce7cee",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        super().__init__(ore)\n        self.ore = ore\n\nada = Pilot(\"Ada\", 300)\nprint(ada.nume)\nprint(ada.ore + 1)",
+      "output": "Ada\n301",
+      "options": [
+        "super().__init__(ore)",
+        "self.ore = ore",
+        "ada = Pilot(\"Ada\", 300)",
+        "print(ada.nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-bad-0c37e5",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        super().__init__(incarcatura)\n        self.incarcatura = incarcatura\n\ncamion = Camion(\"Volvo\", 18)\nprint(camion.nume)\nprint(camion.incarcatura + 1)",
+      "output": "Volvo\n19",
+      "options": [
+        "super().__init__(incarcatura)",
+        "class Camion(Vehicul):",
+        "self.nume = nume",
+        "class Vehicul:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-bad-b18875",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        super().__init__(varsta)\n        self.varsta = varsta\n\nrex = Caine(\"Rex\", 4)\nprint(rex.nume)\nprint(rex.varsta + 1)",
+      "output": "Rex\n5",
+      "options": [
+        "super().__init__(varsta)",
+        "class Caine(Animal):",
+        "self.nume = nume",
+        "self.varsta = varsta"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-which-6f5e44",
+      "text": "Care program afișează asta?",
+      "output": "Ada",
+      "options": [
+        "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        super().__init__(nume)\n        self.ore = ore\n\nprint(Pilot(\"Ada\", 300).nume)",
+        "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        self.ore = ore\n\nprint(Pilot(\"Ada\", 300).nume)",
+        "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        super().__init__(ore)\n        self.ore = ore\n\nprint(Pilot(\"Ada\", 300).nume)",
+        "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        super().__init__()\n        self.ore = ore\n\nprint(Pilot(\"Ada\", 300).nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-which-8af199",
+      "text": "Care program afișează asta?",
+      "output": "Volvo",
+      "options": [
+        "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        super().__init__(nume)\n        self.incarcatura = incarcatura\n\nprint(Camion(\"Volvo\", 18).nume)",
+        "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        self.incarcatura = incarcatura\n\nprint(Camion(\"Volvo\", 18).nume)",
+        "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        super().__init__(incarcatura)\n        self.incarcatura = incarcatura\n\nprint(Camion(\"Volvo\", 18).nume)",
+        "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    def __init__(self, nume, incarcatura):\n        super().__init__()\n        self.incarcatura = incarcatura\n\nprint(Camion(\"Volvo\", 18).nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-which-afb930",
+      "text": "Care program afișează asta?",
+      "output": "Rex",
+      "options": [
+        "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        super().__init__(nume)\n        self.varsta = varsta\n\nprint(Caine(\"Rex\", 4).nume)",
+        "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        self.varsta = varsta\n\nprint(Caine(\"Rex\", 4).nume)",
+        "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        super().__init__(varsta)\n        self.varsta = varsta\n\nprint(Caine(\"Rex\", 4).nume)",
+        "class Animal:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Caine(Animal):\n    def __init__(self, nume, varsta):\n        super().__init__()\n        self.varsta = varsta\n\nprint(Caine(\"Rex\", 4).nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-tidy-916bc8",
+      "text": "Ce afișează?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume.title()\n\nclass Pilot(Persoana):\n    def __init__(self, nume):\n        super().__init__(nume)\n        self.nume += \"!\"\n\nprint(Pilot(\"ada king\").nume)",
+      "options": ["Ada King!", "ada king!", "Ada King", "A!"],
+      "answer": 0
+    },
+    {
+      "id": "su-tidy-0e4a15",
+      "text": "Ce afișează?",
+      "code": "class Modul:\n    def __init__(self, nume):\n        self.nume = nume.upper()\n\nclass Laborator(Modul):\n    def __init__(self, nume):\n        super().__init__(nume)\n        self.nume += \"-2\"\n\nprint(Laborator(\"mir\").nume)",
+      "options": ["MIR-2", "mir-2", "MIR", "M-2"],
+      "answer": 0
+    }
+  ]
+}

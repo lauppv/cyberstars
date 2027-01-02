@@ -1,0 +1,265 @@
+{
+  "note": "Made by npm run make:quiz from the templates in super-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "su-clean-7e1884",
+      "text": "What does this print?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name.upper()\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        super().__init__(name)\n        self.hours = hours\n\nada = Pilot(\"Ada\", 300)\nprint(ada.name, ada.hours)",
+      "options": ["ADA 300", "Ada 300", "300 ADA", "ADA"],
+      "answer": 0
+    },
+    {
+      "id": "su-clean-cc8440",
+      "text": "What does this print?",
+      "code": "class Module:\n    def __init__(self, name):\n        self.name = \"Module \" + name\n\nclass Lab(Module):\n    def __init__(self, name, seats):\n        super().__init__(name)\n        self.seats = seats\n\nlab = Lab(\"B2\", 6)\nprint(lab.name, lab.seats)",
+      "options": ["Module B2 6", "B2 6", "6 Module B2", "Module B2"],
+      "answer": 0
+    },
+    {
+      "id": "su-clean-3730b9",
+      "text": "What does this print?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name.lower()\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        super().__init__(name)\n        self.load = load\n\ntruck = Truck(\"Volvo\", 18)\nprint(truck.name, truck.load)",
+      "options": ["volvo 18", "Volvo 18", "18 volvo", "volvo"],
+      "answer": 0
+    },
+    {
+      "id": "su-clean-3f0cd6",
+      "text": "What does this print?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name + \"!\"\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        super().__init__(name)\n        self.age = age\n\nrex = Dog(\"Rex\", 4)\nprint(rex.name, rex.age)",
+      "options": ["Rex! 4", "Rex 4", "4 Rex!", "Rex!"],
+      "answer": 0
+    },
+    {
+      "id": "su-has-9606c2",
+      "text": "What does this print?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        print(\"ok\")\n        self.hours = hours\n\npilot = Pilot(\"Kai\", 120)\nprint(hasattr(pilot, \"name\"), pilot.hours)",
+      "options": ["ok\nFalse 120", "ok\nTrue 120", "ok\n120", "ok\nKai 120"],
+      "answer": 0
+    },
+    {
+      "id": "su-has-4e843d",
+      "text": "What does this print?",
+      "code": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\nclass Cleaner(Robot):\n    def __init__(self, name, rooms):\n        super().__init__(name)\n        self.rooms = rooms\n\ncleaner = Cleaner(\"Bip\", 5)\nprint(hasattr(cleaner, \"name\"), cleaner.rooms)",
+      "options": ["True 5", "False 5", "5", "Bip 5"],
+      "answer": 0
+    },
+    {
+      "id": "su-has-6620da",
+      "text": "What does this print?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Bird(Animal):\n    def __init__(self, name, wings):\n        pass\n        self.wings = wings\n\nbird = Bird(\"Kiwi\", 2)\nprint(hasattr(bird, \"name\"), bird.wings)",
+      "options": ["False 2", "True 2", "2", "Kiwi 2"],
+      "answer": 0
+    },
+    {
+      "id": "su-list-2ef049",
+      "text": "What is in `result` at the end?",
+      "code": "class Kit:\n    def __init__(self):\n        self.tools = [\"hammer\"]\n\nclass BigKit(Kit):\n    def __init__(self):\n        super().__init__()\n        self.tools.append(\"saw\")\n\nresult = BigKit().tools",
+      "options": ["['hammer', 'saw']", "['saw']", "['hammer']", "['saw', 'hammer']"],
+      "answer": 0
+    },
+    {
+      "id": "su-list-97b4af",
+      "text": "What is in `result` at the end?",
+      "code": "class Team:\n    def __init__(self):\n        self.members = [\"cook\", \"doctor\"]\n\nclass Crew(Team):\n    def __init__(self):\n        super().__init__()\n        self.members.append(\"captain\")\n\nresult = Crew().members",
+      "options": [
+        "['cook', 'doctor', 'captain']",
+        "['captain']",
+        "['cook', 'doctor']",
+        "['captain', 'cook', 'doctor']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-list-0b9318",
+      "text": "What is in `result` at the end?",
+      "code": "class Module:\n    def __init__(self):\n        self.items = [\"water\", \"food\"]\n\nclass Lab(Module):\n    def __init__(self):\n        super().__init__()\n        self.items.append(\"map\")\n\nresult = Lab().items",
+      "options": [
+        "['water', 'food', 'map']",
+        "['map']",
+        "['water', 'food']",
+        "['map', 'water', 'food']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-error-49fb9a",
+      "text": "Which error stops this program?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        print(hours)\n        self.hours = hours\n\nada = Pilot(\"Ada\", 300)\nprint(ada.name)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-error-69e87f",
+      "text": "Which error stops this program?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        super().__init__()\n        self.load = load\n\ntruck = Truck(\"Volvo\", 18)\nprint(truck.name)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-error-5b23be",
+      "text": "Which error stops this program?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Bird(Animal):\n    def __init__(self, name, wings):\n        super().__init__(age)\n        self.wings = wings\n\nbird = Bird(\"Kiwi\", 2)\nprint(bird.name)",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-error-708177",
+      "text": "Which error stops this program?",
+      "code": "class Robot:\n    def __init__(self, name):\n        self.name = name\n\nclass Cleaner(Robot):\n    def __init__(self, name, rooms):\n        super().__init__(name, rooms)\n        self.rooms = rooms\n\ncleaner = Cleaner(\"Bip\", 5)\nprint(cleaner.name)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-6fafe5",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        ___.__init__(name)\n        self.hours = hours\n\nada = Pilot(\"Ada\", 300)\nprint(ada.name, ada.hours)",
+      "output": "Ada 300",
+      "options": ["super()", "super", "self", "Person"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-566d69",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        ___.__init__(name)\n        self.load = load\n\ntruck = Truck(\"Volvo\", 18)\nprint(truck.name, truck.load)",
+      "output": "Volvo 18",
+      "options": ["super()", "super", "self", "Vehicle"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-ed1b0c",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        ___.__init__(name)\n        self.age = age\n\nrex = Dog(\"Rex\", 4)\nprint(rex.name, rex.age)",
+      "output": "Rex 4",
+      "options": ["super()", "super", "self", "Animal"],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-line-6e0b2a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        ___\n        self.hours = hours\n\nada = Pilot(\"Ada\", 300)\nprint(ada.hours, ada.name)",
+      "output": "300 Ada",
+      "options": [
+        "super().__init__(name)",
+        "super().__init__()",
+        "super(name)",
+        "super().__init__(self, name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-line-0cb9ac",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        ___\n        self.load = load\n\ntruck = Truck(\"Volvo\", 18)\nprint(truck.load, truck.name)",
+      "output": "18 Volvo",
+      "options": [
+        "super().__init__(name)",
+        "super().__init__()",
+        "super(name)",
+        "super().__init__(self, name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-gap-line-756537",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        ___\n        self.age = age\n\nrex = Dog(\"Rex\", 4)\nprint(rex.age, rex.name)",
+      "output": "4 Rex",
+      "options": [
+        "super().__init__(name)",
+        "super().__init__()",
+        "super(name)",
+        "super().__init__(self, name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-bad-ce7cee",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        super().__init__(hours)\n        self.hours = hours\n\nada = Pilot(\"Ada\", 300)\nprint(ada.name)\nprint(ada.hours + 1)",
+      "output": "Ada\n301",
+      "options": [
+        "super().__init__(hours)",
+        "self.hours = hours",
+        "ada = Pilot(\"Ada\", 300)",
+        "print(ada.name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-bad-0c37e5",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        super().__init__(load)\n        self.load = load\n\ntruck = Truck(\"Volvo\", 18)\nprint(truck.name)\nprint(truck.load + 1)",
+      "output": "Volvo\n19",
+      "options": [
+        "super().__init__(load)",
+        "class Truck(Vehicle):",
+        "self.name = name",
+        "class Vehicle:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-bad-b18875",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        super().__init__(age)\n        self.age = age\n\nrex = Dog(\"Rex\", 4)\nprint(rex.name)\nprint(rex.age + 1)",
+      "output": "Rex\n5",
+      "options": [
+        "super().__init__(age)",
+        "class Dog(Animal):",
+        "self.name = name",
+        "self.age = age"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-which-6f5e44",
+      "text": "Which program shows this?",
+      "output": "Ada",
+      "options": [
+        "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        super().__init__(name)\n        self.hours = hours\n\nprint(Pilot(\"Ada\", 300).name)",
+        "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        self.hours = hours\n\nprint(Pilot(\"Ada\", 300).name)",
+        "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        super().__init__(hours)\n        self.hours = hours\n\nprint(Pilot(\"Ada\", 300).name)",
+        "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        super().__init__()\n        self.hours = hours\n\nprint(Pilot(\"Ada\", 300).name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-which-8af199",
+      "text": "Which program shows this?",
+      "output": "Volvo",
+      "options": [
+        "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        super().__init__(name)\n        self.load = load\n\nprint(Truck(\"Volvo\", 18).name)",
+        "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        self.load = load\n\nprint(Truck(\"Volvo\", 18).name)",
+        "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        super().__init__(load)\n        self.load = load\n\nprint(Truck(\"Volvo\", 18).name)",
+        "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    def __init__(self, name, load):\n        super().__init__()\n        self.load = load\n\nprint(Truck(\"Volvo\", 18).name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-which-afb930",
+      "text": "Which program shows this?",
+      "output": "Rex",
+      "options": [
+        "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        super().__init__(name)\n        self.age = age\n\nprint(Dog(\"Rex\", 4).name)",
+        "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        self.age = age\n\nprint(Dog(\"Rex\", 4).name)",
+        "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        super().__init__(age)\n        self.age = age\n\nprint(Dog(\"Rex\", 4).name)",
+        "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog(Animal):\n    def __init__(self, name, age):\n        super().__init__()\n        self.age = age\n\nprint(Dog(\"Rex\", 4).name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-tidy-916bc8",
+      "text": "What does this print?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name.title()\n\nclass Pilot(Person):\n    def __init__(self, name):\n        super().__init__(name)\n        self.name += \"!\"\n\nprint(Pilot(\"ada king\").name)",
+      "options": ["Ada King!", "ada king!", "Ada King", "A!"],
+      "answer": 0
+    },
+    {
+      "id": "su-tidy-0e4a15",
+      "text": "What does this print?",
+      "code": "class Module:\n    def __init__(self, name):\n        self.name = name.upper()\n\nclass Lab(Module):\n    def __init__(self, name):\n        super().__init__(name)\n        self.name += \"-2\"\n\nprint(Lab(\"mir\").name)",
+      "options": ["MIR-2", "mir-2", "MIR", "M-2"],
+      "answer": 0
+    }
+  ]
+}

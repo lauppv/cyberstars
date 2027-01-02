@@ -1,0 +1,301 @@
+{
+  "note": "Made by npm run make:quiz from the templates in dict-set-comprehensions-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ds-dict-b681c1",
+      "text": "Ce afișează?",
+      "code": "numere = [2, 5]\nprint({n: n * n for n in numere})",
+      "options": ["{2: 4, 5: 25}", "[4, 25]", "{4: 2, 25: 5}", "{2: 4, 5: 10}"],
+      "answer": 0
+    },
+    {
+      "id": "ds-dict-187871",
+      "text": "Ce afișează?",
+      "code": "cuvinte = [\"luna\", \"racheta\"]\nprint({n: len(n) for n in cuvinte})",
+      "options": [
+        "{'luna': 4, 'racheta': 7}",
+        "[4, 7]",
+        "{4: 'luna', 7: 'racheta'}",
+        "{'luna': 'l', 'racheta': 'r'}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-dict-cef9cb",
+      "text": "Ce afișează?",
+      "code": "niveluri = [1, 2, 3]\nprint({n: n * 10 for n in niveluri})",
+      "options": [
+        "{1: 10, 2: 20, 3: 30}",
+        "[10, 20, 30]",
+        "{10: 1, 20: 2, 30: 3}",
+        "{1: 11, 2: 12, 3: 13}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-dict-0e7e08",
+      "text": "Ce afișează?",
+      "code": "coduri = [\"a1\", \"b2\"]\nprint({n: n.upper() for n in coduri})",
+      "options": [
+        "{'a1': 'A1', 'b2': 'B2'}",
+        "['A1', 'B2']",
+        "{'A1': 'a1', 'B2': 'b2'}",
+        "{'a1': '1', 'b2': '2'}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-filter-60340f",
+      "text": "Ce afișează?",
+      "code": "stoc = {\"combustibil\": 40, \"apa\": 5, \"mancare\": 12}\nprint({k: v for k, v in stoc.items() if v > 10})",
+      "options": [
+        "{'combustibil': 40, 'mancare': 12}",
+        "{40: 'combustibil', 12: 'mancare'}",
+        "{'combustibil': 40, 'apa': 5, 'mancare': 12}",
+        "{'apa': 5}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-filter-df8732",
+      "text": "Ce afișează?",
+      "code": "preturi = {\"lampa\": 30, \"franghie\": 12}\nprint({k: v for k, v in preturi.items() if v < 20})",
+      "options": [
+        "{'franghie': 12}",
+        "{12: 'franghie'}",
+        "{'lampa': 30, 'franghie': 12}",
+        "{'lampa': 30}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-filter-cc4484",
+      "text": "Ce afișează?",
+      "code": "luni = {\"Marte\": 2, \"Venus\": 0, \"Terra\": 1}\nprint({k: v for k, v in luni.items() if v > 0})",
+      "options": [
+        "{'Marte': 2, 'Terra': 1}",
+        "{2: 'Marte', 1: 'Terra'}",
+        "{'Marte': 2, 'Venus': 0, 'Terra': 1}",
+        "{'Venus': 0}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-holds-07d596",
+      "text": "Ce conține `dupa_etaj` la final?",
+      "code": "camere = {\"laborator\": 3, \"sala\": 1}\ndupa_etaj = {v: k for k, v in camere.items()}",
+      "options": [
+        "{3: 'laborator', 1: 'sala'}",
+        "{'laborator': 3, 'sala': 1}",
+        "{'laborator': 'laborator', 'sala': 'sala'}",
+        "{3: 3, 1: 1}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-holds-3d34e5",
+      "text": "Ce conține `dupa_nume` la final?",
+      "code": "ecusoane = {\"Ada\": 7, \"Ken\": 4}\ndupa_nume = {v: k for k, v in ecusoane.items()}",
+      "options": [
+        "{7: 'Ada', 4: 'Ken'}",
+        "{'Ada': 7, 'Ken': 4}",
+        "{'Ada': 'Ada', 'Ken': 'Ken'}",
+        "{7: 7, 4: 4}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-holds-278ffd",
+      "text": "Ce conține `coduri` la final?",
+      "code": "nave = {\"Vega\": \"V1\", \"Apollo\": \"A3\"}\ncoduri = {v: k for k, v in nave.items()}",
+      "options": [
+        "{'V1': 'Vega', 'A3': 'Apollo'}",
+        "{'Vega': 'V1', 'Apollo': 'A3'}",
+        "{'Vega': 'Vega', 'Apollo': 'Apollo'}",
+        "{'V1': 'V1', 'A3': 'A3'}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-set-493010",
+      "text": "Ce afișează?",
+      "code": "numere = [4, 1, 4, 2]\nprint(sorted({n + 1 for n in numere}))",
+      "options": ["[2, 3, 5]", "[2, 3, 5, 5]", "[1, 2, 4, 4]", "[1, 2, 4]"],
+      "answer": 0
+    },
+    {
+      "id": "ds-set-05133a",
+      "text": "Ce afișează?",
+      "code": "cuvinte = [\"stea\", \"sol\", \"luna\"]\nprint(sorted({n[0] for n in cuvinte}))",
+      "options": ["['l', 's']", "['l', 's', 's']", "['luna', 'sol', 'stea']", "2"],
+      "answer": 0
+    },
+    {
+      "id": "ds-gap-5f6d94",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "nume = [\"Ada\", \"Alan\"]\nprint({___ for n in nume})",
+      "output": "{'Ada': 3, 'Alan': 4}",
+      "options": ["n: len(n)", "len(n): n", "n, len(n)", "n = len(n)"],
+      "answer": 0
+    },
+    {
+      "id": "ds-gap-8e1adf",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "numere = [3, 8]\nprint({___ for n in numere})",
+      "output": "{3: 6, 8: 16}",
+      "options": ["n: n * 2", "n * 2: n", "n, n * 2", "n = n * 2"],
+      "answer": 0
+    },
+    {
+      "id": "ds-gap-a72392",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "cuvinte = [\"cer\", \"sol\"]\nprint({___ for n in cuvinte})",
+      "output": "{'cer': 'c', 'sol': 's'}",
+      "options": ["n: n[0]", "n[0]: n", "n, n[0]", "n = n[0]"],
+      "answer": 0
+    },
+    {
+      "id": "ds-bad-ced760",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "cuvinte = [\"luna\", \"racheta\", \"planeta\"]\nlungimi = {len(n): n for n in cuvinte if len(n) > 4}\nfor a, b in lungimi.items():\n    print(a, b)\nprint(len(cuvinte))",
+      "output": "racheta 7\nplaneta 7\n3",
+      "options": [
+        "lungimi = {len(n): n for n in cuvinte if len(n) > 4}",
+        "print(a, b)",
+        "print(len(cuvinte))",
+        "for a, b in lungimi.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-bad-2cb568",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "nume = [\"Ada\", \"Alan\", \"Dana\"]\npastrate = {len(n): n for n in nume if len(n) > 3}\nfor a, b in pastrate.items():\n    print(a, b)\nprint(len(nume))",
+      "output": "Alan 4\nDana 4\n3",
+      "options": [
+        "pastrate = {len(n): n for n in nume if len(n) > 3}",
+        "print(a, b)",
+        "print(len(nume))",
+        "for a, b in pastrate.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-bad-8e637b",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "nave = [\"Vega\", \"Apollo\", \"Viking\"]\nmari = {len(n): n for n in nave if len(n) > 4}\nfor a, b in mari.items():\n    print(a, b)\nprint(len(nave))",
+      "output": "Apollo 6\nViking 6\n3",
+      "options": [
+        "mari = {len(n): n for n in nave if len(n) > 4}",
+        "nave = [\"Vega\", \"Apollo\", \"Viking\"]",
+        "print(a, b)",
+        "print(len(nave))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-error-e4ed77",
+      "text": "Ce eroare oprește acest program?",
+      "code": "punctaje = {\"Ada\": 92, \"Alan\": 48}\ntrecuti = {n: s for n, s in punctaje.items() if s >= 50}\nprint(trecuti[\"Alan\"])",
+      "options": ["KeyError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ds-error-77e525",
+      "text": "Ce eroare oprește acest program?",
+      "code": "nume = [\"Ada\", \"Alan\"]\nprime = {n[0] for n in nume}\nprint(prime[\"Ada\"])",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ds-error-1656dc",
+      "text": "Ce eroare oprește acest program?",
+      "code": "varste = {\"Ada\": 36}\ndublate = {n: v * 2 for n, varsta in varste.items()}\nprint(dublate[\"Ada\"])",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ds-which-8af42b",
+      "text": "Care program afișează asta?",
+      "output": "[20, 25]",
+      "options": [
+        "temperaturi = [20, 25, 20]\nprint(sorted({n for n in temperaturi}))",
+        "temperaturi = [20, 25, 20]\nprint(sorted([n for n in temperaturi]))",
+        "temperaturi = [20, 25, 20]\nprint([n for n in temperaturi])",
+        "temperaturi = [20, 25, 20]\nprint({n: n for n in temperaturi})"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-which-0f7b43",
+      "text": "Care program afișează asta?",
+      "output": "[4, 9]",
+      "options": [
+        "numere = [-2, 2, 3]\nprint(sorted({n * n for n in numere}))",
+        "numere = [-2, 2, 3]\nprint(sorted([n * n for n in numere]))",
+        "numere = [-2, 2, 3]\nprint([n * n for n in numere])",
+        "numere = [-2, 2, 3]\nprint({n: n * n for n in numere})"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-which-bab17e",
+      "text": "Care program afișează asta?",
+      "output": "[0, 1]",
+      "options": [
+        "marimi = [11, 21, 30]\nprint(sorted({n % 10 for n in marimi}))",
+        "marimi = [11, 21, 30]\nprint(sorted([n % 10 for n in marimi]))",
+        "marimi = [11, 21, 30]\nprint([n % 10 for n in marimi])",
+        "marimi = [11, 21, 30]\nprint({n: n % 10 for n in marimi})"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-gap-line-354487",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "nume = [\"Ada\", \"Ken\"]\nvarste = [36, 29]\n___\nprint(rezultat)",
+      "output": "{'Ada': 36, 'Ken': 29}",
+      "options": [
+        "rezultat = {a: b for a, b in zip(nume, varste)}",
+        "rezultat = [(a, b) for a, b in zip(nume, varste)]",
+        "rezultat = {b: a for a, b in zip(nume, varste)}",
+        "rezultat = {a: b for a in nume for b in varste}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-gap-line-d85c74",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "camere = [\"laborator\", \"hangar\"]\nniveluri = [3, 2]\n___\nprint(rezultat)",
+      "output": "{'laborator': 3, 'hangar': 2}",
+      "options": [
+        "rezultat = {a: b for a, b in zip(camere, niveluri)}",
+        "rezultat = [(a, b) for a, b in zip(camere, niveluri)]",
+        "rezultat = {b: a for a, b in zip(camere, niveluri)}",
+        "rezultat = {a: b for a in camere for b in niveluri}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-gap-line-7bcc3e",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "nave = [\"Vega\", \"Apollo\"]\nlocuri = [4, 6]\n___\nprint(rezultat)",
+      "output": "{'Vega': 4, 'Apollo': 6}",
+      "options": [
+        "rezultat = {a: b for a, b in zip(nave, locuri)}",
+        "rezultat = [(a, b) for a, b in zip(nave, locuri)]",
+        "rezultat = {b: a for a, b in zip(nave, locuri)}",
+        "rezultat = {a: b for a in nave for b in locuri}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-input-a98b14",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "cuvant = input()\nprint({c: cuvant.count(c) for c in cuvant})",
+      "output": "{'l': 1, 'u': 1, 'n': 1, 'a': 1}",
+      "options": ["luna", "noon", "mon", "luni"],
+      "answer": 0
+    }
+  ]
+}

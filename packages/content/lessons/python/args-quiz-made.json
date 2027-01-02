@@ -1,0 +1,244 @@
+{
+  "note": "Made by npm run make:quiz from the templates in args-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ar-show-b1d7cd",
+      "text": "What does this print?",
+      "code": "def show(*values):\n    print(values)\n\nshow(4, 8, 15)",
+      "options": ["(4, 8, 15)", "[4, 8, 15]", "3", "4"],
+      "answer": 0
+    },
+    {
+      "id": "ar-show-1eb6e7",
+      "text": "What does this print?",
+      "code": "def pack(*items):\n    print(items)\n\npack(\"fuel\", \"water\")",
+      "options": ["('fuel', 'water')", "['fuel', 'water']", "2", "fuel"],
+      "answer": 0
+    },
+    {
+      "id": "ar-show-31fedf",
+      "text": "What does this print?",
+      "code": "def call(*names):\n    print(names)\n\ncall(\"Ada\", \"Mia\", \"Ken\")",
+      "options": ["('Ada', 'Mia', 'Ken')", "['Ada', 'Mia', 'Ken']", "3", "Ada"],
+      "answer": 0
+    },
+    {
+      "id": "ar-others-c84220",
+      "text": "What does this print?",
+      "code": "def team(captain, *others):\n    for x in others:\n        print(captain, x)\n\nteam(\"Ada\", \"Alan\", \"Grace\")",
+      "options": ["Ada Alan\nAda Grace", "Alan\nGrace", "Ada\nAda", "Ada Grace"],
+      "answer": 0
+    },
+    {
+      "id": "ar-others-96ab90",
+      "text": "What does this print?",
+      "code": "def pack(box, *items):\n    for x in items:\n        print(box, x)\n\npack(7, \"fuel\", \"water\")",
+      "options": ["7 fuel\n7 water", "fuel\nwater", "7\n7", "7 water"],
+      "answer": 0
+    },
+    {
+      "id": "ar-others-9bf14a",
+      "text": "What does this print?",
+      "code": "def show(first, *rest):\n    for x in rest:\n        print(first, x)\n\nshow(1, 2, 3, 4)",
+      "options": ["1 2\n1 3\n1 4", "2\n3\n4", "1\n1\n1", "1 3\n1 4"],
+      "answer": 0
+    },
+    {
+      "id": "ar-holds-811340",
+      "text": "What is in `result` at the end?",
+      "code": "def add_all(*numbers):\n    return sum(numbers)\n\nresult = add_all(3, 4, 5)",
+      "options": ["12", "(3, 4, 5)", "3", "[3, 4, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "ar-holds-488ea8",
+      "text": "What is in `result` at the end?",
+      "code": "def biggest(*weights):\n    return max(weights)\n\nresult = biggest(12, 40, 7)",
+      "options": ["40", "(12, 40, 7)", "12", "[12, 40, 7]"],
+      "answer": 0
+    },
+    {
+      "id": "ar-holds-566b89",
+      "text": "What is in `result` at the end?",
+      "code": "def count(*names):\n    return len(names)\n\nresult = count(\"Tommy\", \"Lance\", \"Ken\")",
+      "options": ["3", "('Tommy', 'Lance', 'Ken')", "'Tommy'", "['Tommy', 'Lance', 'Ken']"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-def-407744",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def team(___):\n    print(captain, len(others))\n\nteam(\"Ada\", \"Alan\", \"Grace\")",
+      "output": "Ada 2",
+      "options": ["captain, *others", "captain, others", "*captain, others", "*others"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-def-5c3837",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def pack(___):\n    print(box, len(items))\n\npack(3, \"fuel\")",
+      "output": "3 1",
+      "options": ["box, *items", "box, items", "*box, items", "*items"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-def-e5d653",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def show(___):\n    print(first, len(rest))\n\nshow(9, 8, 7, 6)",
+      "output": "9 3",
+      "options": ["first, *rest", "first, rest", "*first, rest", "*rest"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-call-e94e24",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def show(*numbers):\n    print(len(numbers), sum(numbers))\n\nscores = [6, 8, 10]\nshow(___)",
+      "output": "3 24",
+      "options": ["*scores", "scores", "scores[0]", "scores*"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-call-706f65",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def total(*values):\n    print(len(values), sum(values))\n\nprices = [4, 9]\ntotal(___)",
+      "output": "2 13",
+      "options": ["*prices", "prices", "prices[0]", "prices*"],
+      "answer": 0
+    },
+    {
+      "id": "ar-bad-590679",
+      "text": "Which line stops this program from printing this?",
+      "code": "def add_all(*numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total\n\nprint(add_all([6, 8, 11]))",
+      "output": "25",
+      "options": ["print(add_all([6, 8, 11]))", "return total", "total += n", "total = 0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-bad-148a3b",
+      "text": "Which line stops this program from printing this?",
+      "code": "def load(*weights):\n    total = 0\n    for n in weights:\n        total += n\n    return total\n\nprint(load([20, 35]))",
+      "output": "55",
+      "options": ["print(load([20, 35]))", "return total", "total += n", "total = 0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-bad-27faa8",
+      "text": "Which line stops this program from printing this?",
+      "code": "def shop(*values):\n    total = 0\n    for n in values:\n        total += n\n    return total\n\nprint(shop([3, 14, 9, 2]))",
+      "output": "28",
+      "options": ["print(shop([3, 14, 9, 2]))", "return total", "total += n", "total = 0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-error-673ce1",
+      "text": "Which error stops this program?",
+      "code": "def average(*numbers):\n    return sum(numbers) / len(numbers)\n\nprint(average())",
+      "options": ["ZeroDivisionError", "IndexError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ar-error-3bb16a",
+      "text": "Which error stops this program?",
+      "code": "def first(*items):\n    return items[0]\n\nprint(first())",
+      "options": ["IndexError", "ZeroDivisionError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ar-error-043eda",
+      "text": "Which error stops this program?",
+      "code": "def add_all(*values):\n    return sum(values)\n\nprint(add_all([6, 8, 10]))",
+      "options": ["TypeError", "ZeroDivisionError", "IndexError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ar-which-40c7fa",
+      "text": "Which program shows this?",
+      "output": "Ada ('Alan', 'Grace')",
+      "options": [
+        "def team(captain, *others):\n    print(captain, others)\n\nteam(\"Ada\", \"Alan\", \"Grace\")",
+        "def team(*others, captain=0):\n    print(captain, others)\n\nteam(\"Ada\", \"Alan\", \"Grace\")",
+        "def team(captain, *others):\n    print(captain, *others)\n\nteam(\"Ada\", \"Alan\", \"Grace\")",
+        "def team(captain, *others):\n    print(others, captain)\n\nteam(\"Ada\", \"Alan\", \"Grace\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-which-df07d8",
+      "text": "Which program shows this?",
+      "output": "5 (6, 7)",
+      "options": [
+        "def show(first, *rest):\n    print(first, rest)\n\nshow(5, 6, 7)",
+        "def show(*rest, first=0):\n    print(first, rest)\n\nshow(5, 6, 7)",
+        "def show(first, *rest):\n    print(first, *rest)\n\nshow(5, 6, 7)",
+        "def show(first, *rest):\n    print(rest, first)\n\nshow(5, 6, 7)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-which-cfe874",
+      "text": "Which program shows this?",
+      "output": "2 ('fuel', 'water')",
+      "options": [
+        "def pack(box, *items):\n    print(box, items)\n\npack(2, \"fuel\", \"water\")",
+        "def pack(*items, box=0):\n    print(box, items)\n\npack(2, \"fuel\", \"water\")",
+        "def pack(box, *items):\n    print(box, *items)\n\npack(2, \"fuel\", \"water\")",
+        "def pack(box, *items):\n    print(items, box)\n\npack(2, \"fuel\", \"water\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-line-47b19a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    return sum(numbers)\n\nprint(add_all(1, 2), add_all(3, 4, 5))",
+      "output": "3 12",
+      "options": [
+        "def add_all(*numbers):",
+        "def add_all(numbers):",
+        "def add_all(numbers*):",
+        "def add_all(a, numbers):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-line-330949",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    return max(weights)\n\nprint(biggest(7, 3), biggest(2, 9, 4))",
+      "output": "7 9",
+      "options": [
+        "def biggest(*weights):",
+        "def biggest(weights):",
+        "def biggest(weights*):",
+        "def biggest(a, weights):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-line-10f470",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    return len(words)\n\nprint(count(\"sun\"), count(\"moon\", \"star\"))",
+      "output": "1 2",
+      "options": [
+        "def count(*words):",
+        "def count(words):",
+        "def count(words*):",
+        "def count(a, words):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-input-958e2e",
+      "text": "What did the user type?",
+      "code": "def show(first, *rest):\n    print(first, len(rest))\n\nwords = input().split()\nshow(*words)",
+      "output": "sun 2",
+      "options": ["sun moon star", "moon star sun", "sun moon", "sun,moon,star"],
+      "answer": 0
+    },
+    {
+      "id": "ar-input-0ba1a6",
+      "text": "What did the user type?",
+      "code": "def show(first, *rest):\n    print(first, len(rest))\n\nwords = input().split()\nshow(*words)",
+      "output": "Ada 3",
+      "options": ["Ada Mia Ken Cal", "Ada Mia Ken", "Cal Ken Mia Ada", "Ada"],
+      "answer": 0
+    }
+  ]
+}

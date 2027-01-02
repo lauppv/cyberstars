@@ -1,0 +1,273 @@
+{
+  "note": "Made by npm run make:quiz from the templates in map-filter-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "mf-change-aa3df7",
+      "text": "Ce afișează?",
+      "code": "preturi = [3, 10, 7]\nprint(list(map(lambda p: p + 5, preturi)))",
+      "options": ["[8, 15, 12]", "[3, 10, 7]", "[False, True, True]", "[5, 5, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-change-b39bdc",
+      "text": "Ce afișează?",
+      "code": "cuvinte = [\"luna\", \"stea\"]\nprint(list(map(len, cuvinte)))",
+      "options": ["[4, 4]", "['luna', 'stea']", "['LUNA', 'STEA']", "['l', 's']"],
+      "answer": 0
+    },
+    {
+      "id": "mf-change-75ae9e",
+      "text": "Ce afișează?",
+      "code": "numere = [4, 0, 2]\nprint(list(map(str, numere)))",
+      "options": ["['4', '0', '2']", "[4, 0, 2]", "[5, 1, 3]", "[16, 0, 4]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-keep-db9e50",
+      "text": "Ce afișează?",
+      "code": "temperaturi = [31, 18, 35, 30]\ncalde = filter(lambda n: n > 30, temperaturi)\nprint(list(calde))",
+      "options": ["[31, 35]", "[True, False, True, False]", "[31, 35, 30]", "[31, 18, 35, 30]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-keep-a2f189",
+      "text": "Ce afișează?",
+      "code": "numere = [7, 4, 10, 3]\npare = filter(lambda n: n % 2 == 0, numere)\nprint(list(pare))",
+      "options": ["[4, 10]", "[False, True, True, False]", "[7, 3]", "[7, 4, 10, 3]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-keep-0dd86e",
+      "text": "Ce afișează?",
+      "code": "viteze = [90, 20, 75]\nrapide = filter(lambda n: n >= 75, viteze)\nprint(list(rapide))",
+      "options": ["[90, 75]", "[True, False, True]", "[90]", "[90, 20, 75]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-eb0ccd",
+      "text": "Ce conține `trecute` la final?",
+      "code": "punctaje = [4, 9, 6]\ntrecute = list(filter(lambda n: n > 5, punctaje))",
+      "options": ["[9, 6]", "[False, True, True]", "[4]", "[4, 9, 6]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-20a11c",
+      "text": "Ce conține `usoare` la final?",
+      "code": "greutati = [2, 30, 8]\nusoare = list(filter(lambda n: n < 10, greutati))",
+      "options": ["[2, 8]", "[True, False, True]", "[30]", "[2]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-71b1e7",
+      "text": "Ce conține `rezultat` la final?",
+      "code": "niveluri = [1, 2, 3]\nrezultat = list(map(lambda n: n * 10, niveluri))",
+      "options": ["[10, 20, 30]", "[1, 2, 3]", "[11, 12, 13]", "[1]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-a641b7",
+      "text": "Ce conține `ieftine` la final?",
+      "code": "preturi = [5, 50, 12]\nieftine = list(filter(lambda n: n <= 12, preturi))",
+      "options": ["[5, 12]", "[True, False, True]", "[5]", "[5, 50, 12]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-b0b38d",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "citiri = [215, 380, 199]\nprint(list(___))",
+      "output": "[215, 380]",
+      "options": [
+        "filter(lambda n: n > 200, citiri)",
+        "map(lambda n: n > 200, citiri)",
+        "filter(n > 200, citiri)",
+        "filter(lambda n: n < 200, citiri)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-1c9234",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "numere = [1, 5, 9]\nprint(list(___))",
+      "output": "[0, 4, 8]",
+      "options": [
+        "map(lambda n: n - 1, numere)",
+        "filter(lambda n: n - 1, numere)",
+        "map(n - 1, numere)",
+        "map(lambda n: n + 1, numere)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-27b143",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "marimi = [8, 3, 6]\nprint(list(___))",
+      "output": "[4.0, 1.5, 3.0]",
+      "options": [
+        "map(lambda n: n / 2, marimi)",
+        "filter(lambda n: n / 2, marimi)",
+        "map(n / 2, marimi)",
+        "map(lambda n: n // 2, marimi)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-bad-fb6ac1",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "punctaje = [4, 9, 6, 2]\npastrate = map(lambda n: n > 5, punctaje)\nrezultat = map(lambda n: n * 2, pastrate)\nprint(len(punctaje))\nprint(list(rezultat))",
+      "output": "4\n[18, 12]",
+      "options": [
+        "pastrate = map(lambda n: n > 5, punctaje)",
+        "rezultat = map(lambda n: n * 2, pastrate)",
+        "print(len(punctaje))",
+        "print(list(rezultat))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-bad-5ebbb8",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "temperaturi = [12, 31, 25]\ncalde = map(lambda n: n > 20, temperaturi)\ndublate = map(lambda n: n * 2, calde)\nprint(len(temperaturi))\nprint(list(dublate))",
+      "output": "3\n[62, 50]",
+      "options": [
+        "calde = map(lambda n: n > 20, temperaturi)",
+        "dublate = map(lambda n: n * 2, calde)",
+        "print(len(temperaturi))",
+        "print(list(dublate))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-bad-e44145",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "viteze = [80, 15, 60]\nrapide = map(lambda n: n > 50, viteze)\nrezultat = map(lambda n: n * 2, rapide)\nprint(len(viteze))\nprint(list(rezultat))",
+      "output": "3\n[160, 120]",
+      "options": [
+        "rapide = map(lambda n: n > 50, viteze)",
+        "viteze = [80, 15, 60]",
+        "rezultat = map(lambda n: n * 2, rapide)",
+        "print(len(viteze))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-error-d65bed",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [3, 1, 4]\nprint(\"-\".join(numere))",
+      "options": ["TypeError", "ValueError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "mf-error-5d43e6",
+      "text": "Ce eroare oprește acest program?",
+      "code": "texte = [\"7\", \"x\", \"9\"]\nprint(list(map(int, texte)))",
+      "options": ["ValueError", "TypeError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "mf-error-ebd717",
+      "text": "Ce eroare oprește acest program?",
+      "code": "punctaje = [5, 0, 2]\nprint(list(map(lambda n: 10 / n, punctaje)))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "mf-which-d52a50",
+      "text": "Care program afișează asta?",
+      "output": "3-1-4",
+      "options": [
+        "numere = [3, 1, 4]\nprint(\"-\".join(map(str, numere)))",
+        "numere = [3, 1, 4]\nprint(list(map(str, numere)))",
+        "numere = [3, 1, 4]\nprint(\"\".join(map(str, numere)))",
+        "numere = [3, 1, 4]\nprint(\"-\".join(numere))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-which-e586c9",
+      "text": "Care program afișează asta?",
+      "output": "10/20",
+      "options": [
+        "coduri = [10, 20]\nprint(\"/\".join(map(str, coduri)))",
+        "coduri = [10, 20]\nprint(list(map(str, coduri)))",
+        "coduri = [10, 20]\nprint(\"\".join(map(str, coduri)))",
+        "coduri = [10, 20]\nprint(\"/\".join(coduri))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-which-553c02",
+      "text": "Care program afișează asta?",
+      "output": "5 0 7",
+      "options": [
+        "cifre = [5, 0, 7]\nprint(\" \".join(map(str, cifre)))",
+        "cifre = [5, 0, 7]\nprint(list(map(str, cifre)))",
+        "cifre = [5, 0, 7]\nprint(\"\".join(map(str, cifre)))",
+        "cifre = [5, 0, 7]\nprint(\" \".join(cifre))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-line-3d3065",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "varste = [12, 30, 18]\n___\nprint(len(adulti), adulti)",
+      "output": "2 [30, 18]",
+      "options": [
+        "adulti = list(filter(lambda n: n >= 18, varste))",
+        "adulti = filter(lambda n: n >= 18, varste)",
+        "adulti = list(map(lambda n: n >= 18, varste))",
+        "adulti = list(filter(varste, lambda n: n >= 18))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-line-16ff7e",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "farfurii = [3, 0, 5, 0]\n___\nprint(len(pastrate), pastrate)",
+      "output": "2 [3, 5]",
+      "options": [
+        "pastrate = list(filter(lambda n: n > 0, farfurii))",
+        "pastrate = filter(lambda n: n > 0, farfurii)",
+        "pastrate = list(map(lambda n: n > 0, farfurii))",
+        "pastrate = list(filter(farfurii, lambda n: n > 0))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-line-457df7",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "niveluri = [7, 2, 8]\n___\nprint(len(mari), mari)",
+      "output": "2 [7, 8]",
+      "options": [
+        "mari = list(filter(lambda n: n > 6, niveluri))",
+        "mari = filter(lambda n: n > 6, niveluri)",
+        "mari = list(map(lambda n: n > 6, niveluri))",
+        "mari = list(filter(niveluri, lambda n: n > 6))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-input-d17e24",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "numere = map(int, input().split())\nprint(list(filter(lambda n: n > 5, numere)))",
+      "output": "[8, 6]",
+      "options": ["3 8 6", "8 3", "6 8 3", "3 8 6 9"],
+      "answer": 0
+    },
+    {
+      "id": "mf-input-0aacfb",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "numere = map(int, input().split())\nprint(list(filter(lambda n: n > 10, numere)))",
+      "output": "[11, 40]",
+      "options": ["10 11 40", "10 40 11", "11 40 12", "10 11"],
+      "answer": 0
+    },
+    {
+      "id": "mf-input-e98ced",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "numere = map(int, input().split())\nprint(list(filter(lambda n: n > 0, numere)))",
+      "output": "[7]",
+      "options": ["0 7", "7 0 1", "0 0", "7 7"],
+      "answer": 0
+    }
+  ]
+}

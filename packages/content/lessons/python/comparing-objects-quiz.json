@@ -1,0 +1,377 @@
+{
+  "questions": [
+    {
+      "id": "cp-default",
+      "text": "The class has no `__eq__`. When is `a == b` True?",
+      "options": [
+        "When a and b are the same object",
+        "When all their attributes are equal",
+        "When they come from the same class",
+        "Never, it is an error"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-eq",
+      "text": "Which method decides what `==` means for our objects?",
+      "options": ["__init__", "__same__", "__lt__", "__eq__"],
+      "answer": 3
+    },
+    {
+      "id": "cp-lt",
+      "text": "Which sign does `__lt__` stand for?",
+      "options": ["<", ">", "==", "<="],
+      "answer": 0
+    },
+    {
+      "id": "cp-other",
+      "text": "In `__eq__(self, other)`, what is `other` when we write `a == b`?",
+      "options": [
+        "The object a again",
+        "The class of a and b",
+        "The object b",
+        "A list with both objects"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cp-give",
+      "text": "What should `__eq__` give back?",
+      "options": [
+        "True or False",
+        "The bigger object",
+        "A number",
+        "The text \"equal\" or \"different\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-free",
+      "text": "We wrote `__eq__`. What else works now, for free?",
+      "options": ["<, >", "sorted(), max()", "print(), str()", "!=, in"],
+      "answer": 3
+    },
+    {
+      "id": "cp-sort",
+      "text": "What does `sorted()` need to put our objects in order?",
+      "options": [
+        "An attribute called order in each object",
+        "The method __lt__ in their class",
+        "The method __str__ in their class",
+        "Nothing, it always works"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "cp-tuple",
+      "text": "How does Python compare `(2, 5) < (2, 9)`?",
+      "options": [
+        "It adds up the numbers of each tuple",
+        "It compares only the first values",
+        "The first values tie, so the second ones decide",
+        "It compares the lengths of the tuples"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cp-tie",
+      "text": "We sort ships by speed, and by name when the speeds are equal. What does `__lt__` return?",
+      "options": [
+        "(self.name, self.speed) < (other.name, other.speed)",
+        "self.speed + self.name < other.speed + other.name",
+        "self.speed < other.speed < self.name < other.name",
+        "(self.speed, self.name) < (other.speed, other.name)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "cp-same-data",
+      "text": "There is no `__eq__` here. What does this print?",
+      "code": "class Point:\n    def __init__(self, x):\n        self.x = x\n\nprint(Point(5) == Point(5))",
+      "options": ["True", "False", "5", "None"],
+      "answer": 1
+    },
+    {
+      "id": "cp-in",
+      "text": "How does `p in points` find a point, once the class has `__eq__`?",
+      "options": [
+        "It looks only at the first item",
+        "It asks for the position of p",
+        "It compares p with each item using ==",
+        "It sorts the list and looks in the middle"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cp-min",
+      "text": "The class has `__lt__` by weight. What does `min(crates)` give?",
+      "options": [
+        "The smallest weight, as a number",
+        "The lightest crate",
+        "The first crate of the list",
+        "The number of crates in the list"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "cp-equal",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __eq__(self, other):\n        return {{e}}\n\nprint({{C}}({{x}}) == {{C}}({{y}}), {{C}}({{x}}) == {{C}}({{z}}))",
+      "values": [
+        {
+          "C": "Point",
+          "p": "x",
+          "q": "y",
+          "e": "self.x == other.x and self.y == other.y",
+          "x": "1, 2",
+          "y": "1, 2",
+          "z": "2, 1"
+        },
+        {
+          "C": "Card",
+          "p": "number",
+          "q": "color",
+          "e": "self.number == other.number",
+          "x": "7, \"red\"",
+          "y": "8, \"red\"",
+          "z": "7, \"blue\""
+        },
+        {
+          "C": "Crate",
+          "p": "label",
+          "q": "weight",
+          "e": "self.weight == other.weight",
+          "x": "\"food\", 40",
+          "y": "\"tools\", 40",
+          "z": "\"seeds\", 40"
+        },
+        {
+          "C": "Ship",
+          "p": "name",
+          "q": "speed",
+          "e": "self.name == other.name",
+          "x": "\"Hope\", 12",
+          "y": "\"Hope\", 30",
+          "z": "\"Swift\", 12"
+        }
+      ],
+      "mistakes": [
+        ["({{y}}), {{C}}({{x}}) == ", "({{y}}), {{C}}({{x}}) != "],
+        ["print({{C}}({{x}}) == ", "print({{C}}({{x}}) != "],
+        ["return {{e}}", "return not ({{e}})"]
+      ]
+    },
+    {
+      "id": "cp-same",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}):\n        self.{{p}} = {{p}}\n\na = {{C}}({{x}})\nb = {{C}}({{x}})\nc = {{d}}\nprint({{u}}, {{v}})",
+      "values": [
+        { "C": "Book", "p": "pages", "x": 200, "d": "a", "u": "a == b", "v": "a == c" },
+        { "C": "Planet", "p": "moons", "x": 2, "d": "b", "u": "c == b", "v": "c == a" },
+        { "C": "Ship", "p": "speed", "x": 30, "d": "a", "u": "a.speed == b.speed", "v": "c == a" }
+      ],
+      "mistakes": [
+        ["print({{u}}", "print(not {{u}}"],
+        [", {{v}})", ", not {{v}})"],
+        ["{{u}}, {{v}}", "not {{u}}, not {{v}}"]
+      ]
+    },
+    {
+      "id": "cp-order",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __lt__(self, other):\n        return self.{{q}} < other.{{q}}\n\nitems = [{{x}}]\nresult = [i.{{p}} for i in sorted(items)]",
+      "values": [
+        {
+          "C": "Ship",
+          "p": "name",
+          "q": "speed",
+          "x": "Ship(\"Hope\", 12), Ship(\"Swift\", 30), Ship(\"Bob\", 5)"
+        },
+        {
+          "C": "Crate",
+          "p": "label",
+          "q": "weight",
+          "x": "Crate(\"tools\", 25), Crate(\"food\", 40), Crate(\"seeds\", 3)"
+        },
+        {
+          "C": "Planet",
+          "p": "name",
+          "q": "moons",
+          "x": "Planet(\"Earth\", 1), Planet(\"Mars\", 2), Planet(\"Venus\", 0)"
+        },
+        {
+          "C": "Player",
+          "p": "name",
+          "q": "points",
+          "x": "Player(\"Mia\", 50), Player(\"Ada\", 90), Player(\"Kai\", 70)"
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["self.{{q}} < other", "self.{{q}} > other"],
+        ["sorted(items)", "items"],
+        ["i.{{p}} for", "i.{{q}} for"]
+      ]
+    },
+    {
+      "id": "cp-ends",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __lt__(self, other):\n        return self.{{q}} < other.{{q}}\n\nitems = [{{x}}]\nprint(max(items).{{p}}, min(items).{{p}})",
+      "values": [
+        {
+          "C": "Book",
+          "p": "name",
+          "q": "pages",
+          "x": "Book(\"Dune\", 412), Book(\"Emma\", 474), Book(\"Momo\", 300)"
+        },
+        {
+          "C": "Room",
+          "p": "name",
+          "q": "seats",
+          "x": "Room(\"lab\", 6), Room(\"gym\", 50), Room(\"dock\", 20)"
+        },
+        {
+          "C": "Ship",
+          "p": "name",
+          "q": "speed",
+          "x": "Ship(\"Vega\", 9), Ship(\"Hope\", 12), Ship(\"Bob\", 5)"
+        }
+      ],
+      "mistakes": [
+        ["self.{{q}} < other", "self.{{q}} > other"],
+        ["items).{{p}}, min(items).{{p}}", "items).{{q}}, min(items).{{q}}"],
+        ["max(items).{{p}}, min(items).{{p}}", "items[0].{{p}}, items[-1].{{p}}"],
+        ["max(items).{{p}}, min(items).{{p}}", "max(items).{{p}}, max(items).{{p}}"]
+      ]
+    },
+    {
+      "id": "cp-tuples",
+      "kind": "prints",
+      "text": "Tuples are compared one value at a time. What does this print?",
+      "code": "{{a}} = ({{x}})\n{{b}} = ({{y}})\nprint({{a}} < {{b}}, {{a}} == {{b}})",
+      "values": [
+        { "a": "first", "b": "second", "x": "3, 8", "y": "3, 5" },
+        { "a": "first", "b": "second", "x": "2, 9", "y": "4, 1" },
+        { "a": "first", "b": "second", "x": "\"Ada\", 7", "y": "\"Ada\", 7" }
+      ],
+      "mistakes": [
+        ["{{a}} < {{b}}", "not {{a}} < {{b}}"],
+        ["{{a}} == {{b}}", "{{a}} != {{b}}"],
+        ["{{a}} < {{b}}, {{a}} == {{b}}", "not {{a}} < {{b}}, {{a}} != {{b}}"]
+      ]
+    },
+    {
+      "id": "cp-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def ___(self, other):\n        return {{e}}\n\nitems = [{{x}}]\nprint({{r}})",
+      "values": [
+        {
+          "C": "Ship",
+          "p": "name",
+          "q": "speed",
+          "e": "self.speed < other.speed",
+          "x": "Ship(\"Hope\", 12), Ship(\"Bob\", 5)",
+          "r": "min(items).name",
+          "a": "__lt__",
+          "b": "__eq__",
+          "c": "__min__",
+          "d": "lt"
+        },
+        {
+          "C": "Point",
+          "p": "x",
+          "q": "y",
+          "e": "self.x == other.x",
+          "x": "Point(1, 5), Point(4, 2)",
+          "r": "Point(4, 9) in items",
+          "a": "__eq__",
+          "b": "__lt__",
+          "c": "__in__",
+          "d": "eq"
+        },
+        {
+          "C": "Crate",
+          "p": "label",
+          "q": "weight",
+          "e": "self.weight < other.weight",
+          "x": "Crate(\"food\", 40), Crate(\"seeds\", 3)",
+          "r": "sorted(items)[0].label",
+          "a": "__lt__",
+          "b": "__eq__",
+          "c": "__sort__",
+          "d": "lt"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "cp-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __eq__(self, other):\n        ___\n\nprint({{C}}({{x}}) == {{C}}({{y}}))",
+      "values": [
+        { "C": "Card", "p": "color", "q": "number", "x": "\"red\", 4", "y": "\"red\", 9" },
+        { "C": "Seat", "p": "row", "q": "number", "x": "3, 11", "y": "3, 12" },
+        { "C": "Book", "p": "name", "q": "pages", "x": "\"Dune\", 412", "y": "\"Dune\", 600" }
+      ],
+      "answer": "return self.{{p}} == other.{{p}}",
+      "wrong": [
+        "return self.{{q}} == other.{{q}}",
+        "return self.{{p}} == {{p}}",
+        "return self.{{p}} != other.{{p}}"
+      ]
+    },
+    {
+      "id": "cp-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __lt__(self, other):\n        return self.{{q}} < other.{{q}}\n\nitems = [{{x}}]\nprint(len(items))\nprint([i.{{p}} for i in sorted(items)])",
+      "values": [
+        {
+          "C": "Player",
+          "p": "name",
+          "q": "points",
+          "x": "Player(\"Mia\", 70), Player(\"Kai\", 50), Player(\"Ada\", 90)"
+        },
+        {
+          "C": "Room",
+          "p": "name",
+          "q": "floor",
+          "x": "Room(\"gym\", 2), Room(\"dock\", 0), Room(\"lab\", 5)"
+        },
+        {
+          "C": "Crate",
+          "p": "label",
+          "q": "weight",
+          "x": "Crate(\"tools\", 25), Crate(\"food\", 40), Crate(\"seeds\", 3)"
+        }
+      ],
+      "bug": ["self.{{q}} < other", "self.{{q}} > other"]
+    },
+    {
+      "id": "cp-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __eq__(self, other):\n        return self.{{p}} == other.{{p}}\n\nitems = [{{x}}]\nprint({{e}})",
+      "values": [
+        {
+          "C": "Ship",
+          "p": "name",
+          "q": "speed",
+          "x": "Ship(\"Hope\", 12), Ship(\"Bob\", 5)",
+          "e": "sorted(items)[0].name"
+        },
+        { "C": "Point", "p": "x", "q": "y", "x": "Point(1, 2), Point(3, 4)", "e": "items[0] == 1" }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "IndexError", "KeyError"]
+    }
+  ]
+}

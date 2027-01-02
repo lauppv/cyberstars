@@ -1,0 +1,273 @@
+{
+  "note": "Made by npm run make:quiz from the templates in enumerate-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "en-basic-797f5c",
+      "text": "Ce afișează?",
+      "code": "echipaj = [\"Ada\", \"Alan\", \"Grace\"]\nfor i, nume in enumerate(echipaj):\n    print(i, nume)",
+      "options": [
+        "0 Ada\n1 Alan\n2 Grace",
+        "1 Ada\n2 Alan\n3 Grace",
+        "Ada\nAlan\nGrace",
+        "0\n1\n2"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-basic-eed264",
+      "text": "Ce afișează?",
+      "code": "niveluri = [10, 20]\nfor i, n in enumerate(niveluri):\n    print(i, n)",
+      "options": ["0 10\n1 20", "1 10\n2 20", "10\n20", "0\n1"],
+      "answer": 0
+    },
+    {
+      "id": "en-basic-e1c6fc",
+      "text": "Ce afișează?",
+      "code": "planete = [\"Marte\", \"Venus\", \"Terra\"]\nfor i, planeta in enumerate(planete):\n    print(i, planeta)",
+      "options": [
+        "0 Marte\n1 Venus\n2 Terra",
+        "1 Marte\n2 Venus\n3 Terra",
+        "Marte\nVenus\nTerra",
+        "0\n1\n2"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-basic-1aef15",
+      "text": "Ce afișează?",
+      "code": "incarcatura = [\"combustibil\", \"apa\"]\nfor i, obiect in enumerate(incarcatura):\n    print(i, obiect)",
+      "options": ["0 combustibil\n1 apa", "1 combustibil\n2 apa", "combustibil\napa", "0\n1"],
+      "answer": 0
+    },
+    {
+      "id": "en-from-2e4342",
+      "text": "Ce afișează?",
+      "code": "for n, pilot in enumerate([\"Tommy\", \"Lance\"], start=1):\n    print(f\"{n}. {pilot}\")",
+      "options": ["1. Tommy\n2. Lance", "0. Tommy\n1. Lance", "2. Tommy\n3. Lance", "Tommy\nLance"],
+      "answer": 0
+    },
+    {
+      "id": "en-from-1e1a90",
+      "text": "Ce afișează?",
+      "code": "for n, obiect in enumerate([\"combustibil\", \"apa\", \"mancare\"], start=1):\n    print(f\"{n}. {obiect}\")",
+      "options": [
+        "1. combustibil\n2. apa\n3. mancare",
+        "0. combustibil\n1. apa\n2. mancare",
+        "2. combustibil\n3. apa\n4. mancare",
+        "combustibil\napa\nmancare"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-from-99cc07",
+      "text": "Ce afișează?",
+      "code": "for n, nume in enumerate([\"Ida\", \"Ben\"], start=10):\n    print(f\"{n}. {nume}\")",
+      "options": ["10. Ida\n11. Ben", "0. Ida\n1. Ben", "11. Ida\n12. Ben", "Ida\nBen"],
+      "answer": 0
+    },
+    {
+      "id": "en-holds-5347c1",
+      "text": "Ce conține `scoruri` la final?",
+      "code": "scoruri = [7, 12, 9]\nfor i, x in enumerate(scoruri):\n    scoruri[i] = x * 10",
+      "options": ["[70, 120, 90]", "[7, 12, 9]", "[0, 10, 20]", "[17, 22, 19]"],
+      "answer": 0
+    },
+    {
+      "id": "en-holds-88ea8f",
+      "text": "Ce conține `preturi` la final?",
+      "code": "preturi = [3, 5]\nfor i, x in enumerate(preturi):\n    preturi[i] = x * 2",
+      "options": ["[6, 10]", "[3, 5]", "[0, 2]", "[5, 7]"],
+      "answer": 0
+    },
+    {
+      "id": "en-holds-93ad6b",
+      "text": "Ce conține `viteze` la final?",
+      "code": "viteze = [4, 1, 2, 5]\nfor i, x in enumerate(viteze):\n    viteze[i] = x * 3",
+      "options": ["[12, 3, 6, 15]", "[4, 1, 2, 5]", "[0, 3, 6, 9]", "[7, 4, 5, 8]"],
+      "answer": 0
+    },
+    {
+      "id": "en-gap-d0b130",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "echipaj = [\"Ada\", \"Alan\", \"Grace\"]\nfor n, x in enumerate(echipaj, start=___):\n    print(n, x)",
+      "output": "1 Ada\n2 Alan\n3 Grace",
+      "options": ["1", "0", "2", "3"],
+      "answer": 0
+    },
+    {
+      "id": "en-gap-a0c5b2",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "sarcini = [\"combustibil\", \"apa\"]\nfor n, x in enumerate(sarcini, start=___):\n    print(n, x)",
+      "output": "0 combustibil\n1 apa",
+      "options": ["0", "1", "2", "-1"],
+      "answer": 0
+    },
+    {
+      "id": "en-gap-a00c37",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "niveluri = [10, 20, 30]\nfor n, x in enumerate(niveluri, start=___):\n    print(n, x)",
+      "output": "5 10\n6 20\n7 30",
+      "options": ["5", "0", "1", "4"],
+      "answer": 0
+    },
+    {
+      "id": "en-gap-c57dcf",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "piloti = [\"Tommy\", \"Lance\"]\nfor n, x in enumerate(piloti, start=___):\n    print(n, x)",
+      "output": "7 Tommy\n8 Lance",
+      "options": ["7", "1", "0", "8"],
+      "answer": 0
+    },
+    {
+      "id": "en-bad-before-c8f033",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "temperaturi = [20, 22, 21, 25]\nfor i, t in enumerate(temperaturi):\n    if i > 0 and t > temperaturi[i + 1]:\n        print(f\"Ziua {i}: urca la {t}\")",
+      "output": "Ziua 1: urca la 22\nZiua 3: urca la 25",
+      "options": [
+        "if i > 0 and t > temperaturi[i + 1]:",
+        "for i, t in enumerate(temperaturi):",
+        "temperaturi = [20, 22, 21, 25]",
+        "print(f\"Ziua {i}: urca la {t}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-bad-before-0f775d",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "inaltimi = [100, 140, 130, 190, 195]\nfor i, t in enumerate(inaltimi):\n    if i > 0 and t > inaltimi[i + 1]:\n        print(f\"Ziua {i}: urca la {t}\")",
+      "output": "Ziua 1: urca la 140\nZiua 3: urca la 190\nZiua 4: urca la 195",
+      "options": [
+        "if i > 0 and t > inaltimi[i + 1]:",
+        "for i, t in enumerate(inaltimi):",
+        "inaltimi = [100, 140, 130, 190, 195]",
+        "print(f\"Ziua {i}: urca la {t}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-bad-before-295fa3",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "preturi = [9, 8, 12]\nfor i, t in enumerate(preturi):\n    if i > 0 and t > preturi[i + 1]:\n        print(f\"Luna {i}: urca la {t}\")",
+      "output": "Luna 2: urca la 12",
+      "options": [
+        "if i > 0 and t > preturi[i + 1]:",
+        "for i, t in enumerate(preturi):",
+        "preturi = [9, 8, 12]",
+        "print(f\"Luna {i}: urca la {t}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-error-58c789",
+      "text": "Ce eroare oprește acest program?",
+      "code": "echipaj = [\"Ada\", \"Alan\", \"Grace\"]\nfor i, x in enumerate(echipaj, start=1):\n    print(echipaj[i])",
+      "options": ["IndexError", "TypeError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "en-error-8e2d2c",
+      "text": "Ce eroare oprește acest program?",
+      "code": "scoruri = [7, 12, 9]\nfor i, x in enumerate(scoruri):\n    print(i + scor)",
+      "options": ["NameError", "IndexError", "TypeError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "en-error-222ccd",
+      "text": "Ce eroare oprește acest program?",
+      "code": "piloti = [\"Tommy\", \"Lance\"]\nfor i, x in enumerate(piloti):\n    print(i + x)",
+      "options": ["TypeError", "IndexError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "en-which-988582",
+      "text": "Care program afișează asta?",
+      "output": "1\n2",
+      "options": [
+        "for i, ch in enumerate(\"moon\"):\n    if ch == \"o\":\n        print(i)",
+        "for i, ch in enumerate(\"moon\"):\n    if ch == \"o\":\n        print(ch)",
+        "for i, ch in enumerate(\"moon\", start=1):\n    if ch == \"o\":\n        print(i)",
+        "for i, ch in enumerate(\"moon\"):\n    if ch != \"o\":\n        print(i)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-which-84e178",
+      "text": "Care program afișează asta?",
+      "output": "1\n3\n5",
+      "options": [
+        "for i, ch in enumerate(\"banana\"):\n    if ch == \"a\":\n        print(i)",
+        "for i, ch in enumerate(\"banana\"):\n    if ch == \"a\":\n        print(ch)",
+        "for i, ch in enumerate(\"banana\", start=1):\n    if ch == \"a\":\n        print(i)",
+        "for i, ch in enumerate(\"banana\"):\n    if ch != \"a\":\n        print(i)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-which-861ffa",
+      "text": "Care program afișează asta?",
+      "output": "0\n4",
+      "options": [
+        "for i, ch in enumerate(\"level\"):\n    if ch == \"l\":\n        print(i)",
+        "for i, ch in enumerate(\"level\"):\n    if ch == \"l\":\n        print(ch)",
+        "for i, ch in enumerate(\"level\", start=1):\n    if ch == \"l\":\n        print(i)",
+        "for i, ch in enumerate(\"level\"):\n    if ch != \"l\":\n        print(i)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-gap-line-a39c76",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "echipaj = [\"Ada\", \"Alan\"]\n___\n    print(f\"{n}. {x}\")",
+      "output": "1. Ada\n2. Alan",
+      "options": [
+        "for n, x in enumerate(echipaj, start=1):",
+        "for n, x in enumerate(echipaj):",
+        "for x, n in enumerate(echipaj, start=1):",
+        "for n, x in echipaj:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-gap-line-08cf98",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "sarcini = [\"combustibil\", \"apa\", \"mancare\"]\n___\n    print(f\"{n}. {x}\")",
+      "output": "1. combustibil\n2. apa\n3. mancare",
+      "options": [
+        "for n, x in enumerate(sarcini, start=1):",
+        "for n, x in enumerate(sarcini):",
+        "for x, n in enumerate(sarcini, start=1):",
+        "for n, x in sarcini:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-gap-line-d01892",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "planete = [\"Marte\", \"Venus\"]\n___\n    print(f\"{n}. {x}\")",
+      "output": "1. Marte\n2. Venus",
+      "options": [
+        "for n, x in enumerate(planete, start=1):",
+        "for n, x in enumerate(planete):",
+        "for x, n in enumerate(planete, start=1):",
+        "for n, x in planete:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-input-1be390",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "cuvant = input()\nfor i, ch in enumerate(cuvant):\n    if ch == \"a\":\n        print(i)",
+      "output": "1\n3",
+      "options": ["radar", "alarm", "banana", "salsa"],
+      "answer": 0
+    },
+    {
+      "id": "en-input-5ea701",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "nume = input()\nfor i, ch in enumerate(nume):\n    if ch == \"a\":\n        print(i)",
+      "output": "1",
+      "options": ["mars", "arms", "moon", "mama"],
+      "answer": 0
+    }
+  ]
+}

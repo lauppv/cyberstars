@@ -1,0 +1,271 @@
+{
+  "note": "Made by npm run make:quiz from the templates in collections-module-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "co-count-db69e1",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\ncolors = [\"red\", \"blue\", \"red\", \"green\", \"red\"]\ncounts = Counter(colors)\nprint(counts[\"red\"], len(counts))",
+      "options": ["3 3", "1 3", "3 5", "red 3"],
+      "answer": 0
+    },
+    {
+      "id": "co-count-26bf01",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\nrolls = [6, 2, 6, 1, 2, 5]\ncounts = Counter(rolls)\nprint(counts[6], len(counts))",
+      "options": ["2 4", "1 4", "2 6", "4 2"],
+      "answer": 0
+    },
+    {
+      "id": "co-count-9e3f37",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\norders = [\"tea\", \"milk\", \"tea\", \"tea\", \"tea\"]\ncounts = Counter(orders)\nprint(counts[\"tea\"], len(counts))",
+      "options": ["4 2", "1 2", "4 5", "2 4"],
+      "answer": 0
+    },
+    {
+      "id": "co-common-1d3587",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\nletters = Counter(\"banana\")\nprint(letters.most_common(2))",
+      "options": [
+        "[('a', 3), ('n', 2)]",
+        "{'b': 1, 'a': 3, 'n': 2}",
+        "['b', 'a', 'n']",
+        "[('a', 3), ('n', 2), ('b', 1)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-common-1f038e",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\nvotes = Counter([\"soup\", \"salad\", \"soup\", \"cake\", \"soup\", \"salad\"])\nprint(votes.most_common(1))",
+      "options": [
+        "[('soup', 3)]",
+        "{'soup': 3, 'salad': 2, 'cake': 1}",
+        "['soup', 'salad', 'cake']",
+        "[('soup', 3), ('salad', 2)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-common-1477e8",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\nvisits = Counter([\"lab\", \"gym\", \"lab\", \"gym\", \"lab\"])\nprint(visits.most_common(2))",
+      "options": [
+        "[('lab', 3), ('gym', 2)]",
+        "{'lab': 3, 'gym': 2}",
+        "['lab', 'gym']",
+        "('lab', 3)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-get-holds-da6dfa",
+      "text": "What is in `result` at the end?",
+      "code": "stock = {\"fuel\": 40, \"water\": 25}\nresult = stock.get(\"food\", 0)",
+      "options": ["0", "None", "40", "'food'"],
+      "answer": 0
+    },
+    {
+      "id": "co-get-holds-685ccc",
+      "text": "What is in `result` at the end?",
+      "code": "ages = {\"Ada\": 36, \"Alan\": 41}\nresult = ages.get(\"Alan\", 0)",
+      "options": ["41", "None", "36", "'Alan'"],
+      "answer": 0
+    },
+    {
+      "id": "co-get-holds-a7fb2d",
+      "text": "What is in `result` at the end?",
+      "code": "seats = {\"lab\": 4, \"gym\": 30}\nresult = seats.get(\"dock\", -1)",
+      "options": ["-1", "None", "4", "'dock'"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-2cef76",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from collections import defaultdict\n\ntotals = defaultdict(___)\nfor k, v in [(\"rice\", 5), (\"salt\", 1), (\"rice\", 3)]:\n    totals[k] += v\nprint(dict(totals))",
+      "output": "{'rice': 8, 'salt': 1}",
+      "options": ["int", "list", "0", "dict"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-332b50",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from collections import defaultdict\n\ngroups = defaultdict(___)\nfor k, v in [(\"red\", \"Ada\"), (\"blue\", \"Kai\"), (\"red\", \"Mia\")]:\n    groups[k].append(v)\nprint(dict(groups))",
+      "output": "{'red': ['Ada', 'Mia'], 'blue': ['Kai']}",
+      "options": ["list", "int", "[]", "dict"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-6233e3",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from collections import defaultdict\n\nscores = defaultdict(___)\nfor k, v in [(\"Ada\", 7), (\"Ada\", 9)]:\n    scores[k].append(v)\nprint(dict(scores))",
+      "output": "{'Ada': [7, 9]}",
+      "options": ["list", "int", "[]", "str"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-e98886",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from collections import defaultdict\n\npoints = defaultdict(___)\nfor k, v in [(\"red\", 2), (\"blue\", 4), (\"blue\", 4)]:\n    points[k] += v\nprint(dict(points))",
+      "output": "{'red': 2, 'blue': 8}",
+      "options": ["int", "list", "0", "str"],
+      "answer": 0
+    },
+    {
+      "id": "co-bad-42463c",
+      "text": "Which line stops this program from printing this?",
+      "code": "votes = [\"soup\", \"pizza\", \"soup\"]\ncounts = {}\nfor word in votes:\n    counts[word] = counts.get(word, 1)\nprint(len(votes))\nprint(counts)",
+      "output": "3\n{'soup': 2, 'pizza': 1}",
+      "options": [
+        "counts[word] = counts.get(word, 1)",
+        "counts = {}",
+        "votes = [\"soup\", \"pizza\", \"soup\"]",
+        "print(len(votes))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-bad-eb5ad4",
+      "text": "Which line stops this program from printing this?",
+      "code": "colors = [\"red\", \"red\", \"blue\", \"red\"]\ncounts = {}\nfor word in colors:\n    counts[word] = counts.get(word, 1)\nprint(len(colors))\nprint(counts)",
+      "output": "4\n{'red': 3, 'blue': 1}",
+      "options": [
+        "counts[word] = counts.get(word, 1)",
+        "counts = {}",
+        "print(len(colors))",
+        "print(counts)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-bad-cd6d90",
+      "text": "Which line stops this program from printing this?",
+      "code": "tickets = [\"gym\", \"lab\", \"gym\", \"gym\"]\ncounts = {}\nfor word in tickets:\n    counts[word] = counts.get(word, 1)\nprint(len(tickets))\nprint(counts)",
+      "output": "4\n{'gym': 3, 'lab': 1}",
+      "options": [
+        "counts[word] = counts.get(word, 1)",
+        "counts = {}",
+        "tickets = [\"gym\", \"lab\", \"gym\", \"gym\"]",
+        "for word in tickets:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-error-cabdd7",
+      "text": "Which error stops this program?",
+      "code": "from collections import Counter\n\nstock = {\"fuel\": 40}\nstock[\"water\"] += 5\nprint(stock)",
+      "options": ["KeyError", "NameError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "co-error-4ce9df",
+      "text": "Which error stops this program?",
+      "code": "import collections\n\nvotes = Counter([\"soup\", \"cake\"])\nvotes[\"soup\"] += 1\nprint(votes)",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "co-error-e8d5ce",
+      "text": "Which error stops this program?",
+      "code": "from collections import defaultdict\n\ngroups = defaultdict(list)\ngroups[\"red\"] += 1\nprint(groups)",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "co-which-d9a096",
+      "text": "Which program shows this?",
+      "output": "{'A': ['Ada', 'Alan'], 'K': ['Kai']}",
+      "options": [
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Kai\", \"Alan\"]\nby_letter = defaultdict(list)\nfor word in names:\n    by_letter[word[0]].append(word)\nprint(dict(by_letter))",
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Kai\", \"Alan\"]\nby_letter = defaultdict(list)\nfor word in names:\n    by_letter[word[-1]].append(word)\nprint(dict(by_letter))",
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Kai\", \"Alan\"]\nby_letter = defaultdict(list)\nfor word in names:\n    by_letter[word].append(word[0])\nprint(dict(by_letter))",
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Kai\", \"Alan\"]\nby_letter = defaultdict(list)\nfor word in names:\n    by_letter[word[0]] = word\nprint(dict(by_letter))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-which-8c0a22",
+      "text": "Which program shows this?",
+      "output": "{3: ['Ada', 'Ken'], 5: ['Grace']}",
+      "options": [
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Grace\", \"Ken\"]\nby_length = defaultdict(list)\nfor word in names:\n    by_length[len(word)].append(word)\nprint(dict(by_length))",
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Grace\", \"Ken\"]\nby_length = defaultdict(list)\nfor word in names:\n    by_length[word[1]].append(word)\nprint(dict(by_length))",
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Grace\", \"Ken\"]\nby_length = defaultdict(list)\nfor word in names:\n    by_length[word].append(len(word))\nprint(dict(by_length))",
+        "from collections import defaultdict\n\nnames = [\"Ada\", \"Grace\", \"Ken\"]\nby_length = defaultdict(list)\nfor word in names:\n    by_length[len(word)] = word\nprint(dict(by_length))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-which-f28d2f",
+      "text": "Which program shows this?",
+      "output": "{3: ['red'], 4: ['blue'], 5: ['green']}",
+      "options": [
+        "from collections import defaultdict\n\ncolors = [\"red\", \"blue\", \"green\"]\ngroups = defaultdict(list)\nfor word in colors:\n    groups[len(word)].append(word)\nprint(dict(groups))",
+        "from collections import defaultdict\n\ncolors = [\"red\", \"blue\", \"green\"]\ngroups = defaultdict(list)\nfor word in colors:\n    groups[word[0]].append(word)\nprint(dict(groups))",
+        "from collections import defaultdict\n\ncolors = [\"red\", \"blue\", \"green\"]\ngroups = defaultdict(list)\nfor word in colors:\n    groups[word].append(len(word))\nprint(dict(groups))",
+        "from collections import defaultdict\n\ncolors = [\"red\", \"blue\", \"green\"]\ngroups = defaultdict(list)\nfor word in colors:\n    groups[len(word)] = word\nprint(dict(groups))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-line-cd8fae",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from collections import Counter\n\nrolls = [3, 5, 3, 3]\n___\nprint(counts[3])",
+      "output": "3",
+      "options": [
+        "counts = Counter(rolls)",
+        "counts = Counter()",
+        "counts = rolls.count(3)",
+        "counts = Counter[rolls]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-line-517781",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from collections import Counter\n\nvotes = [\"cake\", \"soup\", \"cake\"]\n___\nprint(counts[\"cake\"])",
+      "output": "2",
+      "options": [
+        "counts = Counter(votes)",
+        "counts = Counter()",
+        "counts = votes.count(\"cake\")",
+        "counts = Counter[votes]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-line-bad842",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from collections import Counter\n\nvisits = [\"lab\", \"dock\", \"lab\", \"gym\", \"lab\", \"lab\"]\n___\nprint(counts[\"lab\"])",
+      "output": "4",
+      "options": [
+        "counts = Counter(visits)",
+        "counts = Counter()",
+        "counts = visits.count(\"lab\")",
+        "counts = Counter[visits]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-top-276d4d",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\ncounts = Counter(\"radar\")\ntop = counts.most_common(1)[0]\nprint(top[0], top[1])",
+      "options": ["r 2", "a 2", "2 r", "r"],
+      "answer": 0
+    },
+    {
+      "id": "co-top-59e53e",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\ncounts = Counter(\"mississippi\")\ntop = counts.most_common(1)[0]\nprint(top[0], top[1])",
+      "options": ["i 4", "s 4", "4 i", "i"],
+      "answer": 0
+    },
+    {
+      "id": "co-top-08ceb1",
+      "text": "What does this print?",
+      "code": "from collections import Counter\n\ncounts = Counter(\"balloon\")\ntop = counts.most_common(1)[0]\nprint(top[0], top[1])",
+      "options": ["l 2", "o 2", "2 l", "l"],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "note": "Made by npm run make:quiz from the templates in own-exceptions-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ow-loop-f4bc71",
+      "text": "Ce afișează?",
+      "code": "class CombustibilInsuficient(Exception):\n    pass\n\ndef lanseaza(n):\n    if n < 100:\n        raise CombustibilInsuficient(f\"trebuie 100, avem {n}\")\n    return \"lansat\"\n\nfor n in [40, 150]:\n    try:\n        print(lanseaza(n))\n    except CombustibilInsuficient as e:\n        print(e)",
+      "options": [
+        "trebuie 100, avem 40\nlansat",
+        "lansat\ntrebuie 100, avem 150",
+        "CombustibilInsuficient\nlansat",
+        "lansat\nlansat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-loop-1fc82f",
+      "text": "Ce afișează?",
+      "code": "class BaniInsuficienti(Exception):\n    pass\n\ndef cumpara(n):\n    if n < 30:\n        raise BaniInsuficienti(f\"trebuie 30, avem {n}\")\n    return \"cumparat\"\n\nfor n in [50, 12]:\n    try:\n        print(cumpara(n))\n    except BaniInsuficienti as e:\n        print(e)",
+      "options": [
+        "cumparat\ntrebuie 30, avem 12",
+        "trebuie 30, avem 50\ncumparat",
+        "cumparat\nBaniInsuficienti",
+        "cumparat\ncumparat"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-loop-e74cc9",
+      "text": "Ce afișează?",
+      "code": "class PreaPutiniOameni(Exception):\n    pass\n\ndef incepe(n):\n    if n < 4:\n        raise PreaPutiniOameni(f\"trebuie 4, avem {n}\")\n    return \"inceput\"\n\nfor n in [3, 6]:\n    try:\n        print(incepe(n))\n    except PreaPutiniOameni as e:\n        print(e)",
+      "options": [
+        "trebuie 4, avem 3\ninceput",
+        "inceput\ntrebuie 4, avem 6",
+        "PreaPutiniOameni\ninceput",
+        "inceput\ninceput"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-loop-990ceb",
+      "text": "Ce afișează?",
+      "code": "class BaterieDescarcata(Exception):\n    pass\n\ndef porneste(n):\n    if n < 20:\n        raise BaterieDescarcata(f\"trebuie 20, avem {n}\")\n    return \"merge\"\n\nfor n in [80, 5]:\n    try:\n        print(porneste(n))\n    except BaterieDescarcata as e:\n        print(e)",
+      "options": [
+        "merge\ntrebuie 20, avem 5",
+        "trebuie 20, avem 80\nmerge",
+        "merge\nBaterieDescarcata",
+        "merge\nmerge"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-family-a930a3",
+      "text": "Ce afișează?",
+      "code": "class EroareStatie(Exception):\n    pass\n\nclass CombustibilInsuficient(EroareStatie):\n    pass\n\nclass DocInchis(EroareStatie):\n    pass\n\ntry:\n    raise CombustibilInsuficient()\nexcept CombustibilInsuficient:\n    print(\"cisterna\")\nexcept EroareStatie:\n    print(\"capitan\")\nprint(\"final\")",
+      "options": ["cisterna\nfinal", "capitan\nfinal", "final", "cisterna\ncapitan\nfinal"],
+      "answer": 0
+    },
+    {
+      "id": "ow-family-125b1b",
+      "text": "Ce afișează?",
+      "code": "class EroareJoc(Exception):\n    pass\n\nclass FaraVieti(EroareJoc):\n    pass\n\nclass MutareGresita(EroareJoc):\n    pass\n\ntry:\n    raise MutareGresita()\nexcept FaraVieti:\n    print(\"vieti\")\nexcept EroareJoc:\n    print(\"joc\")\nprint(\"final\")",
+      "options": ["joc\nfinal", "vieti\nfinal", "final", "vieti\njoc\nfinal"],
+      "answer": 0
+    },
+    {
+      "id": "ow-family-e494c7",
+      "text": "Ce afișează?",
+      "code": "class EroareMagazin(Exception):\n    pass\n\nclass StocEpuizat(EroareMagazin):\n    pass\n\nclass MagazinInchis(EroareMagazin):\n    pass\n\ntry:\n    raise EroareMagazin()\nexcept StocEpuizat:\n    print(\"epuizat\")\nexcept EroareMagazin:\n    print(\"magazin\")\nprint(\"final\")",
+      "options": ["magazin\nfinal", "epuizat\nfinal", "final", "epuizat\nmagazin\nfinal"],
+      "answer": 0
+    },
+    {
+      "id": "ow-first-1ccffa",
+      "text": "Aici eroarea părinte e prima. Ce afișează?",
+      "code": "class EroareStatie(Exception):\n    pass\n\nclass DocInchis(EroareStatie):\n    pass\n\ntry:\n    raise DocInchis(\"inchis\")\nexcept EroareStatie as e:\n    print(\"statie:\", e)\nexcept DocInchis as e:\n    print(\"doc:\", e)",
+      "options": ["statie: inchis", "doc: inchis", "statie: inchis\ndoc: inchis", "inchis"],
+      "answer": 0
+    },
+    {
+      "id": "ow-first-ec28d9",
+      "text": "Aici eroarea părinte e prima. Ce afișează?",
+      "code": "class EroareJoc(Exception):\n    pass\n\nclass FaraVieti(EroareJoc):\n    pass\n\ntry:\n    raise FaraVieti(\"gol\")\nexcept EroareJoc as e:\n    print(\"joc:\", e)\nexcept FaraVieti as e:\n    print(\"vieti:\", e)",
+      "options": ["joc: gol", "vieti: gol", "joc: gol\nvieti: gol", "gol"],
+      "answer": 0
+    },
+    {
+      "id": "ow-first-cee471",
+      "text": "Aici eroarea părinte e prima. Ce afișează?",
+      "code": "class EroareMagazin(Exception):\n    pass\n\nclass StocEpuizat(EroareMagazin):\n    pass\n\ntry:\n    raise StocEpuizat(\"tarziu\")\nexcept EroareMagazin as e:\n    print(\"magazin:\", e)\nexcept StocEpuizat as e:\n    print(\"epuizat:\", e)",
+      "options": [
+        "magazin: tarziu",
+        "epuizat: tarziu",
+        "magazin: tarziu\nepuizat: tarziu",
+        "tarziu"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-keeps-cb4af8",
+      "text": "Ce conține `result` la final?",
+      "code": "class CombustibilInsuficient(Exception):\n    def __init__(self, lipsa):\n        super().__init__(\"scazut\")\n        self.lipsa = lipsa\n\ntry:\n    raise CombustibilInsuficient(25)\nexcept CombustibilInsuficient as e:\n    rezultat = e.lipsa + 10",
+      "options": ["35", "25", "'scazut'", "'CombustibilInsuficient'"],
+      "answer": 0
+    },
+    {
+      "id": "ow-keeps-7e241e",
+      "text": "Ce conține `result` la final?",
+      "code": "class PreaIncet(Exception):\n    def __init__(self, secunde):\n        super().__init__(\"tarziu\")\n        self.secunde = secunde\n\ntry:\n    raise PreaIncet(12)\nexcept PreaIncet as e:\n    rezultat = e.secunde * 2",
+      "options": ["24", "12", "'tarziu'", "'PreaIncet'"],
+      "answer": 0
+    },
+    {
+      "id": "ow-keeps-a6dc86",
+      "text": "Ce conține `result` la final?",
+      "code": "class PreaGreu(Exception):\n    def __init__(self, kilograme):\n        super().__init__(\"greu\")\n        self.kilograme = kilograme\n\ntry:\n    raise PreaGreu(80)\nexcept PreaGreu as e:\n    rezultat = e.kilograme - 50",
+      "options": ["30", "80", "'greu'", "'PreaGreu'"],
+      "answer": 0
+    },
+    {
+      "id": "ow-error-2068cc",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class CombustibilInsuficient(Exception):\n    def __init__(self, lipsa):\n        super().__init__(\"scazut\")\n        self.lipsa = lipsa\n\ntry:\n    raise CombustibilInsuficient()\nexcept CombustibilInsuficient as e:\n    print(e.lipsa)",
+      "options": ["TypeError", "AttributeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ow-error-2c3d65",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class PreaGreu(Exception):\n    def __init__(self, kilograme):\n        super().__init__(\"greu\")\n        print(kilograme)\n\ntry:\n    raise PreaGreu(80)\nexcept PreaGreu as e:\n    print(e.kilograme)",
+      "options": ["AttributeError", "TypeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ow-error-3bd21a",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class PreaIncet(Exception):\n    def __init__(self, secunde):\n        super().__init__(\"tarziu\")\n        self.secunde = secunde\n\ntry:\n    raise PreaIncett(12)\nexcept PreaIncet as e:\n    print(e.secunde)",
+      "options": ["NameError", "TypeError", "AttributeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-88d054",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class DocInchis(___):\n    pass\n\ntry:\n    raise DocInchis(\"inchis\")\nexcept DocInchis as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: inchis",
+      "options": ["Exception", "Error", "DocInchis", "str"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-0a26ee",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class FaraVieti(___):\n    pass\n\ntry:\n    raise FaraVieti(\"gol\")\nexcept FaraVieti as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: gol",
+      "options": ["Exception", "Error", "FaraVieti", "str"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-c43ded",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class PreaGreu(___):\n    pass\n\ntry:\n    raise PreaGreu(\"greu\")\nexcept PreaGreu as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: greu",
+      "options": ["Exception", "Error", "PreaGreu", "str"],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-line-ad800a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class BaterieDescarcata(Exception):\n    pass\n\ntry:\n    raise BaterieDescarcata(\"scazut\")\n___\n    print(\"refuzat:\", e)",
+      "output": "refuzat: scazut",
+      "options": [
+        "except BaterieDescarcata as e:",
+        "except BaterieDescarcata:",
+        "except ValueError as e:",
+        "except e as BaterieDescarcata:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-line-31d3c1",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class StocEpuizat(Exception):\n    pass\n\ntry:\n    raise StocEpuizat(\"epuizat\")\n___\n    print(\"refuzat:\", e)",
+      "output": "refuzat: epuizat",
+      "options": [
+        "except StocEpuizat as e:",
+        "except StocEpuizat:",
+        "except ValueError as e:",
+        "except e as StocEpuizat:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-gap-line-74e219",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class PreaPutiniOameni(Exception):\n    pass\n\ntry:\n    raise PreaPutiniOameni(\"oameni\")\n___\n    print(\"refuzat:\", e)",
+      "output": "refuzat: oameni",
+      "options": [
+        "except PreaPutiniOameni as e:",
+        "except PreaPutiniOameni:",
+        "except ValueError as e:",
+        "except e as PreaPutiniOameni:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-bad-40a4d2",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class BaniInsuficienti(Exception):\n    pass\n\ndef plateste(bani, pret):\n    if bani < pret:\n        raise BaniInsuficienti(bani - pret)\n    return \"ok\"\n\ntry:\n    print(plateste(20, 35))\nexcept BaniInsuficienti as e:\n    print(\"lipsa:\", e)",
+      "output": "lipsa: 15",
+      "options": [
+        "raise BaniInsuficienti(bani - pret)",
+        "return \"ok\"",
+        "try:",
+        "print(plateste(20, 35))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-bad-3de366",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class CombustibilInsuficient(Exception):\n    pass\n\ndef lanseaza(combustibil, limita):\n    if combustibil < limita:\n        raise CombustibilInsuficient(combustibil - limita)\n    return \"ok\"\n\ntry:\n    print(lanseaza(60, 100))\nexcept CombustibilInsuficient as e:\n    print(\"lipsa:\", e)",
+      "output": "lipsa: 40",
+      "options": [
+        "raise CombustibilInsuficient(combustibil - limita)",
+        "return \"ok\"",
+        "try:",
+        "print(lanseaza(60, 100))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-bad-ebadd3",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class PreaPutiniOameni(Exception):\n    pass\n\ndef incepe(oameni, limita):\n    if oameni < limita:\n        raise PreaPutiniOameni(oameni - limita)\n    return \"ok\"\n\ntry:\n    print(incepe(3, 8))\nexcept PreaPutiniOameni as e:\n    print(\"lipsa:\", e)",
+      "output": "lipsa: 5",
+      "options": ["raise PreaPutiniOameni(oameni - limita)", "pass", "return \"ok\"", "try:"],
+      "answer": 0
+    },
+    {
+      "id": "ow-which-11e11b",
+      "text": "Care program afișează asta?",
+      "output": "DocInchis - doc 2",
+      "options": [
+        "class EroareStatie(Exception):\n    pass\n\nclass DocInchis(EroareStatie):\n    pass\n\ntry:\n    raise DocInchis(\"doc 2\")\nexcept EroareStatie as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareStatie(Exception):\n    pass\n\nclass DocInchis(EroareStatie):\n    pass\n\ntry:\n    raise EroareStatie(\"doc 2\")\nexcept EroareStatie as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareStatie(Exception):\n    pass\n\nclass DocInchis(Exception):\n    pass\n\ntry:\n    raise DocInchis(\"doc 2\")\nexcept EroareStatie as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareStatie(Exception):\n    pass\n\nclass DocInchis(EroareStatie):\n    pass\n\ntry:\n    raise DocInchis(\"doc 2\")\nexcept EroareStatie as e:\n    print(e, \"-\", type(e).__name__)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-which-4786b3",
+      "text": "Care program afișează asta?",
+      "output": "MutareGresita - mutare 7",
+      "options": [
+        "class EroareJoc(Exception):\n    pass\n\nclass MutareGresita(EroareJoc):\n    pass\n\ntry:\n    raise MutareGresita(\"mutare 7\")\nexcept EroareJoc as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareJoc(Exception):\n    pass\n\nclass MutareGresita(EroareJoc):\n    pass\n\ntry:\n    raise EroareJoc(\"mutare 7\")\nexcept EroareJoc as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareJoc(Exception):\n    pass\n\nclass MutareGresita(Exception):\n    pass\n\ntry:\n    raise MutareGresita(\"mutare 7\")\nexcept EroareJoc as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareJoc(Exception):\n    pass\n\nclass MutareGresita(EroareJoc):\n    pass\n\ntry:\n    raise MutareGresita(\"mutare 7\")\nexcept EroareJoc as e:\n    print(e, \"-\", type(e).__name__)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-which-fe9a63",
+      "text": "Care program afișează asta?",
+      "output": "MagazinInchis - tarziu",
+      "options": [
+        "class EroareMagazin(Exception):\n    pass\n\nclass MagazinInchis(EroareMagazin):\n    pass\n\ntry:\n    raise MagazinInchis(\"tarziu\")\nexcept EroareMagazin as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareMagazin(Exception):\n    pass\n\nclass MagazinInchis(EroareMagazin):\n    pass\n\ntry:\n    raise EroareMagazin(\"tarziu\")\nexcept EroareMagazin as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareMagazin(Exception):\n    pass\n\nclass MagazinInchis(Exception):\n    pass\n\ntry:\n    raise MagazinInchis(\"tarziu\")\nexcept EroareMagazin as e:\n    print(type(e).__name__, \"-\", e)",
+        "class EroareMagazin(Exception):\n    pass\n\nclass MagazinInchis(EroareMagazin):\n    pass\n\ntry:\n    raise MagazinInchis(\"tarziu\")\nexcept EroareMagazin as e:\n    print(e, \"-\", type(e).__name__)"
+      ],
+      "answer": 0
+    }
+  ]
+}

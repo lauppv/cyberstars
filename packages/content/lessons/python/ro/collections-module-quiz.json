@@ -1,0 +1,353 @@
+{
+  "questions": [
+    {
+      "id": "co-get",
+      "text": "Ce afișează?",
+      "code": "luni = {\"Terra\": 1, \"Marte\": 2}\nprint(luni.get(\"Marte\", 0))\nprint(luni.get(\"Venus\", 0))",
+      "options": ["2\n0", "2\nNone", "2\nKeyError", "0\n0"],
+      "answer": 0
+    },
+    {
+      "id": "co-get-what",
+      "text": "La ce folosește 0 în `stoc.get(\"combustibil\", 0)`?",
+      "options": [
+        "E returnat când cheia lipsește",
+        "Face valoarea cheii 0",
+        "E poziția de la care începem să citim",
+        "Șterge cheia"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-counter",
+      "text": "Ce face `Counter` cu o listă?",
+      "options": [
+        "Adună toate elementele",
+        "Numără de câte ori apare fiecare element",
+        "Dă un număr fiecărui element",
+        "Numără doar elementele care apar de mai multe ori"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "co-missing",
+      "text": "Elementul nu a fost niciodată acolo. Ce afișează?",
+      "code": "from collections import Counter\n\nvoturi = Counter([\"pizza\", \"supa\", \"pizza\"])\nprint(voturi[\"tort\"])",
+      "options": ["1", "None", "0", "KeyError"],
+      "answer": 2
+    },
+    {
+      "id": "co-most",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nvoturi = Counter([\"pizza\", \"supa\", \"pizza\"])\nprint(voturi.most_common(1))",
+      "options": ["['pizza']", "{'pizza': 2}", "[('pizza', 2), ('supa', 1)]", "[('pizza', 2)]"],
+      "answer": 3
+    },
+    {
+      "id": "co-tie",
+      "text": "Două elemente au același număr de apariții. Care vine primul în `most_common()`?",
+      "options": [
+        "Cel care e primul în alfabet",
+        "Cel care a fost văzut ultimul",
+        "Cel mai scurt dintre ele",
+        "Cel văzut primul"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "co-default-list",
+      "text": "Ce face `defaultdict(list)` cu o cheie nouă?",
+      "options": [
+        "Oprește programul cu KeyError",
+        "Returnează None pentru acea cheie",
+        "Face o listă cu toate cheile",
+        "Îi dă o listă goală"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "co-default-int",
+      "text": "Ce afișează?",
+      "code": "from collections import defaultdict\n\ntotaluri = defaultdict(int)\ntotaluri[\"orez\"] += 5\ntotaluri[\"orez\"] += 3\nprint(totaluri[\"orez\"])",
+      "options": ["3", "8", "5", "0"],
+      "answer": 1
+    },
+    {
+      "id": "co-group",
+      "text": "Vrem să grupăm cuvintele după prima literă. Ce se potrivește cel mai bine?",
+      "options": [
+        "defaultdict(int)",
+        "Counter(list)",
+        "defaultdict(list)",
+        "defaultdict(cuvant[0])"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "co-one-line",
+      "text": "`numarate` e un dicționar obișnuit. Care linie adaugă 1 la numărul lui `cuvant`, chiar și prima oară?",
+      "options": [
+        "numarate[cuvant] = numarate[cuvant] + 1",
+        "numarate[cuvant] = numarate.get(cuvant, 1)",
+        "numarate[cuvant] = numarate.get(cuvant, 0) + 1",
+        "numarate.get(cuvant, 0) + 1"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "co-string",
+      "text": "Un `Counter` poate citi și un string. Ce afișează?",
+      "code": "from collections import Counter\n\nprint(Counter(\"banana\")[\"a\"])",
+      "options": ["6", "3", "2", "1"],
+      "answer": 1
+    },
+    {
+      "id": "co-dict",
+      "text": "De ce scriem `print(dict(totaluri))` pentru un `defaultdict`?",
+      "options": [
+        "Ca să se afișeze ca un dicționar obișnuit",
+        "Ca să aibă cheile sortate",
+        "Ca valorile să se poată schimba",
+        "Ca să uite cheile vechi"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "co-count",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\n{{v}} = [{{x}}]\nnumarate = Counter({{v}})\nprint(numarate[{{k}}], len(numarate))",
+      "values": [
+        {
+          "v": "culori",
+          "x": "\"rosu\", \"albastru\", \"rosu\", \"verde\", \"rosu\"",
+          "k": "\"rosu\"",
+          "j": "\"albastru\""
+        },
+        { "v": "aruncari", "x": "6, 2, 6, 1, 2, 5", "k": "6", "j": "5" },
+        {
+          "v": "comenzi",
+          "x": "\"ceai\", \"lapte\", \"ceai\", \"ceai\", \"ceai\"",
+          "k": "\"ceai\"",
+          "j": "\"lapte\""
+        }
+      ],
+      "mistakes": [
+        ["numarate[{{k}}]", "numarate[{{j}}]"],
+        ["len(numarate)", "len({{v}})"],
+        ["numarate[{{k}}], len(numarate)", "len(numarate), numarate[{{k}}]"],
+        ["numarate[{{k}}]", "{{k}}"]
+      ]
+    },
+    {
+      "id": "co-common",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\n{{v}} = Counter({{x}})\nprint({{v}}.most_common({{n}}))",
+      "values": [
+        { "v": "litere", "x": "\"banana\"", "n": 2 },
+        {
+          "v": "voturi",
+          "x": "[\"supa\", \"salata\", \"supa\", \"tort\", \"supa\", \"salata\"]",
+          "n": 1
+        },
+        {
+          "v": "vizite",
+          "x": "[\"laborator\", \"sala\", \"laborator\", \"sala\", \"laborator\"]",
+          "n": 2
+        }
+      ],
+      "mistakes": [
+        ["{{v}}.most_common({{n}})", "dict({{v}})"],
+        ["{{v}}.most_common({{n}})", "list({{v}})"],
+        ["{{v}}.most_common({{n}})", "{{v}}.most_common({{n}} + 1)"],
+        ["{{v}}.most_common({{n}})", "{{v}}.most_common({{n}})[0]"]
+      ]
+    },
+    {
+      "id": "co-get-holds",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "{{v}} = {{d}}\nrezultat = {{v}}.get(\"{{k}}\", {{e}})",
+      "values": [
+        {
+          "v": "stoc",
+          "d": "{\"combustibil\": 40, \"apa\": 25}",
+          "k": "mancare",
+          "e": 0,
+          "j": "combustibil"
+        },
+        { "v": "varste", "d": "{\"Ada\": 36, \"Alan\": 41}", "k": "Alan", "e": 0, "j": "Ada" },
+        {
+          "v": "locuri",
+          "d": "{\"laborator\": 4, \"sala\": 30}",
+          "k": "hangar",
+          "e": -1,
+          "j": "laborator"
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["{{v}}.get(\"{{k}}\", {{e}})", "{{v}}.get(\"{{k}}x\")"],
+        ["{{v}}.get(\"{{k}}\", {{e}})", "{{v}}.get(\"{{j}}\", {{e}})"],
+        ["{{v}}.get(\"{{k}}\", {{e}})", "\"{{k}}\""],
+        ["{{v}}.get(\"{{k}}\", {{e}})", "{{v}}.get(\"{{k}}x\", {{e}})"]
+      ]
+    },
+    {
+      "id": "co-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import defaultdict\n\n{{g}} = defaultdict(___)\nfor k, v in [{{x}}]:\n    {{g}}[k]{{do}}\nprint(dict({{g}}))",
+      "values": [
+        {
+          "g": "totaluri",
+          "x": "(\"orez\", 5), (\"sare\", 1), (\"orez\", 3)",
+          "do": " += v",
+          "a": "int",
+          "b": "list",
+          "c": "0",
+          "d": "dict"
+        },
+        {
+          "g": "grupe",
+          "x": "(\"rosu\", \"Ada\"), (\"albastru\", \"Kai\"), (\"rosu\", \"Mia\")",
+          "do": ".append(v)",
+          "a": "list",
+          "b": "int",
+          "c": "[]",
+          "d": "dict"
+        },
+        {
+          "g": "punctaje",
+          "x": "(\"Ada\", 7), (\"Ada\", 9)",
+          "do": ".append(v)",
+          "a": "list",
+          "b": "int",
+          "c": "[]",
+          "d": "str"
+        },
+        {
+          "g": "puncte",
+          "x": "(\"rosu\", 2), (\"albastru\", 4), (\"albastru\", 4)",
+          "do": " += v",
+          "a": "int",
+          "b": "list",
+          "c": "0",
+          "d": "str"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "co-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\nnumarate = {}\nfor cuvant in {{v}}:\n    numarate[cuvant] = numarate.get(cuvant, 0) + 1\nprint(len({{v}}))\nprint(numarate)",
+      "values": [
+        { "v": "voturi", "x": "\"supa\", \"pizza\", \"supa\"" },
+        { "v": "culori", "x": "\"rosu\", \"rosu\", \"albastru\", \"rosu\"" },
+        { "v": "bilete", "x": "\"sala\", \"laborator\", \"sala\", \"sala\"" }
+      ],
+      "bug": ["numarate.get(cuvant, 0) + 1", "numarate.get(cuvant, 1)"]
+    },
+    {
+      "id": "co-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{i}}\n\n{{v}} = {{d}}\n{{e}}\nprint({{v}})",
+      "values": [
+        {
+          "i": "from collections import Counter",
+          "v": "stoc",
+          "d": "{\"combustibil\": 40}",
+          "e": "stoc[\"apa\"] += 5"
+        },
+        {
+          "i": "import collections",
+          "v": "voturi",
+          "d": "Counter([\"supa\", \"tort\"])",
+          "e": "voturi[\"supa\"] += 1"
+        },
+        {
+          "i": "from collections import defaultdict",
+          "v": "grupe",
+          "d": "defaultdict(list)",
+          "e": "grupe[\"rosu\"] += 1"
+        }
+      ],
+      "wrong": ["KeyError", "NameError", "TypeError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "co-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "from collections import defaultdict\n\n{{v}} = [{{x}}]\n{{g}} = defaultdict(list)\nfor cuvant in {{v}}:\n    {{g}}[{{k}}].append(cuvant)\nprint(dict({{g}}))",
+      "values": [
+        {
+          "v": "nume",
+          "x": "\"Ada\", \"Kai\", \"Alan\"",
+          "g": "dupa_litera",
+          "k": "cuvant[0]",
+          "j": "cuvant[-1]"
+        },
+        {
+          "v": "nume",
+          "x": "\"Ada\", \"Grace\", \"Ken\"",
+          "g": "dupa_lungime",
+          "k": "len(cuvant)",
+          "j": "cuvant[1]"
+        },
+        {
+          "v": "culori",
+          "x": "\"rosu\", \"albastru\", \"verde\"",
+          "g": "grupe",
+          "k": "len(cuvant)",
+          "j": "cuvant[0]"
+        }
+      ],
+      "mistakes": [
+        ["[{{k}}].append(cuvant)", "[{{j}}].append(cuvant)"],
+        ["[{{k}}].append(cuvant)", "[cuvant].append({{k}})"],
+        ["[{{k}}].append(cuvant)", "[{{k}}] = cuvant"]
+      ]
+    },
+    {
+      "id": "co-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import Counter\n\n{{v}} = [{{x}}]\n___\nprint(numarate[{{k}}])",
+      "values": [
+        { "v": "aruncari", "x": "3, 5, 3, 3", "k": 3 },
+        { "v": "voturi", "x": "\"tort\", \"supa\", \"tort\"", "k": "\"tort\"" },
+        {
+          "v": "vizite",
+          "x": "\"laborator\", \"hangar\", \"laborator\", \"sala\", \"laborator\", \"laborator\"",
+          "k": "\"laborator\""
+        }
+      ],
+      "answer": "numarate = Counter({{v}})",
+      "wrong": [
+        "numarate = Counter()",
+        "numarate = {{v}}.count({{k}})",
+        "numarate = Counter[{{v}}]"
+      ]
+    },
+    {
+      "id": "co-top",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nnumarate = Counter(\"{{w}}\")\nprimele = numarate.most_common(1)[0]\nprint(primele[0], primele[1])",
+      "values": [{ "w": "radar" }, { "w": "mississippi" }, { "w": "balloon" }],
+      "mistakes": [
+        ["most_common(1)[0]", "most_common(2)[1]"],
+        ["primele[0], primele[1]", "primele[1], primele[0]"],
+        ["primele[0], primele[1]", "primele[0]"],
+        ["primele[0], primele[1]", "primele[1]"]
+      ]
+    }
+  ]
+}

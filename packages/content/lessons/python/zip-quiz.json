@@ -1,0 +1,291 @@
+{
+  "questions": [
+    {
+      "id": "zp-gives",
+      "text": "What does `zip()` give us each time around the loop?",
+      "options": [
+        "All the items of the first list",
+        "The position and the item",
+        "One item from each list",
+        "The two lists joined into one"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "zp-three",
+      "text": "What does this print?",
+      "code": "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\ncities = [\"London\", \"Paris\"]\nfor name, age, city in zip(crew, ages, cities):\n    print(name, age, city)",
+      "options": [
+        "Ada 36 London\nAlan 41 Paris",
+        "Ada Alan\n36 41\nLondon Paris",
+        "Ada 36 London",
+        "Ada 36\nAlan 41"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-shortest",
+      "text": "What does this print?",
+      "code": "planets = [\"Mars\", \"Jupiter\", \"Venus\"]\nmoons = [2, 95]\nfor planet, count in zip(planets, moons):\n    print(planet, count)",
+      "options": [
+        "Mars 2\nJupiter 95\nVenus 0",
+        "Mars 2\nJupiter 95\nVenus",
+        "Mars 2\nJupiter 95",
+        "Mars 2"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "zp-different-lengths",
+      "text": "The lists are not the same length. What does `zip()` do?",
+      "options": [
+        "Stops the program with an error",
+        "Fills the gaps with zeros",
+        "Starts the short list again",
+        "Stops at the end of the shortest one"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "zp-dict",
+      "text": "What does this print?",
+      "code": "items = [\"fuel\", \"water\", \"food\"]\ncounts = [40, 25, 10]\nstock = dict(zip(items, counts))\nprint(stock[\"water\"])",
+      "options": ["40", "25", "water", "1"],
+      "answer": 1
+    },
+    {
+      "id": "zp-dict-keys",
+      "text": "In `dict(zip(codes, rooms))`, what do the items of `codes` become?",
+      "options": [
+        "The keys",
+        "The values of the dictionary",
+        "The positions of the rooms",
+        "A list inside the dictionary"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-self",
+      "text": "What does this print?",
+      "code": "heights = [100, 140, 130]\nfor before, after in zip(heights, heights[1:]):\n    print(after - before)",
+      "options": ["-40\n10", "40\n-10\n-130", "0\n0\n0", "40\n-10"],
+      "answer": 3
+    },
+    {
+      "id": "zp-self-count",
+      "text": "How many pairs does the loop get? What does this print?",
+      "code": "temps = [20, 22, 21, 25]\ncount = 0\nfor a, b in zip(temps, temps[1:]):\n    count += 1\nprint(count)",
+      "options": ["3", "4", "2", "8"],
+      "answer": 0
+    },
+    {
+      "id": "zp-variables",
+      "text": "A loop goes over `zip()` with three lists. How many variables does it need?",
+      "options": ["One, as always", "Three", "Two", "Six"],
+      "answer": 1
+    },
+    {
+      "id": "zp-with-enumerate",
+      "text": "Which line makes the program print this?",
+      "output": "1 Ada 36\n2 Alan 41",
+      "options": [
+        "for number, name, age in enumerate(zip(crew, ages), start=1):",
+        "for number, (name, age) in zip(enumerate(crew, ages), start=1):",
+        "for number, (name, age) in enumerate(zip(crew, ages), start=1):",
+        "for number, (name, age) in enumerate(zip(crew, ages)):"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "zp-brackets",
+      "text": "In `for number, (name, age) in enumerate(zip(crew, ages)):`, what are the brackets for?",
+      "options": [
+        "They make a new tuple",
+        "They make the loop faster",
+        "They sort the two lists",
+        "They catch the pair"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "zp-no-warning",
+      "text": "One list is shorter by mistake. How does `zip()` tell us?",
+      "options": [
+        "With an IndexError",
+        "It does not: the extra items are just left out",
+        "With a warning line",
+        "It prints the extra items"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "zp-pairs",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\nfor a, b in zip({{x}}, {{y}}):\n    print(a, b)",
+      "values": [
+        { "x": "pilots", "a": "\"Tommy\", \"Lance\"", "y": "ships", "b": "\"Apollo\", \"Vega\"" },
+        { "x": "colors", "a": "\"red\", \"green\", \"blue\"", "y": "seats", "b": "4, 2, 6" },
+        { "x": "crew", "a": "\"Ada\", \"Alan\", \"Grace\"", "y": "scores", "b": "7, 9" },
+        { "x": "levels", "a": "1, 2", "y": "tools", "b": "\"drill\", \"rope\", \"lamp\"" }
+      ],
+      "mistakes": [
+        ["print(a, b)", "print(b, a)"],
+        ["print(a, b)", "print(a)"],
+        ["zip({{x}}, {{y}})", "zip({{x}}, {{y}}[1:])"],
+        ["zip({{x}}, {{y}})", "zip({{x}}[1:], {{y}})"]
+      ]
+    },
+    {
+      "id": "zp-dict-holds",
+      "kind": "holds",
+      "text": "What is in `{{d}}` at the end?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\n{{d}} = dict(zip({{x}}, {{y}}))",
+      "values": [
+        { "x": "items", "a": "\"fuel\", \"water\"", "y": "counts", "b": "40, 25", "d": "stock" },
+        {
+          "x": "codes",
+          "a": "\"a1\", \"b2\"",
+          "y": "rooms",
+          "b": "\"lab\", \"gym\"",
+          "d": "badges"
+        },
+        {
+          "x": "crew",
+          "a": "\"Ada\", \"Alan\", \"Grace\"",
+          "y": "points",
+          "b": "7, 9",
+          "d": "scores"
+        }
+      ],
+      "variable": "{{d}}",
+      "mistakes": [
+        ["zip({{x}}, {{y}})", "zip({{y}}, {{x}})"],
+        ["zip({{x}}, {{y}})", "zip({{x}}, {{x}})"],
+        ["zip({{x}}, {{y}})", "zip({{x}}, {{y}}[1:])"]
+      ]
+    },
+    {
+      "id": "zp-next",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{items}}]\nfor before, after in zip({{v}}, {{v}}[1:]):\n    print(after - before)",
+      "values": [
+        { "v": "heights", "items": "100, 140, 130, 190" },
+        { "v": "temps", "items": "20, 25, 22" },
+        { "v": "speeds", "items": "5, 9, 14, 10" }
+      ],
+      "mistakes": [
+        ["after - before", "before - after"],
+        ["{{v}}[1:]", "{{v}}"],
+        ["{{v}}[1:]", "{{v}}[2:]"]
+      ]
+    },
+    {
+      "id": "zp-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{items}}]\nfor a, b in zip({{v}}, {{v}}[___]):\n    print(a, b)",
+      "values": [
+        { "v": "levels", "items": "1, 2, 3" },
+        { "v": "colors", "items": "\"red\", \"green\", \"blue\", \"red\"" },
+        { "v": "crew", "items": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "v": "temps", "items": "20, 25, 22, 30" }
+      ],
+      "answer": "1:",
+      "wrong": ["2:", ":1", ":-1"]
+    },
+    {
+      "id": "zp-bad-total",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\ntotal = 0\nfor a, b in zip({{x}}, {{y}}):\n    total += a * b\nprint(\"{{w}}:\", total)",
+      "values": [
+        { "x": "prices", "a": "3, 5, 2", "y": "counts", "b": "2, 1, 4", "w": "Total" },
+        { "x": "weights", "a": "10, 20", "y": "seats", "b": "3, 7", "w": "Sum" },
+        { "x": "hours", "a": "8, 6, 4", "y": "rates", "b": "5, 10, 20", "w": "Pay" }
+      ],
+      "bug": ["zip({{x}}, {{y}})", "zip({{x}}, {{x}})"]
+    },
+    {
+      "id": "zp-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\n{{d}} = dict(zip({{x}}, {{y}}))\nfor k, v in zip({{x}}, {{y}}):\n    print({{expr}})",
+      "values": [
+        {
+          "x": "items",
+          "a": "\"fuel\", \"water\"",
+          "y": "counts",
+          "b": "40, 25",
+          "d": "stock",
+          "expr": "stock[\"food\"]"
+        },
+        {
+          "x": "crew",
+          "a": "\"Ada\", \"Alan\"",
+          "y": "ages",
+          "b": "36, 41",
+          "d": "scores",
+          "expr": "k + v"
+        },
+        {
+          "x": "codes",
+          "a": "\"a1\", \"b2\"",
+          "y": "rooms",
+          "b": "\"lab\", \"gym\"",
+          "d": "badges",
+          "expr": "k, room"
+        }
+      ],
+      "wrong": ["KeyError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "zp-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\nfor a, b in zip({{x}}, {{y}}):\n    print(a, b)",
+      "values": [
+        { "x": "crew", "a": "\"Ada\", \"Alan\"", "y": "ages", "b": "36, 41" },
+        { "x": "planets", "a": "\"Mars\", \"Earth\"", "y": "moons", "b": "2, 1" },
+        { "x": "items", "a": "\"fuel\", \"water\", \"food\"", "y": "counts", "b": "40, 25, 10" }
+      ],
+      "mistakes": [
+        ["zip({{x}}, {{y}})", "zip({{y}}, {{x}})"],
+        ["zip({{x}}, {{y}})", "enumerate({{x}})"],
+        ["print(a, b)", "print(a)"]
+      ]
+    },
+    {
+      "id": "zp-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\n___\n    print(n, a, b)",
+      "values": [
+        { "x": "crew", "a": "\"Ada\", \"Alan\"", "y": "ages", "b": "36, 41" },
+        { "x": "pilots", "a": "\"Tommy\", \"Lance\"", "y": "ships", "b": "\"Apollo\", \"Vega\"" },
+        { "x": "colors", "a": "\"red\", \"blue\"", "y": "seats", "b": "4, 6" }
+      ],
+      "answer": "for n, (a, b) in enumerate(zip({{x}}, {{y}}), start=1):",
+      "wrong": [
+        "for n, a, b in enumerate(zip({{x}}, {{y}}), start=1):",
+        "for n, (a, b) in enumerate(zip({{x}}, {{y}})):",
+        "for n, (a, b) in zip({{x}}, {{y}}):"
+      ]
+    },
+    {
+      "id": "zp-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "word = input()\nfor a, b in zip(word, word[1:]):\n    if a == b:\n        print(a)",
+      "values": [
+        { "a": "moon", "b": "mono", "c": "mall", "d": "meet" },
+        { "a": "letter", "b": "later", "c": "sleep", "d": "hello" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "note": "Made by npm run make:quiz from the templates in generator-expressions-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "gx-total-291b1c",
+      "text": "What does this print?",
+      "code": "boxes = [2, 5, 3]\nprint(sum(n * 10 for n in boxes))",
+      "options": ["100", "50", "[20, 50, 30]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-total-6868b4",
+      "text": "What does this print?",
+      "code": "words = [\"moon\", \"rocket\", \"star\"]\nprint(max(len(n) for n in words))",
+      "options": ["6", "14", "[4, 6, 4]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-total-516a2b",
+      "text": "What does this print?",
+      "code": "distances = [-4, 3, 1]\nprint(max(n * n for n in distances))",
+      "options": ["16", "1", "[16, 9, 1]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-total-9e83e9",
+      "text": "What does this print?",
+      "code": "seats = [4, 6]\nprint(sum(n - 1 for n in seats))",
+      "options": ["8", "3", "[3, 5]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-if-e53289",
+      "text": "What does this print?",
+      "code": "scores = [40, 70, 90]\nprint(sum(n for n in scores if n >= 50))",
+      "options": ["160", "200", "40", "[70, 90]"],
+      "answer": 0
+    },
+    {
+      "id": "gx-if-4d4a0c",
+      "text": "What does this print?",
+      "code": "numbers = [3, 8, 6, 5]\nprint(max(n for n in numbers if n % 2 == 1))",
+      "options": ["5", "8", "[3, 5]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-if-91f250",
+      "text": "What does this print?",
+      "code": "weights = [12, 4, 30]\nprint(min(n for n in weights if n > 10))",
+      "options": ["12", "4", "[12, 30]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-683590",
+      "text": "What is in `result` at the end?",
+      "code": "readings = [12, 31, 7]\nresult = any(n > 30 for n in readings)",
+      "options": ["True", "False", "[False, True, False]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-05354c",
+      "text": "What is in `result` at the end?",
+      "code": "ages = [20, 17, 41]\nresult = all(n >= 18 for n in ages)",
+      "options": ["False", "True", "[True, False, True]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-b09660",
+      "text": "What is in `result` at the end?",
+      "code": "levels = [5, 5, 2]\nresult = sum(n * 2 for n in levels)",
+      "options": ["24", "False", "[10, 10, 4]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-fb5597",
+      "text": "What is in `result` at the end?",
+      "code": "speeds = [80, 95]\nresult = all(n < 100 for n in speeds)",
+      "options": ["True", "False", "[True, True]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-5a3208",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "delays = [0, 15, 3]\nprint(___(n > 10 for n in delays))",
+      "output": "True",
+      "options": ["any", "all", "list", "sum"],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-3d4a42",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "tanks = [90, 40, 75]\nprint(___(n > 50 for n in tanks))",
+      "output": "False",
+      "options": ["all", "any", "max", "sum"],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-54b1c3",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "scores = [7, 2, 9, 6]\nprint(___(n > 5 for n in scores))",
+      "output": "3",
+      "options": ["sum", "any", "all", "max"],
+      "answer": 0
+    },
+    {
+      "id": "gx-bad-b7a551",
+      "text": "Which line stops this program from printing this?",
+      "code": "numbers = [1, 2, 4]\ntotal = max(n * 2 for n in numbers)\nprint(numbers)\nprint(total)",
+      "output": "[1, 2, 4]\n14",
+      "options": [
+        "total = max(n * 2 for n in numbers)",
+        "numbers = [1, 2, 4]",
+        "print(numbers)",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-bad-bfe2d4",
+      "text": "Which line stops this program from printing this?",
+      "code": "weights = [10, 30]\ntotal = sum(n * 3 for n in weights)\nprint(weights)\nprint(total)",
+      "output": "[10, 30]\n90",
+      "options": [
+        "total = sum(n * 3 for n in weights)",
+        "weights = [10, 30]",
+        "print(weights)",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-bad-968e00",
+      "text": "Which line stops this program from printing this?",
+      "code": "levels = [5, 1, 6, 2]\ntotal = max(n * 10 for n in levels)\nprint(levels)\nprint(total)",
+      "output": "[5, 1, 6, 2]\n10",
+      "options": [
+        "total = max(n * 10 for n in levels)",
+        "levels = [5, 1, 6, 2]",
+        "print(levels)",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-error-b71076",
+      "text": "Which error stops this program?",
+      "code": "numbers = [4, 0, 2]\ngen = (8 / n for n in numbers)\nprint(sum(gen))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "gx-error-7f1874",
+      "text": "Which error stops this program?",
+      "code": "words = [\"sun\", \"moon\"]\ngen = (len(n) for n in words)\nprint(gen[1])",
+      "options": ["TypeError", "ZeroDivisionError", "ValueError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "gx-error-622864",
+      "text": "Which error stops this program?",
+      "code": "names = [\"Ada\", \"x\"]\ngen = (int(n) for n in names)\nprint(list(gen))",
+      "options": ["ValueError", "ZeroDivisionError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "gx-which-14f6ec",
+      "text": "Which program shows this?",
+      "output": "4",
+      "options": [
+        "scores = [40, 70, 90, 55, 50]\nprint(sum(1 for n in scores if n >= 50))",
+        "scores = [40, 70, 90, 55, 50]\nprint([1 for n in scores if n >= 50])",
+        "scores = [40, 70, 90, 55, 50]\nprint(sum(1 for n in scores))",
+        "scores = [40, 70, 90, 55, 50]\nprint(any(n >= 50 for n in scores))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-which-36436d",
+      "text": "Which program shows this?",
+      "output": "2",
+      "options": [
+        "words = [\"comet\", \"star\", \"orbit\"]\nprint(sum(1 for n in words if len(n) > 4))",
+        "words = [\"comet\", \"star\", \"orbit\"]\nprint([1 for n in words if len(n) > 4])",
+        "words = [\"comet\", \"star\", \"orbit\"]\nprint(sum(1 for n in words))",
+        "words = [\"comet\", \"star\", \"orbit\"]\nprint(any(len(n) > 4 for n in words))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-which-169224",
+      "text": "Which program shows this?",
+      "output": "3",
+      "options": [
+        "temperatures = [31, 18, 35, 33]\nprint(sum(1 for n in temperatures if n > 30))",
+        "temperatures = [31, 18, 35, 33]\nprint([1 for n in temperatures if n > 30])",
+        "temperatures = [31, 18, 35, 33]\nprint(sum(1 for n in temperatures))",
+        "temperatures = [31, 18, 35, 33]\nprint(any(n > 30 for n in temperatures))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-line-227759",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "ages = [20, 17, 41]\n___\nprint(safe)",
+      "output": "False",
+      "options": [
+        "safe = all(n >= 18 for n in ages)",
+        "safe = any(n >= 18 for n in ages)",
+        "safe = (n >= 18 for n in ages)",
+        "safe = [n >= 18 for n in ages]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-line-01338b",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "temperatures = [25, 38, 30]\n___\nprint(hot)",
+      "output": "True",
+      "options": [
+        "hot = any(n > 35 for n in temperatures)",
+        "hot = all(n > 35 for n in temperatures)",
+        "hot = (n > 35 for n in temperatures)",
+        "hot = [n > 35 for n in temperatures]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-line-b5f35a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "delays = [0, 4, 0]\n___\nprint(any_late)",
+      "output": "True",
+      "options": [
+        "any_late = any(n > 0 for n in delays)",
+        "any_late = all(n > 0 for n in delays)",
+        "any_late = (n > 0 for n in delays)",
+        "any_late = [n > 0 for n in delays]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-input-9bd9eb",
+      "text": "What did the user type?",
+      "code": "numbers = input().split()\nprint(sum(int(n) for n in numbers), all(int(n) > 0 for n in numbers))",
+      "output": "10 True",
+      "options": ["4 6", "10 0", "4 5", "46"],
+      "answer": 0
+    },
+    {
+      "id": "gx-input-7399d6",
+      "text": "What did the user type?",
+      "code": "numbers = input().split()\nprint(sum(int(n) for n in numbers), all(int(n) > 0 for n in numbers))",
+      "output": "7 False",
+      "options": ["9 -2", "5 2", "7 1 -2", "9 2"],
+      "answer": 0
+    }
+  ]
+}

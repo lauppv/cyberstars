@@ -1,0 +1,230 @@
+{
+  "note": "Made by npm run make:quiz from the templates in class-attributes-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ca-counter-604711",
+      "text": "What does this print?",
+      "code": "class Ship:\n    made = 10\n\n    def __init__(self, name):\n        self.name = name\n        Ship.made += 1\n\nfor name in [\"Hope\", \"Swift\"]:\n    Ship(name)\nprint(Ship.made)",
+      "options": ["12", "1", "10", "2"],
+      "answer": 0
+    },
+    {
+      "id": "ca-counter-39bc5f",
+      "text": "What does this print?",
+      "code": "class Ticket:\n    sold = 5\n\n    def __init__(self, name):\n        self.name = name\n        Ticket.sold += 2\n\nfor name in [\"Ada\", \"Kai\", \"Mia\"]:\n    Ticket(name)\nprint(Ticket.sold)",
+      "options": ["11", "2", "5", "6"],
+      "answer": 0
+    },
+    {
+      "id": "ca-counter-940c34",
+      "text": "What does this print?",
+      "code": "class Robot:\n    energy = 100\n\n    def __init__(self, name):\n        self.name = name\n        Robot.energy += 20\n\nfor name in [\"Bip\", \"Rob\"]:\n    Robot(name)\nprint(Robot.energy)",
+      "options": ["140", "20", "100", "40"],
+      "answer": 0
+    },
+    {
+      "id": "ca-counter-376ac5",
+      "text": "What does this print?",
+      "code": "class Player:\n    count = 8\n\n    def __init__(self, name):\n        self.name = name\n        Player.count += 1\n\nfor name in [\"Ken\", \"Ida\", \"Lea\"]:\n    Player(name)\nprint(Player.count)",
+      "options": ["11", "1", "8", "3"],
+      "answer": 0
+    },
+    {
+      "id": "ca-hide-86a51c",
+      "text": "What does this print?",
+      "code": "class Robot:\n    energy = 80\n\nrob = Robot()\nbip = Robot()\nrob.energy = 30\nprint(rob.energy, bip.energy, Robot.energy)",
+      "options": ["30 80 80", "30 30 30", "80 80 80", "80 30 80"],
+      "answer": 0
+    },
+    {
+      "id": "ca-hide-9a8fb7",
+      "text": "What does this print?",
+      "code": "class Room:\n    seats = 20\n\ngym = Room()\nlab = Room()\ngym.seats = 45\nprint(gym.seats, lab.seats, Room.seats)",
+      "options": ["45 20 20", "45 45 45", "20 20 20", "20 45 20"],
+      "answer": 0
+    },
+    {
+      "id": "ca-hide-e1e2b5",
+      "text": "What does this print?",
+      "code": "class Lamp:\n    light = 5\n\none = Lamp()\ntwo = Lamp()\none.light = 9\nprint(one.light, two.light, Lamp.light)",
+      "options": ["9 5 5", "9 9 9", "5 5 5", "5 9 5"],
+      "answer": 0
+    },
+    {
+      "id": "ca-shared-26108d",
+      "text": "What is in `result` at the end?",
+      "code": "class Ship:\n    cargo = []\n\nhope = Ship()\nswift = Ship()\nhope.cargo.append(\"water\")\nswift.cargo.append(\"food\")\nresult = swift.cargo",
+      "options": ["['water', 'food']", "['food']", "['water']", "['food', 'water']"],
+      "answer": 0
+    },
+    {
+      "id": "ca-shared-fe4f6a",
+      "text": "What is in `result` at the end?",
+      "code": "class Team:\n    members = []\n\nred = Team()\nblue = Team()\nred.members.append(\"Ada\")\nblue.members.append(\"Kai\")\nresult = blue.members",
+      "options": ["['Ada', 'Kai']", "['Kai']", "['Ada']", "['Kai', 'Ada']"],
+      "answer": 0
+    },
+    {
+      "id": "ca-shared-e1f9e6",
+      "text": "What is in `result` at the end?",
+      "code": "class Bag:\n    items = []\n\nmine = Bag()\nyours = Bag()\nmine.items.append(\"rope\")\nyours.items.append(\"map\")\nresult = yours.items",
+      "options": ["['rope', 'map']", "['map']", "['rope']", "['map', 'rope']"],
+      "answer": 0
+    },
+    {
+      "id": "ca-later-d57b0b",
+      "text": "What does this print?",
+      "code": "class Ship:\n    max_speed = 100\n\nhope = Ship()\nswift = Ship()\nhope.max_speed = 50\nShip.max_speed = 80\nprint(hope.max_speed, swift.max_speed)",
+      "options": ["50 80", "80 80", "50 100", "80 50"],
+      "answer": 0
+    },
+    {
+      "id": "ca-later-3e80db",
+      "text": "What does this print?",
+      "code": "class Ticket:\n    price = 10\n\nfirst = Ticket()\nsecond = Ticket()\nfirst.price = 5\nTicket.price = 12\nprint(first.price, second.price)",
+      "options": ["5 12", "12 12", "5 10", "12 5"],
+      "answer": 0
+    },
+    {
+      "id": "ca-later-9b9f34",
+      "text": "What does this print?",
+      "code": "class Player:\n    lives = 3\n\none = Player()\ntwo = Player()\none.lives = 9\nPlayer.lives = 4\nprint(one.lives, two.lives)",
+      "options": ["9 4", "4 4", "9 3", "4 9"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-152666",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Ship:\n    made = 0\n\n    def __init__(self):\n        ___.made += 1\n\nfor i in range(4):\n    Ship()\nprint(Ship.made)",
+      "output": "4",
+      "options": ["Ship", "self", "ship", "made"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-73decf",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Book:\n    total = 0\n\n    def __init__(self):\n        ___.total += 1\n\nfor i in range(6):\n    Book()\nprint(Book.total)",
+      "output": "6",
+      "options": ["Book", "self", "book", "total"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-7c4dd6",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Ticket:\n    sold = 0\n\n    def __init__(self):\n        ___.sold += 1\n\nfor i in range(3):\n    Ticket()\nprint(Ticket.sold)",
+      "output": "3",
+      "options": ["Ticket", "self", "ticket", "sold"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-line-56029e",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Car:\n    ___\n\n    def __init__(self, name):\n        self.name = name\n\nprint(Car(\"Vega\").name, Car.wheels)",
+      "output": "Vega 4",
+      "options": ["wheels = 4", "self.wheels = 4", "Car.wheels = 4", "def wheels = 4"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-line-cf0cfe",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Room:\n    ___\n\n    def __init__(self, name):\n        self.name = name\n\nprint(Room(\"lab\").name, Room.seats)",
+      "output": "lab 12",
+      "options": ["seats = 12", "self.seats = 12", "Room.seats = 12", "def seats = 12"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-line-797d58",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Robot:\n    ___\n\n    def __init__(self, name):\n        self.name = name\n\nprint(Robot(\"Bip\").name, Robot.energy)",
+      "output": "Bip 100",
+      "options": ["energy = 100", "self.energy = 100", "Robot.energy = 100", "def energy = 100"],
+      "answer": 0
+    },
+    {
+      "id": "ca-bad-07a507",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Ship:\n    made = 0\n\n    def __init__(self, name):\n        self.name = name\n        self.made += 1\n\nfirst = Ship(\"Hope\")\nsecond = Ship(\"Swift\")\nprint(first.name, second.name)\nprint(Ship.made)",
+      "output": "Hope Swift\n2",
+      "options": ["self.made += 1", "self.name = name", "made = 0", "class Ship:"],
+      "answer": 0
+    },
+    {
+      "id": "ca-bad-b1380a",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Book:\n    total = 0\n\n    def __init__(self, name):\n        self.name = name\n        self.total += 1\n\nfirst = Book(\"Dune\")\nsecond = Book(\"Emma\")\nprint(first.name, second.name)\nprint(Book.total)",
+      "output": "Dune Emma\n2",
+      "options": [
+        "self.total += 1",
+        "first = Book(\"Dune\")",
+        "second = Book(\"Emma\")",
+        "print(first.name, second.name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-bad-1ceee9",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Player:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        self.count += 1\n\nfirst = Player(\"Mia\")\nsecond = Player(\"Ken\")\nprint(first.name, second.name)\nprint(Player.count)",
+      "output": "Mia Ken\n2",
+      "options": ["self.count += 1", "self.name = name", "count = 0", "first = Player(\"Mia\")"],
+      "answer": 0
+    },
+    {
+      "id": "ca-error-d3ca00",
+      "text": "Which error stops this program?",
+      "code": "class Ship:\n    max_speed = 100\n\n    def __init__(self, name):\n        self.name = name\n\n    def show(self):\n        print(max_speed)\n\nShip(\"Hope\").show()",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ca-error-68c37d",
+      "text": "Which error stops this program?",
+      "code": "class Robot:\n    energy = 50\n\n    def __init__(self, name):\n        self.name = name\n\n    def show(self):\n        print(energy)\n\nprint(Robot.name)",
+      "options": ["AttributeError", "NameError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ca-error-f59207",
+      "text": "Which error stops this program?",
+      "code": "class Room:\n    seats = 8\n\n    def __init__(self, name):\n        self.name = name\n\n    def show(self):\n        print(seats)\n\nprint(Room().seats)",
+      "options": ["TypeError", "NameError", "AttributeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ca-which-f788b0",
+      "text": "Which program shows this?",
+      "output": "['map'] []",
+      "options": [
+        "class Bag:\n    def __init__(self):\n        self.items = []\n\nmine = Bag()\nyours = Bag()\nmine.items.append(\"map\")\nprint(mine.items, yours.items)",
+        "class Bag:\n    items = []\n\nmine = Bag()\nyours = Bag()\nmine.items.append(\"map\")\nprint(mine.items, yours.items)",
+        "class Bag:\n    def __init__(self):\n        items = []\n\nmine = Bag()\nyours = Bag()\nmine.items.append(\"map\")\nprint(mine.items, yours.items)",
+        "class Bag:\n    def __init__(self):\n        self.items = []\n\nmine = Bag()\nyours = mine\nmine.items.append(\"map\")\nprint(mine.items, yours.items)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-which-9d159c",
+      "text": "Which program shows this?",
+      "output": "['Lea'] []",
+      "options": [
+        "class Team:\n    def __init__(self):\n        self.members = []\n\nred = Team()\nblue = Team()\nred.members.append(\"Lea\")\nprint(red.members, blue.members)",
+        "class Team:\n    members = []\n\nred = Team()\nblue = Team()\nred.members.append(\"Lea\")\nprint(red.members, blue.members)",
+        "class Team:\n    def __init__(self):\n        members = []\n\nred = Team()\nblue = Team()\nred.members.append(\"Lea\")\nprint(red.members, blue.members)",
+        "class Team:\n    def __init__(self):\n        self.members = []\n\nred = Team()\nblue = red\nred.members.append(\"Lea\")\nprint(red.members, blue.members)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-which-ea5adf",
+      "text": "Which program shows this?",
+      "output": "['water'] []",
+      "options": [
+        "class Ship:\n    def __init__(self):\n        self.cargo = []\n\nhope = Ship()\nswift = Ship()\nhope.cargo.append(\"water\")\nprint(hope.cargo, swift.cargo)",
+        "class Ship:\n    cargo = []\n\nhope = Ship()\nswift = Ship()\nhope.cargo.append(\"water\")\nprint(hope.cargo, swift.cargo)",
+        "class Ship:\n    def __init__(self):\n        cargo = []\n\nhope = Ship()\nswift = Ship()\nhope.cargo.append(\"water\")\nprint(hope.cargo, swift.cargo)",
+        "class Ship:\n    def __init__(self):\n        self.cargo = []\n\nhope = Ship()\nswift = hope\nhope.cargo.append(\"water\")\nprint(hope.cargo, swift.cargo)"
+      ],
+      "answer": 0
+    }
+  ]
+}

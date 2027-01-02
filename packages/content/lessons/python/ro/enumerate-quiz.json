@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "id": "en-gives",
+      "text": "Ce ne dă `enumerate()` la fiecare tur al buclei?",
+      "options": [
+        "Doar elementul",
+        "Un număr și un element, împreună",
+        "Doar poziția",
+        "Toată lista"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "en-start",
+      "text": "Ce afișează?",
+      "code": "echipaj = [\"Ada\", \"Alan\", \"Grace\"]\nfor numar, nume in enumerate(echipaj, start=1):\n    print(f\"{numar}. {nume}\")",
+      "options": [
+        "1. Ada\n2. Alan\n3. Grace",
+        "0. Ada\n1. Alan\n2. Grace",
+        "1. Alan\n2. Grace",
+        "1. Ada\n2. Ada\n3. Ada"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-start-items",
+      "text": "Cu `start=1`, care element vine primul?",
+      "options": [
+        "Al doilea element, de pe poziția 1",
+        "Ultimul element din listă",
+        "Niciunul: primul e sărit",
+        "Tot primul element din listă"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "en-string",
+      "text": "Unde sunt literele \"o\"? Ce afișează?",
+      "code": "for i, litera in enumerate(\"moon\"):\n    if litera == \"o\":\n        print(i)",
+      "options": ["2\n3", "1\n2", "o\no", "0\n1"],
+      "answer": 1
+    },
+    {
+      "id": "en-two-vars",
+      "text": "Care linie parcurge `echipaj` cu poziția în `i` și elementul în `nume`?",
+      "options": [
+        "for i, nume in enumerate(echipaj):",
+        "for nume, i in enumerate(echipaj):",
+        "for i in enumerate(echipaj, nume):",
+        "for i, nume in echipaj:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-change",
+      "text": "Ce afișează?",
+      "code": "scoruri = [7, 12, 9]\nfor i, scor in enumerate(scoruri):\n    scoruri[i] = scor * 10\nprint(scoruri)",
+      "options": ["[7, 12, 9]", "[0, 10, 20]", "[70, 12, 9]", "[70, 120, 90]"],
+      "answer": 3
+    },
+    {
+      "id": "en-only-variable",
+      "text": "În `for i, scor in enumerate(scoruri):`, ce schimbă `scor = 0`?",
+      "options": [
+        "Elementul din listă de pe poziția i",
+        "Doar variabila, nu și lista",
+        "Toate elementele din listă, pe rând",
+        "Poziția la care a ajuns bucla"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "en-first-check",
+      "text": "În `if i > 0 and t > temperaturi[i - 1]:`, de ce vine `i > 0` primul?",
+      "options": [
+        "Elementul de pe poziția 0 nu are nimic înainte",
+        "Python verifică întâi numărul mai mare",
+        "Ordinea nu contează aici",
+        "Pe poziția 0 e cel mai mic element"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-went-up",
+      "text": "În ce zile a crescut temperatura? Ce afișează?",
+      "code": "temperaturi = [20, 22, 21, 25]\nfor i, t in enumerate(temperaturi):\n    if i > 0 and t > temperaturi[i - 1]:\n        print(i)",
+      "options": ["0\n1\n3", "2", "1\n3", "1\n2\n3"],
+      "answer": 2
+    },
+    {
+      "id": "en-default",
+      "text": "Fără `start=`, de la ce număr pornește `enumerate()`?",
+      "options": ["1", "-1", "0", "Lungimea listei"],
+      "answer": 2
+    },
+    {
+      "id": "en-long-day",
+      "text": "Ce afișează?",
+      "code": "distante = [800, 750, 1200]\nfor zi, d in enumerate(distante, start=1):\n    if d > 1000:\n        print(\"Ziua\", zi)",
+      "options": ["Ziua 2", "Ziua 1200", "Ziua 0", "Ziua 3"],
+      "answer": 3
+    },
+    {
+      "id": "en-works-on",
+      "text": "Ce poate parcurge `enumerate()`?",
+      "options": [
+        "Doar liste, nimic altceva",
+        "Doar liste care țin numere",
+        "Orice se poate parcurge",
+        "Liste și tupluri, dar nu string-uri"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "en-basic",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{items}}]\nfor i, {{x}} in enumerate({{v}}):\n    print(i, {{x}})",
+      "values": [
+        { "v": "echipaj", "items": "\"Ada\", \"Alan\", \"Grace\"", "x": "nume" },
+        { "v": "niveluri", "items": "10, 20", "x": "n" },
+        { "v": "planete", "items": "\"Marte\", \"Venus\", \"Terra\"", "x": "planeta" },
+        { "v": "incarcatura", "items": "\"combustibil\", \"apa\"", "x": "obiect" }
+      ],
+      "mistakes": [
+        ["enumerate({{v}})", "enumerate({{v}}, start=1)"],
+        ["print(i, {{x}})", "print({{x}})"],
+        ["print(i, {{x}})", "print(i)"]
+      ]
+    },
+    {
+      "id": "en-from",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "for n, {{x}} in enumerate([{{items}}], start={{s}}):\n    print(f\"{n}. {{{x}}}\")",
+      "values": [
+        { "items": "\"Tommy\", \"Lance\"", "x": "pilot", "s": 1 },
+        { "items": "\"combustibil\", \"apa\", \"mancare\"", "x": "obiect", "s": 1 },
+        { "items": "\"Ida\", \"Ben\"", "x": "nume", "s": 10 }
+      ],
+      "mistakes": [
+        [", start={{s}}", ""],
+        ["start={{s}}", "start={{s}} + 1"],
+        ["{n}. ", ""]
+      ]
+    },
+    {
+      "id": "en-holds",
+      "kind": "holds",
+      "text": "Ce conține `{{v}}` la final?",
+      "code": "{{v}} = [{{items}}]\nfor i, x in enumerate({{v}}):\n    {{v}}[i] = x * {{k}}",
+      "values": [
+        { "v": "scoruri", "items": "7, 12, 9", "k": 10 },
+        { "v": "preturi", "items": "3, 5", "k": 2 },
+        { "v": "viteze", "items": "4, 1, 2, 5", "k": 3 }
+      ],
+      "variable": "{{v}}",
+      "mistakes": [
+        ["{{v}}[i] = x * {{k}}", "x = x * {{k}}"],
+        ["x * {{k}}", "i * {{k}}"],
+        ["x * {{k}}", "x + {{k}}"]
+      ]
+    },
+    {
+      "id": "en-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{items}}]\nfor n, x in enumerate({{v}}, start=___):\n    print(n, x)",
+      "values": [
+        { "v": "echipaj", "items": "\"Ada\", \"Alan\", \"Grace\"", "a": 1, "b": 0, "c": 2, "d": 3 },
+        { "v": "sarcini", "items": "\"combustibil\", \"apa\"", "a": 0, "b": 1, "c": 2, "d": -1 },
+        { "v": "niveluri", "items": "10, 20, 30", "a": 5, "b": 0, "c": 1, "d": 4 },
+        { "v": "piloti", "items": "\"Tommy\", \"Lance\"", "a": 7, "b": 1, "c": 0, "d": 8 }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "en-bad-before",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{items}}]\nfor i, t in enumerate({{v}}):\n    if i > 0 and t > {{v}}[i - 1]:\n        print(f\"{{w}} {i}: urca la {t}\")",
+      "values": [
+        { "v": "temperaturi", "items": "20, 22, 21, 25", "w": "Ziua" },
+        { "v": "inaltimi", "items": "100, 140, 130, 190, 195", "w": "Ziua" },
+        { "v": "preturi", "items": "9, 8, 12", "w": "Luna" }
+      ],
+      "bug": ["{{v}}[i - 1]", "{{v}}[i + 1]"]
+    },
+    {
+      "id": "en-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{v}} = [{{items}}]\nfor i, x in enumerate({{v}}{{st}}):\n    print({{expr}})",
+      "values": [
+        {
+          "v": "echipaj",
+          "items": "\"Ada\", \"Alan\", \"Grace\"",
+          "st": ", start=1",
+          "expr": "echipaj[i]"
+        },
+        { "v": "scoruri", "items": "7, 12, 9", "st": "", "expr": "i + scor" },
+        { "v": "piloti", "items": "\"Tommy\", \"Lance\"", "st": "", "expr": "i + x" }
+      ],
+      "wrong": ["IndexError", "TypeError", "NameError", "KeyError", "ValueError"]
+    },
+    {
+      "id": "en-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "for i, ch in enumerate(\"{{s}}\"):\n    if ch == \"{{c}}\":\n        print(i)",
+      "values": [
+        { "s": "moon", "c": "o" },
+        { "s": "banana", "c": "a" },
+        { "s": "level", "c": "l" }
+      ],
+      "mistakes": [
+        ["print(i)", "print(ch)"],
+        ["enumerate(\"{{s}}\")", "enumerate(\"{{s}}\", start=1)"],
+        ["ch == \"{{c}}\"", "ch != \"{{c}}\""]
+      ]
+    },
+    {
+      "id": "en-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{items}}]\n___\n    print(f\"{n}. {x}\")",
+      "values": [
+        { "v": "echipaj", "items": "\"Ada\", \"Alan\"" },
+        { "v": "sarcini", "items": "\"combustibil\", \"apa\", \"mancare\"" },
+        { "v": "planete", "items": "\"Marte\", \"Venus\"" }
+      ],
+      "answer": "for n, x in enumerate({{v}}, start=1):",
+      "wrong": [
+        "for n, x in enumerate({{v}}):",
+        "for x, n in enumerate({{v}}, start=1):",
+        "for n, x in {{v}}:"
+      ]
+    },
+    {
+      "id": "en-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "{{v}} = input()\nfor i, ch in enumerate({{v}}):\n    if ch == \"a\":\n        print(i)",
+      "values": [
+        { "v": "cuvant", "a": "radar", "b": "alarm", "c": "banana", "d": "salsa" },
+        { "v": "nume", "a": "mars", "b": "arms", "c": "moon", "d": "mama" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

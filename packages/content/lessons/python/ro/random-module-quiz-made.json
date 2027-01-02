@@ -1,0 +1,262 @@
+{
+  "note": "Made by npm run make:quiz from the templates in random-module-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "rn-same-f6cfac",
+      "text": "Ce afișează?",
+      "code": "import random\n\nrandom.seed(7)\nprimul = random.randint(1, 1000)\nrandom.seed(7)\nal_doilea = random.randint(1, 1000)\nprint(primul == al_doilea, 1 <= primul <= 1000)",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "rn-same-e8e94b",
+      "text": "Ce afișează?",
+      "code": "import random\n\nrandom.seed(3)\nprimul = random.randint(100, 900)\nrandom.seed(3)\nal_doilea = random.randint(100, 900)\nprint(primul == al_doilea, 100 <= primul <= 900)",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "rn-same-82707e",
+      "text": "Ce afișează?",
+      "code": "import random\n\nrandom.seed(12)\nprimul = random.randint(0, 5000)\nrandom.seed(12)\nal_doilea = random.randint(0, 5000)\nprint(primul == al_doilea, 0 <= primul <= 5000)",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sample-594f0b",
+      "text": "Ce afișează?",
+      "code": "import random\n\nnume = [\"Ada\", \"Alan\", \"Grace\", \"Kai\"]\nalese = random.sample(nume, 2)\nprint(len(alese), len(nume))",
+      "options": ["2 4", "4 2", "2 2", "4 4"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sample-9fec52",
+      "text": "Ce afișează?",
+      "code": "import random\n\nculori = [\"rosu\", \"verde\", \"albastru\"]\nalese = random.sample(culori, 1)\nprint(len(alese), len(culori))",
+      "options": ["1 3", "3 1", "1 2", "3 3"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sample-efeaa9",
+      "text": "Ce afișează?",
+      "code": "import random\n\nintrebari = [11, 12, 13, 14, 15]\nalese = random.sample(intrebari, 3)\nprint(len(alese), len(intrebari))",
+      "options": ["3 5", "5 3", "3 2", "5 5"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sample-12a0b2",
+      "text": "Ce afișează?",
+      "code": "import random\n\ncamere = [\"laborator\", \"sala\", \"hangar\"]\nalese = random.sample(camere, 2)\nprint(len(alese), len(camere))",
+      "options": ["2 3", "3 2", "2 1", "3 3"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sorted-d8acbb",
+      "text": "Ce conține `result` la final?",
+      "code": "import random\n\nnumere = [3, 1, 2]\nrandom.shuffle(numere)\nrezultat = sorted(numere)",
+      "options": ["[1, 2, 3]", "None", "[1, 2]", "[3, 1, 2]"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sorted-730eb2",
+      "text": "Ce conține `result` la final?",
+      "code": "import random\n\npachet = [\"K\", \"A\", \"Q\"]\nrandom.shuffle(pachet)\nrezultat = sorted(pachet)",
+      "options": ["['A', 'K', 'Q']", "None", "['A', 'K']", "['K', 'A', 'Q']"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sorted-47e1ca",
+      "text": "Ce conține `result` la final?",
+      "code": "import random\n\ntemperaturi = [20, 35, 10]\nrandom.shuffle(temperaturi)\nrezultat = max(temperaturi)",
+      "options": ["35", "None", "10", "3"],
+      "answer": 0
+    },
+    {
+      "id": "rn-sorted-5f0dc1",
+      "text": "Ce conține `result` la final?",
+      "code": "import random\n\nmelodii = [5, 8, 6, 7]\nrandom.shuffle(melodii)\nrezultat = len(melodii)",
+      "options": ["4", "None", "5", "3"],
+      "answer": 0
+    },
+    {
+      "id": "rn-gap-eec51a",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\naruncari = [random.randint(___) for i in range(2000)]\nprint(min(aruncari), max(aruncari))",
+      "output": "1 6",
+      "options": ["1, 6", "0, 6", "1, 7", "6"],
+      "answer": 0
+    },
+    {
+      "id": "rn-gap-0d739c",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\naruncari = [random.randint(___) for i in range(2000)]\nprint(min(aruncari), max(aruncari))",
+      "output": "0 9",
+      "options": ["0, 9", "1, 9", "0, 10", "9"],
+      "answer": 0
+    },
+    {
+      "id": "rn-gap-a14a6b",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\naruncari = [random.randint(___) for i in range(2000)]\nprint(min(aruncari), max(aruncari))",
+      "output": "10 20",
+      "options": ["10, 20", "10, 21", "11, 20", "20, 10"],
+      "answer": 0
+    },
+    {
+      "id": "rn-gap-d07d62",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\naruncari = [random.randint(___) for i in range(2000)]\nprint(min(aruncari), max(aruncari))",
+      "output": "1 4",
+      "options": ["1, 4", "0, 4", "1, 5", "4"],
+      "answer": 0
+    },
+    {
+      "id": "rn-bad-ad1547",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import random\n\ncarti = [\"A\", \"K\", \"Q\", \"J\"]\ncarti = random.shuffle(carti)\nprint(len(carti))\nprint(sorted(carti))",
+      "output": "4\n['A', 'J', 'K', 'Q']",
+      "options": [
+        "carti = random.shuffle(carti)",
+        "carti = [\"A\", \"K\", \"Q\", \"J\"]",
+        "print(len(carti))",
+        "print(sorted(carti))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-bad-45a7e8",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import random\n\ncamere = [\"laborator\", \"sala\", \"hangar\"]\ncamere = random.shuffle(camere)\nprint(len(camere))\nprint(sorted(camere))",
+      "output": "3\n['hangar', 'laborator', 'sala']",
+      "options": [
+        "camere = random.shuffle(camere)",
+        "camere = [\"laborator\", \"sala\", \"hangar\"]",
+        "import random",
+        "print(len(camere))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-bad-4f10ff",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import random\n\nnumere = [4, 2, 9]\nnumere = random.shuffle(numere)\nprint(len(numere))\nprint(sorted(numere))",
+      "output": "3\n[2, 4, 9]",
+      "options": [
+        "numere = random.shuffle(numere)",
+        "numere = [4, 2, 9]",
+        "print(len(numere))",
+        "print(sorted(numere))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-bad-33d892",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import random\n\nmelodii = [8, 5, 7, 6, 9]\nmelodii = random.shuffle(melodii)\nprint(len(melodii))\nprint(sorted(melodii))",
+      "output": "5\n[5, 6, 7, 8, 9]",
+      "options": [
+        "melodii = random.shuffle(melodii)",
+        "melodii = [8, 5, 7, 6, 9]",
+        "print(len(melodii))",
+        "print(sorted(melodii))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-error-3d2aa0",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import random\n\npachet = [\"A\", \"K\", \"Q\"]\npachet = random.shuffle(pachet)\nprint(pachet[0])",
+      "options": ["TypeError", "IndexError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rn-error-0b51de",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import random\n\nechipaj = [\"Ada\", \"Kai\"]\nrandom.shuffle(echipaj)\nprint(echipaj[2])",
+      "options": ["IndexError", "TypeError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rn-error-4d13a7",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import random\n\nplanete = [\"Marte\", \"Terra\"]\nalese = choice(planete)\nprint(alese)",
+      "options": ["NameError", "TypeError", "IndexError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rn-which-4f829f",
+      "text": "Care program afișează asta?",
+      "output": "True 3",
+      "options": [
+        "import random\n\nechipaj = [\"Ada\", \"Alan\", \"Kai\"]\ncastigator = random.choice(echipaj)\nprint(castigator in echipaj, len(echipaj))",
+        "import random\n\nechipaj = [\"Ada\", \"Alan\", \"Kai\"]\ncastigator = random.sample(echipaj, 1)\nprint(castigator in echipaj, len(echipaj))",
+        "import random\n\nechipaj = [\"Ada\", \"Alan\", \"Kai\"]\ncastigator = echipaj.pop()\nprint(castigator in echipaj, len(echipaj))",
+        "import random\n\nechipaj = [\"Ada\", \"Alan\", \"Kai\"]\ncastigator = random.randint(echipaj)\nprint(castigator in echipaj, len(echipaj))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-which-5a7c23",
+      "text": "Care program afișează asta?",
+      "output": "True 4",
+      "options": [
+        "import random\n\ncarti = [\"A\", \"K\", \"Q\", \"J\"]\ncarte = random.choice(carti)\nprint(carte in carti, len(carti))",
+        "import random\n\ncarti = [\"A\", \"K\", \"Q\", \"J\"]\ncarte = random.sample(carti, 1)\nprint(carte in carti, len(carti))",
+        "import random\n\ncarti = [\"A\", \"K\", \"Q\", \"J\"]\ncarte = carti.pop()\nprint(carte in carti, len(carti))",
+        "import random\n\ncarti = [\"A\", \"K\", \"Q\", \"J\"]\ncarte = random.randint(carti)\nprint(carte in carti, len(carti))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-which-577136",
+      "text": "Care program afișează asta?",
+      "output": "True 2",
+      "options": [
+        "import random\n\nechipe = [\"rosu\", \"albastru\"]\nechipa = random.choice(echipe)\nprint(echipa in echipe, len(echipe))",
+        "import random\n\nechipe = [\"rosu\", \"albastru\"]\nechipa = random.sample(echipe, 1)\nprint(echipa in echipe, len(echipe))",
+        "import random\n\nechipe = [\"rosu\", \"albastru\"]\nechipa = echipe.pop()\nprint(echipa in echipe, len(echipe))",
+        "import random\n\nechipe = [\"rosu\", \"albastru\"]\nechipa = random.randint(echipe)\nprint(echipa in echipe, len(echipe))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-gap-line-3ae828",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\nnume = [\"Ada\", \"Alan\", \"Grace\", \"Kai\"]\n___\nprint(len(alese), len(set(alese)))",
+      "output": "2 2",
+      "options": [
+        "alese = random.sample(nume, 2)",
+        "alese = random.choice(nume, 2)",
+        "alese = random.sample(2, nume)",
+        "alese = random.sample(nume, 3)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-gap-line-635c17",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\nstele = [3, 5, 8, 9, 12]\n___\nprint(len(alese), len(set(alese)))",
+      "output": "4 4",
+      "options": [
+        "alese = random.sample(stele, 4)",
+        "alese = random.choice(stele, 4)",
+        "alese = random.sample(4, stele)",
+        "alese = random.sample(stele, 2)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-gap-line-fcd42d",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\ncamere = [\"laborator\", \"sala\", \"hangar\"]\n___\nprint(len(alese), len(set(alese)))",
+      "output": "2 2",
+      "options": [
+        "alese = random.sample(camere, 2)",
+        "alese = random.choice(camere, 2)",
+        "alese = random.sample(2, camere)",
+        "alese = random.sample(camere, 1)"
+      ],
+      "answer": 0
+    }
+  ]
+}

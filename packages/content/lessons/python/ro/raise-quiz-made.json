@@ -1,0 +1,272 @@
+{
+  "note": "Made by npm run make:quiz from the templates in raise-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ra-loop-8c8a06",
+      "text": "Ce afișează?",
+      "code": "def seteaza_viteza(viteza):\n    if viteza < 0:\n        raise ValueError(\"negativ\")\n    return viteza\n\nfor valoare in [12, -5, 30]:\n    try:\n        print(seteaza_viteza(valoare))\n    except ValueError as e:\n        print(e)",
+      "options": [
+        "12\nnegativ\n30",
+        "negativ\n-5\nnegativ",
+        "12\nValueError\n30",
+        "12\n-5 negativ\n30"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-loop-60e55c",
+      "text": "Ce afișează?",
+      "code": "def verifica_varsta(varsta):\n    if varsta > 120:\n        raise ValueError(\"prea mare\")\n    return varsta\n\nfor valoare in [200, 36, 41]:\n    try:\n        print(verifica_varsta(valoare))\n    except ValueError as e:\n        print(e)",
+      "options": [
+        "prea mare\n36\n41",
+        "200\nprea mare\nprea mare",
+        "ValueError\n36\n41",
+        "200 prea mare\n36\n41"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-loop-fda21c",
+      "text": "Ce afișează?",
+      "code": "def incarca(kilograme):\n    if kilograme > 50:\n        raise ValueError(\"prea greu\")\n    return kilograme\n\nfor valoare in [20, 70, 45]:\n    try:\n        print(incarca(valoare))\n    except ValueError as e:\n        print(e)",
+      "options": [
+        "20\nprea greu\n45",
+        "prea greu\n70\nprea greu",
+        "20\nValueError\n45",
+        "20\n70 prea greu\n45"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-loop-7c4c96",
+      "text": "Ce afișează?",
+      "code": "def zboara(combustibil):\n    if combustibil < 10:\n        raise ValueError(\"putin\")\n    return combustibil\n\nfor valoare in [80, 15, 4]:\n    try:\n        print(zboara(valoare))\n    except ValueError as e:\n        print(e)",
+      "options": ["80\n15\nputin", "putin\nputin\n4", "80\n15\nValueError", "80\n15\n4 putin"],
+      "answer": 0
+    },
+    {
+      "id": "ra-stop-8c8a06",
+      "text": "Ce afișează?",
+      "code": "def seteaza_viteza(viteza):\n    if viteza < 0:\n        raise ValueError(\"negativ\")\n    return viteza\n\ntry:\n    print(seteaza_viteza(12))\n    print(seteaza_viteza(-5))\n    print(\"final\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["12\nnegativ", "12\nnegativ\nfinal", "12\nfinal", "negativ"],
+      "answer": 0
+    },
+    {
+      "id": "ra-stop-60e55c",
+      "text": "Ce afișează?",
+      "code": "def verifica_varsta(varsta):\n    if varsta > 120:\n        raise ValueError(\"prea mare\")\n    return varsta\n\ntry:\n    print(verifica_varsta(36))\n    print(verifica_varsta(200))\n    print(\"final\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["36\nprea mare", "36\nprea mare\nfinal", "36\nfinal", "prea mare"],
+      "answer": 0
+    },
+    {
+      "id": "ra-stop-fda21c",
+      "text": "Ce afișează?",
+      "code": "def incarca(kilograme):\n    if kilograme > 50:\n        raise ValueError(\"prea greu\")\n    return kilograme\n\ntry:\n    print(incarca(20))\n    print(incarca(70))\n    print(\"final\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["20\nprea greu", "20\nprea greu\nfinal", "20\nfinal", "prea greu"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-e5c0da",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def imparte(pret, oameni):\n    if not isinstance(oameni, int):\n        raise TypeError(\"numar intreg\")\n    if oameni < 0:\n        raise ValueError(\"negativ\")\n    return pret / oameni\n\nprint(imparte(60, \"doi\"))",
+      "options": ["TypeError", "ValueError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-e320be",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def imparte(kilograme, oameni):\n    if not isinstance(oameni, int):\n        raise TypeError(\"numar intreg\")\n    if oameni < 0:\n        raise ValueError(\"negativ\")\n    return kilograme / oameni\n\nprint(imparte(12, -3))",
+      "options": ["ValueError", "TypeError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-2b9655",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def imparte(locuri, oameni):\n    if not isinstance(oameni, int):\n        raise TypeError(\"numar intreg\")\n    if oameni < 0:\n        raise ValueError(\"negativ\")\n    return locuri / oameni\n\nprint(imparte(40, 0))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-d706b4",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def imparte(combustibil, oameni):\n    if not isinstance(oameni, int):\n        raise TypeError(\"numar intreg\")\n    if oameni < 0:\n        raise ValueError(\"negativ\")\n    return combustibil / oameni\n\nprint(imprate(90, 3))",
+      "options": ["NameError", "TypeError", "ValueError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-3358c8",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def verifica_varsta(varsta):\n    if varsta > 120:\n        ___ ValueError(\"prea mare\")\n    return varsta\n\ntry:\n    print(verifica_varsta(200))\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: prea mare",
+      "options": ["raise", "return", "except", "try"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-0350b4",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def incarca(kilograme):\n    if kilograme > 50:\n        ___ ValueError(\"prea greu\")\n    return kilograme\n\ntry:\n    print(incarca(70))\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: prea greu",
+      "options": ["raise", "return", "except", "try"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-58d823",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def zboara(combustibil):\n    if combustibil < 10:\n        ___ ValueError(\"putin\")\n    return combustibil\n\ntry:\n    print(zboara(4))\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: putin",
+      "options": ["raise", "return", "except", "try"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-line-31226a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def seteaza_viteza(viteza):\n    if viteza < 0:\n        ___\n\ntry:\n    seteaza_viteza(-5)\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: negativ",
+      "options": [
+        "raise ValueError(\"negativ\")",
+        "return ValueError(\"negativ\")",
+        "print(ValueError(\"negativ\"))",
+        "raise TypeError(\"negativ\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-line-363974",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def verifica_varsta(varsta):\n    if varsta > 120:\n        ___\n\ntry:\n    verifica_varsta(200)\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: prea mare",
+      "options": [
+        "raise ValueError(\"prea mare\")",
+        "return ValueError(\"prea mare\")",
+        "print(ValueError(\"prea mare\"))",
+        "raise TypeError(\"prea mare\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-line-58311c",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def incarca(kilograme):\n    if kilograme > 50:\n        ___\n\ntry:\n    incarca(70)\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refuzat:\", e)",
+      "output": "refuzat: prea greu",
+      "options": [
+        "raise ValueError(\"prea greu\")",
+        "return ValueError(\"prea greu\")",
+        "print(ValueError(\"prea greu\"))",
+        "raise TypeError(\"prea greu\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bad-160264",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def sari(inaltime):\n    if inaltime < 3:\n        raise ValueError(\"prea inalt\")\n    return inaltime\n\nfor valoare in [1, 9, 2]:\n    try:\n        print(sari(valoare))\n    except ValueError as e:\n        print(\"refuzat:\", e)",
+      "output": "1\nrefuzat: prea inalt\n2",
+      "options": [
+        "if inaltime < 3:",
+        "def sari(inaltime):",
+        "for valoare in [1, 9, 2]:",
+        "raise ValueError(\"prea inalt\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bad-f47054",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def seteaza_nivel(nivel):\n    if nivel > 1:\n        raise ValueError(\"prea mic\")\n    return nivel\n\nfor valoare in [4, 0, 7]:\n    try:\n        print(seteaza_nivel(valoare))\n    except ValueError as e:\n        print(\"refuzat:\", e)",
+      "output": "4\nrefuzat: prea mic\n7",
+      "options": [
+        "if nivel > 1:",
+        "for valoare in [4, 0, 7]:",
+        "raise ValueError(\"prea mic\")",
+        "return nivel"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bad-488997",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def verifica_locuri(locuri):\n    if locuri < 60:\n        raise ValueError(\"prea multe\")\n    return locuri\n\nfor valoare in [90, 12, 33]:\n    try:\n        print(verifica_locuri(valoare))\n    except ValueError as e:\n        print(\"refuzat:\", e)",
+      "output": "refuzat: prea multe\n12\n33",
+      "options": [
+        "if locuri < 60:",
+        "def verifica_locuri(locuri):",
+        "for valoare in [90, 12, 33]:",
+        "raise ValueError(\"prea multe\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-which-81e798",
+      "text": "Care program afișează asta?",
+      "output": "negativ",
+      "options": [
+        "def seteaza_viteza(viteza):\n    if viteza < 0:\n        raise ValueError(\"negativ\")\n    return viteza\n\ntry:\n    print(seteaza_viteza(-5))\nexcept ValueError as e:\n    print(e)",
+        "def seteaza_viteza(viteza):\n    if viteza < 0:\n        return \"ValueError\"\n    return viteza\n\ntry:\n    print(seteaza_viteza(-5))\nexcept ValueError as e:\n    print(e)",
+        "def seteaza_viteza(viteza):\n    if viteza < 0:\n        raise ValueError(\"negativ\")\n    return viteza\n\ntry:\n    print(seteaza_viteza(-5))\nexcept TypeError as e:\n    print(e)",
+        "def seteaza_viteza(viteza):\n    if viteza > 0:\n        raise ValueError(\"negativ\")\n    return viteza\n\ntry:\n    print(seteaza_viteza(-5))\nexcept ValueError as e:\n    print(e)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-which-11155f",
+      "text": "Care program afișează asta?",
+      "output": "prea greu",
+      "options": [
+        "def incarca(kilograme):\n    if kilograme > 50:\n        raise ValueError(\"prea greu\")\n    return kilograme\n\ntry:\n    print(incarca(70))\nexcept ValueError as e:\n    print(e)",
+        "def incarca(kilograme):\n    if kilograme > 50:\n        return \"ValueError\"\n    return kilograme\n\ntry:\n    print(incarca(70))\nexcept ValueError as e:\n    print(e)",
+        "def incarca(kilograme):\n    if kilograme > 50:\n        raise ValueError(\"prea greu\")\n    return kilograme\n\ntry:\n    print(incarca(70))\nexcept TypeError as e:\n    print(e)",
+        "def incarca(kilograme):\n    if kilograme < 50:\n        raise ValueError(\"prea greu\")\n    return kilograme\n\ntry:\n    print(incarca(70))\nexcept ValueError as e:\n    print(e)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-which-88391b",
+      "text": "Care program afișează asta?",
+      "output": "putin",
+      "options": [
+        "def zboara(combustibil):\n    if combustibil < 10:\n        raise ValueError(\"putin\")\n    return combustibil\n\ntry:\n    print(zboara(4))\nexcept ValueError as e:\n    print(e)",
+        "def zboara(combustibil):\n    if combustibil < 10:\n        return \"ValueError\"\n    return combustibil\n\ntry:\n    print(zboara(4))\nexcept ValueError as e:\n    print(e)",
+        "def zboara(combustibil):\n    if combustibil < 10:\n        raise ValueError(\"putin\")\n    return combustibil\n\ntry:\n    print(zboara(4))\nexcept TypeError as e:\n    print(e)",
+        "def zboara(combustibil):\n    if combustibil > 10:\n        raise ValueError(\"putin\")\n    return combustibil\n\ntry:\n    print(zboara(4))\nexcept ValueError as e:\n    print(e)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-again-7dad9a",
+      "text": "O eroare e aruncată din nou. Ce afișează?",
+      "code": "try:\n    try:\n        int(\"cinci\")\n    except ValueError:\n        print(\"notat\")\n        raise\n    print(\"gata\")\nexcept ValueError:\n    print(\"afara\")",
+      "options": ["notat\nafara", "notat\ngata", "afara", "notat\ngata\nafara"],
+      "answer": 0
+    },
+    {
+      "id": "ra-again-b8224a",
+      "text": "O eroare e aruncată din nou. Ce afișează?",
+      "code": "try:\n    try:\n        int(\"zece\")\n    except ValueError:\n        print(\"vazut\")\n        raise\n    print(\"apoi\")\nexcept ValueError:\n    print(\"prins\")",
+      "options": ["vazut\nprins", "vazut\napoi", "prins", "vazut\napoi\nprins"],
+      "answer": 0
+    },
+    {
+      "id": "ra-again-a34947",
+      "text": "O eroare e aruncată din nou. Ce afișează?",
+      "code": "try:\n    try:\n        int(\"doi\")\n    except ValueError:\n        print(\"jurnal\")\n        raise\n    print(\"urmatorul\")\nexcept ValueError:\n    print(\"ajutor\")",
+      "options": ["jurnal\najutor", "jurnal\nurmatorul", "ajutor", "jurnal\nurmatorul\najutor"],
+      "answer": 0
+    },
+    {
+      "id": "ra-input-223ccc",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def verifica(n):\n    if n > 10:\n        raise ValueError(\"prea mare\")\n    if n % 2 == 1:\n        raise ValueError(\"impar\")\n    return \"ok\"\n\ntry:\n    print(verifica(int(input())))\nexcept ValueError as e:\n    print(e)",
+      "output": "impar",
+      "options": ["7", "8", "11", "13"],
+      "answer": 0
+    },
+    {
+      "id": "ra-input-dbedd3",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def verifica(n):\n    if n > 20:\n        raise ValueError(\"prea mare\")\n    if n % 2 == 1:\n        raise ValueError(\"impar\")\n    return \"ok\"\n\ntry:\n    print(verifica(int(input())))\nexcept ValueError as e:\n    print(e)",
+      "output": "prea mare",
+      "options": ["25", "19", "20", "7"],
+      "answer": 0
+    }
+  ]
+}

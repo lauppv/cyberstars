@@ -1,0 +1,277 @@
+{
+  "questions": [
+    {
+      "id": "wr-why",
+      "text": "Why do programs write things to a file?",
+      "options": [
+        "To make the program run faster",
+        "To show them on the screen",
+        "To keep them after the program ends",
+        "To check them for mistakes"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wr-erase",
+      "text": "A file `log.txt` with 50 lines is there. What does `open(\"log.txt\", \"w\")` do to it?",
+      "options": [
+        "It gets ready to add a line at the end",
+        "It reads the 50 lines into a list",
+        "It stops with an error, as the file is there",
+        "It erases all the lines"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wr-append-mode",
+      "text": "We want to add a line to a file and keep what is there. How do we open it?",
+      "options": [
+        "open(\"log.txt\", \"w\")",
+        "open(\"a\", \"log.txt\")",
+        "open(\"log.txt\" + \"a\")",
+        "open(\"log.txt\", \"a\")"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wr-newline",
+      "text": "How is `f.write(\"hi\")` different from `print(\"hi\")`, besides where the text goes?",
+      "options": [
+        "write adds no new line",
+        "write adds two new lines",
+        "write puts quotes around the text",
+        "write leaves a space at the end"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wr-number",
+      "text": "Which line writes the number 42 into the open file `f`?",
+      "options": ["f.write(42)", "f.write(str(42))", "f.write = 42", "write(f, \"42\")"],
+      "answer": 1
+    },
+    {
+      "id": "wr-close",
+      "text": "Why do we always close the file after writing?",
+      "options": [
+        "An open file is deleted when the program ends",
+        "Part of the text may still wait in memory, not saved",
+        "print() does not work while a file is open",
+        "Closing it puts the lines in order"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wr-no-file",
+      "text": "There is no file `new.txt`. What does `open(\"new.txt\", \"w\")` do?",
+      "options": [
+        "Stops with an error",
+        "Waits until somebody makes the file",
+        "Opens the last file we used",
+        "Makes a new, empty file"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wr-lines",
+      "text": "How many lines of text does the file have at the end?",
+      "code": "f = open(\"crew.txt\", \"w\")\nf.write(\"Ada \")\nf.write(\"Alan\\n\")\nf.write(\"Kai\\n\")\nf.close()",
+      "options": ["1", "2", "3", "4"],
+      "answer": 1
+    },
+    {
+      "id": "wr-what-n",
+      "text": "What does `\"\\n\"` stand for in a string?",
+      "options": [
+        "The letter n",
+        "The end of the file",
+        "The start of a new line",
+        "A number we fill in later"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wr-order",
+      "text": "In which order do we write to a file?",
+      "options": [
+        "write, open, close",
+        "open, close, write",
+        "open, write, close",
+        "close, open, write"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wr-loop-mode",
+      "text": "The file is opened again for each number. What is in it at the end?",
+      "code": "for n in [1, 2, 3]:\n    f = open(\"numbers.txt\", \"w\")\n    f.write(f\"{n}\\n\")\n    f.close()\nprint(open(\"numbers.txt\").read())",
+      "options": ["3", "1\n2\n3", "123", "1"],
+      "answer": 0
+    },
+    {
+      "id": "wr-fstring",
+      "text": "`score` is the number 90. Which line writes it and then starts a new line?",
+      "options": [
+        "f.write(f\"{score}\\n\")",
+        "f.write(score + \"\\n\")",
+        "f.write(\"{score}\\n\")",
+        "f.write(f\"{score}\", \"\\n\")"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "wr-again",
+      "kind": "prints",
+      "text": "What is in the file at the end?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\\n\")\nf.close()\nf = open(\"{{n}}.txt\", \"{{m}}\")\nf.write(\"{{b}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "log", "a": "start", "b": "stop", "m": "a", "o": "w" },
+        { "n": "menu", "a": "soup", "b": "salad", "m": "w", "o": "a" },
+        { "n": "rooms", "a": "lab", "b": "gym", "m": "a", "o": "w" },
+        { "n": "weather", "a": "sun", "b": "rain", "m": "w", "o": "a" }
+      ],
+      "mistakes": [
+        ["\"{{m}}\")\nf.write(\"{{b}}", "\"{{o}}\")\nf.write(\"{{b}}"],
+        ["\"{{m}}\")\nf.write(\"{{b}}\\n\")", "\"a\")\nf.write(\"\")"],
+        ["print(open(\"{{n}}.txt\").read())", "print(\"{{b}}\\n{{a}}\")"]
+      ]
+    },
+    {
+      "id": "wr-glued",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\")\nf.write(\"{{b}}\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "note", "a": "red", "b": "blue" },
+        { "n": "crew", "a": "Ada", "b": "Kai" },
+        { "n": "days", "a": "12", "b": "30" },
+        { "n": "log", "a": "moon", "b": "5" }
+      ],
+      "mistakes": [
+        ["\"{{a}}\"", "\"{{a}}\\n\""],
+        ["\"{{a}}\"", "\"{{a}} \""],
+        ["f.write(\"{{a}}\")\n", ""]
+      ]
+    },
+    {
+      "id": "wr-loop",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nfor x in [{{x}}]:\n    f.write(f\"{{e}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "prices", "x": "5, 8", "e": "{x * 2}", "k": "{x}" },
+        { "n": "levels", "x": "1, 2, 3", "e": "{x + 1}", "k": "{x}" },
+        { "n": "temps", "x": "20, 10", "e": "{x - 5}", "k": "{x}" }
+      ],
+      "mistakes": [
+        ["{{e}}\\n", "{{e}}"],
+        ["{{e}}\\n", "{{k}}\\n"],
+        ["print(open(\"{{n}}.txt\").read())", "print([{{x}}])"]
+      ]
+    },
+    {
+      "id": "wr-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\\n\")\nf.close()\nf = open(\"{{n}}.txt\", ___)\nf.write(\"{{b}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        {
+          "n": "steps",
+          "a": "wake",
+          "b": "launch",
+          "m": "\"a\"",
+          "o": "\"w\"",
+          "p": "a",
+          "q": "\"append\""
+        },
+        {
+          "n": "colors",
+          "a": "red",
+          "b": "blue",
+          "m": "\"w\"",
+          "o": "\"a\"",
+          "p": "w",
+          "q": "\"write\""
+        },
+        {
+          "n": "scores",
+          "a": "12",
+          "b": "7",
+          "m": "\"a\"",
+          "o": "\"w\"",
+          "p": "a",
+          "q": "\"append\""
+        }
+      ],
+      "answer": "{{m}}",
+      "wrong": ["{{o}}", "{{p}}", "{{q}}"]
+    },
+    {
+      "id": "wr-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nfor {{v}} in [{{x}}]:\n    ___\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "numbers", "v": "n", "x": "4, 15" },
+        { "n": "scores", "v": "score", "x": "12, 7, 30" },
+        { "n": "temps", "v": "t", "x": "21, 19" }
+      ],
+      "answer": "f.write(str({{v}}) + \"\\n\")",
+      "wrong": ["f.write({{v}})", "f.write(str({{v}}))", "f.print({{v}})"]
+    },
+    {
+      "id": "wr-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{x}}]\nf = open(\"{{n}}.txt\", \"w\")\nfor item in {{v}}:\n    f.write({{e}} + \"\\n\")\nf.close()\nprint(len({{v}}))\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "v": "crew", "x": "\"Ada\", \"Mia\"", "n": "log", "e": "item" },
+        { "v": "prices", "x": "9, 14", "n": "menu", "e": "str(item)" },
+        { "v": "colors", "x": "\"red\", \"blue\"", "n": "note", "e": "item" }
+      ],
+      "bug": ["{{e}} + \"\\n\"", "{{e}}"]
+    },
+    {
+      "id": "wr-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{v}} = {{x}}\nf = open(\"{{n}}.txt\", \"w\")\n{{e}}\nf.close()",
+      "values": [
+        { "v": "total", "x": "42", "n": "result", "e": "f.write(total)" },
+        { "v": "crew", "x": "[\"Ada\", \"Kai\"]", "n": "log", "e": "f.write(crew[2])" },
+        { "v": "word", "x": "\"moon\"", "n": "note", "e": "write(word)" }
+      ],
+      "wrong": ["TypeError", "IndexError", "NameError", "KeyError", "ZeroDivisionError"]
+    },
+    {
+      "id": "wr-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\\n\")\nf.write(\"{{b}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "menu", "a": "soup", "b": "salad" },
+        { "n": "steps", "a": "start", "b": "launch" },
+        { "n": "days", "a": "14", "b": "15" }
+      ],
+      "mistakes": [
+        ["{{a}}\\n", "{{a}}"],
+        ["f.write(\"{{a}}\\n\")\n", "f.write(\"{{a}}\\n\")\nf = open(\"{{n}}.txt\", \"w\")\n"],
+        ["f.write(\"{{a}}\\n\")\nf.write(\"{{b}}\\n\")", "f.write(\"{{a}}\\n\", \"{{b}}\\n\")"]
+      ]
+    },
+    {
+      "id": "wr-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "word = input()\nf = open(\"note.txt\", \"w\")\nf.write(word + word + \"\\n\")\nf.write(word + \"\\n\")\nf.close()\nprint(open(\"note.txt\").read())",
+      "values": [
+        { "a": "go", "b": "gogo", "c": "og", "d": "goo" },
+        { "a": "ping", "b": "pingping", "c": "gnip", "d": "pin" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

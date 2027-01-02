@@ -1,0 +1,249 @@
+{
+  "note": "Made by npm run make:quiz from the templates in datetime-module-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "dt-parts-935e7b",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\nlansare = date(2031, 5, 14)\nprint(lansare.day, lansare.month)",
+      "options": ["14 5", "5 14", "14 2031", "2031-05-14"],
+      "answer": 0
+    },
+    {
+      "id": "dt-parts-d975e0",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\naniversare = date(2029, 11, 3)\nprint(aniversare.day, aniversare.month)",
+      "options": ["3 11", "11 3", "3 2029", "2029-11-03"],
+      "answer": 0
+    },
+    {
+      "id": "dt-parts-8475f6",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\nexamen = date(2030, 6, 21)\nprint(examen.day, examen.month)",
+      "options": ["21 6", "6 21", "21 2030", "2030-06-21"],
+      "answer": 0
+    },
+    {
+      "id": "dt-add-88ade6",
+      "text": "Ce afișează?",
+      "code": "from datetime import date, timedelta\n\ninceput = date(2031, 5, 14)\nprint(inceput + timedelta(days=10))",
+      "options": ["2031-05-24", "2031-05-04", "2031-05-14", "2031-05-25"],
+      "answer": 0
+    },
+    {
+      "id": "dt-add-6eb746",
+      "text": "Ce afișează?",
+      "code": "from datetime import date, timedelta\n\nexcursie = date(2030, 1, 30)\nprint(excursie + timedelta(days=3))",
+      "options": ["2030-02-02", "2030-01-27", "2030-01-30", "2030-02-03"],
+      "answer": 0
+    },
+    {
+      "id": "dt-add-c0e298",
+      "text": "Ce afișează?",
+      "code": "from datetime import date, timedelta\n\nreparatie = date(2029, 8, 2)\nprint(reparatie + timedelta(days=7))",
+      "options": ["2029-08-09", "2029-07-26", "2029-08-02", "2029-08-10"],
+      "answer": 0
+    },
+    {
+      "id": "dt-add-37a203",
+      "text": "Ce afișează?",
+      "code": "from datetime import date, timedelta\n\nmeci = date(2031, 12, 31)\nprint(meci + timedelta(days=1))",
+      "options": ["2032-01-01", "2031-12-30", "2031-12-31", "2032-01-02"],
+      "answer": 0
+    },
+    {
+      "id": "dt-holds-de4d4b",
+      "text": "Ce conține `left` la final?",
+      "code": "from datetime import date\n\ninceput = date(2031, 3, 5)\ntermen = date(2031, 3, 25)\nramase = (termen - inceput).days",
+      "options": ["20", "-20", "30", "21"],
+      "answer": 0
+    },
+    {
+      "id": "dt-holds-b3fb15",
+      "text": "Ce conține `left` la final?",
+      "code": "from datetime import date\n\nlansare = date(2030, 9, 11)\naterizare = date(2030, 9, 19)\nramase = (aterizare - lansare).days",
+      "options": ["8", "-8", "30", "9"],
+      "answer": 0
+    },
+    {
+      "id": "dt-holds-8b42fe",
+      "text": "Ce conține `left` la final?",
+      "code": "from datetime import date\n\nprima = date(2029, 4, 1)\na_doua = date(2029, 4, 30)\nramase = (a_doua - prima).days",
+      "options": ["29", "-29", "31", "30"],
+      "answer": 0
+    },
+    {
+      "id": "dt-holds-662679",
+      "text": "Ce conține `left` la final?",
+      "code": "from datetime import date\n\nvizita = date(2032, 7, 8)\npetrecere = date(2032, 7, 20)\nramase = (petrecere - vizita).days",
+      "options": ["12", "-12", "28", "13"],
+      "answer": 0
+    },
+    {
+      "id": "dt-format-03f9b8",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\nlansare = date(2031, 5, 14)\nprint(lansare.strftime(\"%d/%m/%Y\"))",
+      "options": ["14/05/2031", "05/14/2031", "2031/05/14", "2031-05-14"],
+      "answer": 0
+    },
+    {
+      "id": "dt-format-0c11e0",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\npetrecere = date(2030, 7, 9)\nprint(petrecere.strftime(\"%d %B\"))",
+      "options": ["09 July", "July 09", "09 07", "2030-07-09"],
+      "answer": 0
+    },
+    {
+      "id": "dt-format-4bbdf8",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\nexamen = date(2029, 6, 3)\nprint(examen.strftime(\"%d.%m\"))",
+      "options": ["03.06", "06.03", "03.06.2029", "2029-06-03"],
+      "answer": 0
+    },
+    {
+      "id": "dt-gap-77b018",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from datetime import date\n\naterizare = date(2031, 5, 4)\nprint(aterizare.strftime(___))",
+      "output": "04/05/2031",
+      "options": ["\"%d/%m/%Y\"", "\"%m/%d/%Y\"", "\"%Y/%m/%d\"", "\"%d-%m-%Y\""],
+      "answer": 0
+    },
+    {
+      "id": "dt-gap-4c2f26",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from datetime import date\n\nvacanta = date(2030, 8, 15)\nprint(vacanta.strftime(___))",
+      "output": "15 August 2030",
+      "options": ["\"%d %B %Y\"", "\"%d %m %Y\"", "\"%B %d %Y\"", "\"%d %A %Y\""],
+      "answer": 0
+    },
+    {
+      "id": "dt-gap-8157f2",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from datetime import date\n\nantrenament = date(2032, 10, 6)\nprint(antrenament.strftime(___))",
+      "output": "October",
+      "options": ["\"%B\"", "\"%m\"", "\"%A\"", "\"%d\""],
+      "answer": 0
+    },
+    {
+      "id": "dt-bad-dbd0fb",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from datetime import date, timedelta\n\nlansare = date(2031, 5, 14)\naterizare = lansare - timedelta(days=7)\nprint(lansare)\nprint(aterizare)",
+      "output": "2031-05-14\n2031-05-21",
+      "options": [
+        "aterizare = lansare - timedelta(days=7)",
+        "lansare = date(2031, 5, 14)",
+        "from datetime import date, timedelta",
+        "print(lansare)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-bad-45d5b0",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from datetime import date, timedelta\n\ninceput = date(2030, 3, 10)\nsfarsit = inceput - timedelta(days=9)\nprint(inceput)\nprint(sfarsit)",
+      "output": "2030-03-10\n2030-03-19",
+      "options": [
+        "sfarsit = inceput - timedelta(days=9)",
+        "inceput = date(2030, 3, 10)",
+        "from datetime import date, timedelta",
+        "print(inceput)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-bad-872804",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from datetime import date, timedelta\n\nexcursie = date(2029, 7, 20)\nintoarcere = excursie - timedelta(days=5)\nprint(excursie)\nprint(intoarcere)",
+      "output": "2029-07-20\n2029-07-25",
+      "options": [
+        "intoarcere = excursie - timedelta(days=5)",
+        "excursie = date(2029, 7, 20)",
+        "from datetime import date, timedelta",
+        "print(excursie)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-error-707d0b",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from datetime import date\n\nlansare = date(2031, 13, 5)\nprint(lansare)",
+      "options": ["ValueError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "dt-error-11ec0b",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from datetime import date\n\npetrecere = date(2031, 5, 14)\nprint(petrecere + 5)",
+      "options": ["TypeError", "ValueError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "dt-error-5b44ba",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from datetime import date\n\nmeci = date(2031, 5, 14)\nprint(meci + timedelta(days=5))",
+      "options": ["NameError", "ValueError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "dt-which-14b9ed",
+      "text": "Care program afișează asta?",
+      "output": "5",
+      "options": [
+        "from datetime import date\n\nvizita = date.fromisoformat(\"2031-05-14\")\nprint(vizita.month)",
+        "from datetime import date\n\nvizita = date.fromisoformat(\"2031-05-14\")\nprint(vizita.day)",
+        "from datetime import date\n\nvizita = date.fromisoformat(\"2031-05-14\")\nprint(vizita.year)",
+        "from datetime import date\n\nvizita = date.fromisoformat(\"2031-05-14\")\nprint(vizita)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-which-dc42eb",
+      "text": "Care program afișează asta?",
+      "output": "8",
+      "options": [
+        "from datetime import date\n\nexamen = date.fromisoformat(\"2030-11-08\")\nprint(examen.day)",
+        "from datetime import date\n\nexamen = date.fromisoformat(\"2030-11-08\")\nprint(examen.month)",
+        "from datetime import date\n\nexamen = date.fromisoformat(\"2030-11-08\")\nprint(examen.year)",
+        "from datetime import date\n\nexamen = date.fromisoformat(\"2030-11-08\")\nprint(examen)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-which-7af4a9",
+      "text": "Care program afișează asta?",
+      "output": "2029",
+      "options": [
+        "from datetime import date\n\ndeschidere = date.fromisoformat(\"2029-04-27\")\nprint(deschidere.year)",
+        "from datetime import date\n\ndeschidere = date.fromisoformat(\"2029-04-27\")\nprint(deschidere.day)",
+        "from datetime import date\n\ndeschidere = date.fromisoformat(\"2029-04-27\")\nprint(deschidere.month)",
+        "from datetime import date\n\ndeschidere = date.fromisoformat(\"2029-04-27\")\nprint(deschidere)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-gap-line-1b70e3",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from datetime import date, timedelta\n\ntext = \"2031-05-14\"\n___\nprint(lansare + timedelta(days=3))",
+      "output": "2031-05-17",
+      "options": [
+        "lansare = date.fromisoformat(text)",
+        "lansare = date(text)",
+        "lansare = text",
+        "lansare = date.today()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-gap-line-5837d0",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from datetime import date, timedelta\n\ntext = \"2030-02-10\"\n___\nprint(reparatie + timedelta(days=8))",
+      "output": "2030-02-18",
+      "options": [
+        "reparatie = date.fromisoformat(text)",
+        "reparatie = date(text)",
+        "reparatie = text",
+        "reparatie = date.today()"
+      ],
+      "answer": 0
+    }
+  ]
+}

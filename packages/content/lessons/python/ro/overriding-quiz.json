@@ -1,0 +1,342 @@
+{
+  "questions": [
+    {
+      "id": "ov-what",
+      "text": "Ce e suprascrierea?",
+      "options": [
+        "Părintele șterge o metodă a copilului",
+        "O metodă e apelată de două ori la rând",
+        "O clasă primește un nume nou",
+        "Copilul scrie propria variantă a unei metode din părinte"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ov-where",
+      "text": "Unde caută Python o metodă prima dată?",
+      "options": [
+        "În clasa părintelui",
+        "În prima clasă din fișier",
+        "În clasa obiectului",
+        "În clasa cu mai multe metode"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ov-parent-same",
+      "text": "`AlarmaIncendiu` suprascrie `sunet()`. Ce face acum `Alarma().sunet()`?",
+      "options": [
+        "Sunetul alarmei de incendiu",
+        "Ambele sunete, unul după altul",
+        "Se oprește cu AttributeError",
+        "La fel ca înainte"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ov-name",
+      "text": "Părintele are metoda `sunet()`. Ce trebuie să scrie copilul ca s-o suprascrie?",
+      "options": [
+        "O metodă super_sunet",
+        "Cuvântul override înaintea clasei",
+        "Un atribut numit sunet în __init__",
+        "O metodă cu același nume"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ov-build",
+      "text": "Copilul vrea mesajul părintelui plus câteva cuvinte. Ce returnează?",
+      "options": [
+        "self.mesaj() + \"!\"",
+        "mesaj() + \"!\"",
+        "super().mesaj() + \"!\"",
+        "super() + \"!\""
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ov-loop",
+      "text": "O buclă apelează `mesaj()` pe alarme de trei feluri. Ce trebuie să știe bucla?",
+      "options": [
+        "Nimic despre feluri",
+        "Clasa fiecărei alarme, verificată cu un if",
+        "Câte feluri există",
+        "Care alarmă a fost făcută prima"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-new-kind",
+      "text": "Mai târziu vrem un fel nou de alarmă. Ce adăugăm?",
+      "options": [
+        "Un if nou în fiecare buclă",
+        "O clasă copil nouă",
+        "Un parametru nou în fiecare metodă",
+        "Un al doilea părinte cu același nume"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ov-self",
+      "text": "În copil, `mesaj()` returnează `self.mesaj() + \"!\"`. Ce merge prost?",
+      "options": [
+        "Mesajul părintelui se pierde pentru toți",
+        "Metoda se apelează singură, la nesfârșit",
+        "Nimic, merge ca super()",
+        "Semnul ! e adăugat la numele clasei"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ov-sound",
+      "text": "Ce afișează?",
+      "code": "class Alarma:\n    def sunet(self):\n        return \"bip\"\n\nclass AlarmaIncendiu(Alarma):\n    def sunet(self):\n        return \"trrr\"\n\nprint(AlarmaIncendiu().sunet())",
+      "options": ["bip", "bip trrr", "trrr", "None"],
+      "answer": 2
+    },
+    {
+      "id": "ov-typo",
+      "text": "Copilul scrie din greșeală `sunete()`. Ce afișează?",
+      "code": "class Alarma:\n    def sunet(self):\n        return \"bip\"\n\nclass AlarmaIncendiu(Alarma):\n    def sunete(self):\n        return \"trrr\"\n\nprint(AlarmaIncendiu().sunet())",
+      "options": ["trrr", "bip", "AttributeError", "None"],
+      "answer": 1
+    },
+    {
+      "id": "ov-special",
+      "text": "Poate un copil să suprascrie și `__str__` și `__init__`?",
+      "options": [
+        "Da, ca orice metodă",
+        "Nu, sunt ale lui Python",
+        "Doar __str__",
+        "Doar __init__"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-none",
+      "text": "Copilul nu suprascrie `sunet()`. Ce face `sunet()` la el?",
+      "options": [
+        "O rulează pe cea a părintelui",
+        "Returnează None",
+        "Se oprește cu o eroare",
+        "Afișează numele clasei"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "ov-two",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{b}}\n\nprint({{P}}().{{m}}(), {{K}}().{{m}}())",
+      "values": [
+        { "P": "Animal", "K": "Caine", "m": "sunet", "a": "\"hm\"", "b": "\"ham\"" },
+        { "P": "Bilet", "K": "BiletCopil", "m": "cost", "a": 20, "b": 8 },
+        { "P": "Robot", "K": "Aspirator", "m": "treaba", "a": "\"asteapta\"", "b": "\"curata\"" },
+        { "P": "Lampa", "K": "LampaRosie", "m": "culoare", "a": "\"alba\"", "b": "\"rosie\"" }
+      ],
+      "mistakes": [
+        ["{{P}}().{{m}}(), {{K}}().{{m}}()", "{{K}}().{{m}}(), {{P}}().{{m}}()"],
+        ["return {{b}}", "return super().{{m}}()"],
+        ["return {{a}}", "return {{b}}"]
+      ]
+    },
+    {
+      "id": "ov-more",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return super().{{m}}() + {{b}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Bilet", "K": "BiletVip", "m": "cost", "a": 30, "b": 25 },
+        { "P": "Modul", "K": "PanouSolar", "m": "text", "a": "\"pornit\"", "b": "\", curent\"" },
+        { "P": "Nava", "K": "NavaRapida", "m": "viteza", "a": 40, "b": 35 }
+      ],
+      "mistakes": [
+        ["super().{{m}}() + {{b}}", "{{b}}"],
+        [" + {{b}}", ""],
+        ["super().{{m}}() + {{b}}", "super().{{m}}() * 2"]
+      ]
+    },
+    {
+      "id": "ov-list",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{b}}\n\nclass {{L}}({{P}}):\n    pass\n\nrezultat = [i.{{m}}() for i in [{{K}}(), {{L}}(), {{P}}()]]",
+      "values": [
+        {
+          "P": "Animal",
+          "K": "Pisica",
+          "L": "Peste",
+          "m": "sunet",
+          "a": "\"hm\"",
+          "b": "\"miau\""
+        },
+        { "P": "Bilet", "K": "BiletCopil", "L": "BiletVip", "m": "cost", "a": 15, "b": 5 },
+        {
+          "P": "Robot",
+          "K": "Bucatar",
+          "L": "Aspirator",
+          "m": "treaba",
+          "a": "\"asteapta\"",
+          "b": "\"gateste\""
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["return {{b}}", "return super().{{m}}()"],
+        ["class {{L}}({{P}})", "class {{L}}({{K}})"],
+        ["return {{a}}", "return {{b}}"]
+      ]
+    },
+    {
+      "id": "ov-str",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return self.nume\n\nclass {{K}}({{P}}):\n    def __str__(self):\n        return {{r}}\n\nprint({{P}}(\"{{x}}\"))\nprint({{K}}(\"{{y}}\"))",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "r": "\"capitan \" + super().__str__()",
+          "x": "Mia",
+          "y": "Ada",
+          "t": "\"capitan \"",
+          "u": "self.nume + \" capitan\""
+        },
+        {
+          "P": "Alarma",
+          "K": "AlarmaIncendiu",
+          "r": "super().__str__() + \": incendiu\"",
+          "x": "Sala",
+          "y": "Laborator",
+          "t": "\": incendiu\"",
+          "u": "\"incendiu: \" + self.nume"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "r": "super().__str__().upper()",
+          "x": "vw",
+          "y": "man",
+          "t": "self.nume[0]",
+          "u": "self.nume.title()"
+        }
+      ],
+      "mistakes": [
+        ["return {{r}}", "return super().__str__()"],
+        ["return {{r}}", "return {{u}}"],
+        ["return {{r}}", "return {{t}}"]
+      ]
+    },
+    {
+      "id": "ov-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return ___.{{m}}() + {{b}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Cutie", "K": "CutieCadou", "m": "pret", "a": 10, "b": 4 },
+        {
+          "P": "Alarma",
+          "K": "AlarmaIncendiu",
+          "m": "mesaj",
+          "a": "\"alarma\"",
+          "b": "\": incendiu\""
+        },
+        { "P": "Nava", "K": "NavaRapida", "m": "viteza", "a": 100, "b": 60 }
+      ],
+      "answer": "super()",
+      "wrong": ["self", "{{P}}", "super"]
+    },
+    {
+      "id": "ov-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    ___\n        return {{b}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        {
+          "P": "Animal",
+          "K": "Pisica",
+          "m": "sunet",
+          "n": "sunete",
+          "o": "Sunet",
+          "a": "\"hm\"",
+          "b": "\"miau\""
+        },
+        {
+          "P": "Robot",
+          "K": "Bucatar",
+          "m": "treaba",
+          "n": "treburi",
+          "o": "Treaba",
+          "a": "\"asteapta\"",
+          "b": "\"gateste\""
+        },
+        {
+          "P": "Lampa",
+          "K": "LampaRosie",
+          "m": "culoare",
+          "n": "culori",
+          "o": "Culoare",
+          "a": "\"alba\"",
+          "b": "\"rosie\""
+        }
+      ],
+      "answer": "def {{m}}(self):",
+      "wrong": ["def {{n}}(self):", "def {{o}}(self):", "def {{m}}():"]
+    },
+    {
+      "id": "ov-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return super().{{m}}() + {{b}}\n\nprint({{P}}().{{m}}())\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Bilet", "K": "BiletVip", "m": "cost", "a": 30, "b": 25 },
+        { "P": "Nava", "K": "NavaRapida", "m": "viteza", "a": 70, "b": 20 },
+        { "P": "Cutie", "K": "CutieCadou", "m": "pret", "a": 12, "b": 5 }
+      ],
+      "bug": ["{{m}}() + {{b}}", "{{m}}() - {{b}}"]
+    },
+    {
+      "id": "ov-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{r}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        {
+          "P": "Alarma",
+          "K": "AlarmaIncendiu",
+          "m": "sunet",
+          "a": "\"bip\"",
+          "r": "super().mesaj()"
+        },
+        { "P": "Bilet", "K": "BiletVip", "m": "cost", "a": 30, "r": "super().cost() + \"5\"" },
+        {
+          "P": "Robot",
+          "K": "Aspirator",
+          "m": "treaba",
+          "a": "\"asteapta\"",
+          "r": "treaba() + \"!\""
+        }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ov-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{b}}\n\nfor i in [{{P}}(), {{K}}()]:\n    print(i.{{m}}())",
+      "values": [
+        { "P": "Animal", "K": "Caine", "m": "sunet", "a": "\"hm\"", "b": "\"ham\"" },
+        { "P": "Vehicul", "K": "Camion", "m": "viteza", "a": "\"repede\"", "b": "\"incet\"" },
+        { "P": "Copac", "K": "Stejar", "m": "cost", "a": 40, "b": 90 }
+      ],
+      "mistakes": [
+        ["for i in [{{P}}(), {{K}}()]", "for i in [{{K}}(), {{P}}()]"],
+        ["return {{b}}", "return super().{{m}}()"],
+        ["i.{{m}}()", "{{m}}(i)"]
+      ]
+    }
+  ]
+}

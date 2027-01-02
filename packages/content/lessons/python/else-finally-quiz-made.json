@@ -1,0 +1,225 @@
+{
+  "note": "Made by npm run make:quiz from the templates in else-finally-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "el-all-71b096",
+      "text": "What does this print?",
+      "code": "try:\n    number = int(\"42\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"good\")\nfinally:\n    print(\"next\")",
+      "options": ["good\nnext", "bad\nnext", "good", "bad\ngood\nnext"],
+      "answer": 0
+    },
+    {
+      "id": "el-all-b1a107",
+      "text": "What does this print?",
+      "code": "try:\n    number = int(\"ten\")\nexcept ValueError:\n    print(\"error\")\nelse:\n    print(\"fine\")\nfinally:\n    print(\"done\")",
+      "options": ["error\ndone", "fine\ndone", "error", "error\nfine\ndone"],
+      "answer": 0
+    },
+    {
+      "id": "el-all-7ebff0",
+      "text": "What does this print?",
+      "code": "try:\n    number = int(\"7\")\nexcept ValueError:\n    print(\"lost\")\nelse:\n    print(\"saved\")\nfinally:\n    print(\"closed\")",
+      "options": ["saved\nclosed", "lost\nclosed", "saved", "lost\nsaved\nclosed"],
+      "answer": 0
+    },
+    {
+      "id": "el-all-04e17f",
+      "text": "What does this print?",
+      "code": "try:\n    number = int(\"five\")\nexcept ValueError:\n    print(\"broken\")\nelse:\n    print(\"opened\")\nfinally:\n    print(\"end\")",
+      "options": ["broken\nend", "opened\nend", "broken", "broken\nopened\nend"],
+      "answer": 0
+    },
+    {
+      "id": "el-return-p-023354",
+      "text": "What does this print?",
+      "code": "def read_number(text):\n    try:\n        return int(text) * 2\n    except ValueError:\n        return 0\n    finally:\n        print(\"checked\")\n\nprint(read_number(\"7\"))",
+      "options": ["checked\n14", "14", "checked\n0", "14\nchecked"],
+      "answer": 0
+    },
+    {
+      "id": "el-return-p-7b96d4",
+      "text": "What does this print?",
+      "code": "def to_number(text):\n    try:\n        return int(text) + 1\n    except ValueError:\n        return -1\n    finally:\n        print(\"done\")\n\nprint(to_number(\"seven\"))",
+      "options": ["done\n-1", "-1", "done\n8", "-1\ndone"],
+      "answer": 0
+    },
+    {
+      "id": "el-return-p-ecbbbc",
+      "text": "What does this print?",
+      "code": "def parse(text):\n    try:\n        return int(text) - 3\n    except ValueError:\n        return 100\n    finally:\n        print(\"next\")\n\nprint(parse(\"12\"))",
+      "options": ["next\n9", "9", "next\n100", "9\nnext"],
+      "answer": 0
+    },
+    {
+      "id": "el-list-177204",
+      "text": "What is in `doubled` at the end?",
+      "code": "doubled = []\nfor text in [\"4\", \"x\", \"10\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    else:\n        doubled.append(number * 2)",
+      "options": ["[8, 20]", "[4, 10]", "['4', '10']", "[8, 0, 20]"],
+      "answer": 0
+    },
+    {
+      "id": "el-list-92e14b",
+      "text": "What is in `bigger` at the end?",
+      "code": "bigger = []\nfor text in [\"ten\", \"20\", \"30\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    else:\n        bigger.append(number + 5)",
+      "options": ["[25, 35]", "[20, 30]", "['20', '30']", "[0, 25, 35]"],
+      "answer": 0
+    },
+    {
+      "id": "el-list-2b0e6a",
+      "text": "What is in `numbers` at the end?",
+      "code": "numbers = []\nfor text in [\"8\", \"9\", \"two\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    else:\n        numbers.append(number - 1)",
+      "options": ["[7, 8]", "[8, 9]", "['8', '9']", "[7, 8, 0]"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-aa1d81",
+      "text": "Which error stops this program?",
+      "code": "numbers = [4, 0, 9]\ntry:\n    n = int(\"0\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(12 / n)\nfinally:\n    print(\"done\")",
+      "options": ["ZeroDivisionError", "IndexError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-e36168",
+      "text": "Which error stops this program?",
+      "code": "numbers = [4, 0, 9]\ntry:\n    n = int(\"3\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(numbers[n])\nfinally:\n    print(\"done\")",
+      "options": ["IndexError", "ZeroDivisionError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-8346e4",
+      "text": "Which error stops this program?",
+      "code": "numbers = [4, 0, 9]\ntry:\n    n = int(\"5\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(n + \"5\")\nfinally:\n    print(\"done\")",
+      "options": ["TypeError", "ZeroDivisionError", "IndexError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-169e71",
+      "text": "Which error stops this program?",
+      "code": "numbers = [4, 0, 9]\ntry:\n    n = int(\"five\")\nexcept TypeError:\n    print(\"bad\")\nelse:\n    print(n)\nfinally:\n    print(\"done\")",
+      "options": ["ValueError", "ZeroDivisionError", "IndexError", "TypeError"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-f81539",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for text in [\"5\", \"x\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    ___:\n        print(\"good\")",
+      "output": "good\nbad",
+      "options": ["else", "finally", "except", "elif"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-9579e1",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for text in [\"two\", \"2\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    ___:\n        print(\"next\")",
+      "output": "bad\nnext\nnext",
+      "options": ["finally", "else", "except", "elif"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-6659a5",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for text in [\"x\", \"8\", \"9\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    ___:\n        print(\"saved\")",
+      "output": "bad\nsaved\nsaved",
+      "options": ["else", "finally", "except", "elif"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-line-65b75a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "lights = \"off\"\ntry:\n    lights = \"on\"\n    number = int(\"x\")\nexcept ValueError:\n    print(\"error\")\nfinally:\n    ___\nprint(lights)",
+      "output": "error\noff",
+      "options": ["lights = \"off\"", "lights == \"off\"", "lights = \"on\"", "return \"off\""],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-line-d0f6f1",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "engine = \"off\"\ntry:\n    engine = \"on\"\n    number = int(\"12\")\nexcept ValueError:\n    print(\"error\")\nfinally:\n    ___\nprint(engine)",
+      "output": "off",
+      "options": ["engine = \"off\"", "engine == \"off\"", "engine = \"on\"", "return \"off\""],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-line-4b074d",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "door = \"off\"\ntry:\n    door = \"on\"\n    number = int(\"ten\")\nexcept ValueError:\n    print(\"error\")\nfinally:\n    ___\nprint(door)",
+      "output": "error\noff",
+      "options": ["door = \"off\"", "door == \"off\"", "door = \"on\"", "return \"off\""],
+      "answer": 0
+    },
+    {
+      "id": "el-bad-acbebf",
+      "text": "Which line stops this program from printing this?",
+      "code": "good = 0\ntries = 0\nfor text in [\"4\", \"x\", \"10\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\", text)\n    else:\n        good = 1\n    finally:\n        tries += 1\nprint(good, tries)",
+      "output": "bad x\n2 3",
+      "options": ["good = 1", "finally:", "tries += 1", "print(good, tries)"],
+      "answer": 0
+    },
+    {
+      "id": "el-bad-229216",
+      "text": "Which line stops this program from printing this?",
+      "code": "total = 0\ntries = 0\nfor text in [\"20\", \"30\", \"ten\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\", text)\n    else:\n        total = number\n    finally:\n        tries += 1\nprint(total, tries)",
+      "output": "bad ten\n50 3",
+      "options": ["total = number", "print(\"bad\", text)", "except ValueError:", "finally:"],
+      "answer": 0
+    },
+    {
+      "id": "el-bad-8ba53c",
+      "text": "Which line stops this program from printing this?",
+      "code": "count = 0\ntries = 0\nfor text in [\"1\", \"two\", \"3\", \"4\"]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\", text)\n    else:\n        count = 1\n    finally:\n        tries += 1\nprint(count, tries)",
+      "output": "bad two\n3 4",
+      "options": ["count = 1", "finally:", "tries += 1", "print(count, tries)"],
+      "answer": 0
+    },
+    {
+      "id": "el-which-cac9a2",
+      "text": "Which program shows this?",
+      "output": "good 5\nnext",
+      "options": [
+        "try:\n    number = int(\"5\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"good\", number)\nfinally:\n    print(\"next\")",
+        "try:\n    number = int(\"number\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"good\", number)\nfinally:\n    print(\"next\")",
+        "try:\n    number = int(\"5\")\nexcept ValueError:\n    print(\"bad\")\nexcept TypeError:\n    print(\"good\", number)\nfinally:\n    print(\"next\")",
+        "try:\n    number = int(\"5\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"good\", number)\nif number < 0:\n    print(\"next\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-which-edbcd7",
+      "text": "Which program shows this?",
+      "output": "age 18\nchecked",
+      "options": [
+        "try:\n    number = int(\"18\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"age\", number)\nfinally:\n    print(\"checked\")",
+        "try:\n    number = int(\"number\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"age\", number)\nfinally:\n    print(\"checked\")",
+        "try:\n    number = int(\"18\")\nexcept ValueError:\n    print(\"bad\")\nexcept TypeError:\n    print(\"age\", number)\nfinally:\n    print(\"checked\")",
+        "try:\n    number = int(\"18\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"age\", number)\nif number < 0:\n    print(\"checked\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-which-101f38",
+      "text": "Which program shows this?",
+      "output": "price 30\ngoodbye",
+      "options": [
+        "try:\n    number = int(\"30\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"price\", number)\nfinally:\n    print(\"goodbye\")",
+        "try:\n    number = int(\"number\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"price\", number)\nfinally:\n    print(\"goodbye\")",
+        "try:\n    number = int(\"30\")\nexcept ValueError:\n    print(\"bad\")\nexcept TypeError:\n    print(\"price\", number)\nfinally:\n    print(\"goodbye\")",
+        "try:\n    number = int(\"30\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"price\", number)\nif number < 0:\n    print(\"goodbye\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-pass-on-6cabdd",
+      "text": "The inner `try` has no `except`. What does this print?",
+      "code": "try:\n    try:\n        int(\"seven\")\n    finally:\n        print(\"cleaned\")\n    print(\"after\")\nexcept ValueError:\n    print(\"caught\")",
+      "options": ["cleaned\ncaught", "cleaned\nafter", "caught", "cleaned\ncaught\ncaught"],
+      "answer": 0
+    },
+    {
+      "id": "el-pass-on-300ab2",
+      "text": "The inner `try` has no `except`. What does this print?",
+      "code": "try:\n    try:\n        int(\"40\")\n    finally:\n        print(\"closed\")\n    print(\"saved\")\nexcept ValueError:\n    print(\"outside\")",
+      "options": ["closed\nsaved", "closed\noutside", "saved", "closed\noutside\nsaved"],
+      "answer": 0
+    }
+  ]
+}

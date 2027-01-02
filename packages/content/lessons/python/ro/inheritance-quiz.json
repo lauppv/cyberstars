@@ -1,0 +1,406 @@
+{
+  "questions": [
+    {
+      "id": "ih-what",
+      "text": "Ce înseamnă că o clasă moștenește de la alta?",
+      "options": [
+        "Ia tot ce are cealaltă",
+        "O șterge pe cealaltă și îi ia numele",
+        "Face un obiect din cealaltă",
+        "Își ascunde metodele de cealaltă"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-write",
+      "text": "Care linie face din `PanouSolar` un copil al lui `Modul`?",
+      "options": [
+        "class Modul(PanouSolar):",
+        "class PanouSolar(Modul):",
+        "class PanouSolar = Modul:",
+        "class PanouSolar.Modul:"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ih-parent",
+      "text": "În `class Camion(Vehicul):`, care e părintele?",
+      "options": ["Vehicul", "Camion", "Amândouă", "Niciuna"],
+      "answer": 0
+    },
+    {
+      "id": "ih-pass",
+      "text": "Clasa copil are doar `pass`. Pot obiectele ei să folosească metodele părintelui?",
+      "options": [
+        "Nu, pass le blochează",
+        "Da, pe toate",
+        "Doar pe __init__",
+        "Doar după ce le copiem"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ih-init",
+      "text": "`Modul` are `__init__(self, nume)`, iar `PanouSolar(Modul)` nu are. Cum facem un panou?",
+      "options": [
+        "PanouSolar()",
+        "Modul(PanouSolar)",
+        "PanouSolar(Modul, \"A\")",
+        "PanouSolar(\"A\")"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ih-isinstance",
+      "text": "Orice camion e un vehicul. Ce dă `isinstance(camion, Vehicul)`?",
+      "options": ["False", "Vehicul", "None", "True"],
+      "answer": 3
+    },
+    {
+      "id": "ih-way-back",
+      "text": "Copilul are o metodă `energie()`. O apelăm pe un obiect al părintelui. Ce se întâmplă?",
+      "options": [
+        "Rulează metoda copilului",
+        "Primim 0",
+        "Programul se oprește cu AttributeError",
+        "Obiectul devine copil"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ih-hasattr",
+      "text": "Ce întreabă `hasattr(doc, \"energie\")`?",
+      "options": [
+        "Dacă doc vine din energie",
+        "Câtă energie are doc",
+        "Dacă doc are ceva cu acel nume",
+        "Dacă doc e egal cu energie"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ih-why",
+      "text": "De ce moștenim, în loc să copiem liniile primei clase?",
+      "options": [
+        "O clasă copil rulează de două ori mai repede",
+        "Python nu ne lasă să copiem linii",
+        "Partea comună e scrisă o singură dată",
+        "Părintele e apoi șters"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ih-fits",
+      "text": "Ce pereche se potrivește cel mai bine la `class A(B):`?",
+      "options": [
+        "A e Pisica, B e Animal",
+        "A e Animal, B e Pisica",
+        "A e Pisica, B e Lapte",
+        "A e Casa, B e Usa"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-change",
+      "text": "Reparăm o greșeală într-o metodă a părintelui. Ce se întâmplă cu copiii lui?",
+      "options": [
+        "Fiecare are nevoie de aceeași reparație",
+        "Primesc toți reparația",
+        "Nu mai merg până nu îi facem din nou",
+        "O primește doar primul copil"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ih-pass-run",
+      "text": "Ce afișează?",
+      "code": "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Camion(Vehicul):\n    pass\n\nprint(Camion(\"Camion 7\").nume)",
+      "options": ["Vehicul 7", "7", "Camion", "Camion 7"],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "ih-both",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def {{m}}(self):\n        return self.nume + \" {{w}}\"\n\nclass {{K}}({{P}}):\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{o}} = {{K}}(\"{{x}}\")\nprint({{o}}.{{m}}(), {{o}}.{{c}}({{h}}))",
+      "values": [
+        {
+          "P": "Modul",
+          "m": "raport",
+          "w": "e pornit",
+          "K": "PanouSolar",
+          "c": "energie",
+          "f": 5,
+          "o": "panou",
+          "x": "Panoul",
+          "h": 4
+        },
+        {
+          "P": "Animal",
+          "m": "mananca",
+          "w": "mananca",
+          "K": "Pasare",
+          "c": "zboara",
+          "f": 10,
+          "o": "pasare",
+          "x": "Cioara",
+          "h": 3
+        },
+        {
+          "P": "Robot",
+          "m": "misca",
+          "w": "merge",
+          "K": "Aspirator",
+          "c": "curata",
+          "f": 2,
+          "o": "aspirator",
+          "x": "Bip",
+          "h": 7
+        },
+        {
+          "P": "Vehicul",
+          "m": "misca",
+          "w": "merge",
+          "K": "Camion",
+          "c": "incarcatura",
+          "f": 20,
+          "o": "camion",
+          "x": "Marele",
+          "h": 6
+        }
+      ],
+      "mistakes": [
+        ["n * {{f}}", "n + {{f}}"],
+        ["{{o}}.{{m}}(), {{o}}.{{c}}({{h}})", "{{o}}.{{c}}({{h}}), {{o}}.{{m}}()"],
+        ["{{o}}.{{m}}(), ", "{{o}}.nume, "]
+      ]
+    },
+    {
+      "id": "ih-kind",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    pass\n\nclass {{K}}({{P}}):\n    pass\n\n{{a}} = {{P}}()\n{{b}} = {{K}}()\nprint(isinstance({{u}}), isinstance({{v}}))",
+      "values": [
+        {
+          "P": "Modul",
+          "K": "PanouSolar",
+          "a": "doc",
+          "b": "panou",
+          "u": "panou, Modul",
+          "v": "doc, PanouSolar"
+        },
+        {
+          "P": "Animal",
+          "K": "Pasare",
+          "a": "caine",
+          "b": "pasare",
+          "u": "caine, Pasare",
+          "v": "pasare, Animal"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "a": "bicicleta",
+          "b": "camion",
+          "u": "camion, Camion",
+          "v": "camion, Vehicul"
+        }
+      ],
+      "mistakes": [
+        ["(isinstance({{u}})", "(not isinstance({{u}})"],
+        [", isinstance({{v}})", ", not isinstance({{v}})"],
+        ["isinstance({{u}}), isinstance({{v}})", "not isinstance({{u}}), not isinstance({{v}})"]
+      ]
+    },
+    {
+      "id": "ih-has",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def {{m}}(self):\n        return self.nume + \" {{w}}\"\n\nclass {{K}}({{P}}):\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{a}} = {{P}}(\"A\")\n{{b}} = {{K}}(\"B\")\nprint(hasattr({{u}}), hasattr({{v}}))",
+      "values": [
+        {
+          "P": "Persoana",
+          "m": "salut",
+          "w": "zice",
+          "K": "Pilot",
+          "c": "zboara",
+          "f": 100,
+          "a": "bucatar",
+          "b": "pilot",
+          "u": "bucatar, \"zboara\"",
+          "v": "pilot, \"salut\""
+        },
+        {
+          "P": "Unealta",
+          "m": "misca",
+          "w": "merge",
+          "K": "Fierastrau",
+          "c": "taie",
+          "f": 2,
+          "a": "ciocan",
+          "b": "fierastrau",
+          "u": "fierastrau, \"taie\"",
+          "v": "ciocan, \"taie\""
+        },
+        {
+          "P": "Robot",
+          "m": "misca",
+          "w": "merge",
+          "K": "Aspirator",
+          "c": "curata",
+          "f": 3,
+          "a": "robot",
+          "b": "aspirator",
+          "u": "robot, \"nume\"",
+          "v": "aspirator, \"nume\""
+        }
+      ],
+      "mistakes": [
+        ["(hasattr({{u}})", "(not hasattr({{u}})"],
+        [", hasattr({{v}})", ", not hasattr({{v}})"],
+        ["hasattr({{u}}), hasattr({{v}})", "not hasattr({{u}}), not hasattr({{v}})"]
+      ]
+    },
+    {
+      "id": "ih-pick",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass {{K}}({{P}}):\n    pass\n\nlucruri = [{{x}}]\nrezultat = [i.nume for i in lucruri if isinstance(i, {{K}})]",
+      "values": [
+        {
+          "P": "Animal",
+          "K": "Pasare",
+          "x": "Pasare(\"Cioara\"), Animal(\"Pisica\"), Pasare(\"Bufnita\")"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "x": "Vehicul(\"Bicicleta\"), Camion(\"Duba\"), Camion(\"Marele\")"
+        },
+        {
+          "P": "Modul",
+          "K": "PanouSolar",
+          "x": "Modul(\"Laborator\"), PanouSolar(\"A1\"), PanouSolar(\"A2\")"
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["isinstance(i, {{K}})", "isinstance(i, {{P}})"],
+        ["isinstance(i, {{K}})", "not isinstance(i, {{K}})"],
+        ["[i.nume for", "[i.nume[0] for"]
+      ]
+    },
+    {
+      "id": "ih-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def {{m}}(self):\n        return self.nume + \" {{w}}\"\n\nclass {{K}}({{B}}):\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{o}} = {{e}}\nprint({{o}}.{{c}}(2))",
+      "values": [
+        {
+          "P": "Modul",
+          "m": "raport",
+          "w": "e pornit",
+          "K": "PanouSolar",
+          "B": "Modul",
+          "c": "energie",
+          "f": 5,
+          "o": "doc",
+          "e": "Modul(\"Doc\")"
+        },
+        {
+          "P": "Animal",
+          "m": "mananca",
+          "w": "mananca",
+          "K": "Pasare",
+          "B": "Animal",
+          "c": "zboara",
+          "f": 10,
+          "o": "pasare",
+          "e": "Pasare()"
+        },
+        {
+          "P": "Vehicul",
+          "m": "misca",
+          "w": "merge",
+          "K": "Camion",
+          "B": "vehicul",
+          "c": "incarcatura",
+          "f": 20,
+          "o": "camion",
+          "e": "Camion(\"Marele\")"
+        },
+        {
+          "P": "Robot",
+          "m": "misca",
+          "w": "merge",
+          "K": "Aspirator",
+          "B": "Robot",
+          "c": "curata",
+          "f": 3,
+          "o": "robot",
+          "e": "Robot(\"Bip\")"
+        }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ih-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return \"{{w}}\"\n\nclass {{K}}(___):\n    pass\n\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Persoana", "p": "persoana", "m": "salut", "w": "salut", "K": "Pilot" },
+        { "P": "Animal", "p": "animal", "m": "mananca", "w": "mananca", "K": "Pisica" },
+        { "P": "Unealta", "p": "unealta", "m": "taie", "w": "lucreaza", "K": "Fierastrau" }
+      ],
+      "answer": "{{P}}",
+      "wrong": ["{{K}}", "{{p}}", "self"]
+    },
+    {
+      "id": "ih-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\n___\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{o}} = {{K}}(\"{{x}}\")\nprint({{o}}.nume, {{o}}.{{c}}(3))",
+      "values": [
+        { "P": "Modul", "K": "PanouSolar", "c": "energie", "f": 5, "o": "panou", "x": "A1" },
+        { "P": "Persoana", "K": "Pilot", "c": "zboara", "f": 100, "o": "pilot", "x": "Ada" },
+        { "P": "Robot", "K": "Aspirator", "c": "curata", "f": 4, "o": "aspirator", "x": "Bip" }
+      ],
+      "answer": "class {{K}}({{P}}):",
+      "wrong": ["class {{K}}:", "class {{P}}({{K}}):", "def {{K}}({{P}}):"]
+    },
+    {
+      "id": "ih-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{P}}:\n    pass\n\nclass {{K}}({{P}}):\n    pass\n\nlucruri = [{{x}}]\nrezultat = 0\nfor i in lucruri:\n    if isinstance(i, {{K}}):\n        rezultat += 1\nprint(len(lucruri), rezultat)",
+      "values": [
+        { "P": "Animal", "K": "Pasare", "x": "Pasare(), Animal(), Animal()" },
+        { "P": "Vehicul", "K": "Camion", "x": "Camion(), Vehicul(), Vehicul(), Camion()" },
+        {
+          "P": "Modul",
+          "K": "PanouSolar",
+          "x": "Modul(), PanouSolar(), PanouSolar(), Modul(), Modul()"
+        }
+      ],
+      "bug": ["isinstance(i, {{K}})", "isinstance(i, {{P}})"]
+    },
+    {
+      "id": "ih-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return \"{{w}}\"\n\nclass {{K}}({{P}}):\n    pass\n\n{{o}} = {{K}}()\nprint({{o}}.{{m}}())",
+      "values": [
+        { "P": "Animal", "m": "mananca", "w": "mananca", "K": "Pisica", "o": "animal" },
+        { "P": "Robot", "m": "misca", "w": "merge", "K": "Aspirator", "o": "aspirator" }
+      ],
+      "mistakes": [
+        ["class {{K}}({{P}})", "class {{K}}"],
+        ["{{o}} = {{K}}()", "{{o}} = {{K}}"],
+        ["print({{o}}.{{m}}())", "print({{m}}({{o}}))"]
+      ]
+    }
+  ]
+}

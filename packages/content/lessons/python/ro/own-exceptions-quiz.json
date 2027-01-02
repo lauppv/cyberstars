@@ -1,0 +1,321 @@
+{
+  "questions": [
+    {
+      "id": "ow-make",
+      "text": "Care linie începe o eroare a noastră?",
+      "options": [
+        "class DocInchis(raise):",
+        "def DocInchis(Exception):",
+        "raise class DocInchis:",
+        "class DocInchis(Exception):"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ow-what",
+      "text": "Ce sunt `ValueError` și `TypeError` în Python?",
+      "options": ["String-uri", "Clase", "Funcții", "Liste"],
+      "answer": 1
+    },
+    {
+      "id": "ow-why",
+      "text": "De ce facem o eroare cu numele ei?",
+      "options": [
+        "Python o rulează mai repede",
+        "Numele spune exact ce a mers prost",
+        "O eroare cu nume nu poate opri niciodată programul",
+        "Nu are nevoie de mesaj"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ow-pass",
+      "text": "Ce conține o eroare simplă de-a noastră?",
+      "options": [
+        "O listă cu toate problemele",
+        "Un try și un except",
+        "Un print cu mesajul",
+        "Doar pass"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ow-only",
+      "text": "Am scris `except CombustibilInsuficient:`. Codul se oprește cu un ValueError. E prins?",
+      "options": [
+        "Nu, prinde doar CombustibilInsuficient",
+        "Da, prinde orice eroare",
+        "Da, dar fără mesajul lui",
+        "Doar a doua oară"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-parent",
+      "text": "`CombustibilInsuficient` și `DocInchis` moștenesc din `EroareStatie`. Ce prinde `except EroareStatie:`?",
+      "options": [
+        "Pe toate trei",
+        "Doar EroareStatie însăși",
+        "Doar cei doi copii",
+        "Orice eroare din Python"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-order",
+      "text": "Avem blocuri `except` pentru o eroare părinte și pentru copilul ei. Care e primul?",
+      "options": [
+        "Părintele, cazul general",
+        "Cel cu nume scurt",
+        "Copilul, cazul special",
+        "Ordinea nu schimbă nimic"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ow-two-fit",
+      "text": "Două blocuri `except` se potrivesc cu eroarea. Care rulează?",
+      "options": ["Amândouă, de sus în jos", "Doar ultimul", "Doar primul", "Niciunul, e o eroare"],
+      "answer": 2
+    },
+    {
+      "id": "ow-name",
+      "text": "Ce dă `type(e).__name__`?",
+      "options": ["Mesajul erorii", "Numele clasei erorii", "Linia erorii", "Numele funcției"],
+      "answer": 1
+    },
+    {
+      "id": "ow-data",
+      "text": "O eroare păstrează `self.lipsa = 25`. Ce poate face cu `e.lipsa` codul care o prinde?",
+      "options": [
+        "Îl poate folosi ca număr",
+        "Îl poate doar afișa",
+        "Nimic, a dispărut până atunci",
+        "Poate schimba cu el mesajul erorii"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-super",
+      "text": "O eroare are propriul `__init__`. Ce face acolo `super().__init__(\"combustibil putin\")`?",
+      "options": [
+        "Afișează mesajul imediat",
+        "Aruncă din nou aceeași eroare, cu alt nume",
+        "Face o a doua eroare",
+        "Îi dă mesajul lui Exception"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ow-simple",
+      "text": "Ce afișează?",
+      "code": "class DocInchis(Exception):\n    pass\n\ntry:\n    raise DocInchis(\"doc 2\")\nexcept DocInchis as e:\n    print(e)",
+      "options": ["DocInchis", "DocInchis: doc 2", "doc 2", "e"],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "ow-loop",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{E}}(Exception):\n    pass\n\ndef {{f}}(n):\n    if n < {{k}}:\n        raise {{E}}(f\"trebuie {{k}}, avem {n}\")\n    return \"{{w}}\"\n\nfor n in [{{x}}]:\n    try:\n        print({{f}}(n))\n    except {{E}} as e:\n        print(e)",
+      "values": [
+        { "E": "CombustibilInsuficient", "f": "lanseaza", "k": 100, "w": "lansat", "x": "40, 150" },
+        { "E": "BaniInsuficienti", "f": "cumpara", "k": 30, "w": "cumparat", "x": "50, 12" },
+        { "E": "PreaPutiniOameni", "f": "incepe", "k": 4, "w": "inceput", "x": "3, 6" },
+        { "E": "BaterieDescarcata", "f": "porneste", "k": 20, "w": "merge", "x": "80, 5" }
+      ],
+      "mistakes": [
+        ["n < {{k}}", "n > {{k}}"],
+        ["print(e)", "print(type(e).__name__)"],
+        ["print(e)", "print(\"{{w}}\")"]
+      ]
+    },
+    {
+      "id": "ow-family",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}(Exception):\n    pass\n\nclass {{A}}({{P}}):\n    pass\n\nclass {{B}}({{P}}):\n    pass\n\ntry:\n    raise {{R}}()\nexcept {{A}}:\n    print(\"{{a}}\")\nexcept {{P}}:\n    print(\"{{p}}\")\nprint(\"final\")",
+      "values": [
+        {
+          "P": "EroareStatie",
+          "A": "CombustibilInsuficient",
+          "B": "DocInchis",
+          "a": "cisterna",
+          "p": "capitan",
+          "R": "CombustibilInsuficient",
+          "O": "DocInchis"
+        },
+        {
+          "P": "EroareJoc",
+          "A": "FaraVieti",
+          "B": "MutareGresita",
+          "a": "vieti",
+          "p": "joc",
+          "R": "MutareGresita",
+          "O": "FaraVieti"
+        },
+        {
+          "P": "EroareMagazin",
+          "A": "StocEpuizat",
+          "B": "MagazinInchis",
+          "a": "epuizat",
+          "p": "magazin",
+          "R": "EroareMagazin",
+          "O": "StocEpuizat"
+        }
+      ],
+      "mistakes": [
+        ["raise {{R}}()", "raise {{O}}()"],
+        ["raise {{R}}()", "pass"],
+        ["    print(\"{{a}}\")", "    print(\"{{a}}\")\n    print(\"{{p}}\")"],
+        ["    print(\"{{p}}\")", "    print(\"{{a}}\")\n    print(\"{{p}}\")"]
+      ]
+    },
+    {
+      "id": "ow-first",
+      "kind": "prints",
+      "text": "Aici eroarea părinte e prima. Ce afișează?",
+      "code": "class {{P}}(Exception):\n    pass\n\nclass {{A}}({{P}}):\n    pass\n\ntry:\n    raise {{A}}(\"{{m}}\")\nexcept {{P}} as e:\n    print(\"{{p}}:\", e)\nexcept {{A}} as e:\n    print(\"{{a}}:\", e)",
+      "values": [
+        { "P": "EroareStatie", "A": "DocInchis", "p": "statie", "a": "doc", "m": "inchis" },
+        { "P": "EroareJoc", "A": "FaraVieti", "p": "joc", "a": "vieti", "m": "gol" },
+        { "P": "EroareMagazin", "A": "StocEpuizat", "p": "magazin", "a": "epuizat", "m": "tarziu" }
+      ],
+      "mistakes": [
+        ["except {{P}} as e:\n    print(\"{{p}}:\", e)\n", ""],
+        ["print(\"{{p}}:\", e)", "print(\"{{p}}:\", e)\n    print(\"{{a}}:\", e)"],
+        ["print(\"{{p}}:\", e)", "print(e)"]
+      ]
+    },
+    {
+      "id": "ow-keeps",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{E}}(Exception):\n    def __init__(self, {{q}}):\n        super().__init__(\"{{m}}\")\n        self.{{q}} = {{q}}\n\ntry:\n    raise {{E}}({{x}})\nexcept {{E}} as e:\n    rezultat = {{r}}",
+      "values": [
+        {
+          "E": "CombustibilInsuficient",
+          "q": "lipsa",
+          "m": "scazut",
+          "x": 25,
+          "r": "e.lipsa + 10",
+          "y": "e.lipsa"
+        },
+        {
+          "E": "PreaIncet",
+          "q": "secunde",
+          "m": "tarziu",
+          "x": 12,
+          "r": "e.secunde * 2",
+          "y": "e.secunde"
+        },
+        {
+          "E": "PreaGreu",
+          "q": "kilograme",
+          "m": "greu",
+          "x": 80,
+          "r": "e.kilograme - 50",
+          "y": "e.kilograme"
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["rezultat = {{r}}", "rezultat = {{y}}"],
+        ["rezultat = {{r}}", "rezultat = str(e)"],
+        ["rezultat = {{r}}", "rezultat = type(e).__name__"]
+      ]
+    },
+    {
+      "id": "ow-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{E}}(Exception):\n    def __init__(self, {{q}}):\n        super().__init__(\"{{m}}\")\n        {{l}}\n\ntry:\n    raise {{R}}\nexcept {{E}} as e:\n    print(e.{{q}})",
+      "values": [
+        {
+          "E": "CombustibilInsuficient",
+          "q": "lipsa",
+          "m": "scazut",
+          "l": "self.lipsa = lipsa",
+          "R": "CombustibilInsuficient()"
+        },
+        {
+          "E": "PreaGreu",
+          "q": "kilograme",
+          "m": "greu",
+          "l": "print(kilograme)",
+          "R": "PreaGreu(80)"
+        },
+        {
+          "E": "PreaIncet",
+          "q": "secunde",
+          "m": "tarziu",
+          "l": "self.secunde = secunde",
+          "R": "PreaIncett(12)"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "ValueError", "IndexError"]
+    },
+    {
+      "id": "ow-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{E}}(___):\n    pass\n\ntry:\n    raise {{E}}(\"{{m}}\")\nexcept {{E}} as e:\n    print(\"refuzat:\", e)",
+      "values": [
+        { "E": "DocInchis", "m": "inchis" },
+        { "E": "FaraVieti", "m": "gol" },
+        { "E": "PreaGreu", "m": "greu" }
+      ],
+      "answer": "Exception",
+      "wrong": ["Error", "{{E}}", "str"]
+    },
+    {
+      "id": "ow-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{E}}(Exception):\n    pass\n\ntry:\n    raise {{E}}(\"{{m}}\")\n___\n    print(\"refuzat:\", e)",
+      "values": [
+        { "E": "BaterieDescarcata", "m": "scazut" },
+        { "E": "StocEpuizat", "m": "epuizat" },
+        { "E": "PreaPutiniOameni", "m": "oameni" }
+      ],
+      "answer": "except {{E}} as e:",
+      "wrong": ["except {{E}}:", "except ValueError as e:", "except e as {{E}}:"]
+    },
+    {
+      "id": "ow-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{E}}(Exception):\n    pass\n\ndef {{f}}({{a}}, {{b}}):\n    if {{a}} < {{b}}:\n        raise {{E}}({{b}} - {{a}})\n    return \"ok\"\n\ntry:\n    print({{f}}({{x}}))\nexcept {{E}} as e:\n    print(\"lipsa:\", e)",
+      "values": [
+        { "E": "BaniInsuficienti", "f": "plateste", "a": "bani", "b": "pret", "x": "20, 35" },
+        {
+          "E": "CombustibilInsuficient",
+          "f": "lanseaza",
+          "a": "combustibil",
+          "b": "limita",
+          "x": "60, 100"
+        },
+        { "E": "PreaPutiniOameni", "f": "incepe", "a": "oameni", "b": "limita", "x": "3, 8" }
+      ],
+      "bug": ["({{b}} - {{a}})", "({{a}} - {{b}})"]
+    },
+    {
+      "id": "ow-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{P}}(Exception):\n    pass\n\nclass {{A}}({{P}}):\n    pass\n\ntry:\n    raise {{A}}(\"{{m}}\")\nexcept {{P}} as e:\n    print(type(e).__name__, \"-\", e)",
+      "values": [
+        { "P": "EroareStatie", "A": "DocInchis", "m": "doc 2" },
+        { "P": "EroareJoc", "A": "MutareGresita", "m": "mutare 7" },
+        { "P": "EroareMagazin", "A": "MagazinInchis", "m": "tarziu" }
+      ],
+      "mistakes": [
+        ["raise {{A}}(", "raise {{P}}("],
+        ["class {{A}}({{P}})", "class {{A}}(Exception)"],
+        ["type(e).__name__, \"-\", e", "e, \"-\", type(e).__name__"]
+      ]
+    }
+  ]
+}

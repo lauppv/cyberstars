@@ -1,0 +1,267 @@
+{
+  "note": "Made by npm run make:quiz from the templates in nested-data-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "nd-pick-34099a",
+      "text": "Ce afișează?",
+      "code": "echipaj = [\n    {\"nume\": \"Ada\", \"varsta\": 36},\n    {\"nume\": \"Alan\", \"varsta\": 41},\n]\nprint(echipaj[1][\"nume\"])",
+      "options": ["Alan", "Ada", "41", "{'nume': 'Alan', 'varsta': 41}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-pick-0b9ff3",
+      "text": "Ce afișează?",
+      "code": "nave = [\n    {\"nume\": \"Apollo\", \"locuri\": 3},\n    {\"nume\": \"Vega\", \"locuri\": 5},\n]\nprint(nave[0][\"locuri\"])",
+      "options": ["3", "5", "Apollo", "{'nume': 'Apollo', 'locuri': 3}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-pick-77a739",
+      "text": "Ce afișează?",
+      "code": "camere = [\n    {\"nume\": \"laborator\", \"nivel\": 2},\n    {\"nume\": \"sala\", \"nivel\": 7},\n]\nprint(camere[1][\"nivel\"])",
+      "options": ["7", "2", "sala", "{'nume': 'sala', 'nivel': 7}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-pick-642593",
+      "text": "Ce afișează?",
+      "code": "animale = [\n    {\"nume\": \"Rex\", \"varsta\": 4},\n    {\"nume\": \"Tom\", \"varsta\": 9},\n]\nprint(animale[0][\"nume\"])",
+      "options": ["Rex", "Tom", "4", "{'nume': 'Rex', 'varsta': 4}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-inner-06291f",
+      "text": "Ce conține `ales` la final?",
+      "code": "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"]}\nales = luni[\"Marte\"][1]",
+      "options": ["'Deimos'", "'Luna'", "['Phobos', 'Deimos']", "'Phobos'"],
+      "answer": 0
+    },
+    {
+      "id": "nd-inner-ef9d08",
+      "text": "Ce conține `prima` la final?",
+      "code": "echipe = {\"rosu\": [\"Ada\", \"Alan\"], \"albastru\": [\"Tommy\", \"Lance\", \"Ken\"]}\nprima = echipe[\"albastru\"][0]",
+      "options": ["'Tommy'", "'Ada'", "['Tommy', 'Lance', 'Ken']", "'Ken'"],
+      "answer": 0
+    },
+    {
+      "id": "nd-inner-3522c1",
+      "text": "Ce conține `cutie` la final?",
+      "code": "rafturi = {\"sus\": [4, 8], \"jos\": [15, 16, 23]}\ncutie = rafturi[\"jos\"][2]",
+      "options": ["23", "4", "[15, 16, 23]", "16"],
+      "answer": 0
+    },
+    {
+      "id": "nd-loops-81791e",
+      "text": "Ce afișează?",
+      "code": "echipaj = [\n    {\"nume\": \"Ada\", \"abilitati\": [\"mate\", \"cod\"]},\n    {\"nume\": \"Alan\", \"abilitati\": [\"radio\"]},\n]\nfor persoana in echipaj:\n    for x in persoana[\"abilitati\"]:\n        print(persoana[\"nume\"], x)",
+      "options": [
+        "Ada mate\nAda cod\nAlan radio",
+        "mate\ncod\nradio",
+        "Ada\nAda\nAlan",
+        "Ada mate\nAlan radio"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-loops-ea41aa",
+      "text": "Ce afișează?",
+      "code": "nave = [\n    {\"nume\": \"Apollo\", \"incarcatura\": [\"combustibil\"]},\n    {\"nume\": \"Vega\", \"incarcatura\": [\"apa\", \"mancare\"]},\n]\nfor nava in nave:\n    for x in nava[\"incarcatura\"]:\n        print(nava[\"nume\"], x)",
+      "options": [
+        "Apollo combustibil\nVega apa\nVega mancare",
+        "combustibil\napa\nmancare",
+        "Apollo\nVega\nVega",
+        "Apollo combustibil\nVega apa"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-count-7a8775",
+      "text": "Ce conține `count` la final?",
+      "code": "echipaj = [\n    {\"nume\": \"Ada\", \"abilitati\": [\"mate\", \"cod\"]},\n    {\"nume\": \"Alan\", \"abilitati\": [\"gatit\", \"radio\", \"medic\"]},\n]\nnumar = 0\nfor persoana in echipaj:\n    numar += len(persoana[\"abilitati\"])",
+      "options": ["5", "2", "3", "4"],
+      "answer": 0
+    },
+    {
+      "id": "nd-count-d112df",
+      "text": "Ce conține `count` la final?",
+      "code": "nave = [\n    {\"nume\": \"Apollo\", \"incarcatura\": [\"combustibil\", \"apa\", \"mancare\", \"bormasina\"]},\n    {\"nume\": \"Vega\", \"incarcatura\": [\"mancare\", \"franghie\", \"lampa\"]},\n]\nnumar = 0\nfor nava in nave:\n    numar += len(nava[\"incarcatura\"])",
+      "options": ["7", "2", "3", "4"],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-82d1ea",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"], \"Venus\": []}\nprint(len(luni[___]))",
+      "output": "2",
+      "options": ["\"Marte\"", "\"Terra\"", "\"Venus\"", "0"],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-9579b1",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "echipe = {\"rosu\": [\"Ada\"], \"albastru\": [\"Tommy\", \"Lance\", \"Ken\"], \"verde\": []}\nprint(len(echipe[___]))",
+      "output": "3",
+      "options": ["\"albastru\"", "\"rosu\"", "\"verde\"", "0"],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-166692",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "sarcini = {\"zi\": [\"verificare\"], \"noapte\": [\"curatenie\", \"reparatie\"], \"pranz\": []}\nprint(len(sarcini[___]))",
+      "output": "2",
+      "options": ["\"noapte\"", "\"zi\"", "\"pranz\"", "0"],
+      "answer": 0
+    },
+    {
+      "id": "nd-bad-key-127810",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "ada = {\"nume\": \"Ada\", \"abilitati\": [\"mate\", \"cod\"]}\nalan = {\"nume\": \"Alan\", \"abilitati\": [\"cod\", \"radio\"]}\nechipaj = [ada, alan]\ncautat = \"radio\"\nfor persoana in echipaj:\n    if cautat in persoana[\"nume\"]:\n        print(persoana[\"nume\"])",
+      "output": "Alan",
+      "options": [
+        "if cautat in persoana[\"nume\"]:",
+        "for persoana in echipaj:",
+        "cautat = \"radio\"",
+        "print(persoana[\"nume\"])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-bad-key-1c8eac",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "apollo = {\"nume\": \"Apollo\", \"incarcatura\": [\"apa\", \"combustibil\"]}\nvega = {\"nume\": \"Vega\", \"incarcatura\": [\"mancare\"]}\nnave = [apollo, vega]\ncautat = \"apa\"\nfor nava in nave:\n    if cautat in nava[\"nume\"]:\n        print(nava[\"nume\"])",
+      "output": "Apollo",
+      "options": [
+        "if cautat in nava[\"nume\"]:",
+        "for nava in nave:",
+        "cautat = \"apa\"",
+        "print(nava[\"nume\"])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-bad-key-c48724",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "laborator = {\"nume\": \"laborator\", \"unelte\": [\"bormasina\", \"lampa\"]}\nsala = {\"nume\": \"sala\", \"unelte\": [\"franghie\", \"lampa\"]}\ncamere = [laborator, sala]\ncautat = \"lampa\"\nfor camera in camere:\n    if cautat in camera[\"nume\"]:\n        print(camera[\"nume\"])",
+      "output": "laborator\nsala",
+      "options": [
+        "if cautat in camera[\"nume\"]:",
+        "for camera in camere:",
+        "cautat = \"lampa\"",
+        "print(camera[\"nume\"])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-error-6a6339",
+      "text": "Ce eroare oprește acest program?",
+      "code": "echipaj = [\n    {\"nume\": \"Ada\", \"varsta\": 36},\n    {\"nume\": \"Alan\", \"varsta\": 41},\n]\nprint(echipaj[2][\"nume\"])",
+      "options": ["IndexError", "KeyError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "nd-error-e82b98",
+      "text": "Ce eroare oprește acest program?",
+      "code": "nave = [\n    {\"nume\": \"Apollo\", \"locuri\": 3},\n    {\"nume\": \"Vega\", \"locuri\": 5},\n]\nprint(nave[0][\"incarcatura\"])",
+      "options": ["KeyError", "IndexError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "nd-error-37ee0f",
+      "text": "Ce eroare oprește acest program?",
+      "code": "camere = [\n    {\"nume\": \"laborator\", \"nivel\": 2},\n    {\"nume\": \"sala\", \"nivel\": 7},\n]\nprint(camere[\"nume\"])",
+      "options": ["TypeError", "IndexError", "KeyError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "nd-which-7bd0ee",
+      "text": "Care program afișează asta?",
+      "output": "Terra 1\nMarte 2",
+      "options": [
+        "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"]}\nfor k, gasite in luni.items():\n    print(k, len(gasite))",
+        "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"]}\nfor k, gasite in luni.items():\n    print(k, gasite)",
+        "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"]}\nfor k, gasite in luni.items():\n    print(k, len(k))",
+        "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"]}\nfor k, gasite in luni.items():\n    print(k, gasite[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-which-ad5035",
+      "text": "Care program afișează asta?",
+      "output": "rosu 3\nalbastru 2",
+      "options": [
+        "echipe = {\"rosu\": [\"Ada\", \"Alan\", \"Grace\"], \"albastru\": [\"Tommy\", \"Lance\"]}\nfor k, gasite in echipe.items():\n    print(k, len(gasite))",
+        "echipe = {\"rosu\": [\"Ada\", \"Alan\", \"Grace\"], \"albastru\": [\"Tommy\", \"Lance\"]}\nfor k, gasite in echipe.items():\n    print(k, gasite)",
+        "echipe = {\"rosu\": [\"Ada\", \"Alan\", \"Grace\"], \"albastru\": [\"Tommy\", \"Lance\"]}\nfor k, gasite in echipe.items():\n    print(k, len(k))",
+        "echipe = {\"rosu\": [\"Ada\", \"Alan\", \"Grace\"], \"albastru\": [\"Tommy\", \"Lance\"]}\nfor k, gasite in echipe.items():\n    print(k, gasite[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-which-e6d56a",
+      "text": "Care program afișează asta?",
+      "output": "sus 2\njos 4",
+      "options": [
+        "rafturi = {\"sus\": [4, 8], \"jos\": [15, 16, 23, 42]}\nfor k, gasite in rafturi.items():\n    print(k, len(gasite))",
+        "rafturi = {\"sus\": [4, 8], \"jos\": [15, 16, 23, 42]}\nfor k, gasite in rafturi.items():\n    print(k, gasite)",
+        "rafturi = {\"sus\": [4, 8], \"jos\": [15, 16, 23, 42]}\nfor k, gasite in rafturi.items():\n    print(k, len(k))",
+        "rafturi = {\"sus\": [4, 8], \"jos\": [15, 16, 23, 42]}\nfor k, gasite in rafturi.items():\n    print(k, gasite[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-line-b3af64",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\"]}\n___\nprint(luni[\"Marte\"])",
+      "output": "['Phobos', 'Deimos']",
+      "options": [
+        "luni[\"Marte\"].append(\"Deimos\")",
+        "luni.append(\"Deimos\")",
+        "luni[\"Marte\"] = \"Deimos\"",
+        "luni[\"Terra\"].append(\"Deimos\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-line-651d73",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "echipe = {\"rosu\": [\"Ada\"], \"albastru\": [\"Tommy\", \"Lance\"]}\n___\nprint(echipe[\"albastru\"])",
+      "output": "['Tommy', 'Lance', 'Ken']",
+      "options": [
+        "echipe[\"albastru\"].append(\"Ken\")",
+        "echipe.append(\"Ken\")",
+        "echipe[\"albastru\"] = \"Ken\"",
+        "echipe[\"rosu\"].append(\"Ken\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-line-9a6459",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "rafturi = {\"sus\": [4], \"jos\": []}\n___\nprint(rafturi[\"jos\"])",
+      "output": "[15]",
+      "options": [
+        "rafturi[\"jos\"].append(15)",
+        "rafturi.append(15)",
+        "rafturi[\"jos\"] = 15",
+        "rafturi[\"sus\"].append(15)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-input-7f3a1b",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "echipaj = [\n    {\"nume\": \"Ada\", \"abilitati\": [\"mate\", \"cod\"]},\n    {\"nume\": \"Alan\", \"abilitati\": [\"cod\", \"radio\"]},\n]\ncautat = input()\nfor persoana in echipaj:\n    if cautat in persoana[\"abilitati\"]:\n        print(persoana[\"nume\"])",
+      "output": "Ada\nAlan",
+      "options": ["cod", "mate", "radio", "abilitati"],
+      "answer": 0
+    },
+    {
+      "id": "nd-input-29a646",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "echipaj = [\n    {\"nume\": \"Ada\", \"abilitati\": [\"gatit\", \"radio\"]},\n    {\"nume\": \"Alan\", \"abilitati\": [\"medic\"]},\n]\ncautat = input()\nfor persoana in echipaj:\n    if cautat in persoana[\"abilitati\"]:\n        print(persoana[\"nume\"])",
+      "output": "Alan",
+      "options": ["medic", "radio", "Alan", "gatit"],
+      "answer": 0
+    }
+  ]
+}

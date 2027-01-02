@@ -1,0 +1,281 @@
+{
+  "questions": [
+    {
+      "id": "ma-ceil",
+      "text": "Ce face `math.ceil()`?",
+      "options": [
+        "Rotunjește de fiecare dată în jos",
+        "Merge la cel mai apropiat număr întreg",
+        "Ia doar zecimalele din număr",
+        "Rotunjește mereu în sus"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ma-floor-ceil",
+      "text": "Ce afișează?",
+      "code": "import math\n\nprint(math.floor(7.9))\nprint(math.ceil(7.1))",
+      "options": ["8\n7", "7\n7", "7\n8", "8\n8"],
+      "answer": 2
+    },
+    {
+      "id": "ma-sqrt",
+      "text": "Ce afișează? Atenție la tipul numărului",
+      "code": "import math\n\nprint(math.sqrt(81))",
+      "options": ["9.0", "9", "81", "40.5"],
+      "answer": 0
+    },
+    {
+      "id": "ma-buses",
+      "text": "41 de oameni merg în autobuze cu câte 20 de locuri. Care linie numără autobuzele necesare?",
+      "options": [
+        "math.floor(41 / 20)",
+        "math.ceil(41 / 20)",
+        "round(41 / 20)",
+        "math.ceil(20 / 41)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ma-whole",
+      "text": "Numărul e deja întreg. Ce dă `ceil`?",
+      "code": "import math\n\nprint(math.ceil(8.0))",
+      "options": ["9", "7", "8", "8.0"],
+      "answer": 2
+    },
+    {
+      "id": "ma-hypot",
+      "text": "Ce dă `math.hypot(3, 4)`?",
+      "options": [
+        "Suma lui 3 și 4",
+        "3 la puterea 4",
+        "Pe cel mai mare dintre cele două",
+        "Distanța în linie dreaptă de la (0, 0) la (3, 4)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ma-pythagoras",
+      "text": "Ce afișează?",
+      "code": "import math\n\nprint(math.sqrt(3 * 3 + 4 * 4))",
+      "options": ["5.0", "7.0", "25.0", "12.0"],
+      "answer": 0
+    },
+    {
+      "id": "ma-equal",
+      "text": "Ce afișează?",
+      "code": "import math\n\nprint(0.1 + 0.2 == 0.3)\nprint(math.isclose(0.1 + 0.2, 0.3))",
+      "options": ["True\nTrue", "False\nTrue", "True\nFalse", "False\nFalse"],
+      "answer": 1
+    },
+    {
+      "id": "ma-why-close",
+      "text": "De ce comparăm numerele cu virgulă prin `math.isclose()`?",
+      "options": [
+        "Nu sunt mereu exacte",
+        "Semnul == merge doar pe string-uri",
+        "Face programul să ruleze mai repede",
+        "Le rotunjește la numere întregi"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-pi",
+      "text": "Care linie afișează pi cu două zecimale?",
+      "options": [
+        "print(f\"{math.pi:2}\")",
+        "print(f\"{math.pi:.2f}\")",
+        "print(math.pi(2))",
+        "print(math.floor(math.pi))"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ma-round",
+      "text": "Prin ce diferă `round(7.9)` de `math.floor(7.9)`?",
+      "options": [
+        "round dă 7, floor dă 8",
+        "Amândouă dau 8",
+        "round dă 8, floor dă 7",
+        "Amândouă dau 7"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ma-need",
+      "text": "Pentru care treabă avem nevoie de `math.ceil()`?",
+      "options": [
+        "Găsim cel mai mare număr dintr-o listă",
+        "Numărăm doar cutiile pline",
+        "Afișăm un preț cu două zecimale",
+        "Numărăm cutiile în care încap toate cărțile"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "ma-round-p",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import math\n\nprint(math.{{f}}({{x}}))",
+      "values": [
+        { "f": "ceil", "g": "floor", "x": "4.2", "y": "4.0" },
+        { "f": "floor", "g": "ceil", "x": "9.8", "y": "10.0" },
+        { "f": "ceil", "g": "floor", "x": "12.01", "y": "12.0" },
+        { "f": "floor", "g": "ceil", "x": "2.5", "y": "3.0" }
+      ],
+      "mistakes": [
+        ["math.{{f}}(", "math.{{g}}("],
+        ["print(math.{{f}}({{x}}))", "print({{x}})"],
+        ["print(math.{{f}}({{x}}))", "print(math.{{g}}({{x}}) / 1)"],
+        ["print(math.{{f}}({{x}}))", "print(math.{{f}}({{x}}) / 1)"]
+      ]
+    },
+    {
+      "id": "ma-need-p",
+      "kind": "holds",
+      "text": "Ce conține `{{r}}` la final?",
+      "code": "import math\n\n{{a}} = {{x}}\n{{b}} = {{y}}\n{{r}} = math.{{f}}({{a}} / {{b}})",
+      "values": [
+        {
+          "a": "obiecte",
+          "x": 25,
+          "b": "pe_cutie",
+          "y": 10,
+          "r": "cutii",
+          "f": "ceil",
+          "g": "floor"
+        },
+        {
+          "a": "litri",
+          "x": 70,
+          "b": "pe_rezervor",
+          "y": 20,
+          "r": "pline",
+          "f": "floor",
+          "g": "ceil"
+        },
+        { "a": "pagini", "x": 9, "b": "foi", "y": 2, "r": "necesare", "f": "ceil", "g": "floor" },
+        {
+          "a": "oameni",
+          "x": 100,
+          "b": "locuri",
+          "y": 30,
+          "r": "autobuze",
+          "f": "ceil",
+          "g": "floor"
+        }
+      ],
+      "variable": "{{r}}",
+      "mistakes": [
+        ["math.{{f}}(", "math.{{g}}("],
+        ["math.{{f}}({{a}} / {{b}})", "{{a}} % {{b}}"],
+        ["math.{{f}}({{a}} / {{b}})", "{{a}} - {{b}}"],
+        ["math.{{f}}({{a}} / {{b}})", "{{a}} * {{b}}"]
+      ]
+    },
+    {
+      "id": "ma-sqrt-p",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import math\n\n{{a}} = {{x}}\nprint(math.sqrt({{a}}))",
+      "values": [
+        { "a": "arie", "x": 49, "h": 7 },
+        { "a": "total", "x": 100, "h": 10 },
+        { "a": "arie", "x": 16, "h": 4 },
+        { "a": "total", "x": 36, "h": 6 }
+      ],
+      "mistakes": [
+        ["math.sqrt({{a}})", "{{a}} / 2"],
+        ["math.sqrt({{a}})", "math.floor(math.sqrt({{a}}))"],
+        ["math.sqrt({{a}})", "{{a}} * {{a}}"]
+      ]
+    },
+    {
+      "id": "ma-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import math\n\nprint([___(n) for n in [{{x}}]])",
+      "values": [
+        { "x": "2.1, 5.9", "a": "math.ceil", "b": "math.floor", "c": "round", "d": "ceil" },
+        { "x": "3.7, 8.2", "a": "math.floor", "b": "math.ceil", "c": "round", "d": "floor" },
+        { "x": "4, 25", "a": "math.sqrt", "b": "math.ceil", "c": "round", "d": "sqrt" },
+        { "x": "1.5, 6.4", "a": "math.ceil", "b": "math.floor", "c": "math.sqrt", "d": "ceil" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "ma-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import math\n\n{{a}} = {{x}}\n{{b}} = {{y}}\n{{r}} = math.ceil({{a}} / {{b}})\nprint({{a}}, {{b}})\nprint({{r}})",
+      "values": [
+        { "a": "oameni", "x": 45, "b": "locuri", "y": 20, "r": "autobuze" },
+        { "a": "sticle", "x": 13, "b": "pe_cutie", "y": 6, "r": "cutii" },
+        { "a": "greutate", "x": 250, "b": "pe_lada", "y": 40, "r": "necesare" }
+      ],
+      "bug": ["math.ceil(", "math.floor("]
+    },
+    {
+      "id": "ma-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{i}}\n\n{{a}} = {{x}}\nprint({{e}})",
+      "values": [
+        { "i": "import math", "a": "latura", "x": 9, "e": "sqrt(latura)" },
+        { "i": "import math", "a": "total", "x": "\"12.5\"", "e": "math.ceil(total)" },
+        { "i": "import math", "a": "locuri", "x": 0, "e": "math.floor(50 / locuri)" }
+      ],
+      "wrong": ["NameError", "TypeError", "ZeroDivisionError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ma-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "import math\n\n{{a}} = {{x}}\n{{b}} = {{y}}\nprint(math.hypot({{a}}, {{b}}))",
+      "values": [
+        { "a": "latime", "x": 6, "b": "inaltime", "y": 8 },
+        { "a": "latime", "x": 5, "b": "inaltime", "y": 12 },
+        { "a": "latime", "x": 8, "b": "inaltime", "y": 15 }
+      ],
+      "mistakes": [
+        ["math.hypot({{a}}, {{b}})", "math.sqrt({{a}} + {{b}})"],
+        ["math.hypot({{a}}, {{b}})", "{{a}} + {{b}}"],
+        ["math.hypot({{a}}, {{b}})", "math.sqrt({{a}}) + math.sqrt({{b}})"]
+      ]
+    },
+    {
+      "id": "ma-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import math\n\npret = {{x}}\n___\nprint(rezultat)",
+      "values": [
+        {
+          "x": "19.2",
+          "a": "rezultat = math.ceil(pret)",
+          "b": "rezultat = math.floor(pret)",
+          "c": "rezultat = ceil(pret)",
+          "d": "rezultat = round(pret)"
+        },
+        {
+          "x": "7.9",
+          "a": "rezultat = math.floor(pret)",
+          "b": "rezultat = math.ceil(pret)",
+          "c": "rezultat = floor(pret)",
+          "d": "rezultat = round(pret)"
+        },
+        {
+          "x": "36",
+          "a": "rezultat = math.sqrt(pret)",
+          "b": "rezultat = math.ceil(pret)",
+          "c": "rezultat = sqrt(pret)",
+          "d": "rezultat = pret / 2"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

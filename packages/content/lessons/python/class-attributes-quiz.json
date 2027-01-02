@@ -1,0 +1,253 @@
+{
+  "questions": [
+    {
+      "id": "ca-what",
+      "text": "What is a class attribute?",
+      "options": [
+        "A value kept by the class itself",
+        "A value that only one of the objects has",
+        "A method without self",
+        "The name of the class"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-where",
+      "text": "Where do we write a class attribute?",
+      "options": [
+        "In __init__, with self",
+        "Above the class",
+        "In the brackets when we make an object",
+        "In the class, outside the methods"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ca-read",
+      "text": "The object has no `max_speed` of its own. Where does Python look next?",
+      "options": [
+        "In the other objects",
+        "In the variables of the program",
+        "In its class",
+        "Nowhere: that is an error"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ca-everyone",
+      "text": "Which line changes the top speed for all the ships?",
+      "options": [
+        "hope.max_speed = 80",
+        "Ship.max_speed = 80",
+        "self.max_speed = 80",
+        "max_speed = 80"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ca-one",
+      "text": "What does this print?",
+      "code": "class Ship:\n    max_speed = 100\n\nhope = Ship()\nswift = Ship()\nhope.max_speed = 50\nprint(hope.max_speed, swift.max_speed)",
+      "options": ["50 50", "100 100", "100 50", "50 100"],
+      "answer": 3
+    },
+    {
+      "id": "ca-count",
+      "text": "Each new ship must add 1 to the counter of the class. Which line goes in `__init__`?",
+      "options": ["Ship.made += 1", "self.made = 1", "made += 1", "Ship.made = 1"],
+      "answer": 0
+    },
+    {
+      "id": "ca-list-trap",
+      "text": "A list is a class attribute. One ship appends to it. Who sees the new item?",
+      "options": [
+        "Only that ship",
+        "All the ships",
+        "Only ships made later",
+        "Nobody, until we print the class"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ca-own-list",
+      "text": "Each ship needs a cargo list of its own. What do we write?",
+      "options": [
+        "cargo = [] in the class, above the methods",
+        "Ship.cargo = [] in __init__",
+        "self.cargo = [] in __init__",
+        "cargo = [] after the class"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ca-good",
+      "text": "Which one fits a class attribute best?",
+      "options": [
+        "The name of a ship",
+        "The fuel left in a ship",
+        "The number of ships made so far",
+        "The captain of a ship"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ca-two-made",
+      "text": "What does this print?",
+      "code": "class Ship:\n    made = 0\n\n    def __init__(self, name):\n        self.name = name\n        Ship.made += 1\n\nShip(\"Hope\")\nShip(\"Swift\")\nprint(Ship.made)",
+      "options": ["1", "2", "0", "3"],
+      "answer": 1
+    },
+    {
+      "id": "ca-no-object",
+      "text": "We made no object yet. What does this print?",
+      "code": "class Car:\n    wheels = 4\n\nprint(Car.wheels)",
+      "options": ["0", "None", "AttributeError", "4"],
+      "answer": 3
+    },
+    {
+      "id": "ca-hides",
+      "text": "After `hope.max_speed = 50`, what does `hope` have?",
+      "options": [
+        "An attribute of its own, which hides the one of the class",
+        "The same attribute as the class, now 50",
+        "Two values in one attribute",
+        "An error, as the class has it already"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "ca-counter",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    {{k}} = {{s}}\n\n    def __init__(self, name):\n        self.name = name\n        {{C}}.{{k}} += {{a}}\n\nfor name in [{{x}}]:\n    {{C}}(name)\nprint({{C}}.{{k}})",
+      "values": [
+        { "C": "Ship", "k": "made", "s": 10, "a": 1, "x": "\"Hope\", \"Swift\"" },
+        { "C": "Ticket", "k": "sold", "s": 5, "a": 2, "x": "\"Ada\", \"Kai\", \"Mia\"" },
+        { "C": "Robot", "k": "energy", "s": 100, "a": 20, "x": "\"Bip\", \"Rob\"" },
+        { "C": "Player", "k": "count", "s": 8, "a": 1, "x": "\"Ken\", \"Ida\", \"Lea\"" }
+      ],
+      "mistakes": [
+        ["{{C}}.{{k}} += {{a}}", "{{C}}.{{k}} = {{a}}"],
+        ["{{C}}.{{k}} += {{a}}", "self.{{k}} = {{a}}"],
+        ["    {{k}} = {{s}}", "    {{k}} = 0"]
+      ]
+    },
+    {
+      "id": "ca-hide",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    {{k}} = {{x}}\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{y}}\nprint({{a}}.{{k}}, {{b}}.{{k}}, {{C}}.{{k}})",
+      "values": [
+        { "C": "Robot", "k": "energy", "x": 80, "y": 30, "a": "rob", "b": "bip" },
+        { "C": "Room", "k": "seats", "x": 20, "y": 45, "a": "gym", "b": "lab" },
+        { "C": "Lamp", "k": "light", "x": 5, "y": 9, "a": "one", "b": "two" }
+      ],
+      "mistakes": [
+        ["{{a}}.{{k}} = {{y}}", "{{C}}.{{k}} = {{y}}"],
+        ["{{a}}.{{k}} = {{y}}\n", ""],
+        ["{{a}}.{{k}} = {{y}}", "{{b}}.{{k}} = {{y}}"]
+      ]
+    },
+    {
+      "id": "ca-shared",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{C}}:\n    {{k}} = []\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}}.append({{x}})\n{{b}}.{{k}}.append({{y}})\nresult = {{b}}.{{k}}",
+      "values": [
+        { "C": "Ship", "k": "cargo", "a": "hope", "b": "swift", "x": "\"water\"", "y": "\"food\"" },
+        { "C": "Team", "k": "members", "a": "red", "b": "blue", "x": "\"Ada\"", "y": "\"Kai\"" },
+        { "C": "Bag", "k": "items", "a": "mine", "b": "yours", "x": "\"rope\"", "y": "\"map\"" }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["    {{k}} = []", "    def __init__(self):\n        self.{{k}} = []"],
+        ["{{b}}.{{k}}.append({{y}})\n", ""],
+        ["result = {{b}}.{{k}}", "result = [{{y}}, {{x}}]"]
+      ]
+    },
+    {
+      "id": "ca-later",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    {{k}} = {{x}}\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{y}}\n{{C}}.{{k}} = {{z}}\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        { "C": "Ship", "k": "max_speed", "x": 100, "y": 50, "z": 80, "a": "hope", "b": "swift" },
+        { "C": "Ticket", "k": "price", "x": 10, "y": 5, "z": 12, "a": "first", "b": "second" },
+        { "C": "Player", "k": "lives", "x": 3, "y": 9, "z": 4, "a": "one", "b": "two" }
+      ],
+      "mistakes": [
+        ["{{a}}.{{k}} = {{y}}\n", ""],
+        ["{{C}}.{{k}} = {{z}}\n", ""],
+        ["print({{a}}.{{k}}, {{b}}.{{k}})", "print({{b}}.{{k}}, {{a}}.{{k}})"]
+      ]
+    },
+    {
+      "id": "ca-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    {{k}} = 0\n\n    def __init__(self):\n        ___.{{k}} += 1\n\nfor i in range({{n}}):\n    {{C}}()\nprint({{C}}.{{k}})",
+      "values": [
+        { "C": "Ship", "c": "ship", "k": "made", "n": 4 },
+        { "C": "Book", "c": "book", "k": "total", "n": 6 },
+        { "C": "Ticket", "c": "ticket", "k": "sold", "n": 3 }
+      ],
+      "answer": "{{C}}",
+      "wrong": ["self", "{{c}}", "{{k}}"]
+    },
+    {
+      "id": "ca-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    ___\n\n    def __init__(self, name):\n        self.name = name\n\nprint({{C}}(\"{{x}}\").name, {{C}}.{{k}})",
+      "values": [
+        { "C": "Car", "k": "wheels", "v": 4, "x": "Vega" },
+        { "C": "Room", "k": "seats", "v": 12, "x": "lab" },
+        { "C": "Robot", "k": "energy", "v": 100, "x": "Bip" }
+      ],
+      "answer": "{{k}} = {{v}}",
+      "wrong": ["self.{{k}} = {{v}}", "{{C}}.{{k}} = {{v}}", "def {{k}} = {{v}}"]
+    },
+    {
+      "id": "ca-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{C}}:\n    {{k}} = 0\n\n    def __init__(self, name):\n        self.name = name\n        {{C}}.{{k}} += 1\n\nfirst = {{C}}(\"{{x}}\")\nsecond = {{C}}(\"{{y}}\")\nprint(first.name, second.name)\nprint({{C}}.{{k}})",
+      "values": [
+        { "C": "Ship", "k": "made", "x": "Hope", "y": "Swift" },
+        { "C": "Book", "k": "total", "x": "Dune", "y": "Emma" },
+        { "C": "Player", "k": "count", "x": "Mia", "y": "Ken" }
+      ],
+      "bug": ["{{C}}.{{k}} += 1", "self.{{k}} += 1"]
+    },
+    {
+      "id": "ca-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{C}}:\n    {{k}} = {{v}}\n\n    def __init__(self, name):\n        self.name = name\n\n    def show(self):\n        print({{k}})\n\n{{e}}",
+      "values": [
+        { "C": "Ship", "k": "max_speed", "v": 100, "e": "Ship(\"Hope\").show()" },
+        { "C": "Robot", "k": "energy", "v": 50, "e": "print(Robot.name)" },
+        { "C": "Room", "k": "seats", "v": 8, "e": "print(Room().seats)" }
+      ],
+      "wrong": ["NameError", "AttributeError", "TypeError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ca-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{C}}:\n    def __init__(self):\n        self.{{k}} = []\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}}.append({{x}})\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        { "C": "Bag", "k": "items", "a": "mine", "b": "yours", "x": "\"map\"" },
+        { "C": "Team", "k": "members", "a": "red", "b": "blue", "x": "\"Lea\"" },
+        { "C": "Ship", "k": "cargo", "a": "hope", "b": "swift", "x": "\"water\"" }
+      ],
+      "mistakes": [
+        ["    def __init__(self):\n        self.{{k}} = []", "    {{k}} = []"],
+        ["self.{{k}} = []", "{{k}} = []"],
+        ["{{b}} = {{C}}()", "{{b}} = {{a}}"]
+      ]
+    }
+  ]
+}

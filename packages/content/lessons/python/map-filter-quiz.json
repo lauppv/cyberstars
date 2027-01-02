@@ -1,0 +1,329 @@
+{
+  "questions": [
+    {
+      "id": "mf-map",
+      "text": "What does `map()` do with a list?",
+      "options": [
+        "Keeps only some of the items",
+        "Calls the function on each item",
+        "Puts the items in order",
+        "Draws the list on the screen"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "mf-filter",
+      "text": "Which items does `filter()` keep?",
+      "options": [
+        "Those where the function gives a number",
+        "The first ones, until the function gives False",
+        "All of them, but changed",
+        "Those where the function gives True"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "mf-map-run",
+      "text": "What does this print?",
+      "code": "numbers = [3, 1, 4]\nprint(list(map(lambda n: n * 2, numbers)))",
+      "options": ["[6, 2, 8]", "[3, 1, 4]", "[6, 2, 8, 3, 1, 4]", "16"],
+      "answer": 0
+    },
+    {
+      "id": "mf-filter-run",
+      "text": "What does this print?",
+      "code": "ages = [12, 30, 17, 45, 18]\nprint(list(filter(lambda a: a >= 18, ages)))",
+      "options": ["[30, 45, 18]", "[30, 45]", "[False, True, False, True, True]", "[18, 30, 45]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-str-join",
+      "text": "Which line prints 3-1-4?",
+      "code": "numbers = [3, 1, 4]",
+      "options": [
+        "print(\"-\".join(map(str, numbers)))",
+        "print(\"-\".join(numbers))",
+        "print(map(str, \"-\".join(numbers)))",
+        "print(\"-\".join(map(numbers, str)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-why-list",
+      "text": "Why do we put `list()` around `map()`?",
+      "options": [
+        "To make the function run two times",
+        "To sort the results from small to big",
+        "To see the results as a list",
+        "To keep the old list from changing"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "mf-once",
+      "text": "What does this print?",
+      "code": "doubled = map(lambda x: x * 2, [1, 2])\nprint(list(doubled))\nprint(list(doubled))",
+      "options": ["[2, 4]\n[2, 4]", "[2, 4]\n[4, 8]", "[1, 2]\n[2, 4]", "[2, 4]\n[]"],
+      "answer": 3
+    },
+    {
+      "id": "mf-comprehension",
+      "text": "Which comprehension does the same job?",
+      "code": "meters = [1500, 300]\nprint(list(map(lambda m: m / 1000, meters)))",
+      "options": [
+        "[m for m in meters / 1000]",
+        "[m / 1000 for m in meters]",
+        "[meters / 1000 for m in meters]",
+        "[m for m in meters if m / 1000 > 1]"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "mf-length",
+      "text": "A list has 5 items. How many does `map()` give back?",
+      "options": ["5 or fewer", "5, always", "10", "1"],
+      "answer": 1
+    },
+    {
+      "id": "mf-order",
+      "text": "What happens to the order of the items that `filter()` keeps?",
+      "options": [
+        "It is turned around",
+        "It goes from small to big",
+        "It stays the same",
+        "It can be any order"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "mf-both",
+      "text": "First we keep, then we change. What does this print?",
+      "code": "words = [\"planet\", \"star\", \"comet\"]\nlong_words = filter(lambda w: len(w) > 4, words)\nprint(list(map(lambda w: w.upper(), long_words)))",
+      "options": [
+        "['planet', 'comet']",
+        "['STAR']",
+        "['PLANET', 'COMET']",
+        "['PLANET', 'STAR', 'COMET']"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "mf-give",
+      "text": "We give `map()` the function `str`. Where are its brackets?",
+      "options": [
+        "We write them, but empty",
+        "We put the list in them",
+        "They go around map()",
+        "We leave them out, since map() calls the function itself"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "mf-change",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{x}}]\nprint(list(map({{f}}, {{v}})))",
+      "values": [
+        {
+          "v": "prices",
+          "x": "3, 10, 7",
+          "f": "lambda p: p + 5",
+          "g": "lambda p: p > 5",
+          "h": "lambda p: 5"
+        },
+        {
+          "v": "words",
+          "x": "\"moon\", \"star\"",
+          "f": "len",
+          "g": "str.upper",
+          "h": "lambda w: w[0]"
+        },
+        {
+          "v": "numbers",
+          "x": "4, 0, 2",
+          "f": "str",
+          "g": "lambda n: n + 1",
+          "h": "lambda n: n * n"
+        }
+      ],
+      "mistakes": [
+        ["map({{f}}, {{v}})", "{{v}}"],
+        ["map({{f}},", "map({{g}},"],
+        ["map({{f}},", "map({{h}},"]
+      ]
+    },
+    {
+      "id": "mf-keep",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = filter(lambda n: {{t}}, {{v}})\nprint(list({{w}}))",
+      "values": [
+        { "v": "temps", "x": "31, 18, 35, 30", "w": "hot", "t": "n > 30", "u": "n >= 30" },
+        { "v": "numbers", "x": "7, 4, 10, 3", "w": "even", "t": "n % 2 == 0", "u": "n % 2 == 1" },
+        { "v": "speeds", "x": "90, 20, 75", "w": "fast", "t": "n >= 75", "u": "n > 75" }
+      ],
+      "mistakes": [
+        ["filter(", "map("],
+        ["lambda n: {{t}}", "lambda n: {{u}}"],
+        ["filter(lambda n: {{t}}, {{v}})", "{{v}}"]
+      ]
+    },
+    {
+      "id": "mf-holds",
+      "kind": "holds",
+      "text": "What is in `{{w}}` at the end?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = list({{f}}(lambda n: {{e}}, {{v}}))",
+      "values": [
+        {
+          "v": "scores",
+          "x": "4, 9, 6",
+          "w": "passed",
+          "f": "filter",
+          "g": "map",
+          "e": "n > 5",
+          "u": "n < 5"
+        },
+        {
+          "v": "weights",
+          "x": "2, 30, 8",
+          "w": "light",
+          "f": "filter",
+          "g": "map",
+          "e": "n < 10",
+          "u": "n > 10"
+        },
+        {
+          "v": "levels",
+          "x": "1, 2, 3",
+          "w": "result",
+          "f": "map",
+          "g": "filter",
+          "e": "n * 10",
+          "u": "n + 10"
+        },
+        {
+          "v": "prices",
+          "x": "5, 50, 12",
+          "w": "cheap",
+          "f": "filter",
+          "g": "map",
+          "e": "n <= 12",
+          "u": "n < 12"
+        }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        ["{{f}}(", "{{g}}("],
+        ["lambda n: {{e}}", "lambda n: {{u}}"],
+        ["{{f}}(lambda n: {{e}}, {{v}})", "{{v}}[:1]"],
+        ["{{f}}(lambda n: {{e}}, {{v}})", "{{v}}"]
+      ]
+    },
+    {
+      "id": "mf-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\nprint(list(___))",
+      "values": [
+        {
+          "v": "readings",
+          "x": "215, 380, 199",
+          "a": "filter(lambda n: n > 200, readings)",
+          "b": "map(lambda n: n > 200, readings)",
+          "c": "filter(n > 200, readings)",
+          "d": "filter(lambda n: n < 200, readings)"
+        },
+        {
+          "v": "numbers",
+          "x": "1, 5, 9",
+          "a": "map(lambda n: n - 1, numbers)",
+          "b": "filter(lambda n: n - 1, numbers)",
+          "c": "map(n - 1, numbers)",
+          "d": "map(lambda n: n + 1, numbers)"
+        },
+        {
+          "v": "sizes",
+          "x": "8, 3, 6",
+          "a": "map(lambda n: n / 2, sizes)",
+          "b": "filter(lambda n: n / 2, sizes)",
+          "c": "map(n / 2, sizes)",
+          "d": "map(lambda n: n // 2, sizes)"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "mf-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = filter(lambda n: n > {{k}}, {{v}})\n{{r}} = map(lambda n: n * 2, {{w}})\nprint(len({{v}}))\nprint(list({{r}}))",
+      "values": [
+        { "v": "scores", "x": "4, 9, 6, 2", "w": "kept", "k": 5, "r": "result" },
+        { "v": "temps", "x": "12, 31, 25", "w": "hot", "k": 20, "r": "doubled" },
+        { "v": "speeds", "x": "80, 15, 60", "w": "fast", "k": 50, "r": "result" }
+      ],
+      "bug": ["filter(", "map("]
+    },
+    {
+      "id": "mf-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{v}} = [{{x}}]\nprint({{e}})",
+      "values": [
+        { "v": "numbers", "x": "3, 1, 4", "e": "\"-\".join(numbers)" },
+        { "v": "texts", "x": "\"7\", \"x\", \"9\"", "e": "list(map(int, texts))" },
+        { "v": "scores", "x": "5, 0, 2", "e": "list(map(lambda n: 10 / n, scores))" }
+      ],
+      "wrong": ["TypeError", "ValueError", "ZeroDivisionError", "NameError", "IndexError"]
+    },
+    {
+      "id": "mf-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{v}} = [{{x}}]\nprint(\"{{s}}\".join(map(str, {{e}})))",
+      "values": [
+        { "v": "numbers", "x": "3, 1, 4", "s": "-", "e": "numbers" },
+        { "v": "codes", "x": "10, 20", "s": "/", "e": "codes" },
+        { "v": "digits", "x": "5, 0, 7", "s": " ", "e": "digits" }
+      ],
+      "mistakes": [
+        ["\"{{s}}\".join(map(str, {{e}}))", "list(map(str, {{e}}))"],
+        ["\"{{s}}\".join(", "\"\".join("],
+        ["\"{{s}}\".join(map(str, {{e}}))", "\"{{s}}\".join({{e}})"]
+      ]
+    },
+    {
+      "id": "mf-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\n___\nprint(len({{w}}), {{w}})",
+      "values": [
+        { "v": "ages", "x": "12, 30, 18", "w": "adults", "t": "n >= 18" },
+        { "v": "plates", "x": "3, 0, 5, 0", "w": "kept", "t": "n > 0" },
+        { "v": "levels", "x": "7, 2, 8", "w": "high", "t": "n > 6" }
+      ],
+      "answer": "{{w}} = list(filter(lambda n: {{t}}, {{v}}))",
+      "wrong": [
+        "{{w}} = filter(lambda n: {{t}}, {{v}})",
+        "{{w}} = list(map(lambda n: {{t}}, {{v}}))",
+        "{{w}} = list(filter({{v}}, lambda n: {{t}}))"
+      ]
+    },
+    {
+      "id": "mf-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "numbers = map(int, input().split())\nprint(list(filter(lambda n: n > {{k}}, numbers)))",
+      "values": [
+        { "k": 5, "a": "3 8 6", "b": "8 3", "c": "6 8 3", "d": "3 8 6 9" },
+        { "k": 10, "a": "10 11 40", "b": "10 40 11", "c": "11 40 12", "d": "10 11" },
+        { "k": 0, "a": "0 7", "b": "7 0 1", "c": "0 0", "d": "7 7" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

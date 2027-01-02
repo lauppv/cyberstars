@@ -1,0 +1,244 @@
+{
+  "note": "Made by npm run make:quiz from the templates in args-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ar-show-b1d7cd",
+      "text": "Ce afișează?",
+      "code": "def arata(*valori):\n    print(valori)\n\narata(4, 8, 15)",
+      "options": ["(4, 8, 15)", "[4, 8, 15]", "3", "4"],
+      "answer": 0
+    },
+    {
+      "id": "ar-show-1eb6e7",
+      "text": "Ce afișează?",
+      "code": "def pune(*obiecte):\n    print(obiecte)\n\npune(\"combustibil\", \"apa\")",
+      "options": ["('combustibil', 'apa')", "['combustibil', 'apa']", "2", "combustibil"],
+      "answer": 0
+    },
+    {
+      "id": "ar-show-31fedf",
+      "text": "Ce afișează?",
+      "code": "def striga(*nume):\n    print(nume)\n\nstriga(\"Ada\", \"Mia\", \"Ken\")",
+      "options": ["('Ada', 'Mia', 'Ken')", "['Ada', 'Mia', 'Ken']", "3", "Ada"],
+      "answer": 0
+    },
+    {
+      "id": "ar-others-c84220",
+      "text": "Ce afișează?",
+      "code": "def echipa(capitan, *altii):\n    for x in altii:\n        print(capitan, x)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
+      "options": ["Ada Alan\nAda Grace", "Alan\nGrace", "Ada\nAda", "Ada Grace"],
+      "answer": 0
+    },
+    {
+      "id": "ar-others-96ab90",
+      "text": "Ce afișează?",
+      "code": "def pune(cutie, *obiecte):\n    for x in obiecte:\n        print(cutie, x)\n\npune(7, \"combustibil\", \"apa\")",
+      "options": ["7 combustibil\n7 apa", "combustibil\napa", "7\n7", "7 apa"],
+      "answer": 0
+    },
+    {
+      "id": "ar-others-9bf14a",
+      "text": "Ce afișează?",
+      "code": "def arata(primul, *restul):\n    for x in restul:\n        print(primul, x)\n\narata(1, 2, 3, 4)",
+      "options": ["1 2\n1 3\n1 4", "2\n3\n4", "1\n1\n1", "1 3\n1 4"],
+      "answer": 0
+    },
+    {
+      "id": "ar-holds-811340",
+      "text": "Ce conține `result` la final?",
+      "code": "def aduna(*numere):\n    return sum(numere)\n\nrezultat = aduna(3, 4, 5)",
+      "options": ["12", "(3, 4, 5)", "3", "[3, 4, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "ar-holds-488ea8",
+      "text": "Ce conține `result` la final?",
+      "code": "def cel_mare(*greutati):\n    return max(greutati)\n\nrezultat = cel_mare(12, 40, 7)",
+      "options": ["40", "(12, 40, 7)", "12", "[12, 40, 7]"],
+      "answer": 0
+    },
+    {
+      "id": "ar-holds-566b89",
+      "text": "Ce conține `result` la final?",
+      "code": "def cate(*nume):\n    return len(nume)\n\nrezultat = cate(\"Tommy\", \"Lance\", \"Ken\")",
+      "options": ["3", "('Tommy', 'Lance', 'Ken')", "'Tommy'", "['Tommy', 'Lance', 'Ken']"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-def-407744",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def echipa(___):\n    print(capitan, len(altii))\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
+      "output": "Ada 2",
+      "options": ["capitan, *altii", "capitan, altii", "*capitan, altii", "*altii"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-def-5c3837",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def pune(___):\n    print(cutie, len(obiecte))\n\npune(3, \"combustibil\")",
+      "output": "3 1",
+      "options": ["cutie, *obiecte", "cutie, obiecte", "*cutie, obiecte", "*obiecte"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-def-e5d653",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def arata(___):\n    print(primul, len(restul))\n\narata(9, 8, 7, 6)",
+      "output": "9 3",
+      "options": ["primul, *restul", "primul, restul", "*primul, restul", "*restul"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-call-e94e24",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def arata(*numere):\n    print(len(numere), sum(numere))\n\npunctaje = [6, 8, 10]\narata(___)",
+      "output": "3 24",
+      "options": ["*punctaje", "punctaje", "punctaje[0]", "punctaje*"],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-call-706f65",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def total(*valori):\n    print(len(valori), sum(valori))\n\npreturi = [4, 9]\ntotal(___)",
+      "output": "2 13",
+      "options": ["*preturi", "preturi", "preturi[0]", "preturi*"],
+      "answer": 0
+    },
+    {
+      "id": "ar-bad-590679",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def aduna(*numere):\n    total = 0\n    for n in numere:\n        total += n\n    return total\n\nprint(aduna([6, 8, 11]))",
+      "output": "25",
+      "options": ["print(aduna([6, 8, 11]))", "return total", "total += n", "total = 0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-bad-148a3b",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def incarca(*greutati):\n    total = 0\n    for n in greutati:\n        total += n\n    return total\n\nprint(incarca([20, 35]))",
+      "output": "55",
+      "options": ["print(incarca([20, 35]))", "return total", "total += n", "total = 0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-bad-27faa8",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def magazin(*valori):\n    total = 0\n    for n in valori:\n        total += n\n    return total\n\nprint(magazin([3, 14, 9, 2]))",
+      "output": "28",
+      "options": ["print(magazin([3, 14, 9, 2]))", "return total", "total += n", "total = 0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-error-673ce1",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def media(*numere):\n    return sum(numere) / len(numere)\n\nprint(media())",
+      "options": ["ZeroDivisionError", "IndexError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ar-error-3bb16a",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def primul(*obiecte):\n    return obiecte[0]\n\nprint(primul())",
+      "options": ["IndexError", "ZeroDivisionError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ar-error-043eda",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def aduna(*valori):\n    return sum(valori)\n\nprint(aduna([6, 8, 10]))",
+      "options": ["TypeError", "ZeroDivisionError", "IndexError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ar-which-40c7fa",
+      "text": "Care program afișează asta?",
+      "output": "Ada ('Alan', 'Grace')",
+      "options": [
+        "def echipa(capitan, *altii):\n    print(capitan, altii)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
+        "def echipa(*altii, capitan=0):\n    print(capitan, altii)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
+        "def echipa(capitan, *altii):\n    print(capitan, *altii)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
+        "def echipa(capitan, *altii):\n    print(altii, capitan)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-which-df07d8",
+      "text": "Care program afișează asta?",
+      "output": "5 (6, 7)",
+      "options": [
+        "def arata(primul, *restul):\n    print(primul, restul)\n\narata(5, 6, 7)",
+        "def arata(*restul, primul=0):\n    print(primul, restul)\n\narata(5, 6, 7)",
+        "def arata(primul, *restul):\n    print(primul, *restul)\n\narata(5, 6, 7)",
+        "def arata(primul, *restul):\n    print(restul, primul)\n\narata(5, 6, 7)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-which-cfe874",
+      "text": "Care program afișează asta?",
+      "output": "2 ('combustibil', 'apa')",
+      "options": [
+        "def pune(cutie, *obiecte):\n    print(cutie, obiecte)\n\npune(2, \"combustibil\", \"apa\")",
+        "def pune(*obiecte, cutie=0):\n    print(cutie, obiecte)\n\npune(2, \"combustibil\", \"apa\")",
+        "def pune(cutie, *obiecte):\n    print(cutie, *obiecte)\n\npune(2, \"combustibil\", \"apa\")",
+        "def pune(cutie, *obiecte):\n    print(obiecte, cutie)\n\npune(2, \"combustibil\", \"apa\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-line-47b19a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    return sum(numere)\n\nprint(aduna(1, 2), aduna(3, 4, 5))",
+      "output": "3 12",
+      "options": [
+        "def aduna(*numere):",
+        "def aduna(numere):",
+        "def aduna(numere*):",
+        "def aduna(a, numere):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-line-330949",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    return max(greutati)\n\nprint(cel_mare(7, 3), cel_mare(2, 9, 4))",
+      "output": "7 9",
+      "options": [
+        "def cel_mare(*greutati):",
+        "def cel_mare(greutati):",
+        "def cel_mare(greutati*):",
+        "def cel_mare(a, greutati):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-gap-line-10f470",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    return len(cuvinte)\n\nprint(cate(\"soare\"), cate(\"luna\", \"stea\"))",
+      "output": "1 2",
+      "options": [
+        "def cate(*cuvinte):",
+        "def cate(cuvinte):",
+        "def cate(cuvinte*):",
+        "def cate(a, cuvinte):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-input-958e2e",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def arata(primul, *restul):\n    print(primul, len(restul))\n\ncuvinte = input().split()\narata(*cuvinte)",
+      "output": "soare 2",
+      "options": ["soare luna stea", "luna stea soare", "soare luna", "soare,luna,stea"],
+      "answer": 0
+    },
+    {
+      "id": "ar-input-0ba1a6",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def arata(primul, *restul):\n    print(primul, len(restul))\n\ncuvinte = input().split()\narata(*cuvinte)",
+      "output": "Ada 3",
+      "options": ["Ada Mia Ken Cal", "Ada Mia Ken", "Cal Ken Mia Ada", "Ada"],
+      "answer": 0
+    }
+  ]
+}

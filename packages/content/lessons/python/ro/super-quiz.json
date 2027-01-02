@@ -1,0 +1,458 @@
+{
+  "questions": [
+    {
+      "id": "su-what",
+      "text": "Ce ne dă `super()`?",
+      "options": [
+        "Varianta părintelui a unei metode",
+        "Un obiect nou al clasei părinte",
+        "Cea mai mare valoare a obiectului",
+        "Numele clasei copil"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-replace",
+      "text": "Copilul își scrie propriul `__init__` și nu apelează `super()`. Ce se întâmplă cu `__init__`-ul părintelui?",
+      "options": [
+        "Rulează primul, singur",
+        "Nu rulează",
+        "Rulează după cel al copilului",
+        "E șters din părinte"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "su-line",
+      "text": "Părintele are `__init__(self, nume)`. Care linie îl apelează din copil?",
+      "options": [
+        "super().__init__(self, nume)",
+        "super.__init__(nume)",
+        "super().__init__(nume)",
+        "__init__(super, nume)"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "su-first",
+      "text": "De ce apelăm `super().__init__()` întâi, înainte de liniile copilului?",
+      "options": [
+        "Python îl acceptă doar pe prima linie",
+        "Altfel programul ar rula mai încet",
+        "Atributele comune există înainte să le folosim",
+        "Copilul și-ar pierde numele"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "su-self",
+      "text": "Îi dăm `self` lui `super().__init__()`?",
+      "options": [
+        "Nu, super() știe obiectul",
+        "Da, mereu primul",
+        "Da, dar ultimul",
+        "Doar când părintele are mai mult de o metodă"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-missing",
+      "text": "Copilul nu a apelat niciodată `super().__init__(nume)`. Ce face `ada.nume`?",
+      "options": [
+        "Se oprește cu AttributeError",
+        "Dă None",
+        "Dă un string gol",
+        "Îi cere clasei părinte un nume"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-other",
+      "text": "Pentru ce metode merge `super()`?",
+      "options": [
+        "Doar pentru __init__",
+        "Pentru orice metodă",
+        "Doar pentru metode fără self",
+        "Doar pentru cele pe care copilul nu le are"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "su-free",
+      "text": "`__init__`-ul părintelui începe să curețe numele. Ce trebuie schimbat în copilul care apelează `super()`?",
+      "options": ["Numele clasei", "Linia cu super()", "Numărul de parametri", "Nimic"],
+      "answer": 3
+    },
+    {
+      "id": "su-title",
+      "text": "Ce face `.title()` cu un string?",
+      "options": [
+        "Face mari toate literele",
+        "Pune stringul pe o linie a lui",
+        "Scoate spațiile",
+        "Face mare prima literă a fiecărui cuvânt"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "su-copy",
+      "text": "De ce nu copiem `self.nume = nume` în copil, în loc să folosim `super()`?",
+      "options": [
+        "Copilul nu are voie să aibă atribute",
+        "Două linii la fel sunt o eroare în Python",
+        "O schimbare în părinte nu ar mai ajunge la copil",
+        "Numele ar fi afișat de două ori"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "su-two",
+      "text": "Ce afișează?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass Pilot(Persoana):\n    def __init__(self, nume, ore):\n        super().__init__(nume)\n        self.ore = ore\n\nada = Pilot(\"Ada\", 300)\nprint(ada.nume, ada.ore)",
+      "options": ["Ada", "Ada 300", "300", "300 Ada"],
+      "answer": 1
+    },
+    {
+      "id": "su-when",
+      "text": "Când are nevoie o clasă copil de propriul `__init__`?",
+      "options": [
+        "Mereu, altfel obiectele ei nu pot fi făcute",
+        "Când nu are metode",
+        "Când părintele e gol",
+        "Când are mai multe date decât părintele"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "su-clean",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = {{n}}\n\nclass {{K}}({{P}}):\n    def __init__(self, nume, {{q}}):\n        super().__init__(nume)\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.nume, {{o}}.{{q}})",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "q": "ore",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "nume.upper()"
+        },
+        {
+          "P": "Modul",
+          "K": "Laborator",
+          "q": "locuri",
+          "o": "laborator",
+          "x": "\"B2\"",
+          "y": 6,
+          "n": "\"Modul \" + nume"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "q": "incarcatura",
+          "o": "camion",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "nume.lower()"
+        },
+        {
+          "P": "Animal",
+          "K": "Caine",
+          "q": "varsta",
+          "o": "rex",
+          "x": "\"Rex\"",
+          "y": 4,
+          "n": "nume + \"!\""
+        }
+      ],
+      "mistakes": [
+        ["self.nume = {{n}}", "self.nume = nume"],
+        ["{{o}}.nume, {{o}}.{{q}}", "{{o}}.{{q}}, {{o}}.nume"],
+        ["{{o}}.nume, {{o}}.{{q}}", "{{o}}.nume"]
+      ]
+    },
+    {
+      "id": "su-has",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass {{K}}({{P}}):\n    def __init__(self, nume, {{q}}):\n        {{l}}\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint(hasattr({{o}}, \"nume\"), {{o}}.{{q}})",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "q": "ore",
+          "o": "pilot",
+          "x": "\"Kai\"",
+          "y": 120,
+          "l": "print(\"ok\")"
+        },
+        {
+          "P": "Robot",
+          "K": "Aspirator",
+          "q": "camere",
+          "o": "aspirator",
+          "x": "\"Bip\"",
+          "y": 5,
+          "l": "super().__init__(nume)"
+        },
+        {
+          "P": "Animal",
+          "K": "Pasare",
+          "q": "aripi",
+          "o": "pasare",
+          "x": "\"Kiwi\"",
+          "y": 2,
+          "l": "pass"
+        }
+      ],
+      "mistakes": [
+        ["print(hasattr({{o}}, \"nume\")", "print(not hasattr({{o}}, \"nume\")"],
+        ["hasattr({{o}}, \"nume\"), ", ""],
+        ["hasattr({{o}}, \"nume\")", "{{x}}"],
+        ["{{o}}.{{q}})", "0)"]
+      ]
+    },
+    {
+      "id": "su-list",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{P}}:\n    def __init__(self):\n        self.{{q}} = [{{x}}]\n\nclass {{K}}({{P}}):\n    def __init__(self):\n        super().__init__()\n        self.{{q}}.append({{y}})\n\nrezultat = {{K}}().{{q}}",
+      "values": [
+        { "P": "Trusa", "K": "TrusaMare", "q": "unelte", "x": "\"ciocan\"", "y": "\"fierastrau\"" },
+        {
+          "P": "Echipa",
+          "K": "Echipaj",
+          "q": "membri",
+          "x": "\"bucatar\", \"doctor\"",
+          "y": "\"capitan\""
+        },
+        {
+          "P": "Modul",
+          "K": "Laborator",
+          "q": "lucruri",
+          "x": "\"apa\", \"mancare\"",
+          "y": "\"harta\""
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["self.{{q}}.append({{y}})", "self.{{q}} = [{{y}}]"],
+        ["{{K}}().{{q}}", "{{P}}().{{q}}"],
+        ["self.{{q}}.append({{y}})", "self.{{q}} = [{{y}}] + self.{{q}}"]
+      ]
+    },
+    {
+      "id": "su-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass {{K}}({{P}}):\n    def __init__(self, nume, {{q}}):\n        {{l}}\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.nume)",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "q": "ore",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "l": "print(ore)"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "q": "incarcatura",
+          "o": "camion",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "l": "super().__init__()"
+        },
+        {
+          "P": "Animal",
+          "K": "Pasare",
+          "q": "aripi",
+          "o": "pasare",
+          "x": "\"Kiwi\"",
+          "y": 2,
+          "l": "super().__init__(varsta)"
+        },
+        {
+          "P": "Robot",
+          "K": "Aspirator",
+          "q": "camere",
+          "o": "aspirator",
+          "x": "\"Bip\"",
+          "y": 5,
+          "l": "super().__init__(nume, camere)"
+        }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "su-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass {{K}}({{P}}):\n    def __init__(self, nume, {{q}}):\n        ___.__init__(nume)\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.nume, {{o}}.{{q}})",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "q": "ore",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "nume"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "q": "incarcatura",
+          "o": "camion",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "nume"
+        },
+        {
+          "P": "Animal",
+          "K": "Caine",
+          "q": "varsta",
+          "o": "rex",
+          "x": "\"Rex\"",
+          "y": 4,
+          "n": "nume"
+        }
+      ],
+      "answer": "super()",
+      "wrong": ["super", "self", "{{P}}"]
+    },
+    {
+      "id": "su-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass {{K}}({{P}}):\n    def __init__(self, nume, {{q}}):\n        ___\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.{{q}}, {{o}}.nume)",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "q": "ore",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "nume"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "q": "incarcatura",
+          "o": "camion",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "nume"
+        },
+        {
+          "P": "Animal",
+          "K": "Caine",
+          "q": "varsta",
+          "o": "rex",
+          "x": "\"Rex\"",
+          "y": 4,
+          "n": "nume"
+        }
+      ],
+      "answer": "super().__init__(nume)",
+      "wrong": ["super().__init__()", "super(nume)", "super().__init__(self, nume)"]
+    },
+    {
+      "id": "su-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass {{K}}({{P}}):\n    def __init__(self, nume, {{q}}):\n        super().__init__(nume)\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.nume)\nprint({{o}}.{{q}} + 1)",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "q": "ore",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "nume"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "q": "incarcatura",
+          "o": "camion",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "nume"
+        },
+        {
+          "P": "Animal",
+          "K": "Caine",
+          "q": "varsta",
+          "o": "rex",
+          "x": "\"Rex\"",
+          "y": 4,
+          "n": "nume"
+        }
+      ],
+      "bug": ["super().__init__(nume)", "super().__init__({{q}})"]
+    },
+    {
+      "id": "su-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume\n\nclass {{K}}({{P}}):\n    def __init__(self, nume, {{q}}):\n        super().__init__(nume)\n        self.{{q}} = {{q}}\n\nprint({{K}}({{x}}, {{y}}).nume)",
+      "values": [
+        {
+          "P": "Persoana",
+          "K": "Pilot",
+          "q": "ore",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "nume"
+        },
+        {
+          "P": "Vehicul",
+          "K": "Camion",
+          "q": "incarcatura",
+          "o": "camion",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "nume"
+        },
+        {
+          "P": "Animal",
+          "K": "Caine",
+          "q": "varsta",
+          "o": "rex",
+          "x": "\"Rex\"",
+          "y": 4,
+          "n": "nume"
+        }
+      ],
+      "mistakes": [
+        ["        super().__init__(nume)\n", ""],
+        ["super().__init__(nume)", "super().__init__({{q}})"],
+        ["super().__init__(nume)", "super().__init__()"]
+      ]
+    },
+    {
+      "id": "su-tidy",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{P}}:\n    def __init__(self, nume):\n        self.nume = nume.{{f}}\n\nclass {{K}}({{P}}):\n    def __init__(self, nume):\n        super().__init__(nume)\n        self.nume += \"{{s}}\"\n\nprint({{K}}(\"{{x}}\").nume)",
+      "values": [
+        { "P": "Persoana", "K": "Pilot", "f": "title()", "s": "!", "x": "ada king" },
+        { "P": "Modul", "K": "Laborator", "f": "upper()", "s": "-2", "x": "mir" }
+      ],
+      "mistakes": [
+        ["nume.{{f}}", "nume"],
+        ["self.nume += \"{{s}}\"", "self.nume += \"\""],
+        ["super().__init__(nume)", "self.nume = nume[0].upper()"]
+      ]
+    }
+  ]
+}

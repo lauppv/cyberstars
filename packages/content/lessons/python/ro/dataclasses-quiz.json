@@ -1,0 +1,444 @@
+{
+  "questions": [
+    {
+      "id": "da-what",
+      "text": "Ce scrie `@dataclass` pentru noi?",
+      "options": [
+        "Doar numele câmpurilor",
+        "__init__, __eq__ și felul în care se afișează",
+        "O listă cu toate obiectele",
+        "Metodele de care vom avea nevoie"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "da-where",
+      "text": "Unde stă `@dataclass`?",
+      "options": [
+        "În clasă, înaintea câmpurilor",
+        "În parantezele de după numele clasei",
+        "Pe linia de deasupra clasei",
+        "După clasă"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "da-name",
+      "text": "Cum numim ceva ca `@dataclass`, care schimbă o clasă imediat după ce e făcută?",
+      "options": ["Un părinte", "Un câmp", "Un constructor", "Un decorator"],
+      "answer": 3
+    },
+    {
+      "id": "da-types",
+      "text": "Câmpul este `greutate: int`. Ce face `Lada(\"mancare\", \"grea\")`?",
+      "options": [
+        "Merge, fiindcă Python nu verifică tipurile",
+        "Se oprește cu TypeError",
+        "Transformă grea în 0",
+        "Lasă greutatea goală"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-field",
+      "text": "Care linie e un câmp al unui dataclass?",
+      "options": [
+        "self.eticheta = eticheta",
+        "def eticheta(self):",
+        "eticheta: str",
+        "print(eticheta)"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "da-default-place",
+      "text": "Un câmp cu valoare implicită: unde poate sta?",
+      "options": [
+        "Înaintea câmpurilor fără",
+        "Doar pe prima linie",
+        "Doar în ultima metodă",
+        "După câmpurile fără"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "da-order",
+      "text": "Ce adaugă `@dataclass(order=True)`?",
+      "options": [
+        "Semnele < și >",
+        "Un câmp numit order",
+        "Nume de câmpuri sortate",
+        "Un număr pentru fiecare obiect"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-first-field",
+      "text": "Cu `order=True`, care câmp decide primul la sortare?",
+      "options": [
+        "Primul din clasă",
+        "Ultimul din clasă",
+        "Cel cu numere",
+        "Cel cu numele cel mai lung"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-methods",
+      "text": "Poate un dataclass să aibă metodele lui?",
+      "options": [
+        "Nu, doar câmpuri",
+        "Doar __str__",
+        "Da, ca orice clasă",
+        "Doar dacă nu are câmpuri"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "da-equal",
+      "text": "Nu am scris niciun `__eq__`. Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lada:\n    eticheta: str\n    greutate: int\n\nprint(Lada(\"mancare\", 40) == Lada(\"mancare\", 40))",
+      "options": ["False", "40", "None", "True"],
+      "answer": 3
+    },
+    {
+      "id": "da-import",
+      "text": "Care linie trebuie să vină înainte să folosim `@dataclass`?",
+      "options": [
+        "from dataclass import dataclasses",
+        "from dataclasses import dataclass",
+        "import dataclass",
+        "import class from dataclasses"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "da-values",
+      "text": "Câmpurile sunt `eticheta: str` și `greutate: int`, în ordinea asta. Care linie face o ladă de 40?",
+      "options": [
+        "Lada(40, \"mancare\")",
+        "Lada(\"mancare\", 40)",
+        "Lada(\"mancare\": 40)",
+        "Lada[\"mancare\", 40]"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "da-show",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}} = {{d}}\n\nprint({{C}}({{x}}))",
+      "values": [
+        {
+          "C": "Lada",
+          "p": "eticheta",
+          "s": "str",
+          "q": "greutate",
+          "t": "int",
+          "d": 10,
+          "x": "\"unelte\"",
+          "e": "\"unelte\", 0",
+          "f": "print(\"Lada(unelte, 10)\")",
+          "g": "print(\"unelte\", 10)"
+        },
+        {
+          "C": "Nava",
+          "p": "nume",
+          "s": "str",
+          "q": "rapida",
+          "t": "bool",
+          "d": "False",
+          "x": "\"Fulger\", rapida=True",
+          "e": "\"Fulger\"",
+          "f": "print(\"Nava(Fulger, True)\")",
+          "g": "print(\"Fulger\", True)"
+        },
+        {
+          "C": "Camera",
+          "p": "locuri",
+          "s": "int",
+          "q": "etaj",
+          "t": "int",
+          "d": 1,
+          "x": "20",
+          "e": "1, 20",
+          "f": "print(\"Camera(20, 1)\")",
+          "g": "print(20, 1)"
+        },
+        {
+          "C": "Elev",
+          "p": "nume",
+          "s": "str",
+          "q": "nivel",
+          "t": "int",
+          "d": 1,
+          "x": "\"Mia\", 6",
+          "e": "\"Mia\"",
+          "f": "print(\"Elev(Mia, 6)\")",
+          "g": "print(\"Mia\", 6)"
+        }
+      ],
+      "mistakes": [
+        ["{{C}}({{x}})", "{{C}}({{e}})"],
+        ["print({{C}}({{x}}))", "{{f}}"],
+        ["print({{C}}({{x}}))", "{{g}}"]
+      ]
+    },
+    {
+      "id": "da-sorted",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\nlucruri = [{{x}}]\nrezultat = [i.{{r}} for i in sorted(lucruri)]",
+      "values": [
+        {
+          "C": "Lada",
+          "p": "greutate",
+          "s": "int",
+          "q": "eticheta",
+          "t": "str",
+          "x": "Lada(40, \"mancare\"), Lada(5, \"unelte\"), Lada(40, \"carti\")",
+          "r": "eticheta"
+        },
+        {
+          "C": "Camera",
+          "p": "etaj",
+          "s": "int",
+          "q": "nume",
+          "t": "str",
+          "x": "Camera(2, \"sala\"), Camera(3, \"hangar\"), Camera(2, \"mare\")",
+          "r": "nume"
+        },
+        {
+          "C": "Elev",
+          "p": "nivel",
+          "s": "int",
+          "q": "nume",
+          "t": "str",
+          "x": "Elev(4, \"Mia\"), Elev(9, \"Ada\"), Elev(4, \"Ken\")",
+          "r": "nume"
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["sorted(lucruri)", "lucruri"],
+        ["sorted(lucruri)", "sorted(lucruri)[::-1]"],
+        ["[i.{{r}} for i in sorted(lucruri)]", "sorted([i.{{r}} for i in lucruri])"]
+      ]
+    },
+    {
+      "id": "da-same",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\nprima = {{C}}({{x}})\na_doua = {{C}}({{y}})\nprint(prima == a_doua, prima is a_doua)",
+      "values": [
+        {
+          "C": "Planeta",
+          "p": "nume",
+          "s": "str",
+          "q": "luni",
+          "t": "int",
+          "x": "\"Marte\", 2",
+          "y": "\"Marte\", 2"
+        },
+        {
+          "C": "Bilet",
+          "p": "pret",
+          "s": "int",
+          "q": "numar",
+          "t": "int",
+          "x": "15, 3",
+          "y": "3, 15"
+        },
+        { "C": "Punct", "p": "x", "s": "int", "q": "y", "t": "int", "x": "4, 7", "y": "4, 7" }
+      ],
+      "mistakes": [
+        ["prima == a_doua", "prima != a_doua"],
+        ["prima is a_doua", "prima is not a_doua"],
+        ["prima == a_doua, prima is a_doua", "prima != a_doua, prima is not a_doua"]
+      ]
+    },
+    {
+      "id": "da-method",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\n    def {{m}}(self):\n        return self.{{p}} {{o}} self.{{q}}\n\nprint({{C}}({{x}}, {{y}}).{{m}}())",
+      "values": [
+        {
+          "C": "Cutie",
+          "p": "latime",
+          "s": "int",
+          "q": "inaltime",
+          "t": "int",
+          "m": "arie",
+          "o": "*",
+          "w": "+",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "C": "Bilet",
+          "p": "pret",
+          "s": "int",
+          "q": "numar",
+          "t": "int",
+          "m": "total",
+          "o": "*",
+          "w": "-",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "C": "Comanda",
+          "p": "total",
+          "s": "int",
+          "q": "pret",
+          "t": "int",
+          "m": "rest",
+          "o": "-",
+          "w": "+",
+          "x": 50,
+          "y": 18
+        }
+      ],
+      "mistakes": [
+        ["self.{{p}} {{o}} self.{{q}}", "self.{{p}} {{w}} self.{{q}}"],
+        ["self.{{p}} {{o}} self.{{q}}", "self.{{p}}"],
+        ["self.{{p}} {{o}} self.{{q}}", "self.{{q}}"]
+      ]
+    },
+    {
+      "id": "da-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass {{C}}:\n    {{p}}: str\n    {{q}}: int\n\nprint({{C}}({{x}}).{{q}})",
+      "values": [
+        { "C": "Planeta", "c": "planeta", "p": "nume", "q": "luni", "x": "\"Terra\", 1" },
+        { "C": "Carte", "c": "carte", "p": "nume", "q": "pagini", "x": "\"Dune\", 412" },
+        { "C": "Nava", "c": "nava", "p": "nume", "q": "viteza", "x": "\"Speranta\", 12" }
+      ],
+      "answer": "dataclass",
+      "wrong": ["dataclasses", "class", "{{c}}"]
+    },
+    {
+      "id": "da-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: str\n    ___\n\nprint({{C}}({{x}}).{{q}}, {{C}}({{x}}, {{y}}).{{q}})",
+      "values": [
+        { "C": "Lada", "p": "eticheta", "q": "greutate", "x": "\"mancare\"", "d": 10, "y": 40 },
+        { "C": "Lampa", "p": "culoare", "q": "lumina", "x": "\"rosie\"", "d": 5, "y": 8 },
+        { "C": "Elev", "p": "nume", "q": "puncte", "x": "\"Kai\"", "d": 0, "y": 70 }
+      ],
+      "answer": "{{q}}: int = {{d}}",
+      "wrong": ["{{q}}: int", "{{q}} = {{d}}", "self.{{q}} = {{d}}"]
+    },
+    {
+      "id": "da-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\n{{o}} = {{C}}({{x}})\nprint({{e}})",
+      "values": [
+        {
+          "C": "Lada",
+          "p": "eticheta",
+          "s": "str",
+          "q": "greutate",
+          "t": "int",
+          "o": "prima",
+          "x": "\"mancare\"",
+          "e": "prima"
+        },
+        {
+          "C": "Planeta",
+          "p": "nume",
+          "s": "str",
+          "q": "luni",
+          "t": "int",
+          "o": "marte",
+          "x": "\"Marte\", 2",
+          "e": "marte.greutate"
+        },
+        {
+          "C": "Camera",
+          "p": "nume",
+          "s": "str",
+          "q": "locuri",
+          "t": "int",
+          "o": "camera",
+          "x": "\"laborator\", 6",
+          "e": "locuri"
+        },
+        {
+          "C": "Nava",
+          "p": "nume",
+          "s": "str",
+          "q": "viteza",
+          "t": "int",
+          "o": "speranta",
+          "x": "\"Speranta\", 12",
+          "e": "speranta < Nava(\"Fulger\", 30)"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "da-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\n    def {{m}}(self):\n        return self.{{q}} > {{k}}\n\n{{o}} = {{C}}({{x}})\nprint({{o}})\nprint({{o}}.{{m}}())",
+      "values": [
+        {
+          "C": "Lada",
+          "p": "eticheta",
+          "s": "str",
+          "q": "greutate",
+          "t": "int",
+          "m": "grea",
+          "k": 30,
+          "o": "lada",
+          "x": "\"mancare\", 45"
+        },
+        {
+          "C": "Carte",
+          "p": "nume",
+          "s": "str",
+          "q": "pagini",
+          "t": "int",
+          "m": "lunga",
+          "k": 400,
+          "o": "carte",
+          "x": "\"Momo\", 300"
+        },
+        {
+          "C": "Camera",
+          "p": "nume",
+          "s": "str",
+          "q": "locuri",
+          "t": "int",
+          "m": "mare",
+          "k": 50,
+          "o": "camera",
+          "x": "\"sala\", 80"
+        }
+      ],
+      "bug": ["self.{{q}} > {{k}}", "self.{{q}} < {{k}}"]
+    },
+    {
+      "id": "da-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Elev", "p": "nume", "s": "str", "q": "puncte", "t": "int", "x": "\"Ada\", 90" },
+        { "C": "Punct", "p": "x", "s": "int", "q": "y", "t": "int", "x": "3, 8" }
+      ],
+      "mistakes": [
+        ["@dataclass\n", ""],
+        ["print({{C}}({{x}}))", "print({{x}})"],
+        ["print({{C}}({{x}}))", "print({{C}})"]
+      ]
+    }
+  ]
+}

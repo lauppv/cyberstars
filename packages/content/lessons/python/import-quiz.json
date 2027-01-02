@@ -1,0 +1,278 @@
+{
+  "questions": [
+    {
+      "id": "im-what",
+      "text": "What is a module?",
+      "options": [
+        "A list of numbers",
+        "A kind of loop",
+        "A file of Python code with a name",
+        "The screen we print on"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "im-dot",
+      "text": "After `import string`, which line prints the digits?",
+      "options": [
+        "print(digits)",
+        "print(string.digits)",
+        "print(digits.string)",
+        "print(string(digits))"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "im-from",
+      "text": "After `from string import digits`, which line prints the digits?",
+      "options": ["print(digits)", "print(string.digits)", "print(digits())", "print(from.digits)"],
+      "answer": 0
+    },
+    {
+      "id": "im-as",
+      "text": "What does this print?",
+      "code": "import string as s\nprint(s.digits[:3])",
+      "options": ["123", "0123", "012", "digits"],
+      "answer": 2
+    },
+    {
+      "id": "im-top",
+      "text": "Why do we put the imports at the top of the program?",
+      "options": [
+        "The reader sees right away what the program uses",
+        "Python ignores the ones further down",
+        "The program uses less memory",
+        "They have to be in alphabetical order"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "im-clear",
+      "text": "What is better about `import string` than `from string import digits`?",
+      "options": [
+        "It is shorter to use",
+        "We always see where digits comes from",
+        "It brings in only one name from the module",
+        "It needs no dot"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "im-own-file",
+      "text": "Why should we not name our own file `string.py`?",
+      "options": [
+        "Python refuses to save such a file",
+        "File names cannot be English words",
+        "The file would be deleted after the run",
+        "import string would then find our file instead"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "im-clash",
+      "text": "Two modules both have a function called `choice`. How does Python tell them apart?",
+      "options": [
+        "By the module name in front",
+        "By their order in the file",
+        "It cannot: that is an error",
+        "By the number of letters in their name"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "im-len",
+      "text": "How many small letters are there? What does this print?",
+      "code": "from string import ascii_lowercase\nprint(len(ascii_lowercase))",
+      "options": ["24", "10", "52", "26"],
+      "answer": 3
+    },
+    {
+      "id": "im-not-there",
+      "text": "The name `string` was never brought in here. What happens?",
+      "code": "from string import digits\nprint(string.digits)",
+      "options": ["0123456789", "string.digits", "Nothing is printed", "NameError"],
+      "answer": 3
+    },
+    {
+      "id": "im-in",
+      "text": "What does this print?",
+      "code": "from string import digits\nprint(\"7\" in digits)\nprint(\"x\" in digits)",
+      "options": ["False\nTrue", "True\nTrue", "True\nFalse", "7\nx"],
+      "answer": 2
+    },
+    {
+      "id": "im-upper",
+      "text": "What is in `string.ascii_uppercase`?",
+      "options": [
+        "Our text in capital letters",
+        "All the capital letters",
+        "The number of capital letters",
+        "A function that makes letters capital"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "im-slice",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import string\n\nprint(string.{{n}}[{{a}}:{{b}}])",
+      "values": [
+        { "n": "digits", "a": 2, "b": 5, "o": "ascii_lowercase" },
+        { "n": "ascii_lowercase", "a": 0, "b": 4, "o": "ascii_uppercase" },
+        { "n": "ascii_uppercase", "a": 1, "b": 3, "o": "digits" },
+        { "n": "digits", "a": 6, "b": 9, "o": "ascii_uppercase" }
+      ],
+      "mistakes": [
+        ["[{{a}}:{{b}}]", "[{{a}}:{{b}} + 1]"],
+        ["string.{{n}}", "string.{{o}}"],
+        ["[{{a}}:{{b}}]", "[{{a}}]"]
+      ]
+    },
+    {
+      "id": "im-two",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from string import {{n}}\n\nprint(len({{n}}), \"{{c}}\" in {{n}})",
+      "values": [
+        { "n": "digits", "c": "8", "k": 10 },
+        { "n": "ascii_uppercase", "c": "g", "k": 26 },
+        { "n": "ascii_lowercase", "c": "k", "k": 26 }
+      ],
+      "mistakes": [
+        ["\"{{c}}\" in {{n}}", "\"{{c}}\" not in {{n}}"],
+        ["len({{n}})", "len({{n}}) - 1"],
+        ["len({{n}})", "{{n}}[0]"]
+      ]
+    },
+    {
+      "id": "im-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n\nprint({{e}}[:{{k}}])",
+      "values": [
+        {
+          "e": "s.digits",
+          "k": 4,
+          "a": "import string as s",
+          "b": "import string",
+          "c": "from string import digits",
+          "d": "import s from string"
+        },
+        {
+          "e": "digits",
+          "k": 6,
+          "a": "from string import digits",
+          "b": "import string",
+          "c": "import digits",
+          "d": "import string as digits"
+        },
+        {
+          "e": "string.ascii_lowercase",
+          "k": 3,
+          "a": "import string",
+          "b": "from string import ascii_lowercase",
+          "c": "import string as s",
+          "d": "import ascii_lowercase"
+        },
+        {
+          "e": "tools.ascii_uppercase",
+          "k": 5,
+          "a": "import string as tools",
+          "b": "import tools",
+          "c": "import string",
+          "d": "from tools import string"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "im-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import string as {{s}}\n\nprint(___[{{k}}])",
+      "values": [
+        { "s": "s", "k": 7, "n": "digits" },
+        { "s": "tools", "k": 0, "n": "ascii_uppercase" },
+        { "s": "letters", "k": 2, "n": "ascii_lowercase" }
+      ],
+      "answer": "{{s}}.{{n}}",
+      "wrong": ["{{n}}", "string.{{n}}", "{{n}}.{{s}}"]
+    },
+    {
+      "id": "im-holds",
+      "kind": "holds",
+      "text": "What is in `{{r}}` at the end?",
+      "code": "import string\n\n{{w}} = \"{{t}}\"\n{{r}} = [c for c in {{w}} if c in string.{{n}}]",
+      "values": [
+        { "w": "badge", "t": "A7b2", "r": "found", "n": "digits", "o": "ascii_uppercase" },
+        {
+          "w": "plate",
+          "t": "B9kQ",
+          "r": "letters",
+          "n": "ascii_uppercase",
+          "o": "ascii_lowercase"
+        },
+        { "w": "key", "t": "x4Yz", "r": "small", "n": "ascii_lowercase", "o": "digits" },
+        { "w": "code", "t": "r2D2", "r": "numbers", "n": "digits", "o": "ascii_lowercase" }
+      ],
+      "variable": "{{r}}",
+      "mistakes": [
+        ["c in string.{{n}}", "c not in string.{{n}}"],
+        ["c in string.{{n}}", "c in string.{{o}}"],
+        [" if c in string.{{n}}", ""]
+      ]
+    },
+    {
+      "id": "im-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "import string\n\n{{w}} = \"{{t}}\"\nfound = []\nfor c in {{w}}:\n    if c in string.{{n}}:\n        found.append(c)\nprint({{w}}, found)",
+      "values": [
+        { "w": "room", "t": "B12", "n": "digits", "o": "ascii_uppercase" },
+        { "w": "ship", "t": "HOpe", "n": "ascii_uppercase", "o": "digits" },
+        { "w": "password", "t": "moon77", "n": "ascii_lowercase", "o": "ascii_uppercase" }
+      ],
+      "bug": ["string.{{n}}:", "string.{{o}}:"]
+    },
+    {
+      "id": "im-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{i}}\n\nprint({{e}})",
+      "values": [
+        { "i": "import string", "e": "digits" },
+        { "i": "from string import digits", "e": "digits[10]" },
+        { "i": "import string as s", "e": "s.digits + 5" }
+      ],
+      "wrong": ["NameError", "IndexError", "TypeError", "KeyError", "SyntaxError"]
+    },
+    {
+      "id": "im-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "from string import {{n}}\n\nfor c in {{n}}[:{{k}}]:\n    print(c)",
+      "values": [
+        { "n": "ascii_lowercase", "k": 3 },
+        { "n": "digits", "k": 2 },
+        { "n": "ascii_uppercase", "k": 4 }
+      ],
+      "mistakes": [
+        ["from string import {{n}}", "import string"],
+        ["[:{{k}}]:", "[1:{{k}}]:"],
+        ["for c in {{n}}[:{{k}}]:\n    print(c)", "print({{n}}[:{{k}}])"]
+      ]
+    },
+    {
+      "id": "im-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "from string import digits\n\nword = input()\nprint(len([c for c in word if c in digits]), len(word))",
+      "values": [{ "a": "r2d2", "b": "2222", "c": "r2d", "d": "r222" }],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

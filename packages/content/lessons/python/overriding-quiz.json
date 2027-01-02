@@ -1,0 +1,317 @@
+{
+  "questions": [
+    {
+      "id": "ov-what",
+      "text": "What is overriding?",
+      "options": [
+        "The parent deletes a method of the child",
+        "A method is called two times in a row",
+        "A class gets a new name",
+        "The child writes its own version of a parent method"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ov-where",
+      "text": "Where does Python look for a method first?",
+      "options": [
+        "In the class of the parent",
+        "In the first class of the file",
+        "In the class of the object",
+        "In the class with more methods"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ov-parent-same",
+      "text": "`FireAlarm` overrides `sound()`. What does `Alarm().sound()` do now?",
+      "options": [
+        "The sound of the fire alarm",
+        "Both sounds, one after the other",
+        "It stops with an AttributeError",
+        "The same as before"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ov-name",
+      "text": "The parent has a method `sound()`. What must the child write to override it?",
+      "options": [
+        "A method called super_sound",
+        "The word override before the class",
+        "An attribute called sound in __init__",
+        "A method with the same name"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ov-build",
+      "text": "The child wants the message of the parent plus a few words. What does it return?",
+      "options": [
+        "self.message() + \"!\"",
+        "message() + \"!\"",
+        "super().message() + \"!\"",
+        "super() + \"!\""
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ov-loop",
+      "text": "A loop calls `message()` on alarms of three kinds. What does the loop need to know?",
+      "options": [
+        "Nothing about the kinds",
+        "The class of each alarm, checked with an if",
+        "How many kinds there are",
+        "Which alarm was made first"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-new-kind",
+      "text": "Later we want a new kind of alarm. What do we add?",
+      "options": [
+        "A new if in every loop",
+        "A new child class",
+        "A new parameter in each method",
+        "A second parent with the same name"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ov-self",
+      "text": "In the child, `message()` returns `self.message() + \"!\"`. What goes wrong?",
+      "options": [
+        "The message of the parent is lost for all",
+        "The method calls itself again and again",
+        "Nothing, it works like super()",
+        "The ! is added to the class name"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ov-sound",
+      "text": "What does this print?",
+      "code": "class Alarm:\n    def sound(self):\n        return \"beep\"\n\nclass FireAlarm(Alarm):\n    def sound(self):\n        return \"ring\"\n\nprint(FireAlarm().sound())",
+      "options": ["beep", "beep ring", "ring", "None"],
+      "answer": 2
+    },
+    {
+      "id": "ov-typo",
+      "text": "The child writes `sounds()` by mistake. What does this print?",
+      "code": "class Alarm:\n    def sound(self):\n        return \"beep\"\n\nclass FireAlarm(Alarm):\n    def sounds(self):\n        return \"ring\"\n\nprint(FireAlarm().sound())",
+      "options": ["ring", "beep", "AttributeError", "None"],
+      "answer": 1
+    },
+    {
+      "id": "ov-special",
+      "text": "Can a child override `__str__` and `__init__` too?",
+      "options": [
+        "Yes, like any method",
+        "No, they belong to Python",
+        "Only __str__",
+        "Only __init__"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-none",
+      "text": "The child does not override `sound()`. What does its `sound()` do?",
+      "options": [
+        "It runs the one of the parent",
+        "It gives back None",
+        "It stops with an error",
+        "It prints the name of the class"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "ov-two",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{b}}\n\nprint({{P}}().{{m}}(), {{K}}().{{m}}())",
+      "values": [
+        { "P": "Animal", "K": "Dog", "m": "sound", "a": "\"hm\"", "b": "\"woof\"" },
+        { "P": "Ticket", "K": "KidTicket", "m": "cost", "a": 20, "b": 8 },
+        { "P": "Robot", "K": "Cleaner", "m": "job", "a": "\"waits\"", "b": "\"cleans\"" },
+        { "P": "Lamp", "K": "RedLamp", "m": "color", "a": "\"white\"", "b": "\"red\"" }
+      ],
+      "mistakes": [
+        ["{{P}}().{{m}}(), {{K}}().{{m}}()", "{{K}}().{{m}}(), {{P}}().{{m}}()"],
+        ["return {{b}}", "return super().{{m}}()"],
+        ["return {{a}}", "return {{b}}"]
+      ]
+    },
+    {
+      "id": "ov-more",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return super().{{m}}() + {{b}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Ticket", "K": "VipTicket", "m": "cost", "a": 30, "b": 25 },
+        { "P": "Module", "K": "SolarPanel", "m": "text", "a": "\"online\"", "b": "\", power\"" },
+        { "P": "Ship", "K": "Racer", "m": "speed", "a": 40, "b": 35 }
+      ],
+      "mistakes": [
+        ["super().{{m}}() + {{b}}", "{{b}}"],
+        [" + {{b}}", ""],
+        ["super().{{m}}() + {{b}}", "super().{{m}}() * 2"]
+      ]
+    },
+    {
+      "id": "ov-list",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{b}}\n\nclass {{L}}({{P}}):\n    pass\n\nresult = [i.{{m}}() for i in [{{K}}(), {{L}}(), {{P}}()]]",
+      "values": [
+        { "P": "Animal", "K": "Cat", "L": "Fish", "m": "sound", "a": "\"hm\"", "b": "\"meow\"" },
+        { "P": "Ticket", "K": "KidTicket", "L": "VipTicket", "m": "cost", "a": 15, "b": 5 },
+        {
+          "P": "Robot",
+          "K": "Cook",
+          "L": "Cleaner",
+          "m": "job",
+          "a": "\"waits\"",
+          "b": "\"cooks\""
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["return {{b}}", "return super().{{m}}()"],
+        ["class {{L}}({{P}})", "class {{L}}({{K}})"],
+        ["return {{a}}", "return {{b}}"]
+      ]
+    },
+    {
+      "id": "ov-str",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return self.name\n\nclass {{K}}({{P}}):\n    def __str__(self):\n        return {{r}}\n\nprint({{P}}(\"{{x}}\"))\nprint({{K}}(\"{{y}}\"))",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "r": "\"captain \" + super().__str__()",
+          "x": "Mia",
+          "y": "Ada",
+          "t": "\"captain \"",
+          "u": "self.name + \" captain\""
+        },
+        {
+          "P": "Alarm",
+          "K": "FireAlarm",
+          "r": "super().__str__() + \": fire\"",
+          "x": "Gym",
+          "y": "Lab",
+          "t": "\": fire\"",
+          "u": "\"fire: \" + self.name"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "r": "super().__str__().upper()",
+          "x": "vw",
+          "y": "man",
+          "t": "self.name[0]",
+          "u": "self.name.title()"
+        }
+      ],
+      "mistakes": [
+        ["return {{r}}", "return super().__str__()"],
+        ["return {{r}}", "return {{u}}"],
+        ["return {{r}}", "return {{t}}"]
+      ]
+    },
+    {
+      "id": "ov-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return ___.{{m}}() + {{b}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Box", "K": "GiftBox", "m": "price", "a": 10, "b": 4 },
+        { "P": "Alarm", "K": "FireAlarm", "m": "message", "a": "\"alarm\"", "b": "\": fire\"" },
+        { "P": "Ship", "K": "Racer", "m": "speed", "a": 100, "b": 60 }
+      ],
+      "answer": "super()",
+      "wrong": ["self", "{{P}}", "super"]
+    },
+    {
+      "id": "ov-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    ___\n        return {{b}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        {
+          "P": "Animal",
+          "K": "Cat",
+          "m": "sound",
+          "n": "sounds",
+          "o": "Sound",
+          "a": "\"hm\"",
+          "b": "\"meow\""
+        },
+        {
+          "P": "Robot",
+          "K": "Cook",
+          "m": "job",
+          "n": "jobs",
+          "o": "Job",
+          "a": "\"waits\"",
+          "b": "\"cooks\""
+        },
+        {
+          "P": "Lamp",
+          "K": "RedLamp",
+          "m": "color",
+          "n": "colors",
+          "o": "Color",
+          "a": "\"white\"",
+          "b": "\"red\""
+        }
+      ],
+      "answer": "def {{m}}(self):",
+      "wrong": ["def {{n}}(self):", "def {{o}}(self):", "def {{m}}():"]
+    },
+    {
+      "id": "ov-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return super().{{m}}() + {{b}}\n\nprint({{P}}().{{m}}())\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Ticket", "K": "VipTicket", "m": "cost", "a": 30, "b": 25 },
+        { "P": "Ship", "K": "Racer", "m": "speed", "a": 70, "b": 20 },
+        { "P": "Box", "K": "GiftBox", "m": "price", "a": 12, "b": 5 }
+      ],
+      "bug": ["{{m}}() + {{b}}", "{{m}}() - {{b}}"]
+    },
+    {
+      "id": "ov-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{r}}\n\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Alarm", "K": "FireAlarm", "m": "sound", "a": "\"beep\"", "r": "super().message()" },
+        { "P": "Ticket", "K": "VipTicket", "m": "cost", "a": 30, "r": "super().cost() + \"5\"" },
+        { "P": "Robot", "K": "Cleaner", "m": "job", "a": "\"waits\"", "r": "job() + \"!\"" }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ov-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return {{a}}\n\nclass {{K}}({{P}}):\n    def {{m}}(self):\n        return {{b}}\n\nfor i in [{{P}}(), {{K}}()]:\n    print(i.{{m}}())",
+      "values": [
+        { "P": "Animal", "K": "Dog", "m": "sound", "a": "\"hm\"", "b": "\"woof\"" },
+        { "P": "Vehicle", "K": "Truck", "m": "speed", "a": "\"fast\"", "b": "\"slow\"" },
+        { "P": "Tree", "K": "Oak", "m": "cost", "a": 40, "b": 90 }
+      ],
+      "mistakes": [
+        ["for i in [{{P}}(), {{K}}()]", "for i in [{{K}}(), {{P}}()]"],
+        ["return {{b}}", "return super().{{m}}()"],
+        ["i.{{m}}()", "{{m}}(i)"]
+      ]
+    }
+  ]
+}
