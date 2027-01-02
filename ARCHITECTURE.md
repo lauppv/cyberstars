@@ -266,7 +266,7 @@ A student can block someone from a conversation or a profile, but not someone of
 | Method | Endpoint                          | Auth | Description                                            |
 | ------ | --------------------------------- | ---- | ------------------------------------------------------ |
 | GET    | `/api/laniakea`                   | Yes  | Whether the game is open, and every planet's state     |
-| POST   | `/api/laniakea/:slug/quiz`        | Yes  | Open a 10-question test on a planet, or resume it      |
+| POST   | `/api/laniakea/:slug/quiz`        | Yes  | Open a 6-question test on a planet, or resume it       |
 | POST   | `/api/laniakea/:slug/quiz/answer` | Yes  | Answer the next question and get the right option back |
 | POST   | `/api/laniakea/seen`              | Yes  | The game opened: reads the recap notification          |
 
