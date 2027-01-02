@@ -1764,5 +1764,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "the-1890-census-and-hollerith",
+    "cat": "history",
+    "year": "1890",
+    "title": "Recensământul numărat cu găuri în cartele",
+    "excerpt": "America avea prea mulți oameni ca să fie numărați cu mâna. Herman Hollerith a făcut un aparat care citea găuri în cartele.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/hollerith-tabulator.webp",
+      "alt": "O replică a aparatului de numărat al lui Hollerith într-un muzeu: un birou de lemn cu șiruri de cadrane rotunde, un perforator și o cutie de sortat cartele",
+      "credit": "Adam Schuster",
+      "source": "https://commons.wikimedia.org/wiki/File:HollerithMachine.CHM.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "40% 25%"
+    }
   }
 ]

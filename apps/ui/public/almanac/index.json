@@ -1764,5 +1764,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "the-1890-census-and-hollerith",
+    "cat": "history",
+    "year": "1890",
+    "title": "The census that was counted with holes in cards",
+    "excerpt": "America had too many people to count by hand. Herman Hollerith built a machine that read holes in cards.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/hollerith-tabulator.webp",
+      "alt": "A copy of Hollerith's counting machine in a museum: a wooden desk with rows of round dials, a card punch and a box for sorting cards",
+      "credit": "Adam Schuster",
+      "source": "https://commons.wikimedia.org/wiki/File:HollerithMachine.CHM.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "40% 25%"
+    }
   }
 ]
