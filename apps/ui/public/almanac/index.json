@@ -1504,5 +1504,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
       "license": "Public domain"
     }
+  },
+  {
+    "slug": "al-khwarizmi-the-name-inside-algorithm",
+    "cat": "history",
+    "year": "820",
+    "title": "Al-Khwarizmi: the name hiding inside the word \"algorithm\"",
+    "excerpt": "He worked in Baghdad about 1,200 years ago. He and his book gave us two words: algorithm and algebra.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dixit-algorizmi.webp",
+      "alt": "A page of an old Latin manuscript that begins with the words Dixit algorizmi",
+      "credit": "Unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:Dixit_algorizmi.png",
+      "license": "Public domain",
+      "focus": "50% 12%"
+    }
   }
 ]

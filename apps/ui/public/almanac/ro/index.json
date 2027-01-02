@@ -1504,5 +1504,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
       "license": "Domeniu public"
     }
+  },
+  {
+    "slug": "al-khwarizmi-the-name-inside-algorithm",
+    "cat": "history",
+    "year": "820",
+    "title": "Al-Khwarizmi: numele ascuns în cuvântul „algoritm”",
+    "excerpt": "A lucrat la Bagdad acum vreo 1.200 de ani. De la el și de la cartea lui avem două cuvinte: algoritm și algebră.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/dixit-algorizmi.webp",
+      "alt": "O pagină dintr-un manuscris latin vechi, care începe cu cuvintele Dixit algorizmi",
+      "credit": "autor necunoscut",
+      "source": "https://commons.wikimedia.org/wiki/File:Dixit_algorizmi.png",
+      "license": "Domeniu public",
+      "focus": "50% 12%"
+    }
   }
 ]
