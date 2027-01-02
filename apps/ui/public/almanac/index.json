@@ -1489,5 +1489,20 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 45%"
     }
+  },
+  {
+    "slug": "eniac-and-the-six-women-who-programmed-it",
+    "cat": "hardware",
+    "year": "1946",
+    "title": "ENIAC, and the six women who programmed it",
+    "excerpt": "\"Computer\" used to be a job. Six women with that job taught the first general-purpose electronic one to work.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/eniac-programmers.webp",
+      "alt": "Betty Jennings and Frances Bilas, two of the six programmers, at the panels of ENIAC in 1946",
+      "credit": "U.S. Army",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
+      "license": "Public domain"
+    }
   }
 ]

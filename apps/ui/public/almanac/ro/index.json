@@ -1489,5 +1489,20 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 45%"
     }
+  },
+  {
+    "slug": "eniac-and-the-six-women-who-programmed-it",
+    "cat": "hardware",
+    "year": "1946",
+    "title": "ENIAC și cele șase femei care l-au programat",
+    "excerpt": "„Computer” era o meserie. Șase femei cu meseria asta au făcut să meargă primul computer electronic de uz general.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/eniac-programmers.webp",
+      "alt": "Betty Jennings și Frances Bilas, două dintre cele șase programatoare, la panourile lui ENIAC, în 1946",
+      "credit": "U.S. Army",
+      "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
+      "license": "Domeniu public"
+    }
   }
 ]

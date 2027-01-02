@@ -1,0 +1,16 @@
+{
+  "slug": "eniac-and-the-six-women-who-programmed-it",
+  "cat": "hardware",
+  "year": "1946",
+  "title": "ENIAC și cele șase femei care l-au programat",
+  "excerpt": "„Computer” era o meserie. Șase femei cu meseria asta au făcut să meargă primul computer electronic de uz general.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/eniac-programmers.webp",
+    "alt": "Betty Jennings și Frances Bilas, două dintre cele șase programatoare, la panourile lui ENIAC, în 1946",
+    "credit": "U.S. Army",
+    "source": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
+    "license": "Domeniu public"
+  },
+  "fullText": "Înainte să existe computere electronice, „computer” era o meserie. Așa se numea, în engleză, omul care făcea calcule lungi, de multe ori cu o mașină de calculat pe birou.\n\nÎn Al Doilea Război Mondial, armata americană a angajat multe femei pentru munca asta, la Universitatea din Pennsylvania. Armata avea nevoie de tabele care să-i ajute pe artileriști să țintească. Drumul unui proiectil se numește traiectorie. Depinde și de vreme. O singură traiectorie calculată de mână lua între 30 și 40 de ore.\n\nLa aceeași universitate, John Mauchly a avut o idee: o mașină electronică putea face calculele. A proiectat-o împreună cu Presper Eckert. În 1943 armata a acceptat să plătească. Mașina s-a numit ENIAC și a fost construită în secret. Cântărea 30 de tone. Avea vreo 18.000 de tuburi electronice, un fel vechi de comutatoare. Putea face 5.000 de adunări într-o secundă.\n\nDar cineva trebuia să-i spună ce să facă. Au fost alese șase dintre femeile care calculau: Kay McNulty, Betty Jennings, Betty Snyder, Marlyn Wescoff, Fran Bilas și Ruth Lichterman.\n\nPentru ENIAC nu exista niciun manual. La început nici nu aveau voie să vadă mașina, fiindcă era secretă. Au primit desene cu firele și piesele ei. A trebuit s-o înțeleagă de pe hârtie.\n\nLimbaje de programare nu existau încă. Ca să scrii un program, legai cabluri și potriveai comutatoare cu mâna. Pentru o problemă nouă, o luai de la capăt.\n\nRăzboiul s-a terminat înainte ca ENIAC să fie gata. Așa că prima lui treabă mare n-a fost despre tunuri. A fost o problemă de la Los Alamos, laboratorul unde se făcuse bomba atomică.\n\nÎn februarie 1946, ENIAC a fost arătat publicului. Acolo a calculat o traiectorie mai repede decât ar fi zburat un proiectil adevărat până la țintă. Dar despre munca celor șase femei nu s-a spus aproape nimic.\n\nPozele cu ele lângă ENIAC au fost publicate fără numele lor. După mulți ani, o studentă, Kathy Kleiman, a găsit pozele vechi. A întrebat cine sunt femeile. Ea spune că i s-a răspuns că erau doar modele, puse acolo ca să arate bine mașina.\n\nEi nu i s-au părut modele. Le-a căutat, le-a cunoscut pe unele dintre ele și le-a spus povestea. În 1997, toate șase au intrat într-o galerie a femeilor importante din tehnologie, Women in Technology International Hall of Fame.\n\nUnele rămăseseră lângă computere și după ENIAC. Betty Jennings, cunoscută mai târziu ca Jean Bartik, a lucrat la BINAC și UNIVAC, două dintre următoarele computere americane.\n\nÎn actele de angajare, postul lui Kay McNulty era „computer”. Azi spunem că ea și celelalte cinci au fost printre primii programatori din lume."
+}
