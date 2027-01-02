@@ -1977,5 +1977,21 @@
       "license": "Public domain",
       "focus": "50% 40%"
     }
+  },
+  {
+    "slug": "katherine-johnson-checked-the-computer",
+    "cat": "legends",
+    "year": "1962",
+    "title": "Katherine Johnson: the mathematician who checked the computer",
+    "excerpt": "Before he flew around the Earth, an astronaut wanted one person to check the computer's numbers.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/katherine-johnson.webp",
+      "alt": "Katherine Johnson smiling at her desk at NASA, in 1966",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA,_in_1966.jpg",
+      "license": "Public domain",
+      "focus": "50% 20%"
+    }
   }
 ]

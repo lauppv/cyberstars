@@ -1977,5 +1977,21 @@
       "license": "Domeniu public",
       "focus": "50% 40%"
     }
+  },
+  {
+    "slug": "katherine-johnson-checked-the-computer",
+    "cat": "legends",
+    "year": "1962",
+    "title": "Katherine Johnson: matematiciana care a verificat computerul",
+    "excerpt": "Înainte să zboare în jurul Pământului, un astronaut a vrut ca un anumit om să verifice cifrele computerului.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/katherine-johnson.webp",
+      "alt": "Katherine Johnson zâmbind la biroul ei de la NASA, în 1966",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA,_in_1966.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 20%"
+    }
   }
 ]
