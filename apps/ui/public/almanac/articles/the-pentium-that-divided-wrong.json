@@ -1,0 +1,17 @@
+{
+  "slug": "the-pentium-that-divided-wrong",
+  "cat": "hardware",
+  "year": "1994",
+  "title": "The Pentium processor that divided wrong",
+  "excerpt": "In 1994 a maths professor saw strange results. The cause was inside Intel's new Pentium chip.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/pentium-a80501.webp",
+    "alt": "An early Intel Pentium processor with a gold square in the middle",
+    "credit": "Konstantin Lanzet",
+    "source": "https://commons.wikimedia.org/wiki/File:KL_Intel_Pentium_A80501.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fullText": "In 1993 Intel, then the largest chip maker in the world, started to sell a new processor, the Pentium. A processor is the part of a computer that does the calculations. You would expect it to divide two numbers without a mistake. Almost always it did.\n\nThomas Nicely was a maths professor at Lynchburg College, in Virginia. He used several computers for long work with prime numbers, and one of them had a Pentium. In 1994 he saw results that were not right.\n\nSuch a mistake can come from many places, for example from your own program. So he looked for the cause. In October he was sure: it was the Pentium itself.\n\nHe told Intel. Then, on 30 October, he sent an email to other people and asked them to test it too. The news travelled fast on the internet, and soon newspapers wrote about it. An engineer, Tim Coe, worked out which divisions went badly wrong.\n\nWhat was the reason? The Pentium divided much faster than the older Intel chip, the 486. It used a new method for this, with a small table inside the chip. A few values in that table were missing. Usually the error was tiny, far after the decimal point.\n\nIntel had already found the problem itself, and it was correcting the new chips. It said that a normal user would meet the error once in 27,000 years. At first, it gave a new processor only to people who could show that they needed one. Many users were angry.\n\nIBM, a very large computer maker, did not agree with Intel. It said that with a common program for tables of numbers, the error could happen once every 24 days. On 12 December it stopped sending out computers with the Pentium.\n\nOn 20 December Intel changed its mind. Every owner who asked could get a new processor. The company also said it was sorry, but it still called the problem extremely small. The replacement cost it 475 million dollars.\n\nAll this started with a professor who checked his numbers carefully. Even a chip that is made for calculating can be wrong."
+}

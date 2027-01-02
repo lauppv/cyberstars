@@ -1863,5 +1863,21 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "the-pentium-that-divided-wrong",
+    "cat": "hardware",
+    "year": "1994",
+    "title": "Procesorul Pentium care împărțea greșit",
+    "excerpt": "În 1994 un profesor de matematică a văzut rezultate ciudate. Cauza era în cipul Pentium de la Intel.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/pentium-a80501.webp",
+      "alt": "Un procesor Intel Pentium timpuriu, cu un pătrat auriu în mijloc",
+      "credit": "Konstantin Lanzet",
+      "source": "https://commons.wikimedia.org/wiki/File:KL_Intel_Pentium_A80501.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
   }
 ]

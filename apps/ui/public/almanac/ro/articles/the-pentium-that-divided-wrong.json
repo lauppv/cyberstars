@@ -1,0 +1,17 @@
+{
+  "slug": "the-pentium-that-divided-wrong",
+  "cat": "hardware",
+  "year": "1994",
+  "title": "Procesorul Pentium care împărțea greșit",
+  "excerpt": "În 1994 un profesor de matematică a văzut rezultate ciudate. Cauza era în cipul Pentium de la Intel.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/pentium-a80501.webp",
+    "alt": "Un procesor Intel Pentium timpuriu, cu un pătrat auriu în mijloc",
+    "credit": "Konstantin Lanzet",
+    "source": "https://commons.wikimedia.org/wiki/File:KL_Intel_Pentium_A80501.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "fullText": "În 1993, Intel, pe atunci cel mai mare producător de cipuri din lume, a început să vândă un procesor nou, Pentium. Procesorul este partea din computer care face calculele. Te-ai aștepta să împartă două numere fără greșeală. Aproape mereu așa făcea.\n\nThomas Nicely era profesor de matematică la Lynchburg College, în Virginia. Folosea mai multe computere pentru niște calcule lungi cu numere prime, iar unul avea un Pentium. În 1994 a văzut rezultate care nu erau corecte.\n\nO asemenea greșeală poate veni din multe locuri, de exemplu din programul tău. Așa că a căutat cauza. În octombrie era sigur: de vină era chiar procesorul Pentium.\n\nA anunțat firma Intel. Apoi, pe 30 octombrie, a trimis un email altor oameni și i-a rugat să verifice și ei. Vestea a circulat repede pe internet și în scurt timp au scris despre ea și ziarele. Un inginer, Tim Coe, și-a dat seama la ce împărțiri apar erori mari.\n\nCare era motivul? Pentium împărțea mult mai repede decât cipul mai vechi de la Intel, 486. Pentru asta folosea o metodă nouă, cu un tabel mic în interiorul cipului. Din tabel lipseau câteva valori. De obicei eroarea era foarte mică, mult după virgulă.\n\nIntel găsise deja problema și o corecta în cipurile noi. Spunea că un utilizator obișnuit ar da peste eroare o dată la 27.000 de ani. La început, dădea un procesor nou doar celor care puteau arăta că au nevoie de el. Mulți utilizatori s-au supărat.\n\nIBM, un foarte mare producător de computere, nu a fost de acord cu Intel. A spus că, într-un program obișnuit pentru tabele cu numere, eroarea poate apărea o dată la 24 de zile. Pe 12 decembrie a oprit livrarea computerelor cu Pentium.\n\nPe 20 decembrie, Intel s-a răzgândit. Orice proprietar care cerea putea primi un procesor nou. Firma și-a cerut și scuze, dar a spus în continuare că problema era extrem de mică. Înlocuirea a costat-o 475 de milioane de dolari.\n\nToate astea au pornit de la un profesor care și-a verificat atent numerele. Până și un cip făcut pentru calcule poate greși."
+}
