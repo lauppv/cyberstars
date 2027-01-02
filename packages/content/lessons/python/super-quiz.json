@@ -1,0 +1,425 @@
+{
+  "questions": [
+    {
+      "id": "su-what",
+      "text": "What does `super()` give us?",
+      "options": [
+        "The parent version of a method",
+        "A new object of the parent class",
+        "The biggest value of the object",
+        "The name of the child class"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-replace",
+      "text": "The child writes its own `__init__` and does not call `super()`. What happens to the `__init__` of the parent?",
+      "options": [
+        "It runs first, by itself",
+        "It does not run",
+        "It runs after the one of the child",
+        "It is deleted from the parent"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "su-line",
+      "text": "The parent has `__init__(self, name)`. Which line calls it from the child?",
+      "options": [
+        "super().__init__(self, name)",
+        "super.__init__(name)",
+        "super().__init__(name)",
+        "__init__(super, name)"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "su-first",
+      "text": "Why do we call `super().__init__()` first, before the lines of the child?",
+      "options": [
+        "Python accepts it only on the first line",
+        "The program would run slower otherwise",
+        "The common attributes exist before we use them",
+        "The child would lose its name"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "su-self",
+      "text": "Do we pass `self` to `super().__init__()`?",
+      "options": [
+        "No, super() knows the object",
+        "Yes, always first",
+        "Yes, but last",
+        "Only when the parent has more than one method"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-missing",
+      "text": "The child never called `super().__init__(name)`. What does `ada.name` do?",
+      "options": [
+        "Stops with an AttributeError",
+        "Gives None",
+        "Gives an empty string",
+        "Asks the parent class for a name"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "su-other",
+      "text": "For which methods does `super()` work?",
+      "options": [
+        "Only for __init__",
+        "For any method",
+        "Only for methods without self",
+        "Only for the ones the child does not have"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "su-free",
+      "text": "The `__init__` of the parent starts to clean up the name. What must change in the child that calls `super()`?",
+      "options": [
+        "The name of the class",
+        "The line with super()",
+        "The number of parameters",
+        "Nothing"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "su-title",
+      "text": "What does `.title()` do to a string?",
+      "options": [
+        "Makes all the letters capitals",
+        "Puts the string on a line of its own",
+        "Takes off the spaces",
+        "Makes the first letter of each word a capital"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "su-copy",
+      "text": "Why not copy `self.name = name` into the child, instead of using `super()`?",
+      "options": [
+        "The child may not have attributes",
+        "Two equal lines are an error in Python",
+        "A later change in the parent would not reach the child",
+        "The name would be printed twice"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "su-two",
+      "text": "What does this print?",
+      "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Pilot(Person):\n    def __init__(self, name, hours):\n        super().__init__(name)\n        self.hours = hours\n\nada = Pilot(\"Ada\", 300)\nprint(ada.name, ada.hours)",
+      "options": ["Ada", "Ada 300", "300", "300 Ada"],
+      "answer": 1
+    },
+    {
+      "id": "su-when",
+      "text": "When does a child class need its own `__init__`?",
+      "options": [
+        "Always, or its objects cannot be made",
+        "When it has no methods",
+        "When the parent is empty",
+        "When it has more data than the parent"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "su-clean",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = {{n}}\n\nclass {{K}}({{P}}):\n    def __init__(self, name, {{q}}):\n        super().__init__(name)\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.name, {{o}}.{{q}})",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "q": "hours",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "name.upper()"
+        },
+        {
+          "P": "Module",
+          "K": "Lab",
+          "q": "seats",
+          "o": "lab",
+          "x": "\"B2\"",
+          "y": 6,
+          "n": "\"Module \" + name"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "q": "load",
+          "o": "truck",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "name.lower()"
+        },
+        {
+          "P": "Animal",
+          "K": "Dog",
+          "q": "age",
+          "o": "rex",
+          "x": "\"Rex\"",
+          "y": 4,
+          "n": "name + \"!\""
+        }
+      ],
+      "mistakes": [
+        ["self.name = {{n}}", "self.name = name"],
+        ["{{o}}.name, {{o}}.{{q}}", "{{o}}.{{q}}, {{o}}.name"],
+        ["{{o}}.name, {{o}}.{{q}}", "{{o}}.name"]
+      ]
+    },
+    {
+      "id": "su-has",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\nclass {{K}}({{P}}):\n    def __init__(self, name, {{q}}):\n        {{l}}\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint(hasattr({{o}}, \"name\"), {{o}}.{{q}})",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "q": "hours",
+          "o": "pilot",
+          "x": "\"Kai\"",
+          "y": 120,
+          "l": "print(\"ok\")"
+        },
+        {
+          "P": "Robot",
+          "K": "Cleaner",
+          "q": "rooms",
+          "o": "cleaner",
+          "x": "\"Bip\"",
+          "y": 5,
+          "l": "super().__init__(name)"
+        },
+        {
+          "P": "Animal",
+          "K": "Bird",
+          "q": "wings",
+          "o": "bird",
+          "x": "\"Kiwi\"",
+          "y": 2,
+          "l": "pass"
+        }
+      ],
+      "mistakes": [
+        ["print(hasattr({{o}}, \"name\")", "print(not hasattr({{o}}, \"name\")"],
+        ["hasattr({{o}}, \"name\"), ", ""],
+        ["hasattr({{o}}, \"name\")", "{{x}}"],
+        ["{{o}}.{{q}})", "0)"]
+      ]
+    },
+    {
+      "id": "su-list",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{P}}:\n    def __init__(self):\n        self.{{q}} = [{{x}}]\n\nclass {{K}}({{P}}):\n    def __init__(self):\n        super().__init__()\n        self.{{q}}.append({{y}})\n\nresult = {{K}}().{{q}}",
+      "values": [
+        { "P": "Kit", "K": "BigKit", "q": "tools", "x": "\"hammer\"", "y": "\"saw\"" },
+        {
+          "P": "Team",
+          "K": "Crew",
+          "q": "members",
+          "x": "\"cook\", \"doctor\"",
+          "y": "\"captain\""
+        },
+        { "P": "Module", "K": "Lab", "q": "items", "x": "\"water\", \"food\"", "y": "\"map\"" }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["self.{{q}}.append({{y}})", "self.{{q}} = [{{y}}]"],
+        ["{{K}}().{{q}}", "{{P}}().{{q}}"],
+        ["self.{{q}}.append({{y}})", "self.{{q}} = [{{y}}] + self.{{q}}"]
+      ]
+    },
+    {
+      "id": "su-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\nclass {{K}}({{P}}):\n    def __init__(self, name, {{q}}):\n        {{l}}\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.name)",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "q": "hours",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "l": "print(hours)"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "q": "load",
+          "o": "truck",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "l": "super().__init__()"
+        },
+        {
+          "P": "Animal",
+          "K": "Bird",
+          "q": "wings",
+          "o": "bird",
+          "x": "\"Kiwi\"",
+          "y": 2,
+          "l": "super().__init__(age)"
+        },
+        {
+          "P": "Robot",
+          "K": "Cleaner",
+          "q": "rooms",
+          "o": "cleaner",
+          "x": "\"Bip\"",
+          "y": 5,
+          "l": "super().__init__(name, rooms)"
+        }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "su-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\nclass {{K}}({{P}}):\n    def __init__(self, name, {{q}}):\n        ___.__init__(name)\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.name, {{o}}.{{q}})",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "q": "hours",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "name"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "q": "load",
+          "o": "truck",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "name"
+        },
+        { "P": "Animal", "K": "Dog", "q": "age", "o": "rex", "x": "\"Rex\"", "y": 4, "n": "name" }
+      ],
+      "answer": "super()",
+      "wrong": ["super", "self", "{{P}}"]
+    },
+    {
+      "id": "su-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\nclass {{K}}({{P}}):\n    def __init__(self, name, {{q}}):\n        ___\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.{{q}}, {{o}}.name)",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "q": "hours",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "name"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "q": "load",
+          "o": "truck",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "name"
+        },
+        { "P": "Animal", "K": "Dog", "q": "age", "o": "rex", "x": "\"Rex\"", "y": 4, "n": "name" }
+      ],
+      "answer": "super().__init__(name)",
+      "wrong": ["super().__init__()", "super(name)", "super().__init__(self, name)"]
+    },
+    {
+      "id": "su-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\nclass {{K}}({{P}}):\n    def __init__(self, name, {{q}}):\n        super().__init__(name)\n        self.{{q}} = {{q}}\n\n{{o}} = {{K}}({{x}}, {{y}})\nprint({{o}}.name)\nprint({{o}}.{{q}} + 1)",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "q": "hours",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "name"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "q": "load",
+          "o": "truck",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "name"
+        },
+        { "P": "Animal", "K": "Dog", "q": "age", "o": "rex", "x": "\"Rex\"", "y": 4, "n": "name" }
+      ],
+      "bug": ["super().__init__(name)", "super().__init__({{q}})"]
+    },
+    {
+      "id": "su-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\nclass {{K}}({{P}}):\n    def __init__(self, name, {{q}}):\n        super().__init__(name)\n        self.{{q}} = {{q}}\n\nprint({{K}}({{x}}, {{y}}).name)",
+      "values": [
+        {
+          "P": "Person",
+          "K": "Pilot",
+          "q": "hours",
+          "o": "ada",
+          "x": "\"Ada\"",
+          "y": 300,
+          "n": "name"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "q": "load",
+          "o": "truck",
+          "x": "\"Volvo\"",
+          "y": 18,
+          "n": "name"
+        },
+        { "P": "Animal", "K": "Dog", "q": "age", "o": "rex", "x": "\"Rex\"", "y": 4, "n": "name" }
+      ],
+      "mistakes": [
+        ["        super().__init__(name)\n", ""],
+        ["super().__init__(name)", "super().__init__({{q}})"],
+        ["super().__init__(name)", "super().__init__()"]
+      ]
+    },
+    {
+      "id": "su-tidy",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name.{{f}}\n\nclass {{K}}({{P}}):\n    def __init__(self, name):\n        super().__init__(name)\n        self.name += \"{{s}}\"\n\nprint({{K}}(\"{{x}}\").name)",
+      "values": [
+        { "P": "Person", "K": "Pilot", "f": "title()", "s": "!", "x": "ada king" },
+        { "P": "Module", "K": "Lab", "f": "upper()", "s": "-2", "x": "mir" }
+      ],
+      "mistakes": [
+        ["name.{{f}}", "name"],
+        ["self.name += \"{{s}}\"", "self.name += \"\""],
+        ["super().__init__(name)", "self.name = name[0].upper()"]
+      ]
+    }
+  ]
+}

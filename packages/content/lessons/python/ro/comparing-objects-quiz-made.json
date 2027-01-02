@@ -1,0 +1,260 @@
+{
+  "note": "Made by npm run make:quiz from the templates in comparing-objects-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "cp-equal-a0254f",
+      "text": "Ce afișează?",
+      "code": "class Punct:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n\nprint(Punct(1, 2) == Punct(1, 2), Punct(1, 2) == Punct(2, 1))",
+      "options": ["True False", "True True", "False False", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-equal-ca70e0",
+      "text": "Ce afișează?",
+      "code": "class Cartonas:\n    def __init__(self, numar, culoare):\n        self.numar = numar\n        self.culoare = culoare\n\n    def __eq__(self, other):\n        return self.numar == other.numar\n\nprint(Cartonas(7, \"rosu\") == Cartonas(8, \"rosu\"), Cartonas(7, \"rosu\") == Cartonas(7, \"albastru\"))",
+      "options": ["False True", "False False", "True True", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-equal-cd3b07",
+      "text": "Ce afișează?",
+      "code": "class Lada:\n    def __init__(self, eticheta, greutate):\n        self.eticheta = eticheta\n        self.greutate = greutate\n\n    def __eq__(self, other):\n        return self.greutate == other.greutate\n\nprint(Lada(\"mancare\", 40) == Lada(\"unelte\", 40), Lada(\"mancare\", 40) == Lada(\"seminte\", 40))",
+      "options": ["True True", "True False", "False True", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-equal-f9b16b",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def __eq__(self, other):\n        return self.nume == other.nume\n\nprint(Nava(\"Speranta\", 12) == Nava(\"Speranta\", 30), Nava(\"Speranta\", 12) == Nava(\"Fulger\", 12))",
+      "options": ["True False", "True True", "False False", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-same-2a4045",
+      "text": "Ce afișează?",
+      "code": "class Carte:\n    def __init__(self, pagini):\n        self.pagini = pagini\n\na = Carte(200)\nb = Carte(200)\nc = a\nprint(a == b, a == c)",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-same-82384a",
+      "text": "Ce afișează?",
+      "code": "class Planeta:\n    def __init__(self, luni):\n        self.luni = luni\n\na = Planeta(2)\nb = Planeta(2)\nc = b\nprint(c == b, c == a)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-same-e2e397",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\na = Nava(30)\nb = Nava(30)\nc = a\nprint(a.viteza == b.viteza, c == a)",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-e848f9",
+      "text": "Ce conține `result` la final?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def __lt__(self, other):\n        return self.viteza < other.viteza\n\nlucruri = [Nava(\"Speranta\", 12), Nava(\"Fulger\", 30), Nava(\"Bob\", 5)]\nrezultat = [i.nume for i in sorted(lucruri)]",
+      "options": [
+        "['Bob', 'Speranta', 'Fulger']",
+        "['Fulger', 'Speranta', 'Bob']",
+        "['Speranta', 'Fulger', 'Bob']",
+        "[5, 12, 30]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-7dcf97",
+      "text": "Ce conține `result` la final?",
+      "code": "class Lada:\n    def __init__(self, eticheta, greutate):\n        self.eticheta = eticheta\n        self.greutate = greutate\n\n    def __lt__(self, other):\n        return self.greutate < other.greutate\n\nlucruri = [Lada(\"unelte\", 25), Lada(\"mancare\", 40), Lada(\"seminte\", 3)]\nrezultat = [i.eticheta for i in sorted(lucruri)]",
+      "options": [
+        "['seminte', 'unelte', 'mancare']",
+        "['mancare', 'unelte', 'seminte']",
+        "['unelte', 'mancare', 'seminte']",
+        "[3, 25, 40]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-0ed024",
+      "text": "Ce conține `result` la final?",
+      "code": "class Planeta:\n    def __init__(self, nume, luni):\n        self.nume = nume\n        self.luni = luni\n\n    def __lt__(self, other):\n        return self.luni < other.luni\n\nlucruri = [Planeta(\"Terra\", 1), Planeta(\"Marte\", 2), Planeta(\"Venus\", 0)]\nrezultat = [i.nume for i in sorted(lucruri)]",
+      "options": [
+        "['Venus', 'Terra', 'Marte']",
+        "['Marte', 'Terra', 'Venus']",
+        "['Terra', 'Marte', 'Venus']",
+        "[0, 1, 2]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-6c1b00",
+      "text": "Ce conține `result` la final?",
+      "code": "class Elev:\n    def __init__(self, nume, puncte):\n        self.nume = nume\n        self.puncte = puncte\n\n    def __lt__(self, other):\n        return self.puncte < other.puncte\n\nlucruri = [Elev(\"Mia\", 50), Elev(\"Ada\", 90), Elev(\"Kai\", 70)]\nrezultat = [i.nume for i in sorted(lucruri)]",
+      "options": [
+        "['Mia', 'Kai', 'Ada']",
+        "['Ada', 'Kai', 'Mia']",
+        "['Mia', 'Ada', 'Kai']",
+        "[50, 70, 90]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-ends-c6437d",
+      "text": "Ce afișează?",
+      "code": "class Carte:\n    def __init__(self, nume, pagini):\n        self.nume = nume\n        self.pagini = pagini\n\n    def __lt__(self, other):\n        return self.pagini < other.pagini\n\nlucruri = [Carte(\"Dune\", 412), Carte(\"Emma\", 474), Carte(\"Momo\", 300)]\nprint(max(lucruri).nume, min(lucruri).nume)",
+      "options": ["Emma Momo", "Momo Emma", "474 300", "Dune Momo"],
+      "answer": 0
+    },
+    {
+      "id": "cp-ends-140028",
+      "text": "Ce afișează?",
+      "code": "class Camera:\n    def __init__(self, nume, locuri):\n        self.nume = nume\n        self.locuri = locuri\n\n    def __lt__(self, other):\n        return self.locuri < other.locuri\n\nlucruri = [Camera(\"laborator\", 6), Camera(\"sala\", 50), Camera(\"hangar\", 20)]\nprint(max(lucruri).nume, min(lucruri).nume)",
+      "options": ["sala laborator", "laborator sala", "50 6", "laborator hangar"],
+      "answer": 0
+    },
+    {
+      "id": "cp-ends-06e445",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def __lt__(self, other):\n        return self.viteza < other.viteza\n\nlucruri = [Nava(\"Vega\", 9), Nava(\"Speranta\", 12), Nava(\"Bob\", 5)]\nprint(max(lucruri).nume, min(lucruri).nume)",
+      "options": ["Speranta Bob", "Bob Speranta", "12 5", "Vega Bob"],
+      "answer": 0
+    },
+    {
+      "id": "cp-tuples-88c4b1",
+      "text": "Tuple-urile se compară valoare cu valoare. Ce afișează?",
+      "code": "prima = (3, 8)\na_doua = (3, 5)\nprint(prima < a_doua, prima == a_doua)",
+      "options": ["False False", "True False", "False True", "True True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-tuples-f95c12",
+      "text": "Tuple-urile se compară valoare cu valoare. Ce afișează?",
+      "code": "prima = (2, 9)\na_doua = (4, 1)\nprint(prima < a_doua, prima == a_doua)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-tuples-f9dd8b",
+      "text": "Tuple-urile se compară valoare cu valoare. Ce afișează?",
+      "code": "prima = (\"Ada\", 7)\na_doua = (\"Ada\", 7)\nprint(prima < a_doua, prima == a_doua)",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-f2fcc2",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def ___(self, other):\n        return self.viteza < other.viteza\n\nlucruri = [Nava(\"Speranta\", 12), Nava(\"Bob\", 5)]\nprint(min(lucruri).nume)",
+      "output": "Bob",
+      "options": ["__lt__", "__eq__", "__min__", "lt"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-3722bf",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Punct:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def ___(self, other):\n        return self.x == other.x\n\nlucruri = [Punct(1, 5), Punct(4, 2)]\nprint(Punct(4, 9) in lucruri)",
+      "output": "True",
+      "options": ["__eq__", "__lt__", "__in__", "eq"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-4b8ae7",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Lada:\n    def __init__(self, eticheta, greutate):\n        self.eticheta = eticheta\n        self.greutate = greutate\n\n    def ___(self, other):\n        return self.greutate < other.greutate\n\nlucruri = [Lada(\"mancare\", 40), Lada(\"seminte\", 3)]\nprint(sorted(lucruri)[0].eticheta)",
+      "output": "seminte",
+      "options": ["__lt__", "__eq__", "__sort__", "lt"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-line-f6cd6b",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Cartonas:\n    def __init__(self, culoare, numar):\n        self.culoare = culoare\n        self.numar = numar\n\n    def __eq__(self, other):\n        ___\n\nprint(Cartonas(\"rosu\", 4) == Cartonas(\"rosu\", 9))",
+      "output": "True",
+      "options": [
+        "return self.culoare == other.culoare",
+        "return self.numar == other.numar",
+        "return self.culoare == culoare",
+        "return self.culoare != other.culoare"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-line-7fcb05",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Loc:\n    def __init__(self, rand, numar):\n        self.rand = rand\n        self.numar = numar\n\n    def __eq__(self, other):\n        ___\n\nprint(Loc(3, 11) == Loc(3, 12))",
+      "output": "True",
+      "options": [
+        "return self.rand == other.rand",
+        "return self.numar == other.numar",
+        "return self.rand == rand",
+        "return self.rand != other.rand"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-line-23f51d",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Carte:\n    def __init__(self, nume, pagini):\n        self.nume = nume\n        self.pagini = pagini\n\n    def __eq__(self, other):\n        ___\n\nprint(Carte(\"Dune\", 412) == Carte(\"Dune\", 600))",
+      "output": "True",
+      "options": [
+        "return self.nume == other.nume",
+        "return self.pagini == other.pagini",
+        "return self.nume == nume",
+        "return self.nume != other.nume"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-bad-236e0f",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Elev:\n    def __init__(self, nume, puncte):\n        self.nume = nume\n        self.puncte = puncte\n\n    def __lt__(self, other):\n        return self.puncte > other.puncte\n\nlucruri = [Elev(\"Mia\", 70), Elev(\"Kai\", 50), Elev(\"Ada\", 90)]\nprint(len(lucruri))\nprint([i.nume for i in sorted(lucruri)])",
+      "output": "3\n['Kai', 'Mia', 'Ada']",
+      "options": [
+        "return self.puncte > other.puncte",
+        "self.puncte = puncte",
+        "lucruri = [Elev(\"Mia\", 70), Elev(\"Kai\", 50), Elev(\"Ada\", 90)]",
+        "print(len(lucruri))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-bad-10ae6c",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Camera:\n    def __init__(self, nume, etaj):\n        self.nume = nume\n        self.etaj = etaj\n\n    def __lt__(self, other):\n        return self.etaj > other.etaj\n\nlucruri = [Camera(\"sala\", 2), Camera(\"hangar\", 0), Camera(\"laborator\", 5)]\nprint(len(lucruri))\nprint([i.nume for i in sorted(lucruri)])",
+      "output": "3\n['hangar', 'sala', 'laborator']",
+      "options": [
+        "return self.etaj > other.etaj",
+        "self.etaj = etaj",
+        "self.nume = nume",
+        "lucruri = [Camera(\"sala\", 2), Camera(\"hangar\", 0), Camera(\"laborator\", 5)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-bad-d354ab",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Lada:\n    def __init__(self, eticheta, greutate):\n        self.eticheta = eticheta\n        self.greutate = greutate\n\n    def __lt__(self, other):\n        return self.greutate > other.greutate\n\nlucruri = [Lada(\"unelte\", 25), Lada(\"mancare\", 40), Lada(\"seminte\", 3)]\nprint(len(lucruri))\nprint([i.eticheta for i in sorted(lucruri)])",
+      "output": "3\n['seminte', 'unelte', 'mancare']",
+      "options": [
+        "return self.greutate > other.greutate",
+        "self.greutate = greutate",
+        "self.eticheta = eticheta",
+        "lucruri = [Lada(\"unelte\", 25), Lada(\"mancare\", 40), Lada(\"seminte\", 3)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-error-52db29",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def __eq__(self, other):\n        return self.nume == other.nume\n\nlucruri = [Nava(\"Speranta\", 12), Nava(\"Bob\", 5)]\nprint(sorted(lucruri)[0].nume)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cp-error-bd73b4",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Punct:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return self.x == other.x\n\nlucruri = [Punct(1, 2), Punct(3, 4)]\nprint(lucruri[0] == 1)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    }
+  ]
+}

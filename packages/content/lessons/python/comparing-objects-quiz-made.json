@@ -1,0 +1,260 @@
+{
+  "note": "Made by npm run make:quiz from the templates in comparing-objects-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "cp-equal-a0254f",
+      "text": "What does this print?",
+      "code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\n\nprint(Point(1, 2) == Point(1, 2), Point(1, 2) == Point(2, 1))",
+      "options": ["True False", "True True", "False False", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-equal-ca70e0",
+      "text": "What does this print?",
+      "code": "class Card:\n    def __init__(self, number, color):\n        self.number = number\n        self.color = color\n\n    def __eq__(self, other):\n        return self.number == other.number\n\nprint(Card(7, \"red\") == Card(8, \"red\"), Card(7, \"red\") == Card(7, \"blue\"))",
+      "options": ["False True", "False False", "True True", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-equal-cd3b07",
+      "text": "What does this print?",
+      "code": "class Crate:\n    def __init__(self, label, weight):\n        self.label = label\n        self.weight = weight\n\n    def __eq__(self, other):\n        return self.weight == other.weight\n\nprint(Crate(\"food\", 40) == Crate(\"tools\", 40), Crate(\"food\", 40) == Crate(\"seeds\", 40))",
+      "options": ["True True", "True False", "False True", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-equal-f9b16b",
+      "text": "What does this print?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def __eq__(self, other):\n        return self.name == other.name\n\nprint(Ship(\"Hope\", 12) == Ship(\"Hope\", 30), Ship(\"Hope\", 12) == Ship(\"Swift\", 12))",
+      "options": ["True False", "True True", "False False", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-same-2a4045",
+      "text": "What does this print?",
+      "code": "class Book:\n    def __init__(self, pages):\n        self.pages = pages\n\na = Book(200)\nb = Book(200)\nc = a\nprint(a == b, a == c)",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-same-82384a",
+      "text": "What does this print?",
+      "code": "class Planet:\n    def __init__(self, moons):\n        self.moons = moons\n\na = Planet(2)\nb = Planet(2)\nc = b\nprint(c == b, c == a)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-same-e2e397",
+      "text": "What does this print?",
+      "code": "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\na = Ship(30)\nb = Ship(30)\nc = a\nprint(a.speed == b.speed, c == a)",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-e848f9",
+      "text": "What is in `result` at the end?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def __lt__(self, other):\n        return self.speed < other.speed\n\nitems = [Ship(\"Hope\", 12), Ship(\"Swift\", 30), Ship(\"Bob\", 5)]\nresult = [i.name for i in sorted(items)]",
+      "options": [
+        "['Bob', 'Hope', 'Swift']",
+        "['Swift', 'Hope', 'Bob']",
+        "['Hope', 'Swift', 'Bob']",
+        "[5, 12, 30]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-7dcf97",
+      "text": "What is in `result` at the end?",
+      "code": "class Crate:\n    def __init__(self, label, weight):\n        self.label = label\n        self.weight = weight\n\n    def __lt__(self, other):\n        return self.weight < other.weight\n\nitems = [Crate(\"tools\", 25), Crate(\"food\", 40), Crate(\"seeds\", 3)]\nresult = [i.label for i in sorted(items)]",
+      "options": [
+        "['seeds', 'tools', 'food']",
+        "['food', 'tools', 'seeds']",
+        "['tools', 'food', 'seeds']",
+        "[3, 25, 40]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-0ed024",
+      "text": "What is in `result` at the end?",
+      "code": "class Planet:\n    def __init__(self, name, moons):\n        self.name = name\n        self.moons = moons\n\n    def __lt__(self, other):\n        return self.moons < other.moons\n\nitems = [Planet(\"Earth\", 1), Planet(\"Mars\", 2), Planet(\"Venus\", 0)]\nresult = [i.name for i in sorted(items)]",
+      "options": [
+        "['Venus', 'Earth', 'Mars']",
+        "['Mars', 'Earth', 'Venus']",
+        "['Earth', 'Mars', 'Venus']",
+        "[0, 1, 2]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-order-6c1b00",
+      "text": "What is in `result` at the end?",
+      "code": "class Player:\n    def __init__(self, name, points):\n        self.name = name\n        self.points = points\n\n    def __lt__(self, other):\n        return self.points < other.points\n\nitems = [Player(\"Mia\", 50), Player(\"Ada\", 90), Player(\"Kai\", 70)]\nresult = [i.name for i in sorted(items)]",
+      "options": [
+        "['Mia', 'Kai', 'Ada']",
+        "['Ada', 'Kai', 'Mia']",
+        "['Mia', 'Ada', 'Kai']",
+        "[50, 70, 90]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-ends-c6437d",
+      "text": "What does this print?",
+      "code": "class Book:\n    def __init__(self, name, pages):\n        self.name = name\n        self.pages = pages\n\n    def __lt__(self, other):\n        return self.pages < other.pages\n\nitems = [Book(\"Dune\", 412), Book(\"Emma\", 474), Book(\"Momo\", 300)]\nprint(max(items).name, min(items).name)",
+      "options": ["Emma Momo", "Momo Emma", "474 300", "Dune Momo"],
+      "answer": 0
+    },
+    {
+      "id": "cp-ends-140028",
+      "text": "What does this print?",
+      "code": "class Room:\n    def __init__(self, name, seats):\n        self.name = name\n        self.seats = seats\n\n    def __lt__(self, other):\n        return self.seats < other.seats\n\nitems = [Room(\"lab\", 6), Room(\"gym\", 50), Room(\"dock\", 20)]\nprint(max(items).name, min(items).name)",
+      "options": ["gym lab", "lab gym", "50 6", "lab dock"],
+      "answer": 0
+    },
+    {
+      "id": "cp-ends-06e445",
+      "text": "What does this print?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def __lt__(self, other):\n        return self.speed < other.speed\n\nitems = [Ship(\"Vega\", 9), Ship(\"Hope\", 12), Ship(\"Bob\", 5)]\nprint(max(items).name, min(items).name)",
+      "options": ["Hope Bob", "Bob Hope", "12 5", "Vega Bob"],
+      "answer": 0
+    },
+    {
+      "id": "cp-tuples-88c4b1",
+      "text": "Tuples are compared one value at a time. What does this print?",
+      "code": "first = (3, 8)\nsecond = (3, 5)\nprint(first < second, first == second)",
+      "options": ["False False", "True False", "False True", "True True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-tuples-f95c12",
+      "text": "Tuples are compared one value at a time. What does this print?",
+      "code": "first = (2, 9)\nsecond = (4, 1)\nprint(first < second, first == second)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "cp-tuples-f9dd8b",
+      "text": "Tuples are compared one value at a time. What does this print?",
+      "code": "first = (\"Ada\", 7)\nsecond = (\"Ada\", 7)\nprint(first < second, first == second)",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-f2fcc2",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def ___(self, other):\n        return self.speed < other.speed\n\nitems = [Ship(\"Hope\", 12), Ship(\"Bob\", 5)]\nprint(min(items).name)",
+      "output": "Bob",
+      "options": ["__lt__", "__eq__", "__min__", "lt"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-3722bf",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def ___(self, other):\n        return self.x == other.x\n\nitems = [Point(1, 5), Point(4, 2)]\nprint(Point(4, 9) in items)",
+      "output": "True",
+      "options": ["__eq__", "__lt__", "__in__", "eq"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-4b8ae7",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Crate:\n    def __init__(self, label, weight):\n        self.label = label\n        self.weight = weight\n\n    def ___(self, other):\n        return self.weight < other.weight\n\nitems = [Crate(\"food\", 40), Crate(\"seeds\", 3)]\nprint(sorted(items)[0].label)",
+      "output": "seeds",
+      "options": ["__lt__", "__eq__", "__sort__", "lt"],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-line-f6cd6b",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Card:\n    def __init__(self, color, number):\n        self.color = color\n        self.number = number\n\n    def __eq__(self, other):\n        ___\n\nprint(Card(\"red\", 4) == Card(\"red\", 9))",
+      "output": "True",
+      "options": [
+        "return self.color == other.color",
+        "return self.number == other.number",
+        "return self.color == color",
+        "return self.color != other.color"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-line-7fcb05",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Seat:\n    def __init__(self, row, number):\n        self.row = row\n        self.number = number\n\n    def __eq__(self, other):\n        ___\n\nprint(Seat(3, 11) == Seat(3, 12))",
+      "output": "True",
+      "options": [
+        "return self.row == other.row",
+        "return self.number == other.number",
+        "return self.row == row",
+        "return self.row != other.row"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-gap-line-23f51d",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Book:\n    def __init__(self, name, pages):\n        self.name = name\n        self.pages = pages\n\n    def __eq__(self, other):\n        ___\n\nprint(Book(\"Dune\", 412) == Book(\"Dune\", 600))",
+      "output": "True",
+      "options": [
+        "return self.name == other.name",
+        "return self.pages == other.pages",
+        "return self.name == name",
+        "return self.name != other.name"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-bad-236e0f",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Player:\n    def __init__(self, name, points):\n        self.name = name\n        self.points = points\n\n    def __lt__(self, other):\n        return self.points > other.points\n\nitems = [Player(\"Mia\", 70), Player(\"Kai\", 50), Player(\"Ada\", 90)]\nprint(len(items))\nprint([i.name for i in sorted(items)])",
+      "output": "3\n['Kai', 'Mia', 'Ada']",
+      "options": [
+        "return self.points > other.points",
+        "self.points = points",
+        "items = [Player(\"Mia\", 70), Player(\"Kai\", 50), Player(\"Ada\", 90)]",
+        "print(len(items))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-bad-10ae6c",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Room:\n    def __init__(self, name, floor):\n        self.name = name\n        self.floor = floor\n\n    def __lt__(self, other):\n        return self.floor > other.floor\n\nitems = [Room(\"gym\", 2), Room(\"dock\", 0), Room(\"lab\", 5)]\nprint(len(items))\nprint([i.name for i in sorted(items)])",
+      "output": "3\n['dock', 'gym', 'lab']",
+      "options": [
+        "return self.floor > other.floor",
+        "self.floor = floor",
+        "self.name = name",
+        "items = [Room(\"gym\", 2), Room(\"dock\", 0), Room(\"lab\", 5)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-bad-d354ab",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Crate:\n    def __init__(self, label, weight):\n        self.label = label\n        self.weight = weight\n\n    def __lt__(self, other):\n        return self.weight > other.weight\n\nitems = [Crate(\"tools\", 25), Crate(\"food\", 40), Crate(\"seeds\", 3)]\nprint(len(items))\nprint([i.label for i in sorted(items)])",
+      "output": "3\n['seeds', 'tools', 'food']",
+      "options": [
+        "return self.weight > other.weight",
+        "self.weight = weight",
+        "self.label = label",
+        "items = [Crate(\"tools\", 25), Crate(\"food\", 40), Crate(\"seeds\", 3)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-error-52db29",
+      "text": "Which error stops this program?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def __eq__(self, other):\n        return self.name == other.name\n\nitems = [Ship(\"Hope\", 12), Ship(\"Bob\", 5)]\nprint(sorted(items)[0].name)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cp-error-bd73b4",
+      "text": "Which error stops this program?",
+      "code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return self.x == other.x\n\nitems = [Point(1, 2), Point(3, 4)]\nprint(items[0] == 1)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    }
+  ]
+}
