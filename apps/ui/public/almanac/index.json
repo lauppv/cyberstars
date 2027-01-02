@@ -1665,5 +1665,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 40%"
     }
+  },
+  {
+    "slug": "tetris-the-game-from-a-moscow-lab",
+    "cat": "games",
+    "year": "1984",
+    "title": "Tetris: seven falling shapes from a Moscow computing centre",
+    "excerpt": "A programmer in Moscow made a game out of seven shapes. He waited more than ten years to earn money from it.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/alexey-pajitnov.webp",
+      "alt": "Alexey Pajitnov smiling at a conference in 2024, with the word Tetris on his jacket",
+      "credit": "Official GDC",
+      "source": "https://commons.wikimedia.org/wiki/File:Alexey_Pajitnov_GDC_2024_(cropped).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 25%"
+    }
   }
 ]

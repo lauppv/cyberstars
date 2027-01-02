@@ -1,0 +1,18 @@
+{
+  "slug": "tetris-the-game-from-a-moscow-lab",
+  "cat": "games",
+  "year": "1984",
+  "title": "Tetris: șapte forme care cad, dintr-un centru de calcul din Moscova",
+  "excerpt": "Un programator din Moscova a făcut un joc din șapte forme. A așteptat peste zece ani să câștige bani din el.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/alexey-pajitnov.webp",
+    "alt": "Alexey Pajitnov zâmbind la o conferință în 2024, cu cuvântul Tetris pe geacă",
+    "credit": "Official GDC",
+    "source": "https://commons.wikimedia.org/wiki/File:Alexey_Pajitnov_GDC_2024_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 25%"
+  },
+  "fullText": "Alexey Pajitnov era un programator tânăr din Moscova, pe atunci în Uniunea Sovietică. Lucra la un centru de calcul al Academiei de Științe și îi plăceau jocurile de logică.\n\nCentrul avea un calculator numit Electronika 60. Nu putea să deseneze imagini. Pajitnov scria pentru el jocuri mici, un fel de a vedea totodată ce poate aparatul.\n\nAvea în minte un joc din copilărie. Piesele lui se numesc pentomino și fiecare e făcută din cinci pătrate. Pajitnov și-a făcut piesele din patru pătrate. Așa a rămas cu numai șapte forme.\n\nÎn jocul lui, piesele cădeau de sus în jos. Le roteai și le mutai ca să umpli linii întregi, fără găuri. O linie plină dispărea. Neavând imagini, fiecare pătrat de pe ecran era făcut din două paranteze drepte, așa: [ ].\n\nA numit jocul Tetris, de la „tetra”, cuvântul grecesc pentru patru, și de la tenis, sportul lui preferat. Anul dat de obicei pentru prima versiune e 1984. Programatorii din jurul lui l-au îndrăgit imediat.\n\nLumea voia Tetris pe IBM PC, un calculator mai răspândit, cu grafică mai bună. Versiunea aceea a făcut-o Vadim Gerasimov, care avea doar 16 ani. Oamenii au copiat-o pe dischete și în scurt timp era în toată Moscova.\n\nPajitnov nu primea bani pentru joc. În Uniunea Sovietică, asemenea idei erau ale statului. Firme din Vest voiau să vândă Tetris. În 1988, jocul a apărut în Regatul Unit și în Statele Unite.\n\nApoi Henk Rogers, un om de afaceri olandez care trăia în Japonia, a avut o idee. Tetris era perfect pentru Game Boy, noua consolă mică de la Nintendo. Numai că mai multe firme spuneau că jocul e al lor. Așa că Rogers a zburat la Moscova să afle al cui era cu adevărat. Acolo l-a cunoscut pe Pajitnov și cei doi s-au împrietenit. Rogers s-a întors acasă cu un contract semnat. Tetris venea în cutie odată cu Game Boy și s-a vândut în zeci de milioane de exemplare.\n\nÎn 1991, Pajitnov s-a mutat în Statele Unite. În 1996, el și Rogers au înființat The Tetris Company. Abia atunci a început Pajitnov să câștige bani din Tetris.\n\nUn joc scris mai întâi pentru un aparat fără imagini se joacă și azi. Regulile lui încap în câteva propoziții. Poate că e un test bun și pentru ideile tale."
+}
