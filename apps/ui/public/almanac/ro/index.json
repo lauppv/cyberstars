@@ -1682,5 +1682,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 25%"
     }
+  },
+  {
+    "slug": "the-macintosh-1984",
+    "cat": "hardware",
+    "year": "1984",
+    "title": "Ziua în care Macintosh a vorbit",
+    "excerpt": "În 1984, Apple a arătat un computer mic, cu mouse și desene pe ecran. Apoi computerul a început să vorbească.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/macintosh-128k.webp",
+      "alt": "Primul Macintosh, cu tastatura și mouse-ul lui, expus într-un muzeu",
+      "credit": "Sailko",
+      "source": "https://commons.wikimedia.org/wiki/File:Computer_macintosh_128k,_1984_(all_about_Apple_onlus).jpg",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "focus": "50% 30%"
+    }
   }
 ]
