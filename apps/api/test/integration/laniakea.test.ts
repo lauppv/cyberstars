@@ -95,7 +95,7 @@ describe('Laniakea', () => {
     const { agent, userId } = await student();
     const opened = await agent.post('/api/laniakea/print/quiz').send({ lang: 'ro' }).expect(200);
     expect(opened.body.mode).toBe('conquer');
-    expect(opened.body.questions).toHaveLength(10);
+    expect(opened.body.questions).toHaveLength(6);
     for (const q of opened.body.questions) {
       expect(['choose', 'type', 'click-line']).toContain(q.form);
       if (q.form === 'choose') expect(q.options).toHaveLength(4);
@@ -104,7 +104,7 @@ describe('Laniakea', () => {
 
     const right = await rightChoices(userId);
     let last;
-    for (let i = 0; i < 10; i++) last = await answer(agent, i, right[i]).expect(200);
+    for (let i = 0; i < 6; i++) last = await answer(agent, i, right[i]).expect(200);
     expect(last!.body).toMatchObject({ status: 'passed', leveledUp: true, correct: true });
 
     const state = await agent.get('/api/laniakea').expect(200);
@@ -121,7 +121,7 @@ describe('Laniakea', () => {
     const pass = async () => {
       await agent.post('/api/laniakea/print/quiz').send({ lang: 'en' }).expect(200);
       const right = await rightChoices(userId);
-      for (let i = 0; i < 10; i++) await answer(agent, i, right[i]).expect(200);
+      for (let i = 0; i < 6; i++) await answer(agent, i, right[i]).expect(200);
     };
     await pass();
     await pass();
@@ -165,7 +165,7 @@ describe('Laniakea', () => {
       data: {
         quiz: {
           ...twoQuiz,
-          ids: [id, ...twoQuiz.ids.filter((q) => q !== id).slice(0, 9)],
+          ids: [id, ...twoQuiz.ids.filter((q) => q !== id).slice(0, twoQuiz.ids.length - 1)],
           forms: twoQuiz.ids.map(() => 'choose'),
         },
       },
@@ -198,18 +198,42 @@ describe('Laniakea', () => {
     expect(Object.keys(stat)).not.toContain('userId');
   });
 
-  it('ends a test at the fifth wrong answer and holds the planet for five minutes', async () => {
+  it('ends a test at the third wrong answer and holds the planet for five minutes', async () => {
     const { agent, userId } = await student();
     await agent.post('/api/laniakea/print/quiz').send({ lang: 'en' }).expect(200);
     const right = await rightChoices(userId);
     let last;
-    for (let i = 0; i < 5; i++) last = await answer(agent, i, (right[i] + 1) % 4).expect(200);
+    for (let i = 0; i < 3; i++) last = await answer(agent, i, (right[i] + 1) % 4).expect(200);
     expect(last!.body.status).toBe('failed');
     expect(Date.parse(last!.body.planet.retryAt) - Date.now()).toBeGreaterThan(4 * 60_000);
 
     const refused = await agent.post('/api/laniakea/print/quiz').send({ lang: 'en' }).expect(409);
     expect(refused.body.error).toBe('This planet opens for another try soon');
-    await answer(agent, 5, 0).expect(404);
+    await answer(agent, 3, 0).expect(404);
+  });
+
+  it('lets a test of ten questions, drawn when tests were that long, end by its own rule', async () => {
+    const { agent, userId } = await student();
+    await agent.post('/api/laniakea/print/quiz').send({ lang: 'en' }).expect(200);
+    const row = await prisma.laniakeaPlanet.findUniqueOrThrow({ where: PRINT(userId) });
+    const quiz = row.quiz as unknown as StoredQuiz;
+    const more = [...answers.keys()].filter((id) => !quiz.ids.includes(id));
+    const ids = [...quiz.ids, ...more].slice(0, 10);
+    await prisma.laniakeaPlanet.update({
+      where: PRINT(userId),
+      data: { quiz: { ...quiz, ids, orders: ids.map(() => [0, 1, 2, 3]) } },
+    });
+    const right = await rightChoices(userId);
+    expect(right).toHaveLength(10);
+
+    // Four wrong answers, one more than a test of six takes, then six right
+    let last;
+    for (let i = 0; i < 10; i++) {
+      last = await answer(agent, i, i < 4 ? (right[i] + 1) % 4 : right[i]).expect(200);
+      expect(last.body.status).toBe(i < 9 ? 'active' : 'passed');
+    }
+    expect(last!.body.leveledUp).toBe(true);
+    await answer(agent, 10, 0).expect(404);
   });
 
   it('checks a typed answer in the language the test started in', async () => {
@@ -222,7 +246,8 @@ describe('Laniakea', () => {
     )!;
     const row = await prisma.laniakeaPlanet.findUniqueOrThrow({ where: PRINT(userId) });
     const quiz = row.quiz as unknown as StoredQuiz;
-    const ids = [typed.id, ...quiz.ids.filter((id) => id !== typed.id).slice(0, 9)];
+    const others = quiz.ids.filter((id) => id !== typed.id).slice(0, quiz.ids.length - 1);
+    const ids = [typed.id, ...others];
     await prisma.laniakeaPlanet.update({
       where: PRINT(userId),
       data: { quiz: { ...quiz, ids, forms: ids.map((_, i) => (i === 0 ? 'type' : 'choose')) } },

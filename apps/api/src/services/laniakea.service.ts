@@ -5,11 +5,11 @@ import {
   LANIAKEA_COURSE,
   QUIZ_IDLE_MS,
   QUIZ_LENGTH,
-  QUIZ_OUT,
   QUIZ_RETRY_MS,
   QUIZ_SAME_TEXT,
   nextRecapAt,
   planetLessons,
+  quizOut,
   type LaniakeaPlanet,
   type LaniakeaState,
   type QuizAnswer,
@@ -358,10 +358,11 @@ export async function startQuiz(
 }
 
 // Answers the test's next question. The right answer comes back at once; the
-// test ends once QUIZ_OUT answers are wrong, a failure that holds the planet for
-// QUIZ_RETRY_MS, or after its last question, a pass. The same answer sent again
-// gets the same reply. Each new answer also counts for its question, for the
-// admin's list of the most missed ones.
+// test ends once it can no longer be passed (quizOut of its own length, so a
+// test drawn when tests were longer ends by the rule it began under), a failure
+// that holds the planet for QUIZ_RETRY_MS, or after its last question, a pass.
+// The same answer sent again gets the same reply. Each new answer also counts
+// for its question, for the admin's list of the most missed ones.
 export async function answerQuiz(
   userId: number,
   slug: string,
@@ -400,7 +401,7 @@ export async function answerQuiz(
       correct: answer.correct,
     };
 
-    if (wrong >= QUIZ_OUT) {
+    if (wrong >= quizOut(quiz.ids.length)) {
       const retryAt = new Date(now.getTime() + QUIZ_RETRY_MS);
       const planet = planetView(slug, { ...row, retryAt }, true, true, now, day);
       return {

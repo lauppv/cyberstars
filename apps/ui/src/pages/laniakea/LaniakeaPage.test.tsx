@@ -308,14 +308,14 @@ describe('LaniakeaPage', () => {
     h.startQuiz.mockResolvedValue({
       slug: 'lists',
       mode: 'recap',
-      questions: Array.from({ length: 10 }, () => ({
+      questions: Array.from({ length: 6 }, () => ({
         form: 'choose',
         text: 'Q?',
         code: null,
         output: null,
         options: ['a', 'b', 'c', 'd'],
       })),
-      answers: Array(9).fill({ reply: 0, correct: true, right: 0 }),
+      answers: Array(5).fill({ reply: 0, correct: true, right: 0 }),
     });
     const kept = testPlanet({ slug: 'lists', level: 8 });
     h.answerQuiz.mockResolvedValue({
@@ -350,14 +350,14 @@ describe('LaniakeaPage', () => {
     h.startQuiz.mockResolvedValue({
       slug: 'recap-variables',
       mode: 'conquer',
-      questions: Array.from({ length: 10 }, () => ({
+      questions: Array.from({ length: 6 }, () => ({
         form: 'choose',
         text: 'Q?',
         code: null,
         output: null,
         options: ['a', 'b', 'c', 'd'],
       })),
-      answers: Array(9).fill({ reply: 0, correct: true, right: 0 }),
+      answers: Array(5).fill({ reply: 0, correct: true, right: 0 }),
     });
     const won = testPlanet({ slug: 'recap-variables', level: 1 });
     h.answerQuiz.mockResolvedValue({
