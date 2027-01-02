@@ -1,0 +1,18 @@
+{
+  "slug": "curl-the-tool-one-man-has-looked-after",
+  "cat": "oss",
+  "year": "1998",
+  "title": "curl: unealta mică de care Daniel Stenberg are grijă din anii '90",
+  "excerpt": "Un bot de chat avea nevoie de cursul valutar. Unealta folosită pentru asta trăiește azi în telefoane și mașini.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/daniel-stenberg-2015.webp",
+    "alt": "Daniel Stenberg, creatorul curl, într-o cămașă portocalie, într-o fotografie din 2015",
+    "credit": "Daniel Stenberg",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniel_Stenberg.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "53% 35%"
+  },
+  "fullText": "În 1996, un programator din Suedia, Daniel Stenberg, scria un bot, adică un program care răspunde singur. Botul lui trăia pe IRC, un sistem vechi de chat în grup. Voia ca botul să le spună oamenilor cursul valutar: cât valorează un fel de bani în alt fel de bani.\n\nCursurile erau pe pagini web, așa că avea nevoie de o unealtă mică să le aducă. Nu a pornit de la zero. A găsit un program gratuit numit httpget, scris de alt programator. Stenberg l-a îmbunătățit și, curând, el era cel care avea grijă de el.\n\nApoi unealta a învățat lucruri noi. A început să folosească FTP, un alt mod de a muta fișiere, așa că numele httpget nu se mai potrivea. A devenit urlget. Mai târziu putea și să trimită fișiere, nu doar să le primească. Numele era iar greșit. În martie 1998, unealta a apărut cu unul nou: curl.\n\nNumele înseamnă cam „client pentru URL-uri”. Un URL este o adresă web. Îi dai lui curl o adresă, iar el mută date de acolo sau într-acolo. Programatorii îl scriu adesea într-un terminal, fereastra cu text în care dai comenzi unui calculator. Mai există și libcurl, același motor într-o formă pe care o pot folosi alte programe. Azi știe multe protocoale, adică regulile după care calculatoarele vorbesc între ele. HTTP, folosit de paginile web, este unul dintre ele.\n\nStenberg a rămas alături de proiect. Vreo douăzeci de ani a fost mai ales o muncă pentru timpul lui liber. Mulți alți oameni au ajutat cu cod, idei și rapoarte de bug-uri. În 2019, a început să lucreze la curl cu normă întreagă.\n\nUnde este azi? În telefoane, calculatoare, mașini și chiar în bancomate. E open source, așa că oricine îi poate citi codul și îl poate folosi gratuit. În 2017, îl foloseau peste 200 de companii internaționale, printre care Apple și Google.\n\nNimeni nu poate număra toate copiile. Stenberg însuși estimează că curl e instalat de zece miliarde de ori sau mai mult.\n\nÎn 2017, asociația inginerilor din Suedia i-a dat Premiul Polhem, un premiu suedez vechi și important. Printre câștigătorii de dinaintea lui sunt cei doi inventatori ai unui nou fel de frigider.\n\nȘi totul a început pentru că un bot de chat avea nevoie de cifre proaspete despre bani."
+}

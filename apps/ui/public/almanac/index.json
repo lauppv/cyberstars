@@ -2321,5 +2321,22 @@
     "title": "Grigore Moisil: a logician who backed Romania's first computers",
     "excerpt": "A mathematics professor studied logic, and helped Romania start working with computers.",
     "readTime": "2 min"
+  },
+  {
+    "slug": "curl-the-tool-one-man-has-looked-after",
+    "cat": "oss",
+    "year": "1998",
+    "title": "curl: the small tool Daniel Stenberg has cared for since the 1990s",
+    "excerpt": "A chat bot needed money exchange rates. The small tool used for that job now lives in phones and cars.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/daniel-stenberg-2015.webp",
+      "alt": "Daniel Stenberg, who created curl, in an orange shirt, in a 2015 photo",
+      "credit": "Daniel Stenberg",
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Stenberg.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "53% 35%"
+    }
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "slug": "curl-the-tool-one-man-has-looked-after",
+  "cat": "oss",
+  "year": "1998",
+  "title": "curl: the small tool Daniel Stenberg has cared for since the 1990s",
+  "excerpt": "A chat bot needed money exchange rates. The small tool used for that job now lives in phones and cars.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/daniel-stenberg-2015.webp",
+    "alt": "Daniel Stenberg, who created curl, in an orange shirt, in a 2015 photo",
+    "credit": "Daniel Stenberg",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniel_Stenberg.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "53% 35%"
+  },
+  "fullText": "In 1996, a programmer in Sweden called Daniel Stenberg was writing a bot, a program that answers by itself. His bot lived on IRC, an old system for group chat. He wanted it to tell people exchange rates: how much one kind of money is worth in another.\n\nThe rates were on web pages, so he needed a small tool to fetch them. He did not start from zero. He found a free program called httpget, which another programmer had written. Stenberg improved it, and soon he was the one who took care of it.\n\nThen the tool learned more tricks. It began to use FTP, another way to move files, so the name httpget did not fit. It became urlget. Later it could also send files, not only get them. The name was wrong again. In March 1998, the tool came out with a new one: curl.\n\nThe name means something like \"client for URLs\". A URL is a web address. You give curl an address, and it moves data from there or to there. Programmers often type it in a terminal, the text window where you give commands to a computer. There is also libcurl, the same engine in a form that other programs can use. Today it speaks many protocols, the rules that computers follow when they talk. HTTP, which web pages use, is one of them.\n\nStenberg stayed with the project. For about twenty years, it was mostly work for his spare time. Many other people helped with code, ideas and reports of bugs. In 2019, he began to work on curl full time.\n\nWhere is it today? It is inside phones, computers, cars and even cash machines. It is open source, so anyone can read its code and use it for free. By 2017, more than 200 international companies used it, including Apple and Google.\n\nNobody can count all the copies. Stenberg's own estimate is that curl is installed ten billion times or more.\n\nIn 2017, the association of Swedish engineers gave him the Polhem Prize, an old and important award in Sweden. Earlier winners include the two inventors of a new kind of refrigerator.\n\nAnd it all began because a chat bot needed fresh numbers about money."
+}

@@ -2321,5 +2321,22 @@
     "title": "Grigore Moisil: logicianul care a sprijinit primele calculatoare",
     "excerpt": "Un profesor de matematică studia logica și a ajutat România să înceapă să lucreze cu calculatoarele.",
     "readTime": "2 min"
+  },
+  {
+    "slug": "curl-the-tool-one-man-has-looked-after",
+    "cat": "oss",
+    "year": "1998",
+    "title": "curl: unealta mică de care Daniel Stenberg are grijă din anii '90",
+    "excerpt": "Un bot de chat avea nevoie de cursul valutar. Unealta folosită pentru asta trăiește azi în telefoane și mașini.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/daniel-stenberg-2015.webp",
+      "alt": "Daniel Stenberg, creatorul curl, într-o cămașă portocalie, într-o fotografie din 2015",
+      "credit": "Daniel Stenberg",
+      "source": "https://commons.wikimedia.org/wiki/File:Daniel_Stenberg.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "focus": "53% 35%"
+    }
   }
 ]
