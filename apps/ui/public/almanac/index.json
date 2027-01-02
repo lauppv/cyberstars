@@ -2386,5 +2386,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "60% 55%"
     }
+  },
+  {
+    "slug": "log4shell-one-line-of-text-many-open-doors",
+    "cat": "security",
+    "year": "2021",
+    "title": "Log4Shell: one line of text, many open doors",
+    "excerpt": "In 2021, a free library used by countless programs could be tricked by a special line of text.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/log4shell-cern-servers.webp",
+      "alt": "A large room full of server racks at CERN in 2010",
+      "credit": "Hugovanmeijeren",
+      "source": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]

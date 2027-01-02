@@ -1,0 +1,17 @@
+{
+  "slug": "log4shell-one-line-of-text-many-open-doors",
+  "cat": "security",
+  "year": "2021",
+  "title": "Log4Shell: one line of text, many open doors",
+  "excerpt": "In 2021, a free library used by countless programs could be tricked by a special line of text.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/log4shell-cern-servers.webp",
+    "alt": "A large room full of server racks at CERN in 2010",
+    "credit": "Hugovanmeijeren",
+    "source": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fullText": "Programs often write down what happens inside them. They note an error, or what a visitor typed. This diary is called a log. Later, people can read it to find problems. Many Java programs used a free library called Log4j to write it. A library is a piece of ready code.\n\nIn December 2021, the world learned that Log4j had a very serious flaw. If the text had a certain special code in it, Log4j did not just write it down. It followed it. It could connect to another computer on the internet, take code from there and run it.\n\nSo a stranger sometimes only had to send a message. Some of the first examples came from Minecraft, the video game. There, a special line typed in the chat could be enough. The flaw got the name Log4Shell.\n\nAnd Log4j was everywhere. It was used on millions of computers that run online services. Companies had to search to find where they used it, because it was often inside other products.\n\nA member of a security team at Alibaba, a Chinese company, had found the flaw and reported it. The people who looked after Log4j were volunteers of the Apache Software Foundation. They released a fixed version. Then more problems appeared, and more updates followed.\n\nAttackers did not wait. Within days, security experts saw many attempts to use the flaw all over the internet. Teams in many companies had to find every copy of Log4j. Then they had to update it. That was a big job.\n\nWhat can a programmer learn from this? First, know which libraries your program uses, and keep them up to date. A small part that you never think about can open a big door. Second, be careful with text that comes from other people. A message can be more than a message, if a program tries to understand it and obey it.\n\nThird, think of the people behind free code. A few of them can keep a part of the internet working. If you use their work, you can help them too. Report a problem politely, fix a small thing or just say thank you."
+}

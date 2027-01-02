@@ -2386,5 +2386,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "60% 55%"
     }
+  },
+  {
+    "slug": "log4shell-one-line-of-text-many-open-doors",
+    "cat": "security",
+    "year": "2021",
+    "title": "Log4Shell: o linie de text, multe uși deschise",
+    "excerpt": "În 2021, o bibliotecă gratuită folosită de nenumărate programe putea fi păcălită cu un text special.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/log4shell-cern-servers.webp",
+      "alt": "O sală mare plină de rafturi cu servere la CERN, în 2010",
+      "credit": "Hugovanmeijeren",
+      "source": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]

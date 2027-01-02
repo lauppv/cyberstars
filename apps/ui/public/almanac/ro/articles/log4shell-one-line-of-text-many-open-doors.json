@@ -1,0 +1,17 @@
+{
+  "slug": "log4shell-one-line-of-text-many-open-doors",
+  "cat": "security",
+  "year": "2021",
+  "title": "Log4Shell: o linie de text, multe uși deschise",
+  "excerpt": "În 2021, o bibliotecă gratuită folosită de nenumărate programe putea fi păcălită cu un text special.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/log4shell-cern-servers.webp",
+    "alt": "O sală mare plină de rafturi cu servere la CERN, în 2010",
+    "credit": "Hugovanmeijeren",
+    "source": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fullText": "Programele își notează adesea ce se întâmplă în ele. Scriu ce eroare a apărut sau ce a tastat un vizitator. Acest jurnal se numește log. Mai târziu, oamenii îl pot citi ca să găsească probleme. Multe programe Java foloseau pentru el o bibliotecă gratuită numită Log4j. O bibliotecă este o bucată de cod gata făcută.\n\nÎn decembrie 2021, lumea a aflat că Log4j avea o problemă foarte gravă. Dacă textul conținea un anumit cod special, Log4j nu se mulțumea să îl noteze. Îl urma. Putea să se conecteze la alt calculator de pe internet, să ia cod de acolo și să îl ruleze.\n\nAșa că uneori unui străin îi era de ajuns să trimită un mesaj. Unele dintre primele exemple au venit din Minecraft, jocul video. Acolo, un rând special scris în chat putea fi suficient. Problema a primit numele Log4Shell.\n\nȘi Log4j era peste tot. Era folosit pe milioane de calculatoare care țin servicii online. Firmele au trebuit să caute ca să afle unde îl folosesc, pentru că era adesea în interiorul altor produse.\n\nUn membru al unei echipe de securitate de la Alibaba, o firmă din China, descoperise problema și o raportase. De Log4j aveau grijă voluntari ai fundației Apache Software Foundation. Ei au publicat o versiune reparată. Apoi au apărut alte probleme și au urmat alte actualizări.\n\nAtacatorii n-au așteptat. În câteva zile, experții în securitate au văzut multe încercări de a folosi problema peste tot pe internet. Echipele din multe firme au trebuit să găsească fiecare copie de Log4j. Apoi au trebuit să o actualizeze. A fost o muncă mare.\n\nCe poate învăța un programator de aici? Întâi, să știe ce biblioteci folosește programul lui și să le țină la zi. O piesă mică, la care nu te gândești niciodată, poate deschide o ușă mare. Apoi, atenție la textul care vine de la alți oameni. Un mesaj poate fi mai mult decât un mesaj, dacă un program încearcă să-l înțeleagă și să-l asculte.\n\nÎn al treilea rând, gândește-te la oamenii din spatele codului gratuit. Câțiva dintre ei pot ține în funcțiune o parte din internet. Dacă le folosești munca, îi poți ajuta și tu. Raportează politicos o problemă, repară ceva mic sau doar spune mulțumesc."
+}
