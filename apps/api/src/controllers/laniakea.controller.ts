@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
+import type { QuizReply } from '@cyberstars/shared/laniakea';
 import * as laniakeaService from '../services/laniakea.service.js';
 import * as recapsService from '../services/laniakea-recaps.service.js';
 
@@ -33,7 +34,7 @@ export async function answerQuiz(req: Request, res: Response, next: NextFunction
   try {
     const { index, reply, choice } = req.body as {
       index: number;
-      reply?: number | string;
+      reply?: QuizReply;
       choice?: number;
     };
     res.json(

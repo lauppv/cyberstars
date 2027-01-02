@@ -4,6 +4,11 @@ import {
   assignForms,
   formsOf,
   lineOf,
+  orderRight,
+  puzzleLines,
+  puzzleOf,
+  showable,
+  shownOrder,
   spreadForms,
   typedAnswer,
   typedRight,
@@ -77,10 +82,130 @@ describe('formsOf', () => {
     expect(formsOf(question({ kind: 'wrong-line', code: null }))).toEqual(['choose']);
   });
 
+  it('puts in order only a question made with the orders of its lines', () => {
+    expect(formsOf(sum())).toEqual(['choose', 'type', 'order']);
+    expect(formsOf(sum({ orders: undefined }))).toEqual(['choose', 'type']);
+    expect(formsOf(sum(), sum({ orders: undefined }))).toEqual(['choose', 'type']);
+  });
+
   it('needs the way to work in the language shown too', () => {
     const en = question({ options: ['Hi', 'a', 'b', 'c'] });
     const ro = question({ options: ['x'.repeat(70), 'a', 'b', 'c'] });
     expect(formsOf(en, ro)).toEqual(['choose']);
+  });
+});
+
+// A program whose first two lines can swap, so two orders print the same
+const SUM = 'a = 2\nb = 3\n\ntotal = a + b\nprint(total)';
+const sum = (over: Partial<PoolQuestion> = {}) =>
+  question({ code: SUM, options: ['5', '23', '6', '1'], orders: ['0123', '1023'], ...over });
+
+describe('puzzleOf', () => {
+  it("takes a program's lines without the empty ones, each with its indent", () => {
+    expect(puzzleLines('x = 1\n\nif x:\n    print(x)\n  \n')).toEqual([
+      'x = 1',
+      'if x:',
+      '    print(x)',
+    ]);
+  });
+
+  it('puts in order the program a question shows, with what it prints', () => {
+    expect(puzzleOf(sum())).toEqual({
+      lines: ['a = 2', 'b = 3', 'total = a + b', 'print(total)'],
+      output: '5',
+      orders: [
+        [0, 1, 2, 3],
+        [1, 0, 2, 3],
+      ],
+    });
+  });
+
+  it('puts in order the program that is the right option, or the one with its gap filled', () => {
+    const which = sum({ kind: 'which-program', code: null, output: '5', options: [SUM, 'a', 'b'] });
+    expect(puzzleOf(which)).toMatchObject({ lines: puzzleOf(sum())!.lines, output: '5' });
+    const gap = sum({
+      kind: 'missing-line',
+      code: 'a = 2\nb = 3\ntotal = a + b\n___',
+      output: '5',
+      options: ['print(a)', 'print(total)', 'x', 'y'],
+      answer: 1,
+    });
+    expect(puzzleOf(gap)).toMatchObject({ lines: puzzleOf(sum())!.lines, output: '5' });
+    const value = sum({
+      kind: 'missing-value',
+      code: 'a = 2\nb = ___\ntotal = a + b\nprint(total)',
+      output: '5',
+      options: ['3', '2', '1', '0'],
+    });
+    expect(puzzleOf(value)).toMatchObject({ lines: puzzleOf(sum())!.lines, output: '5' });
+  });
+
+  it('is none without the orders, without a whole program, or with orders of other lines', () => {
+    expect(puzzleOf(sum({ orders: undefined }))).toBeNull();
+    for (const kind of [null, 'wrong-line', 'holds', 'which-input', 'which-error']) {
+      expect(puzzleOf(sum({ kind }))).toBeNull();
+    }
+    expect(puzzleOf(sum({ code: null }))).toBeNull();
+    expect(puzzleOf(sum({ kind: 'which-program' }))).toBeNull();
+    expect(puzzleOf(sum({ kind: 'missing-line' }))).toBeNull();
+    for (const orders of [['012'], ['0124'], ['0113'], ['01x3']]) {
+      expect(puzzleOf(sum({ orders }))).toBeNull();
+    }
+  });
+});
+
+describe('orderRight', () => {
+  const puzzle = puzzleOf(sum())!;
+
+  it('takes every order that prints the same, and no other', () => {
+    expect(orderRight(puzzle, [0, 1, 2, 3])).toBe(true);
+    expect(orderRight(puzzle, [1, 0, 2, 3])).toBe(true);
+    expect(orderRight(puzzle, [0, 1, 3, 2])).toBe(false);
+    expect(orderRight(puzzle, [2, 0, 1, 3])).toBe(false);
+  });
+
+  it('counts two equal lines as one', () => {
+    const twice = puzzleOf(
+      sum({ code: 'print(1)\nprint(1)\nprint(2)\nprint(3)', orders: ['0123'] }),
+    )!;
+    expect(orderRight(twice, [1, 0, 2, 3])).toBe(true);
+    expect(orderRight(twice, [0, 2, 1, 3])).toBe(false);
+  });
+});
+
+describe('shownOrder', () => {
+  it("shuffles the options' places for a question asked with them or by typing", () => {
+    for (let seed = 1; seed < 20; seed++) {
+      for (const form of ['choose', 'type'] as const) {
+        expect([...shownOrder(sum(), form, stream(seed))].sort()).toEqual([0, 1, 2, 3]);
+      }
+    }
+  });
+
+  it("shuffles a puzzle's lines into an order that isn't right yet", () => {
+    const puzzle = puzzleOf(sum())!;
+    const seen = new Set<string>();
+    for (let seed = 1; seed < 200; seed++) {
+      const order = shownOrder(sum(), 'order', stream(seed * 104729));
+      expect([...order].sort()).toEqual([0, 1, 2, 3]);
+      expect(orderRight(puzzle, order)).toBe(false);
+      seen.add(order.join(''));
+    }
+    expect(seen.size).toBeGreaterThan(10);
+  });
+});
+
+describe('showable', () => {
+  it("takes the lines' places for a puzzle and the options' places for the rest", () => {
+    const five = sum({ code: `${SUM}\nprint(a)`, orders: ['01234'] });
+    expect(showable(five, 'order', [4, 3, 2, 1, 0])).toBe(true);
+    expect(showable(five, 'order', [3, 2, 1, 0])).toBe(false);
+    expect(showable(five, 'choose', [3, 2, 1, 0])).toBe(true);
+    expect(showable(five, 'choose', [4, 3, 2, 1, 0])).toBe(false);
+    expect(showable(five, 'choose', [0, 1, 2, 2])).toBe(false);
+    expect(showable(five, 'choose', [0, 1, 2, 3.5])).toBe(false);
+    expect(showable(five, 'choose', 'x')).toBe(false);
+    expect(showable(sum({ orders: undefined }), 'order', [0, 1, 2, 3])).toBe(false);
   });
 });
 

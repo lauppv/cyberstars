@@ -30,6 +30,11 @@ import {
   assignForms,
   formsOf,
   lineOf,
+  orderRight,
+  puzzleOf,
+  showable,
+  shownOrder,
+  shuffle,
   spreadForms,
   typedAnswer,
   typedRight,
@@ -51,15 +56,6 @@ const FIRST_STEPS = PLANET_LIST[0].lessons;
 export function dayMs(): number {
   const override = Number(process.env.LANIAKEA_DAY_MS);
   return !config.isProduction && override > 0 ? override : DAY_MS;
-}
-
-function shuffle<T>(items: T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
 }
 
 type Drawable = Pick<PoolQuestion, 'id' | 'template' | 'text'>;
@@ -182,10 +178,19 @@ function questionOf(spec: QuizSpec, id: string) {
 }
 
 // How the test asks its question at `index`, `q` as the student reads it: the
-// way it was drawn with, unless the question can no longer be asked so.
+// way it was drawn with, unless the question can no longer be asked so, or
+// what the test kept to show isn't what that way shows.
 function formAt(quiz: StoredQuiz, index: number, q: PoolQuestion): QuizForm {
   const form = quiz.forms?.[index] ?? 'choose';
-  return formsOf(q).includes(form) ? form : 'choose';
+  return formsOf(q).includes(form) && showable(q, form, quiz.orders[index]) ? form : 'choose';
+}
+
+// The places of the question's options in the order the test shows them: as
+// the file has them when the test kept its lines' places instead and the
+// question can no longer be put in order.
+function optionsAt(quiz: StoredQuiz, index: number, q: PoolQuestion): number[] {
+  const order = quiz.orders[index];
+  return showable(q, 'choose', order) ? order : q.options.map((_, k) => k);
 }
 
 // The question at `index` in the language the test is read in.
@@ -209,24 +214,39 @@ function answerOf(
     const correct = typeof reply === 'string' && typedRight(typedAnswer(q)!, reply, rightText);
     return { reply, correct, right: rightText };
   }
+  if (form === 'order') {
+    // The lines' places in the program, as shown and as the reply puts them
+    const puzzle = puzzleOf(q)!;
+    const lines = quiz.orders[index];
+    const correct =
+      showable(q, form, reply) &&
+      orderRight(
+        puzzle,
+        reply.map((place) => lines[place]),
+      );
+    // Another order may print the same, so a right reply is its own right one
+    const asWritten = puzzle.lines.map((_, line) => lines.indexOf(line));
+    return { reply, correct, right: correct ? reply : asWritten };
+  }
   const right =
     form === 'click-line'
       ? lineOf(q.code!, rightText)
-      : quiz.orders[index].indexOf(questionOf(spec, quiz.ids[index])!.answer);
+      : optionsAt(quiz, index, q).indexOf(questionOf(spec, quiz.ids[index])!.answer);
   return { reply, correct: reply === right, right };
 }
 
 // A reply that fits the question at `index`: an option's place, a line's
-// place in the code, or a text.
+// place in the code, a text, or the shown lines' places in another order.
 function fits(quiz: StoredQuiz, index: number, reply: QuizReply, q: PoolQuestion): boolean {
   const form = formAt(quiz, index, q);
   if (form === 'type') return typeof reply === 'string';
+  if (form === 'order') return showable(q, form, reply);
   const count = form === 'click-line' ? q.code!.split('\n').length : q.options.length;
   return typeof reply === 'number' && Number.isInteger(reply) && reply >= 0 && reply < count;
 }
 
 // The test as the student sees it: each question in the test's language, asked
-// as drawn, its options shuffled as drawn, and the answers so far.
+// as drawn, its options or its lines shuffled as drawn, and the answers so far.
 function quizView(
   slug: string,
   mode: QuizMode,
@@ -243,7 +263,17 @@ function quizView(
       const form = formAt(quiz, i, q);
       if (form === 'type') return { ...base, form, typed: typedAnswer(q)! };
       if (form === 'click-line') return { ...base, form };
-      return { ...base, form, options: quiz.orders[i].map((k) => q.options[k]) };
+      if (form === 'order') {
+        const { lines, output } = puzzleOf(q)!;
+        return {
+          text: q.text,
+          code: null,
+          output,
+          form,
+          lines: quiz.orders[i].map((k) => lines[k]),
+        };
+      }
+      return { ...base, form, options: optionsAt(quiz, i, q).map((k) => q.options[k]) };
     }),
     answers: quiz.answers.map((reply, i) => answerOf(quiz, i, reply, spec, shown)),
   };
@@ -343,11 +373,14 @@ export async function startQuiz(
     const forms = assignForms(ways);
     const order = spreadForms(forms);
     const ids = order.map((i) => drawn.ids[i]);
+    const asked = order.map((i) => forms[i]);
     const quiz: StoredQuiz = {
       ids,
-      orders: ids.map((id) => shuffle(questionOf(spec, id)!.options.map((_, k) => k))),
+      orders: ids.map((id, i) =>
+        shownOrder(questionOf(shown, id) ?? questionOf(spec, id)!, asked[i]),
+      ),
       answers: [],
-      forms: order.map((i) => forms[i]),
+      forms: asked,
       lang,
     };
     return {
@@ -396,7 +429,7 @@ export async function answerQuiz(
     // Counted once, here, since an answer sent again comes back above.
     const counted = {
       questionId: quiz.ids[index],
-      pick: formAt(quiz, index, q) === 'choose' ? quiz.orders[index][reply as number] : null,
+      pick: formAt(quiz, index, q) === 'choose' ? optionsAt(quiz, index, q)[reply as number] : null,
       correct: answer.correct,
     };
 

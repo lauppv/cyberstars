@@ -115,7 +115,11 @@ export function parseQuiz(quiz: unknown, made: unknown = {}): QuizSpec {
     const orders = q.orders;
     if (
       orders !== undefined &&
-      !(Array.isArray(orders) && orders.length > 0 && orders.every((o) => LINE_ORDER.test(o)))
+      !(
+        Array.isArray(orders) &&
+        orders.length > 0 &&
+        orders.every((o) => typeof o === 'string' && LINE_ORDER.test(o))
+      )
     ) {
       throw new Error(`${q.id} has orders that aren't lines' places`);
     }

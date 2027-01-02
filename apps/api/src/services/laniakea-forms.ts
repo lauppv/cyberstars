@@ -7,7 +7,9 @@ import type { PoolQuestion } from './laniakea-quiz.js';
 // typing the answer, when only one text is right: what a program prints, short
 // enough to type, the plain value a variable holds, or the error that stops
 // the program. A question about the line that breaks a program can also be
-// answered by clicking that line in the code.
+// answered by clicking that line in the code. A question about a short whole
+// program and what it prints can be answered by putting the program's lines in
+// order, when the question was made with the orders that print the same.
 
 // A printed answer typed by hand: at most this many lines and characters.
 const TYPED_LINES = 3;
@@ -54,12 +56,105 @@ function clickable(q: PoolQuestion): boolean {
   return q.kind === 'wrong-line' && q.code !== null && lineOf(q.code, rightOf(q)) >= 0;
 }
 
+// The whole program a question is about and what it prints, for the kinds
+// that hold both: the program it shows, the one that is its right option, or
+// the one with its gap filled.
+function programOf(q: PoolQuestion): { program: string; output: string } | null {
+  const right = rightOf(q);
+  if (q.kind === 'prints') return q.code !== null ? { program: q.code, output: right } : null;
+  if (q.kind === 'which-program') {
+    return q.output !== null ? { program: right, output: q.output } : null;
+  }
+  if (q.kind !== 'missing-line' && q.kind !== 'missing-value') return null;
+  if (q.code === null || q.output === null) return null;
+  return { program: q.code.replace(GAP, () => right), output: q.output };
+}
+
+// `order` holds each of the places 0 to n - 1 once.
+function isOrder(order: unknown, n: number): order is number[] {
+  return (
+    Array.isArray(order) &&
+    order.length === n &&
+    new Set(order).size === n &&
+    order.every((k) => Number.isInteger(k) && k >= 0 && k < n)
+  );
+}
+
+// A question asked by putting a program's lines in order: the lines as the
+// program has them, what they must print, and every order that prints it, each
+// the lines' places.
+export interface Puzzle {
+  lines: string[];
+  output: string;
+  orders: number[][];
+}
+
+// The question as a puzzle, or null when it can't be asked so: it has no whole
+// program, or wasn't made with the orders of its lines that print the same.
+export function puzzleOf(q: PoolQuestion): Puzzle | null {
+  const whole = programOf(q);
+  if (!whole || !q.orders) return null;
+  const lines = puzzleLines(whole.program);
+  const orders = q.orders.map((order) => [...order].map(Number));
+  if (!orders.every((order) => isOrder(order, lines.length))) return null;
+  return { lines, output: whole.output, orders };
+}
+
+// The program's lines put in the order `placed`, each a line's place in the
+// program, print what the program prints. Two equal lines count as one, so
+// swapping them changes nothing.
+export function orderRight(puzzle: Puzzle, placed: number[]): boolean {
+  const read = (order: number[]) => order.map((i) => puzzle.lines[i]).join('\n');
+  const given = read(placed);
+  return puzzle.orders.some((order) => read(order) === given);
+}
+
 // The ways the question can be asked, in English and as shown, `choose` first.
 export function formsOf(q: PoolQuestion, shown: PoolQuestion = q): QuizForm[] {
   const forms: QuizForm[] = ['choose'];
   if (typedAnswer(q) && typedAnswer(shown)) forms.push('type');
   if (clickable(q) && clickable(shown)) forms.push('click-line');
+  if (puzzleOf(q) && puzzleOf(shown)) forms.push('order');
   return forms;
+}
+
+export function shuffle<T>(items: T[], random = Math.random): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+// A shuffle of the lines is drawn again while it is an order that is already
+// right, this many times at most: at most one order in four is.
+const ORDER_DRAWS = 50;
+
+// What a question of a new test shows, `q` as the student reads it, in the
+// order the test keeps for it: the places of its options, shuffled. A question
+// asked by putting its lines in order keeps the places of its lines instead,
+// shuffled into an order that isn't right yet.
+export function shownOrder(q: PoolQuestion, form: QuizForm, random = Math.random): number[] {
+  if (form === 'order') {
+    const puzzle = puzzleOf(q)!;
+    let order = puzzle.lines.map((_, i) => i);
+    for (let draw = 0; draw < ORDER_DRAWS && orderRight(puzzle, order); draw++) {
+      order = shuffle(order, random);
+    }
+    return order;
+  }
+  return shuffle(
+    q.options.map((_, k) => k),
+    random,
+  );
+}
+
+// `order`, as a test kept it, is one the question asked as `form` can show:
+// the places of its lines for a question put in order, of its options for any
+// other.
+export function showable(q: PoolQuestion, form: QuizForm, order: unknown): order is number[] {
+  return isOrder(order, form === 'order' ? (puzzleOf(q)?.lines.length ?? -1) : q.options.length);
 }
 
 // A printed text as it shows: the ends of its lines and the empty lines at its

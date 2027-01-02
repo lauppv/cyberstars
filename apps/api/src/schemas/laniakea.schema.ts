@@ -1,8 +1,10 @@
 import { z } from 'zod';
 import { QUIZ_LENGTH, QUIZ_OPTIONS } from '@cyberstars/shared/laniakea';
 
-// A line picked is one of a short program's; a text typed is a short answer.
+// A line picked is one of a short program's; a text typed is a short answer;
+// the lines put in order are a few.
 const REPLY_LINES = 200;
+const REPLY_ORDER = 20;
 const REPLY_LENGTH = 500;
 
 export const startQuizSchema = z.object({
@@ -10,7 +12,8 @@ export const startQuizSchema = z.object({
 });
 
 // `index` is the question's place in the test, `reply` the option's or the
-// code line's place as shown, or the text typed. `choice`, an option's place,
+// code line's place as shown, the text typed, or the shown lines' places in the
+// order they were put. `choice`, an option's place,
 // is how a page from before the other ways of asking sends it.
 export const answerQuizSchema = z
   .object({
@@ -20,7 +23,11 @@ export const answerQuizSchema = z
       .min(0)
       .max(QUIZ_LENGTH - 1),
     reply: z
-      .union([z.number().int().min(0).max(REPLY_LINES), z.string().max(REPLY_LENGTH)])
+      .union([
+        z.number().int().min(0).max(REPLY_LINES),
+        z.string().max(REPLY_LENGTH),
+        z.array(z.number().int().min(0).max(REPLY_ORDER)).max(REPLY_ORDER),
+      ])
       .optional(),
     choice: z
       .number()

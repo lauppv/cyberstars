@@ -3,9 +3,11 @@ import { QUIZ_OPTIONS, type QuizForm, type QuizReply } from '@cyberstars/shared/
 import { prisma } from '../config/db.js';
 
 // The test going on, as kept on the planet: its questions by id, each one's
-// options in the order shown (positions in the file's list), how each is asked,
-// the replies so far (an option or a line as its position shown, or the text
-// typed) and the language the student reads it in. A test from before the ways
+// options in the order shown (positions in the file's list; for a question
+// asked by putting its lines in order, the lines' places in the program
+// instead), how each is asked, the replies so far (an option or a line as its
+// position shown, the text typed, or the shown lines' places as put in order)
+// and the language the student reads it in. A test from before the ways
 // of asking and the language were kept has neither: every question chosen from
 // its options, in English.
 export interface StoredQuiz {
