@@ -1,0 +1,268 @@
+{
+  "note": "Made by npm run make:quiz from the templates in range-steps-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "rs-down-9bc4c1",
+      "text": "What does this print?",
+      "code": "for second in range(5, 0, -1):\n    print(second)",
+      "options": ["5\n4\n3\n2\n1", "5\n4\n3\n2\n1\n0", "0\n1\n2\n3\n4", "4\n3\n2\n1"],
+      "answer": 0
+    },
+    {
+      "id": "rs-down-dbbaf1",
+      "text": "What does this print?",
+      "code": "for n in range(10, 0, -3):\n    print(n)",
+      "options": ["10\n7\n4\n1", "0\n3\n6\n9", "9\n6\n3", "9\n6\n3\n0"],
+      "answer": 0
+    },
+    {
+      "id": "rs-down-3fd564",
+      "text": "What does this print?",
+      "code": "for i in range(8, 2, -2):\n    print(i)",
+      "options": ["8\n6\n4", "8\n6\n4\n2", "2\n4\n6", "7\n5\n3"],
+      "answer": 0
+    },
+    {
+      "id": "rs-down-495a4a",
+      "text": "What does this print?",
+      "code": "for n in range(3, -1, -1):\n    print(n)",
+      "options": ["3\n2\n1\n0", "3\n2\n1\n0\n-1", "-1\n0\n1\n2", "2\n1\n0"],
+      "answer": 0
+    },
+    {
+      "id": "rs-list-of-e4c078",
+      "text": "What does this print?",
+      "code": "print(list(range(1, 10, 4)))",
+      "options": ["[1, 5, 9]", "[1, 2, 3, 4, 5, 6, 7, 8, 9]", "[1, 5, 9, 13]", "[5, 9]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-list-of-255f2f",
+      "text": "What does this print?",
+      "code": "print(list(range(0, 20, 5)))",
+      "options": [
+        "[0, 5, 10, 15]",
+        "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]",
+        "[0, 5, 10, 15, 20]",
+        "[5, 10, 15]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-list-of-f07a71",
+      "text": "What does this print?",
+      "code": "print(list(range(20, 0, -5)))",
+      "options": ["[20, 15, 10, 5]", "[]", "[20, 15, 10, 5, 0]", "[15, 10, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-holds-6b1cd4",
+      "text": "What is in `picked` at the end?",
+      "code": "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\npicked = []\nfor i in range(0, len(planets), 2):\n    picked.append(planets[i])",
+      "options": [
+        "['Mercury', 'Earth', 'Jupiter']",
+        "['Venus', 'Mars']",
+        "['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter']",
+        "[0, 2, 4]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-holds-fb345a",
+      "text": "What is in `half` at the end?",
+      "code": "scores = [7, 3, 9, 4]\nhalf = []\nfor i in range(0, len(scores), 2):\n    half.append(scores[i])",
+      "options": ["[7, 9]", "[3, 4]", "[7, 3, 9, 4]", "[0, 2]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-holds-eb012f",
+      "text": "What is in `picked` at the end?",
+      "code": "codes = [\"A1\", \"B2\", \"C3\"]\npicked = []\nfor i in range(0, len(codes), 2):\n    picked.append(codes[i])",
+      "options": ["['A1', 'C3']", "['B2']", "['A1', 'B2', 'C3']", "[0, 2]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-b1a433",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "5\n4\n3\n2\n1",
+      "options": ["5, 0, -1", "5, 1, -1", "0, 5, -1", "5, -1, -1"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-795ef4",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "10\n5",
+      "options": ["10, 0, -5", "10, -1, -5", "0, 10, 5", "10, 0, 5"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-e2a6bc",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "2\n5\n8",
+      "options": ["2, 9, 3", "2, 8, 3", "3, 9, 2", "2, 9, 2"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-e9b085",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "6\n4\n2\n0",
+      "options": ["6, -1, -2", "6, 0, -2", "6, 1, -2", "0, 6, 2"],
+      "answer": 0
+    },
+    {
+      "id": "rs-bad-start-4dc822",
+      "text": "Which line stops this program from printing this?",
+      "code": "planets = [\"Mercury\", \"Venus\", \"Earth\"]\nfor i in range(len(planets), -1, -1):\n    print(i, planets[i])\nprint(\"Done\")",
+      "output": "2 Earth\n1 Venus\n0 Mercury\nDone",
+      "options": [
+        "for i in range(len(planets), -1, -1):",
+        "planets = [\"Mercury\", \"Venus\", \"Earth\"]",
+        "print(i, planets[i])",
+        "print(\"Done\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-bad-start-f47712",
+      "text": "Which line stops this program from printing this?",
+      "code": "readings = [12, 15, 11, 18]\nfor i in range(len(readings), -1, -1):\n    print(i, readings[i])\nprint(\"End of list\")",
+      "output": "3 18\n2 11\n1 15\n0 12\nEnd of list",
+      "options": [
+        "for i in range(len(readings), -1, -1):",
+        "readings = [12, 15, 11, 18]",
+        "print(i, readings[i])",
+        "print(\"End of list\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-bad-start-b68869",
+      "text": "Which line stops this program from printing this?",
+      "code": "crew = [\"Tommy\", \"Lance\"]\nfor i in range(len(crew), -1, -1):\n    print(i, crew[i])\nprint(\"No more\")",
+      "output": "1 Lance\n0 Tommy\nNo more",
+      "options": [
+        "for i in range(len(crew), -1, -1):",
+        "crew = [\"Tommy\", \"Lance\"]",
+        "print(i, crew[i])",
+        "print(\"No more\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-error-d731cc",
+      "text": "Which error stops this program?",
+      "code": "planets = [\"Mercury\", \"Venus\", \"Earth\"]\nfor i in range(3, -1, -1):\n    print(planets[i])",
+      "options": ["IndexError", "TypeError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rs-error-b31899",
+      "text": "Which error stops this program?",
+      "code": "scores = [7, 3, 9, 4]\nfor i in range(0, \"4\", 2):\n    print(scores[i])",
+      "options": ["TypeError", "IndexError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rs-error-5ffc54",
+      "text": "Which error stops this program?",
+      "code": "crew = [\"Tommy\", \"Lance\"]\nfor i in range(1, -1, -1):\n    print(crew[j])",
+      "options": ["NameError", "IndexError", "TypeError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rs-which-3bc06a",
+      "text": "Which program shows this?",
+      "output": "0 Mercury\n2 Earth\n4 Jupiter",
+      "options": [
+        "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\nfor i in range(0, len(planets), 2):\n    print(i, planets[i])",
+        "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\nfor i in range(len(planets)):\n    print(i, planets[i])",
+        "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\nfor i in range(0 + 1, len(planets), 2):\n    print(i, planets[i])",
+        "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\nfor i in range(0, len(planets), 2):\n    print(planets[i])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-which-0353c4",
+      "text": "Which program shows this?",
+      "output": "1 Lance\n3 Mia",
+      "options": [
+        "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1, len(crew), 2):\n    print(i, crew[i])",
+        "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(len(crew)):\n    print(i, crew[i])",
+        "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1 + 1, len(crew), 2):\n    print(i, crew[i])",
+        "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1, len(crew), 2):\n    print(crew[i])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-which-9979fc",
+      "text": "Which program shows this?",
+      "output": "0 10\n3 40",
+      "options": [
+        "levels = [10, 20, 30, 40, 50, 60]\nfor i in range(0, len(levels), 3):\n    print(i, levels[i])",
+        "levels = [10, 20, 30, 40, 50, 60]\nfor i in range(len(levels)):\n    print(i, levels[i])",
+        "levels = [10, 20, 30, 40, 50, 60]\nfor i in range(0 + 1, len(levels), 3):\n    print(i, levels[i])",
+        "levels = [10, 20, 30, 40, 50, 60]\nfor i in range(0, len(levels), 3):\n    print(levels[i])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-line-f3bd1c",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "colors = [\"red\", \"green\", \"blue\"]\n___\n    print(colors[i])",
+      "output": "blue\ngreen\nred",
+      "options": [
+        "for i in range(len(colors) - 1, -1, -1):",
+        "for i in range(len(colors), 0, -1):",
+        "for i in range(len(colors)):",
+        "for i in range(len(colors) - 1, 0, -1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-line-acc9d1",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "levels = [1, 2, 3, 4]\n___\n    print(levels[i])",
+      "output": "4\n3\n2\n1",
+      "options": [
+        "for i in range(len(levels) - 1, -1, -1):",
+        "for i in range(len(levels), 0, -1):",
+        "for i in range(len(levels)):",
+        "for i in range(len(levels) - 1, 0, -1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-line-044171",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "crew = [\"Ida\", \"Ben\", \"Cal\"]\n___\n    print(crew[i])",
+      "output": "Cal\nBen\nIda",
+      "options": [
+        "for i in range(len(crew) - 1, -1, -1):",
+        "for i in range(len(crew), 0, -1):",
+        "for i in range(len(crew)):",
+        "for i in range(len(crew) - 1, 0, -1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-input-0ead96",
+      "text": "What did the user type?",
+      "code": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"Liftoff\")",
+      "output": "3\n2\n1\nLiftoff",
+      "options": ["3", "4", "2", "-3"],
+      "answer": 0
+    },
+    {
+      "id": "rs-input-36f7d4",
+      "text": "What did the user type?",
+      "code": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"Go\")",
+      "output": "5\n4\n3\n2\n1\nGo",
+      "options": ["5", "4", "6", "0"],
+      "answer": 0
+    }
+  ]
+}

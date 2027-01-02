@@ -1,0 +1,227 @@
+{
+  "note": "Made by npm run make:quiz from the templates in generators-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ge-list-75ca7f",
+      "text": "What does this print?",
+      "code": "def tens(limit):\n    n = 10\n    while n <= limit:\n        yield n\n        n += 10\n\nprint(list(tens(40)))",
+      "options": ["[10, 20, 30, 40]", "10", "[20, 30, 40, 50]", "[20, 30, 40]"],
+      "answer": 0
+    },
+    {
+      "id": "ge-list-0fd1cd",
+      "text": "What does this print?",
+      "code": "def powers(limit):\n    n = 1\n    while n < limit:\n        yield n\n        n *= 2\n\nprint(list(powers(20)))",
+      "options": ["[1, 2, 4, 8, 16]", "1", "[2, 4, 8, 16, 32]", "[2, 4, 8, 16]"],
+      "answer": 0
+    },
+    {
+      "id": "ge-list-59d34b",
+      "text": "What does this print?",
+      "code": "def steps(limit):\n    n = 9\n    while n > limit:\n        yield n\n        n -= 3\n\nprint(list(steps(0)))",
+      "options": ["[9, 6, 3]", "9", "[6, 3, 0]", "[6, 3]"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-ce6ff4",
+      "text": "What does this print?",
+      "code": "def colors():\n    yield \"red\"\n    yield \"green\"\n    yield \"blue\"\n\ngen = colors()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["red\ngreen", "red\nred", "red\n['green', 'blue']", "green\nblue"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-e39397",
+      "text": "What does this print?",
+      "code": "def stages():\n    yield \"ready\"\n    yield \"go\"\n    yield \"up\"\n\ngen = stages()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["ready\ngo", "ready\nready", "ready\n['go', 'up']", "go\nup"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-deb7c9",
+      "text": "What does this print?",
+      "code": "def numbers():\n    yield 7\n    yield 4\n    yield 9\n\ngen = numbers()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["7\n4", "7\n7", "7\n[4, 9]", "4\n9"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-c5f3b3",
+      "text": "What does this print?",
+      "code": "def crew():\n    yield \"Ada\"\n    yield \"Ken\"\n    yield \"Mia\"\n\ngen = crew()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["Ada\nKen", "Ada\nAda", "Ada\n['Ken', 'Mia']", "Ken\nMia"],
+      "answer": 0
+    },
+    {
+      "id": "ge-holds-72710b",
+      "text": "What is in `left` at the end?",
+      "code": "def doubles(limit):\n    for n in range(1, limit):\n        yield n * 2\n\ngen = doubles(5)\nnext(gen)\nleft = list(gen)",
+      "options": ["[4, 6, 8]", "[2, 4, 6, 8]", "[6, 8]", "4"],
+      "answer": 0
+    },
+    {
+      "id": "ge-holds-67f457",
+      "text": "What is in `left` at the end?",
+      "code": "def squares(limit):\n    for n in range(limit):\n        yield n * n\n\ngen = squares(4)\nnext(gen)\nleft = list(gen)",
+      "options": ["[1, 4, 9]", "[0, 1, 4, 9]", "[4, 9]", "1"],
+      "answer": 0
+    },
+    {
+      "id": "ge-holds-f1d514",
+      "text": "What is in `left` at the end?",
+      "code": "def multiples(limit):\n    for n in range(1, limit + 1):\n        yield n * 5\n\ngen = multiples(3)\nnext(gen)\nleft = list(gen)",
+      "options": ["[10, 15]", "[5, 10, 15]", "[15]", "10"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-ac5f96",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def big(numbers):\n    for x in numbers:\n        if x > 10:\n            ___ x\n\nprint(list(big([4, 12, 30])))",
+      "output": "[12, 30]",
+      "options": ["yield", "return", "print", "next"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-a03b8a",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def small(readings):\n    for x in readings:\n        if x < 5:\n            ___ x\n\nprint(list(small([3, 8, 1])))",
+      "output": "[3, 1]",
+      "options": ["yield", "return", "print", "next"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-4e8c6f",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def scan(names):\n    for x in names:\n        if len(x) == 3:\n            ___ x\n\nprint(list(scan([\"Ada\", \"Alan\", \"Ken\"])))",
+      "output": "['Ada', 'Ken']",
+      "options": ["yield", "return", "print", "next"],
+      "answer": 0
+    },
+    {
+      "id": "ge-bad-8d780e",
+      "text": "Which line stops this program from printing this?",
+      "code": "def tens(limit):\n    n = 10\n    while n <= limit:\n        yield n\n        n += 10\n\ngen = tens(40)\nprint(next(gen))\nprint(next(gen))",
+      "output": "10\n[20, 30, 40]",
+      "options": ["print(next(gen))", "gen = tens(40)", "n += 10", "yield n"],
+      "answer": 0
+    },
+    {
+      "id": "ge-bad-77efe5",
+      "text": "Which line stops this program from printing this?",
+      "code": "def steps(limit):\n    n = 1\n    while n <= limit:\n        yield n\n        n += 3\n\ngen = steps(10)\nprint(next(gen))\nprint(next(gen))",
+      "output": "1\n[4, 7, 10]",
+      "options": ["print(next(gen))", "gen = steps(10)", "n += 3", "yield n"],
+      "answer": 0
+    },
+    {
+      "id": "ge-bad-35d29b",
+      "text": "Which line stops this program from printing this?",
+      "code": "def evens_up_to(limit):\n    n = 2\n    while n <= limit:\n        yield n\n        n += 2\n\ngen = evens_up_to(8)\nprint(next(gen))\nprint(next(gen))",
+      "output": "2\n[4, 6, 8]",
+      "options": ["print(next(gen))", "gen = evens_up_to(8)", "n += 2", "yield n"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-6c764e",
+      "text": "Which error stops this program?",
+      "code": "def colors():\n    yield \"red\"\n    yield \"blue\"\n\ngen = colors()\nprint(next(gen), word)\nprint(next(gen))",
+      "options": ["NameError", "TypeError", "ZeroDivisionError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-43b7cf",
+      "text": "Which error stops this program?",
+      "code": "def numbers():\n    yield 5\n    yield 8\n\ngen = numbers()\nprint(gen[0])\nprint(next(gen))",
+      "options": ["TypeError", "ZeroDivisionError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-1e60f4",
+      "text": "Which error stops this program?",
+      "code": "def stages():\n    yield \"ready\"\n    yield \"go\"\n\ngen = stages()\nprint(int(next(gen)))\nprint(next(gen))",
+      "options": ["ValueError", "TypeError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-0801b1",
+      "text": "Which error stops this program?",
+      "code": "def values():\n    yield 3\n    yield 3 / 0\n\ngen = values()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-which-4d8de3",
+      "text": "Which program shows this?",
+      "output": "3\n2\n1",
+      "options": [
+        "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor x in countdown(3):\n    print(x)",
+        "def countdown(n):\n    while n > 0:\n        return n\n        n -= 1\n\nfor x in countdown(3):\n    print(x)",
+        "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(3)))",
+        "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(next(countdown(3)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ge-which-0f6685",
+      "text": "Which program shows this?",
+      "output": "15\n10\n5",
+      "options": [
+        "def steps(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nfor x in steps(15):\n    print(x)",
+        "def steps(n):\n    while n > 0:\n        return n\n        n -= 5\n\nfor x in steps(15):\n    print(x)",
+        "def steps(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(list(steps(15)))",
+        "def steps(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(next(steps(15)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ge-which-e7fa7e",
+      "text": "Which program shows this?",
+      "output": "6\n4\n2",
+      "options": [
+        "def timer(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nfor x in timer(6):\n    print(x)",
+        "def timer(n):\n    while n > 0:\n        return n\n        n -= 2\n\nfor x in timer(6):\n    print(x)",
+        "def timer(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(list(timer(6)))",
+        "def timer(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(next(timer(6)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-line-96d536",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def powers():\n    n = 1\n    while n < 200:\n        yield n\n        n *= 3\n\nfound = []\nfor x in powers():\n    if x > 30:\n        ___\n    found.append(x)\nprint(found)",
+      "output": "[1, 3, 9, 27]",
+      "options": ["break", "found = []", "return", "found.append(x)"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-line-8b787b",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def multiples():\n    n = 4\n    while n < 200:\n        yield n\n        n += 4\n\nfound = []\nfor x in multiples():\n    if x > 15:\n        ___\n    found.append(x)\nprint(found)",
+      "output": "[4, 8, 12]",
+      "options": ["break", "found = []", "return", "found.append(x)"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-line-8822c8",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def tens():\n    n = 10\n    while n < 200:\n        yield n\n        n += 10\n\nfound = []\nfor x in tens():\n    if x > 50:\n        ___\n    found.append(x)\nprint(found)",
+      "output": "[10, 20, 30, 40, 50]",
+      "options": ["break", "found = []", "return", "found.append(x)"],
+      "answer": 0
+    },
+    {
+      "id": "ge-input-44fa1f",
+      "text": "What did the user type?",
+      "code": "def doubles(limit):\n    for n in range(1, limit + 1):\n        yield n * 2\n\nprint(list(doubles(int(input()))))",
+      "output": "[2, 4, 6]",
+      "options": ["3", "6", "4", "2"],
+      "answer": 0
+    },
+    {
+      "id": "ge-input-3bacd3",
+      "text": "What did the user type?",
+      "code": "def doubles(limit):\n    for n in range(1, limit + 1):\n        yield n * 2\n\nprint(list(doubles(int(input()))))",
+      "output": "[2, 4, 6, 8, 10]",
+      "options": ["5", "10", "4", "6"],
+      "answer": 0
+    }
+  ]
+}

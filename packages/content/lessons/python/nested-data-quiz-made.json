@@ -1,0 +1,267 @@
+{
+  "note": "Made by npm run make:quiz from the templates in nested-data-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "nd-pick-34099a",
+      "text": "What does this print?",
+      "code": "crew = [\n    {\"name\": \"Ada\", \"age\": 36},\n    {\"name\": \"Alan\", \"age\": 41},\n]\nprint(crew[1][\"name\"])",
+      "options": ["Alan", "Ada", "41", "{'name': 'Alan', 'age': 41}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-pick-0b9ff3",
+      "text": "What does this print?",
+      "code": "ships = [\n    {\"name\": \"Apollo\", \"seats\": 3},\n    {\"name\": \"Vega\", \"seats\": 5},\n]\nprint(ships[0][\"seats\"])",
+      "options": ["3", "5", "Apollo", "{'name': 'Apollo', 'seats': 3}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-pick-77a739",
+      "text": "What does this print?",
+      "code": "rooms = [\n    {\"name\": \"lab\", \"level\": 2},\n    {\"name\": \"gym\", \"level\": 7},\n]\nprint(rooms[1][\"level\"])",
+      "options": ["7", "2", "gym", "{'name': 'gym', 'level': 7}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-pick-642593",
+      "text": "What does this print?",
+      "code": "pets = [\n    {\"name\": \"Rex\", \"age\": 4},\n    {\"name\": \"Tom\", \"age\": 9},\n]\nprint(pets[0][\"name\"])",
+      "options": ["Rex", "Tom", "4", "{'name': 'Rex', 'age': 4}"],
+      "answer": 0
+    },
+    {
+      "id": "nd-inner-06291f",
+      "text": "What is in `picked` at the end?",
+      "code": "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"]}\npicked = moons[\"Mars\"][1]",
+      "options": ["'Deimos'", "'Moon'", "['Phobos', 'Deimos']", "'Phobos'"],
+      "answer": 0
+    },
+    {
+      "id": "nd-inner-ef9d08",
+      "text": "What is in `first` at the end?",
+      "code": "teams = {\"red\": [\"Ada\", \"Alan\"], \"blue\": [\"Tommy\", \"Lance\", \"Ken\"]}\nfirst = teams[\"blue\"][0]",
+      "options": ["'Tommy'", "'Ada'", "['Tommy', 'Lance', 'Ken']", "'Ken'"],
+      "answer": 0
+    },
+    {
+      "id": "nd-inner-3522c1",
+      "text": "What is in `box` at the end?",
+      "code": "shelves = {\"top\": [4, 8], \"bottom\": [15, 16, 23]}\nbox = shelves[\"bottom\"][2]",
+      "options": ["23", "4", "[15, 16, 23]", "16"],
+      "answer": 0
+    },
+    {
+      "id": "nd-loops-81791e",
+      "text": "What does this print?",
+      "code": "crew = [\n    {\"name\": \"Ada\", \"skills\": [\"math\", \"code\"]},\n    {\"name\": \"Alan\", \"skills\": [\"radio\"]},\n]\nfor person in crew:\n    for x in person[\"skills\"]:\n        print(person[\"name\"], x)",
+      "options": [
+        "Ada math\nAda code\nAlan radio",
+        "math\ncode\nradio",
+        "Ada\nAda\nAlan",
+        "Ada math\nAlan radio"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-loops-ea41aa",
+      "text": "What does this print?",
+      "code": "ships = [\n    {\"name\": \"Apollo\", \"cargo\": [\"fuel\"]},\n    {\"name\": \"Vega\", \"cargo\": [\"water\", \"food\"]},\n]\nfor ship in ships:\n    for x in ship[\"cargo\"]:\n        print(ship[\"name\"], x)",
+      "options": [
+        "Apollo fuel\nVega water\nVega food",
+        "fuel\nwater\nfood",
+        "Apollo\nVega\nVega",
+        "Apollo fuel\nVega water"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-count-7a8775",
+      "text": "What is in `count` at the end?",
+      "code": "crew = [\n    {\"name\": \"Ada\", \"skills\": [\"math\", \"code\"]},\n    {\"name\": \"Alan\", \"skills\": [\"cooking\", \"radio\", \"doctor\"]},\n]\ncount = 0\nfor person in crew:\n    count += len(person[\"skills\"])",
+      "options": ["5", "2", "3", "4"],
+      "answer": 0
+    },
+    {
+      "id": "nd-count-d112df",
+      "text": "What is in `count` at the end?",
+      "code": "ships = [\n    {\"name\": \"Apollo\", \"cargo\": [\"fuel\", \"water\", \"food\", \"drill\"]},\n    {\"name\": \"Vega\", \"cargo\": [\"food\", \"rope\", \"lamp\"]},\n]\ncount = 0\nfor ship in ships:\n    count += len(ship[\"cargo\"])",
+      "options": ["7", "2", "3", "4"],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-82d1ea",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"], \"Venus\": []}\nprint(len(moons[___]))",
+      "output": "2",
+      "options": ["\"Mars\"", "\"Earth\"", "\"Venus\"", "0"],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-9579b1",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "teams = {\"red\": [\"Ada\"], \"blue\": [\"Tommy\", \"Lance\", \"Ken\"], \"green\": []}\nprint(len(teams[___]))",
+      "output": "3",
+      "options": ["\"blue\"", "\"red\"", "\"green\"", "0"],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-166692",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "tasks = {\"day\": [\"check\"], \"night\": [\"clean\", \"repair\"], \"noon\": []}\nprint(len(tasks[___]))",
+      "output": "2",
+      "options": ["\"night\"", "\"day\"", "\"noon\"", "0"],
+      "answer": 0
+    },
+    {
+      "id": "nd-bad-key-127810",
+      "text": "Which line stops this program from printing this?",
+      "code": "ada = {\"name\": \"Ada\", \"skills\": [\"math\", \"code\"]}\nalan = {\"name\": \"Alan\", \"skills\": [\"code\", \"radio\"]}\ncrew = [ada, alan]\nneeded = \"radio\"\nfor person in crew:\n    if needed in person[\"name\"]:\n        print(person[\"name\"])",
+      "output": "Alan",
+      "options": [
+        "if needed in person[\"name\"]:",
+        "for person in crew:",
+        "needed = \"radio\"",
+        "print(person[\"name\"])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-bad-key-1c8eac",
+      "text": "Which line stops this program from printing this?",
+      "code": "apollo = {\"name\": \"Apollo\", \"cargo\": [\"water\", \"fuel\"]}\nvega = {\"name\": \"Vega\", \"cargo\": [\"food\"]}\nships = [apollo, vega]\nneeded = \"water\"\nfor ship in ships:\n    if needed in ship[\"name\"]:\n        print(ship[\"name\"])",
+      "output": "Apollo",
+      "options": [
+        "if needed in ship[\"name\"]:",
+        "for ship in ships:",
+        "needed = \"water\"",
+        "print(ship[\"name\"])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-bad-key-c48724",
+      "text": "Which line stops this program from printing this?",
+      "code": "lab = {\"name\": \"lab\", \"tools\": [\"drill\", \"lamp\"]}\ngym = {\"name\": \"gym\", \"tools\": [\"rope\", \"lamp\"]}\nrooms = [lab, gym]\nneeded = \"lamp\"\nfor room in rooms:\n    if needed in room[\"name\"]:\n        print(room[\"name\"])",
+      "output": "lab\ngym",
+      "options": [
+        "if needed in room[\"name\"]:",
+        "for room in rooms:",
+        "needed = \"lamp\"",
+        "print(room[\"name\"])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-error-6a6339",
+      "text": "Which error stops this program?",
+      "code": "crew = [\n    {\"name\": \"Ada\", \"age\": 36},\n    {\"name\": \"Alan\", \"age\": 41},\n]\nprint(crew[2][\"name\"])",
+      "options": ["IndexError", "KeyError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "nd-error-e82b98",
+      "text": "Which error stops this program?",
+      "code": "ships = [\n    {\"name\": \"Apollo\", \"seats\": 3},\n    {\"name\": \"Vega\", \"seats\": 5},\n]\nprint(ships[0][\"cargo\"])",
+      "options": ["KeyError", "IndexError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "nd-error-37ee0f",
+      "text": "Which error stops this program?",
+      "code": "rooms = [\n    {\"name\": \"lab\", \"level\": 2},\n    {\"name\": \"gym\", \"level\": 7},\n]\nprint(rooms[\"name\"])",
+      "options": ["TypeError", "IndexError", "KeyError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "nd-which-7bd0ee",
+      "text": "Which program shows this?",
+      "output": "Earth 1\nMars 2",
+      "options": [
+        "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"]}\nfor k, found in moons.items():\n    print(k, len(found))",
+        "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"]}\nfor k, found in moons.items():\n    print(k, found)",
+        "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"]}\nfor k, found in moons.items():\n    print(k, len(k))",
+        "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\", \"Deimos\"]}\nfor k, found in moons.items():\n    print(k, found[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-which-ad5035",
+      "text": "Which program shows this?",
+      "output": "red 3\nblue 2",
+      "options": [
+        "teams = {\"red\": [\"Ada\", \"Alan\", \"Grace\"], \"blue\": [\"Tommy\", \"Lance\"]}\nfor k, found in teams.items():\n    print(k, len(found))",
+        "teams = {\"red\": [\"Ada\", \"Alan\", \"Grace\"], \"blue\": [\"Tommy\", \"Lance\"]}\nfor k, found in teams.items():\n    print(k, found)",
+        "teams = {\"red\": [\"Ada\", \"Alan\", \"Grace\"], \"blue\": [\"Tommy\", \"Lance\"]}\nfor k, found in teams.items():\n    print(k, len(k))",
+        "teams = {\"red\": [\"Ada\", \"Alan\", \"Grace\"], \"blue\": [\"Tommy\", \"Lance\"]}\nfor k, found in teams.items():\n    print(k, found[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-which-e6d56a",
+      "text": "Which program shows this?",
+      "output": "top 2\nbottom 4",
+      "options": [
+        "shelves = {\"top\": [4, 8], \"bottom\": [15, 16, 23, 42]}\nfor k, found in shelves.items():\n    print(k, len(found))",
+        "shelves = {\"top\": [4, 8], \"bottom\": [15, 16, 23, 42]}\nfor k, found in shelves.items():\n    print(k, found)",
+        "shelves = {\"top\": [4, 8], \"bottom\": [15, 16, 23, 42]}\nfor k, found in shelves.items():\n    print(k, len(k))",
+        "shelves = {\"top\": [4, 8], \"bottom\": [15, 16, 23, 42]}\nfor k, found in shelves.items():\n    print(k, found[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-line-b3af64",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "moons = {\"Earth\": [\"Moon\"], \"Mars\": [\"Phobos\"]}\n___\nprint(moons[\"Mars\"])",
+      "output": "['Phobos', 'Deimos']",
+      "options": [
+        "moons[\"Mars\"].append(\"Deimos\")",
+        "moons.append(\"Deimos\")",
+        "moons[\"Mars\"] = \"Deimos\"",
+        "moons[\"Earth\"].append(\"Deimos\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-line-651d73",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "teams = {\"red\": [\"Ada\"], \"blue\": [\"Tommy\", \"Lance\"]}\n___\nprint(teams[\"blue\"])",
+      "output": "['Tommy', 'Lance', 'Ken']",
+      "options": [
+        "teams[\"blue\"].append(\"Ken\")",
+        "teams.append(\"Ken\")",
+        "teams[\"blue\"] = \"Ken\"",
+        "teams[\"red\"].append(\"Ken\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-gap-line-9a6459",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "shelves = {\"top\": [4], \"bottom\": []}\n___\nprint(shelves[\"bottom\"])",
+      "output": "[15]",
+      "options": [
+        "shelves[\"bottom\"].append(15)",
+        "shelves.append(15)",
+        "shelves[\"bottom\"] = 15",
+        "shelves[\"top\"].append(15)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "nd-input-7f3a1b",
+      "text": "What did the user type?",
+      "code": "crew = [\n    {\"name\": \"Ada\", \"skills\": [\"math\", \"code\"]},\n    {\"name\": \"Alan\", \"skills\": [\"code\", \"radio\"]},\n]\nneeded = input()\nfor person in crew:\n    if needed in person[\"skills\"]:\n        print(person[\"name\"])",
+      "output": "Ada\nAlan",
+      "options": ["code", "math", "radio", "skills"],
+      "answer": 0
+    },
+    {
+      "id": "nd-input-29a646",
+      "text": "What did the user type?",
+      "code": "crew = [\n    {\"name\": \"Ada\", \"skills\": [\"cooking\", \"radio\"]},\n    {\"name\": \"Alan\", \"skills\": [\"doctor\"]},\n]\nneeded = input()\nfor person in crew:\n    if needed in person[\"skills\"]:\n        print(person[\"name\"])",
+      "output": "Alan",
+      "options": ["doctor", "radio", "Alan", "cooking"],
+      "answer": 0
+    }
+  ]
+}

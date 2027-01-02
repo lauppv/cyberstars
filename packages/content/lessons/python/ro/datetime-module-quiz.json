@@ -1,0 +1,275 @@
+{
+  "questions": [
+    {
+      "id": "dt-order",
+      "text": "În ce ordine primește `date()` numerele?",
+      "options": ["Zi, lună, an", "Lună, zi, an", "An, lună, zi", "Oricare"],
+      "answer": 2
+    },
+    {
+      "id": "dt-print",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\nprint(date(2031, 5, 14))",
+      "options": ["14/05/2031", "(2031, 5, 14)", "14 May 2031", "2031-05-14"],
+      "answer": 3
+    },
+    {
+      "id": "dt-next-year",
+      "text": "Excursia trece peste sfârșitul anului. Ce afișează?",
+      "code": "from datetime import date, timedelta\n\ninceput = date(2031, 12, 30)\nprint(inceput + timedelta(days=5))",
+      "options": ["2031-12-35", "2031-01-04", "2032-01-05", "2032-01-04"],
+      "answer": 3
+    },
+    {
+      "id": "dt-delta",
+      "text": "Ce e un `timedelta`?",
+      "options": ["Ora de acum", "O durată", "O dată din trecut", "Numele unei luni"],
+      "answer": 1
+    },
+    {
+      "id": "dt-minus",
+      "text": "Scădem o dată din alta. Ce obținem?",
+      "options": [
+        "Un timedelta, cu zilele în .days",
+        "O dată nouă, între cele două",
+        "Un string cu ambele date",
+        "Un număr întreg de ani"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-iso",
+      "text": "Care linie face din textul \"2031-05-14\" o dată?",
+      "options": [
+        "date(\"2031-05-14\")",
+        "timedelta(\"2031-05-14\")",
+        "date.strftime(\"2031-05-14\")",
+        "date.fromisoformat(\"2031-05-14\")"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "dt-year-code",
+      "text": "În `strftime`, ce cod ține locul anului?",
+      "options": ["%d", "%Y", "%B", "%A"],
+      "answer": 1
+    },
+    {
+      "id": "dt-weekday",
+      "text": "14 mai 2031 e miercuri. Ce dă `.weekday()` pentru ea?",
+      "code": "from datetime import date\n\nprint(date(2031, 5, 14).weekday())",
+      "options": ["3", "4", "2", "Wednesday"],
+      "answer": 2
+    },
+    {
+      "id": "dt-weekend",
+      "text": "Ce ne spune `lansare.weekday() >= 5`?",
+      "options": [
+        "Dacă data e după ziua de 5",
+        "Dacă luna e mai sau mai târzie",
+        "Dacă data cade sâmbăta sau duminica",
+        "Dacă au mai rămas 5 zile"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "dt-today",
+      "text": "De ce îi dăm unui program date fixe când îl testăm?",
+      "options": [
+        "Ziua de azi se schimbă",
+        "date.today() se citește încet",
+        "Datele fixe ocupă mai puțină memorie",
+        "Python știe doar date din trecut"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-copied",
+      "text": "Ce se întâmplă cu bara din `strftime(\"%d/%m\")`?",
+      "options": [
+        "Împarte ziua la lună",
+        "E copiată așa cum e",
+        "E lăsată pe dinafară",
+        "E o eroare"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "dt-days",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\ninceput = date(2031, 5, 14)\nsfarsit = date(2031, 5, 20)\nprint((sfarsit - inceput).days)",
+      "options": ["6", "-6", "34", "7"],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "dt-parts",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}}.day, {{v}}.month)",
+      "values": [
+        { "v": "lansare", "y": 2031, "m": 5, "d": 14 },
+        { "v": "aniversare", "y": 2029, "m": 11, "d": 3 },
+        { "v": "examen", "y": 2030, "m": 6, "d": 21 }
+      ],
+      "mistakes": [
+        ["{{v}}.day, {{v}}.month", "{{v}}.month, {{v}}.day"],
+        ["{{v}}.day, {{v}}.month", "{{v}}.day, {{v}}.year"],
+        ["{{v}}.day, {{v}}.month", "{{v}}"]
+      ]
+    },
+    {
+      "id": "dt-add",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from datetime import date, timedelta\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}} + timedelta(days={{k}}))",
+      "values": [
+        { "v": "inceput", "y": 2031, "m": 5, "d": 14, "k": 10 },
+        { "v": "excursie", "y": 2030, "m": 1, "d": 30, "k": 3 },
+        { "v": "reparatie", "y": 2029, "m": 8, "d": 2, "k": 7 },
+        { "v": "meci", "y": 2031, "m": 12, "d": 31, "k": 1 }
+      ],
+      "mistakes": [
+        ["{{v}} + timedelta", "{{v}} - timedelta"],
+        ["{{v}} + timedelta(days={{k}})", "{{v}}"],
+        ["days={{k}}", "days={{k}} + 1"],
+        ["days={{k}}", "days={{k}} - 1"]
+      ]
+    },
+    {
+      "id": "dt-holds",
+      "kind": "holds",
+      "text": "Ce conține `left` la final?",
+      "code": "from datetime import date\n\n{{a}} = date({{y}}, {{m}}, {{d}})\n{{b}} = date({{y}}, {{m}}, {{e}})\nramase = ({{b}} - {{a}}).days",
+      "values": [
+        { "a": "inceput", "b": "termen", "y": 2031, "m": 3, "d": 5, "e": 25 },
+        { "a": "lansare", "b": "aterizare", "y": 2030, "m": 9, "d": 11, "e": 19 },
+        { "a": "prima", "b": "a_doua", "y": 2029, "m": 4, "d": 1, "e": 30 },
+        { "a": "vizita", "b": "petrecere", "y": 2032, "m": 7, "d": 8, "e": 20 }
+      ],
+      "variable": "ramase",
+      "mistakes": [
+        ["{{b}} - {{a}}", "{{a}} - {{b}}"],
+        ["({{b}} - {{a}}).days", "{{b}}.day + {{a}}.day"],
+        ["({{b}} - {{a}}).days", "({{b}} - {{a}}).days + 1"]
+      ]
+    },
+    {
+      "id": "dt-format",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from datetime import date\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}}.strftime(\"{{f}}\"))",
+      "values": [
+        {
+          "v": "lansare",
+          "y": 2031,
+          "m": 5,
+          "d": 14,
+          "f": "%d/%m/%Y",
+          "g": "%m/%d/%Y",
+          "h": "%Y/%m/%d"
+        },
+        { "v": "petrecere", "y": 2030, "m": 7, "d": 9, "f": "%d %B", "g": "%B %d", "h": "%d %m" },
+        { "v": "examen", "y": 2029, "m": 6, "d": 3, "f": "%d.%m", "g": "%m.%d", "h": "%d.%m.%Y" }
+      ],
+      "mistakes": [
+        ["\"{{f}}\"", "\"{{g}}\""],
+        ["\"{{f}}\"", "\"{{h}}\""],
+        ["{{v}}.strftime(\"{{f}}\")", "{{v}}"]
+      ]
+    },
+    {
+      "id": "dt-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from datetime import date\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}}.strftime(___))",
+      "values": [
+        {
+          "v": "aterizare",
+          "y": 2031,
+          "m": 5,
+          "d": 4,
+          "a": "\"%d/%m/%Y\"",
+          "b": "\"%m/%d/%Y\"",
+          "c": "\"%Y/%m/%d\"",
+          "e": "\"%d-%m-%Y\""
+        },
+        {
+          "v": "vacanta",
+          "y": 2030,
+          "m": 8,
+          "d": 15,
+          "a": "\"%d %B %Y\"",
+          "b": "\"%d %m %Y\"",
+          "c": "\"%B %d %Y\"",
+          "e": "\"%d %A %Y\""
+        },
+        {
+          "v": "antrenament",
+          "y": 2032,
+          "m": 10,
+          "d": 6,
+          "a": "\"%B\"",
+          "b": "\"%m\"",
+          "c": "\"%A\"",
+          "e": "\"%d\""
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{e}}"]
+    },
+    {
+      "id": "dt-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "from datetime import date, timedelta\n\n{{a}} = date({{y}}, {{m}}, {{d}})\n{{b}} = {{a}} + timedelta(days={{k}})\nprint({{a}})\nprint({{b}})",
+      "values": [
+        { "a": "lansare", "b": "aterizare", "y": 2031, "m": 5, "d": 14, "k": 7 },
+        { "a": "inceput", "b": "sfarsit", "y": 2030, "m": 3, "d": 10, "k": 9 },
+        { "a": "excursie", "b": "intoarcere", "y": 2029, "m": 7, "d": 20, "k": 5 }
+      ],
+      "bug": ["{{a}} + timedelta", "{{a}} - timedelta"]
+    },
+    {
+      "id": "dt-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from datetime import date\n\n{{v}} = date({{x}})\nprint({{e}})",
+      "values": [
+        { "v": "lansare", "x": "2031, 13, 5", "e": "lansare" },
+        { "v": "petrecere", "x": "2031, 5, 14", "e": "petrecere + 5" },
+        { "v": "meci", "x": "2031, 5, 14", "e": "meci + timedelta(days=5)" }
+      ],
+      "wrong": ["ValueError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "dt-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "from datetime import date\n\n{{v}} = date.fromisoformat(\"{{t}}\")\nprint({{v}}.{{p}})",
+      "values": [
+        { "v": "vizita", "t": "2031-05-14", "p": "month", "q": "day", "r": "year" },
+        { "v": "examen", "t": "2030-11-08", "p": "day", "q": "month", "r": "year" },
+        { "v": "deschidere", "t": "2029-04-27", "p": "year", "q": "day", "r": "month" }
+      ],
+      "mistakes": [
+        ["{{v}}.{{p}}", "{{v}}.{{q}}"],
+        ["{{v}}.{{p}}", "{{v}}.{{r}}"],
+        ["{{v}}.{{p}}", "{{v}}"]
+      ]
+    },
+    {
+      "id": "dt-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from datetime import date, timedelta\n\ntext = \"{{t}}\"\n___\nprint({{v}} + timedelta(days={{k}}))",
+      "values": [
+        { "t": "2031-05-14", "v": "lansare", "k": 3 },
+        { "t": "2030-02-10", "v": "reparatie", "k": 8 }
+      ],
+      "answer": "{{v}} = date.fromisoformat(text)",
+      "wrong": ["{{v}} = date(text)", "{{v}} = text", "{{v}} = date.today()"]
+    }
+  ]
+}

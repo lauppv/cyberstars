@@ -1,0 +1,272 @@
+{
+  "note": "Made by npm run make:quiz from the templates in str-method-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "st-format-636316",
+      "text": "What does this print?",
+      "code": "class Planet:\n    def __init__(self, name, moons):\n        self.name = name\n        self.moons = moons\n\n    def __str__(self):\n        return f\"{self.name}: {self.moons}\"\n\nmars = Planet(\"Mars\", 2)\nprint(mars)",
+      "options": ["Mars: 2", "2: Mars", "name: moons", "Mars"],
+      "answer": 0
+    },
+    {
+      "id": "st-format-931567",
+      "text": "What does this print?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def __str__(self):\n        return f\"{self.name} ({self.speed})\"\n\nhope = Ship(\"Hope\", 12)\nprint(hope)",
+      "options": ["Hope (12)", "Hope 12", "12 (Hope)", "Hope"],
+      "answer": 0
+    },
+    {
+      "id": "st-format-778aee",
+      "text": "What does this print?",
+      "code": "class Book:\n    def __init__(self, name, pages):\n        self.name = name\n        self.pages = pages\n\n    def __str__(self):\n        return f\"{self.pages} - {self.name}\"\n\nbook = Book(\"Dune\", 412)\nprint(book)",
+      "options": ["412 - Dune", "Dune - 412", "pages - name", "Dune"],
+      "answer": 0
+    },
+    {
+      "id": "st-format-535307",
+      "text": "What does this print?",
+      "code": "class Room:\n    def __init__(self, name, seats):\n        self.name = name\n        self.seats = seats\n\n    def __str__(self):\n        return f\"{self.name}, {self.seats * 2}\"\n\nlab = Room(\"lab\", 4)\nprint(lab)",
+      "options": ["lab, 8", "lab, 4", "8, lab", "lab"],
+      "answer": 0
+    },
+    {
+      "id": "st-if-ddd765",
+      "text": "What does this print?",
+      "code": "class Crate:\n    def __init__(self, name, weight):\n        self.name = name\n        self.weight = weight\n\n    def __str__(self):\n        if self.weight == 0:\n            return self.name + \" empty\"\n        return self.name + \" full\"\n\nprint(Crate(\"food\", 30))\nprint(Crate(\"water\", 0))",
+      "options": [
+        "food full\nwater empty",
+        "food empty\nwater full",
+        "food empty\nwater empty",
+        "food full\nwater full"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-if-7ce397",
+      "text": "What does this print?",
+      "code": "class Ticket:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        if self.price == 0:\n            return self.name + \" free\"\n        return self.name + \" paid\"\n\nprint(Ticket(\"Ada\", 0))\nprint(Ticket(\"Kai\", 15))",
+      "options": [
+        "Ada free\nKai paid",
+        "Ada paid\nKai free",
+        "Ada free\nKai free",
+        "Ada paid\nKai paid"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-if-a87636",
+      "text": "What does this print?",
+      "code": "class Robot:\n    def __init__(self, name, energy):\n        self.name = name\n        self.energy = energy\n\n    def __str__(self):\n        if self.energy == 0:\n            return self.name + \" asleep\"\n        return self.name + \" ready\"\n\nprint(Robot(\"Bip\", 70))\nprint(Robot(\"Rob\", 0))",
+      "options": [
+        "Bip ready\nRob asleep",
+        "Bip asleep\nRob ready",
+        "Bip asleep\nRob asleep",
+        "Bip ready\nRob ready"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-upper-078184",
+      "text": "What is in `text` at the end?",
+      "code": "class Player:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n    def __str__(self):\n        return f\"{self.name} {self.level}\"\n\nfirst = Player(\"Mia\", 3)\ntext = str(first).upper()",
+      "options": ["'MIA 3'", "'Mia 3'", "'MIA'", "'mia 3'"],
+      "answer": 0
+    },
+    {
+      "id": "st-upper-89deee",
+      "text": "What is in `text` at the end?",
+      "code": "class City:\n    def __init__(self, name, people):\n        self.name = name\n        self.people = people\n\n    def __str__(self):\n        return f\"{self.name} {self.people}\"\n\ncity = City(\"Cluj\", 900)\ntext = str(city).upper()",
+      "options": ["'CLUJ 900'", "'Cluj 900'", "'CLUJ'", "'cluj 900'"],
+      "answer": 0
+    },
+    {
+      "id": "st-upper-52ddfa",
+      "text": "What is in `text` at the end?",
+      "code": "class Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n    def __str__(self):\n        return f\"{self.name} {self.age}\"\n\nrex = Dog(\"Rex\", 5)\ntext = str(rex).upper()",
+      "options": ["'REX 5'", "'Rex 5'", "'REX'", "'rex 5'"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-4bbbd1",
+      "text": "Which error stops this program?",
+      "code": "class Planet:\n    def __init__(self, name, moons):\n        self.name = name\n        self.moons = moons\n\n    def __str__(self):\n        return self.moons\n\nearth = Planet(\"Earth\", 1)\nprint(earth)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-cec2aa",
+      "text": "Which error stops this program?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def __str__(self):\n        return self.name\n\nhope = Ship(\"Hope\", 12)\nprint(hope.upper())",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-4930fa",
+      "text": "Which error stops this program?",
+      "code": "class Book:\n    def __init__(self, name, pages):\n        self.name = name\n        self.pages = pages\n\n    def __str__(self):\n        return name\n\nbook = Book(\"Dune\", 412)\nprint(book)",
+      "options": ["NameError", "TypeError", "AttributeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-b26e37",
+      "text": "Which error stops this program?",
+      "code": "class Room:\n    def __init__(self, name, seats):\n        self.name = name\n        self.seats = seats\n\n    def __str__(self):\n        return self.name\n\ngym = Room(\"gym\", 40)\nprint(str(gym)[9])",
+      "options": ["IndexError", "TypeError", "AttributeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-71804a",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Planet:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"planet \" + self.name\n\nprint(Planet(\"Venus\"))",
+      "output": "planet Venus",
+      "options": ["__str__", "str", "_str_", "__print__"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-b8f1d6",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Ship:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"ship \" + self.name\n\nprint(Ship(\"Swift\"))",
+      "output": "ship Swift",
+      "options": ["__str__", "str", "_str_", "__print__"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-4ee865",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class City:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"city \" + self.name\n\nprint(City(\"Oslo\"))",
+      "output": "city Oslo",
+      "options": ["__str__", "str", "_str_", "__print__"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-line-840d42",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Menu:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def __str__(self):\n        ___\n\nprint(Menu(\"pizza\", 30))",
+      "output": "pizza 30",
+      "options": [
+        "return f\"{self.name} {self.price}\"",
+        "print(f\"{self.name} {self.price}\")",
+        "return f\"{name} {price}\"",
+        "return self.name, self.price"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-line-8edebc",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Player:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n    def __str__(self):\n        ___\n\nprint(Player(\"Ida\", 8))",
+      "output": "Ida 8",
+      "options": [
+        "return f\"{self.name} {self.level}\"",
+        "print(f\"{self.name} {self.level}\")",
+        "return f\"{name} {level}\"",
+        "return self.name, self.level"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-line-353204",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Crate:\n    def __init__(self, name, weight):\n        self.name = name\n        self.weight = weight\n\n    def __str__(self):\n        ___\n\nprint(Crate(\"food\", 25))",
+      "output": "food 25",
+      "options": [
+        "return f\"{self.name} {self.weight}\"",
+        "print(f\"{self.name} {self.weight}\")",
+        "return f\"{name} {weight}\"",
+        "return self.name, self.weight"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-bad-e790f4",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\n    def __str__(self):\n        return f\"{self.name}: {self.name}\"\n\nitems = [Ship(\"Hope\", 12), Ship(\"Swift\", 30)]\nprint(\" | \".join(str(i) for i in items))",
+      "output": "Hope: 12 | Swift: 30",
+      "options": [
+        "return f\"{self.name}: {self.name}\"",
+        "self.speed = speed",
+        "items = [Ship(\"Hope\", 12), Ship(\"Swift\", 30)]",
+        "print(\" | \".join(str(i) for i in items))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-bad-92e5ff",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Room:\n    def __init__(self, name, seats):\n        self.name = name\n        self.seats = seats\n\n    def __str__(self):\n        return f\"{self.name}: {self.name}\"\n\nitems = [Room(\"lab\", 6), Room(\"gym\", 50)]\nprint(\" | \".join(str(i) for i in items))",
+      "output": "lab: 6 | gym: 50",
+      "options": [
+        "return f\"{self.name}: {self.name}\"",
+        "self.seats = seats",
+        "self.name = name",
+        "items = [Room(\"lab\", 6), Room(\"gym\", 50)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-bad-1aeb0f",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Planet:\n    def __init__(self, name, moons):\n        self.name = name\n        self.moons = moons\n\n    def __str__(self):\n        return f\"{self.name}: {self.name}\"\n\nitems = [Planet(\"Mars\", 2), Planet(\"Venus\", 0)]\nprint(\" | \".join(str(i) for i in items))",
+      "output": "Mars: 2 | Venus: 0",
+      "options": [
+        "return f\"{self.name}: {self.name}\"",
+        "self.moons = moons",
+        "self.name = name",
+        "class Planet:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-which-ca6e7c",
+      "text": "Which program shows this?",
+      "output": "20 lei",
+      "options": [
+        "class Ticket:\n    def __init__(self, price):\n        self.price = price\n\n    def __str__(self):\n        return f\"{self.price} lei\"\n\nprint(Ticket(20))",
+        "class Ticket:\n    def __init__(self, price):\n        self.price = price\n\n    def __str__(self):\n        print(f\"{self.price} lei\")\n\nprint(Ticket(20))",
+        "class Ticket:\n    def __init__(self, price):\n        self.price = price\n\n    def __str__(self):\n        return self.price\n\nprint(Ticket(20))",
+        "class Ticket:\n    def __init__(self, price):\n        self.price = price\n\n    def __str__():\n        return f\"{self.price} lei\"\n\nprint(Ticket(20))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-which-eb6a9f",
+      "text": "Which program shows this?",
+      "output": "900 km",
+      "options": [
+        "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\n    def __str__(self):\n        return f\"{self.speed} km\"\n\nprint(Ship(900))",
+        "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\n    def __str__(self):\n        print(f\"{self.speed} km\")\n\nprint(Ship(900))",
+        "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\n    def __str__(self):\n        return self.speed\n\nprint(Ship(900))",
+        "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\n    def __str__():\n        return f\"{self.speed} km\"\n\nprint(Ship(900))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-which-c50e04",
+      "text": "Which program shows this?",
+      "output": "35 kg",
+      "options": [
+        "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\n    def __str__(self):\n        return f\"{self.weight} kg\"\n\nprint(Crate(35))",
+        "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\n    def __str__(self):\n        print(f\"{self.weight} kg\")\n\nprint(Crate(35))",
+        "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\n    def __str__(self):\n        return self.weight\n\nprint(Crate(35))",
+        "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\n    def __str__():\n        return f\"{self.weight} kg\"\n\nprint(Crate(35))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-input-7ca8cb",
+      "text": "What did the user type?",
+      "code": "class Tag:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return f\"<{self.name[0]}:{len(self.name)}>\"\n\nprint(Tag(input()))",
+      "output": "<m:4>",
+      "options": ["moon", "star", "sun", "orbit"],
+      "answer": 0
+    },
+    {
+      "id": "st-input-440fc9",
+      "text": "What did the user type?",
+      "code": "class Tag:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return f\"<{self.name[0]}:{len(self.name)}>\"\n\nprint(Tag(input()))",
+      "output": "<s:3>",
+      "options": ["sun", "star", "moon", "orbit"],
+      "answer": 0
+    }
+  ]
+}

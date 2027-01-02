@@ -1,0 +1,255 @@
+{
+  "note": "Made by npm run make:quiz from the templates in with-files-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "wi-loop-4f111c",
+      "text": "Ce afișează?",
+      "code": "with open(\"preturi.txt\", \"w\") as f:\n    for x in [5, 8]:\n        f.write(str(x * 2) + \"\\n\")\nwith open(\"preturi.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['10', '16']", "['5', '8']", "['1016']", "['10']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-loop-5af8e7",
+      "text": "Ce afișează?",
+      "code": "with open(\"varste.txt\", \"w\") as f:\n    for x in [10, 11, 12]:\n        f.write(str(x + 1) + \"\\n\")\nwith open(\"varste.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['11', '12', '13']", "['10', '11', '12']", "['111213']", "['11']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-loop-51dfcb",
+      "text": "Ce afișează?",
+      "code": "with open(\"temperaturi.txt\", \"w\") as f:\n    for x in [30, 25]:\n        f.write(str(x - 5) + \"\\n\")\nwith open(\"temperaturi.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['25', '20']", "['30', '25']", "['2520']", "['25']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-loop-c0798c",
+      "text": "Ce afișează?",
+      "code": "with open(\"niveluri.txt\", \"w\") as f:\n    for x in [2, 3]:\n        f.write(str(x * 10) + \"\\n\")\nwith open(\"niveluri.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['20', '30']", "['2', '3']", "['2030']", "['20']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-copy-9b0546",
+      "text": "Ce afișează?",
+      "code": "with open(\"numere.txt\", \"w\") as f:\n    f.write(\"4\\n9\\n\")\nwith open(\"numere.txt\") as sursa, open(\"rezultate.txt\", \"w\") as destinatie:\n    for linie in sursa.read().splitlines():\n        destinatie.write(str(int(linie) + 3) + \"\\n\")\nwith open(\"rezultate.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['7', '12']", "['4', '9']", "['43', '93']", "['712']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-copy-02bc98",
+      "text": "Ce afișează?",
+      "code": "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"10\\n20\\n\")\nwith open(\"scoruri.txt\") as sursa, open(\"rezultate.txt\", \"w\") as destinatie:\n    for linie in sursa.read().splitlines():\n        destinatie.write(str(int(linie) + 5) + \"\\n\")\nwith open(\"rezultate.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['15', '25']", "['10', '20']", "['105', '205']", "['1525']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-copy-9b76f0",
+      "text": "Ce afișează?",
+      "code": "with open(\"preturi.txt\", \"w\") as f:\n    f.write(\"7\\n1\\n\")\nwith open(\"preturi.txt\") as sursa, open(\"rezultate.txt\", \"w\") as destinatie:\n    for linie in sursa.read().splitlines():\n        destinatie.write(str(int(linie) + 2) + \"\\n\")\nwith open(\"rezultate.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['9', '3']", "['7', '1']", "['72', '12']", "['93']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-c1e5ac",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"jurnal.txt\", \"w\") as f:\n    f.write(\"pornire\\n\")\nf.write(\"oprire\\n\")\nprint(\"ok\")",
+      "options": ["ValueError", "TypeError", "FileNotFoundError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-9cc881",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"meniu.txt\", \"w\") as f:\n    f.write(\"supa\\n\")\nwith open(\"meniu.txt\", \"a\") as f:\n    f.write(12)\nprint(\"ok\")",
+      "options": ["TypeError", "ValueError", "FileNotFoundError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-5f40bd",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"echipaj.txt\", \"w\") as f:\n    f.write(\"Ada\\n\")\nwith open(\"lipsa.txt\") as f:\n    print(f.read())\nprint(\"ok\")",
+      "options": ["FileNotFoundError", "ValueError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-43f895",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"notita.txt\", \"w\") as f:\n    f.write(\"luna\\n\")\nwith open(\"notita.txt\") as carte:\n    print(notite.read())\nprint(\"ok\")",
+      "options": ["NameError", "ValueError", "TypeError", "FileNotFoundError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-line-0e4359",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    f.write(\"verde\\n\")\nwith open(\"culori.txt\") as f:\n    print(f.read())",
+      "output": "verde",
+      "options": [
+        "with open(\"culori.txt\", \"w\") as f:",
+        "with open(\"culori.txt\") as f:",
+        "with open(\"culori.txt\", \"w\"):",
+        "f = open(\"culori.txt\", \"w\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-line-e886b8",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    f.write(\"lansare\\n\")\nwith open(\"pasi.txt\") as f:\n    print(f.read())",
+      "output": "lansare",
+      "options": [
+        "with open(\"pasi.txt\", \"w\") as f:",
+        "with open(\"pasi.txt\") as f:",
+        "with open(\"pasi.txt\", \"w\"):",
+        "f = open(\"pasi.txt\", \"w\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-line-5b0082",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    f.write(\"Marte\\n\")\nwith open(\"planete.txt\") as f:\n    print(f.read())",
+      "output": "Marte",
+      "options": [
+        "with open(\"planete.txt\", \"w\") as f:",
+        "with open(\"planete.txt\") as f:",
+        "with open(\"planete.txt\", \"w\"):",
+        "f = open(\"planete.txt\", \"w\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-1ed4cf",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"meniu.txt\", \"w\") as f:\n    f.write(\"orez\\nceai\\n\")\nwith open(\"meniu.txt\") as ___:\n    print(lines.read().splitlines())",
+      "output": "['orez', 'ceai']",
+      "options": ["lines", "f", "read", "text"],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-042478",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"agenda.txt\", \"w\") as f:\n    f.write(\"luna\\n\")\nwith open(\"agenda.txt\") as ___:\n    print(notite.read().strip())",
+      "output": "luna",
+      "options": ["notite", "f", "agenda", "text"],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-7e4fd3",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"camere.txt\", \"w\") as f:\n    f.write(\"laborator\\nsala\\n\")\nwith open(\"camere.txt\") as ___:\n    print(sursa.readline().strip())",
+      "output": "laborator",
+      "options": ["sursa", "f", "camere", "text"],
+      "answer": 0
+    },
+    {
+      "id": "wi-bad-b64399",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "nume = [\"Ada\", \"Kai\"]\nwith open(\"echipaj.txt\", \"w\") as f:\n    for produs in nume:\n        f.write(produs)\nwith open(\"echipaj.txt\") as f:\n    print(len(f.read().splitlines()))\nprint(nume)",
+      "output": "2\n['Ada', 'Kai']",
+      "options": [
+        "f.write(produs)",
+        "with open(\"echipaj.txt\", \"w\") as f:",
+        "nume = [\"Ada\", \"Kai\"]",
+        "for produs in nume:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-bad-0a6a33",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "culori = [\"rosu\", \"albastru\", \"verde\"]\nwith open(\"notite.txt\", \"w\") as f:\n    for produs in culori:\n        f.write(produs)\nwith open(\"notite.txt\") as f:\n    print(len(f.read().splitlines()))\nprint(culori)",
+      "output": "3\n['rosu', 'albastru', 'verde']",
+      "options": [
+        "f.write(produs)",
+        "with open(\"notite.txt\", \"w\") as f:",
+        "culori = [\"rosu\", \"albastru\", \"verde\"]",
+        "for produs in culori:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-bad-cccb56",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "camere = [\"sala\", \"laborator\"]\nwith open(\"jurnal.txt\", \"w\") as f:\n    for produs in camere:\n        f.write(produs)\nwith open(\"jurnal.txt\") as f:\n    print(len(f.read().splitlines()))\nprint(camere)",
+      "output": "2\n['sala', 'laborator']",
+      "options": [
+        "f.write(produs)",
+        "with open(\"jurnal.txt\", \"w\") as f:",
+        "with open(\"jurnal.txt\") as f:",
+        "print(len(f.read().splitlines()))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-half-a8f27d",
+      "text": "Ce afișează?",
+      "code": "try:\n    with open(\"meniu.txt\", \"w\") as f:\n        f.write(\"supa\\n\")\n        f.write(12)\n        f.write(\"ceai\\n\")\nexcept TypeError:\n    print(\"oprit\")\nwith open(\"meniu.txt\") as f:\n    print(f.read())",
+      "options": ["oprit\nsupa", "supa\n12\nceai", "oprit", "oprit\nsupa\nceai"],
+      "answer": 0
+    },
+    {
+      "id": "wi-half-5d7723",
+      "text": "Ce afișează?",
+      "code": "try:\n    with open(\"jurnal.txt\", \"w\") as f:\n        f.write(\"trezire\\n\")\n        f.write(7)\n        f.write(\"lansare\\n\")\nexcept TypeError:\n    print(\"oprit\")\nwith open(\"jurnal.txt\") as f:\n    print(f.read())",
+      "options": ["oprit\ntrezire", "trezire\n7\nlansare", "oprit", "oprit\ntrezire\nlansare"],
+      "answer": 0
+    },
+    {
+      "id": "wi-half-b9e21d",
+      "text": "Ce afișează?",
+      "code": "try:\n    with open(\"planete.txt\", \"w\") as f:\n        f.write(\"Venus\\n\")\n        f.write(3)\n        f.write(\"Marte\\n\")\nexcept TypeError:\n    print(\"oprit\")\nwith open(\"planete.txt\") as f:\n    print(f.read())",
+      "options": ["oprit\nVenus", "Venus\n3\nMarte", "oprit", "oprit\nVenus\nMarte"],
+      "answer": 0
+    },
+    {
+      "id": "wi-which-b23ad7",
+      "text": "Care program afișează asta?",
+      "output": "albastru\nrosu",
+      "options": [
+        "with open(\"culori.txt\", \"w\") as f:\n    f.write(\"albastru\\n\")\nwith open(\"culori.txt\", \"a\") as f:\n    f.write(\"rosu\\n\")\nwith open(\"culori.txt\") as f:\n    print(f.read())",
+        "with open(\"culori.txt\", \"w\") as f:\n    f.write(\"albastru\\n\")\nwith open(\"culori.txt\", \"w\") as f:\n    f.write(\"rosu\\n\")\nwith open(\"culori.txt\") as f:\n    print(f.read())",
+        "with open(\"culori.txt\", \"w\") as f:\n    f.write(\"albastru\")\nwith open(\"culori.txt\", \"a\") as f:\n    f.write(\"rosu\\n\")\nwith open(\"culori.txt\") as f:\n    print(f.read())",
+        "with open(\"culori.txt\", \"w\") as f:\n    f.write(\"albastru\\n\")\nwith open(\"culori.txt\", \"a\") as f:\n    pass\nf.write(\"rosu\\n\")\nwith open(\"culori.txt\") as f:\n    print(f.read())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-which-6e6930",
+      "text": "Care program afișează asta?",
+      "output": "40\n55",
+      "options": [
+        "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scoruri.txt\", \"a\") as f:\n    f.write(\"55\\n\")\nwith open(\"scoruri.txt\") as f:\n    print(f.read())",
+        "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"55\\n\")\nwith open(\"scoruri.txt\") as f:\n    print(f.read())",
+        "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"40\")\nwith open(\"scoruri.txt\", \"a\") as f:\n    f.write(\"55\\n\")\nwith open(\"scoruri.txt\") as f:\n    print(f.read())",
+        "with open(\"scoruri.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scoruri.txt\", \"a\") as f:\n    pass\nf.write(\"55\\n\")\nwith open(\"scoruri.txt\") as f:\n    print(f.read())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-which-838d5b",
+      "text": "Care program afișează asta?",
+      "output": "stea\nluna",
+      "options": [
+        "with open(\"notita.txt\", \"w\") as f:\n    f.write(\"stea\\n\")\nwith open(\"notita.txt\", \"a\") as f:\n    f.write(\"luna\\n\")\nwith open(\"notita.txt\") as f:\n    print(f.read())",
+        "with open(\"notita.txt\", \"w\") as f:\n    f.write(\"stea\\n\")\nwith open(\"notita.txt\", \"w\") as f:\n    f.write(\"luna\\n\")\nwith open(\"notita.txt\") as f:\n    print(f.read())",
+        "with open(\"notita.txt\", \"w\") as f:\n    f.write(\"stea\")\nwith open(\"notita.txt\", \"a\") as f:\n    f.write(\"luna\\n\")\nwith open(\"notita.txt\") as f:\n    print(f.read())",
+        "with open(\"notita.txt\", \"w\") as f:\n    f.write(\"stea\\n\")\nwith open(\"notita.txt\", \"a\") as f:\n    pass\nf.write(\"luna\\n\")\nwith open(\"notita.txt\") as f:\n    print(f.read())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-holds-618328",
+      "text": "Ce conține `text` la final?",
+      "code": "with open(\"echipaj.txt\", \"w\") as f:\n    f.write(\"Mia\\n\")\n    f.write(\"Ken\\n\")\nwith open(\"echipaj.txt\") as f:\n    text = f.read()",
+      "options": ["'Mia\\nKen\\n'", "'Mia\\n'", "'Mia\\nKen'", "['Mia', 'Ken']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-holds-57cc5f",
+      "text": "Ce conține `text` la final?",
+      "code": "with open(\"pasi.txt\", \"w\") as f:\n    f.write(\"pornire\\n\")\n    f.write(\"oprire\\n\")\nwith open(\"pasi.txt\") as f:\n    text = f.readline()",
+      "options": ["'pornire\\n'", "'pornire\\noprire\\n'", "'pornire'", "['pornire']"],
+      "answer": 0
+    }
+  ]
+}

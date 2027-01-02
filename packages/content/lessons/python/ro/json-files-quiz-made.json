@@ -1,0 +1,291 @@
+{
+  "note": "Made by npm run make:quiz from the templates in json-files-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "js-text-8ca6a7",
+      "text": "Ce afișează?",
+      "code": "import json\n\nnava = {\"combustibil\": 40, \"gata\": True}\nprint(json.dumps(nava))",
+      "options": [
+        "{\"combustibil\": 40, \"gata\": true}",
+        "{'combustibil': 40, 'gata': True}",
+        "{\"combustibil\": 40, \"gata\": True}",
+        "{'combustibil': 40, 'gata': true}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-text-1a34a9",
+      "text": "Ce afișează?",
+      "code": "import json\n\nusa = {\"incuiata\": False}\nprint(json.dumps(usa))",
+      "options": [
+        "{\"incuiata\": false}",
+        "{'incuiata': False}",
+        "{\"incuiata\": False}",
+        "{'incuiata': false}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-text-b9a011",
+      "text": "Ce afișează?",
+      "code": "import json\n\nechipa = {\"capitan\": \"Ada\", \"robot\": None}\nprint(json.dumps(echipa))",
+      "options": [
+        "{\"capitan\": \"Ada\", \"robot\": null}",
+        "{'capitan': 'Ada', 'robot': None}",
+        "{\"capitan\": \"Ada\", \"robot\": None}",
+        "{'capitan': 'Ada', 'robot': null}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-text-43b834",
+      "text": "Ce afișează?",
+      "code": "import json\n\nsetari = {\"sunet\": True, \"volum\": 7}\nprint(json.dumps(setari))",
+      "options": [
+        "{\"sunet\": true, \"volum\": 7}",
+        "{'sunet': True, 'volum': 7}",
+        "{\"sunet\": True, \"volum\": 7}",
+        "{'sunet': true, 'volum': 7}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-round-1421d0",
+      "text": "Ce conține `back` la final?",
+      "code": "import json\n\ntext = json.dumps((4, 5))\ninapoi = json.loads(text)",
+      "options": ["[4, 5]", "(4, 5)", "'[4, 5]'", "'(4, 5)'"],
+      "answer": 0
+    },
+    {
+      "id": "js-round-779b25",
+      "text": "Ce conține `back` la final?",
+      "code": "import json\n\ntext = json.dumps({1: \"rosu\", 2: \"albastru\"})\ninapoi = json.loads(text)",
+      "options": [
+        "{'1': 'rosu', '2': 'albastru'}",
+        "{1: 'rosu', 2: 'albastru'}",
+        "'{\"1\": \"rosu\", \"2\": \"albastru\"}'",
+        "\"{1: 'rosu', 2: 'albastru'}\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-round-8761a5",
+      "text": "Ce conține `back` la final?",
+      "code": "import json\n\ntext = json.dumps({\"punct\": (3, 8)})\ninapoi = json.loads(text)",
+      "options": [
+        "{'punct': [3, 8]}",
+        "{'punct': (3, 8)}",
+        "'{\"punct\": [3, 8]}'",
+        "\"{'punct': (3, 8)}\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-get-9a5d00",
+      "text": "Ce afișează?",
+      "code": "import json\n\ntext = '{\"nava\": \"Vega\", \"echipaj\": [\"Ada\", \"Kai\"]}'\ndate = json.loads(text)\nprint(date[\"echipaj\"][1])",
+      "options": ["Kai", "Ada", "['Ada', 'Kai']", "Vega"],
+      "answer": 0
+    },
+    {
+      "id": "js-get-dde7c3",
+      "text": "Ce afișează?",
+      "code": "import json\n\ntext = '{\"planeta\": \"Marte\", \"luni\": [22, 12]}'\ndate = json.loads(text)\nprint(date[\"luni\"][0])",
+      "options": ["22", "12", "[22, 12]", "Marte"],
+      "answer": 0
+    },
+    {
+      "id": "js-get-ca5f06",
+      "text": "Ce afișează?",
+      "code": "import json\n\ntext = '{\"membru\": \"Mia\", \"pasi\": [300, 450, 120]}'\ndate = json.loads(text)\nprint(date[\"pasi\"][2])",
+      "options": ["120", "450", "[300, 450, 120]", "Mia"],
+      "answer": 0
+    },
+    {
+      "id": "js-file-a7eaba",
+      "text": "Ce afișează?",
+      "code": "import json\n\nscoruri = {\"Ada\": 12}\nwith open(\"scoruri.json\", \"w\") as f:\n    json.dump(scoruri, f)\nscoruri[\"Ada\"] = 30\nwith open(\"scoruri.json\") as f:\n    incarcate = json.load(f)\nprint(incarcate)",
+      "options": ["{'Ada': 12}", "{'Ada': 30}", "False", "['Ada']"],
+      "answer": 0
+    },
+    {
+      "id": "js-file-ded729",
+      "text": "Ce afișează?",
+      "code": "import json\n\nstoc = {\"orez\": 5, \"ceai\": 2}\nwith open(\"stoc.json\", \"w\") as f:\n    json.dump(stoc, f)\nstoc[\"sare\"] = 1\nwith open(\"stoc.json\") as f:\n    incarcate = json.load(f)\nprint(incarcate)",
+      "options": [
+        "{'orez': 5, 'ceai': 2}",
+        "{'orez': 5, 'ceai': 2, 'sare': 1}",
+        "False",
+        "{'sare': 1}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-file-7ed609",
+      "text": "Ce afișează?",
+      "code": "import json\n\nlocuri = {\"laborator\": 4, \"sala\": 20}\nwith open(\"locuri.json\", \"w\") as f:\n    json.dump(locuri, f)\nlocuri[\"sala\"] = 25\nwith open(\"locuri.json\") as f:\n    incarcate = json.load(f)\nprint(incarcate)",
+      "options": [
+        "{'laborator': 4, 'sala': 20}",
+        "{'laborator': 4, 'sala': 25}",
+        "False",
+        "{'sala': 25}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-6b10f8",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\ntext = '{\"nivel\": 3}'\nrezultat = json.___\nprint(rezultat[\"nivel\"] + 1)",
+      "output": "4",
+      "options": ["loads(text)", "load(text)", "dumps(text)", "dump(text)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-1f48a3",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\nculori = [\"rosu\", \"albastru\"]\nrezultat = json.___\nprint(rezultat)",
+      "output": "[\"rosu\", \"albastru\"]",
+      "options": ["dumps(culori)", "dump(culori)", "loads(culori)", "load(culori)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-1cf70d",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\ntext = '[10, 20, 30]'\nrezultat = json.___\nprint(rezultat[2])",
+      "output": "30",
+      "options": ["loads(text)", "load(text)", "dumps(text)", "list(text)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-16b88e",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\nnava = {\"gata\": True}\nrezultat = json.___\nprint(rezultat)",
+      "output": "{\"gata\": true}",
+      "options": ["dumps(nava)", "dump(nava)", "loads(nava)", "load(nava)"],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-line-bf7940",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\njucator = {\"nume\": \"Ada\", \"nivel\": 2}\nwith open(\"jucator.json\", \"w\") as f:\n    ___\nwith open(\"jucator.json\") as f:\n    print(json.load(f))",
+      "output": "{'nume': 'Ada', 'nivel': 2}",
+      "options": [
+        "json.dump(jucator, f)",
+        "json.dump(f, jucator)",
+        "json.dumps(jucator, f)",
+        "f.write(jucator)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-line-2e1977",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\ncamere = [\"laborator\", \"sala\"]\nwith open(\"camere.json\", \"w\") as f:\n    ___\nwith open(\"camere.json\") as f:\n    print(json.load(f))",
+      "output": "['laborator', 'sala']",
+      "options": [
+        "json.dump(camere, f)",
+        "json.dump(f, camere)",
+        "json.dumps(camere, f)",
+        "f.write(camere)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-gap-line-3c7119",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\nbaterie = {\"robot\": 80}\nwith open(\"baterie.json\", \"w\") as f:\n    ___\nwith open(\"baterie.json\") as f:\n    print(json.load(f))",
+      "output": "{'robot': 80}",
+      "options": [
+        "json.dump(baterie, f)",
+        "json.dump(f, baterie)",
+        "json.dumps(baterie, f)",
+        "f.write(baterie)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-bad-27df5e",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import json\n\ntext = '{\"nume\": \"Kai\", \"nivel\": 4}'\ndate = json.loads(text)\ndate[\"nivel\"] = 1\nprint(len(date))\nprint(json.dumps(date))",
+      "output": "2\n{\"nume\": \"Kai\", \"nivel\": 5}",
+      "options": [
+        "date[\"nivel\"] = 1",
+        "date = json.loads(text)",
+        "text = '{\"nume\": \"Kai\", \"nivel\": 4}'",
+        "print(len(date))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-bad-43dd30",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import json\n\ntext = '{\"combustibil\": 50, \"echipaj\": 3}'\ndate = json.loads(text)\ndate[\"combustibil\"] = 20\nprint(len(date))\nprint(json.dumps(date))",
+      "output": "2\n{\"combustibil\": 70, \"echipaj\": 3}",
+      "options": [
+        "date[\"combustibil\"] = 20",
+        "date = json.loads(text)",
+        "print(len(date))",
+        "print(json.dumps(date))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-bad-41fcca",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import json\n\ntext = '{\"ceai\": 6, \"orez\": 9}'\ndate = json.loads(text)\ndate[\"orez\"] = 5\nprint(len(date))\nprint(json.dumps(date))",
+      "output": "2\n{\"ceai\": 6, \"orez\": 14}",
+      "options": [
+        "date[\"orez\"] = 5",
+        "date = json.loads(text)",
+        "print(len(date))",
+        "print(json.dumps(date))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-error-f57fc9",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import json\n\ndate = {1: \"rosu\"}\ninapoi = json.loads(json.dumps(date))\nprint(inapoi[1])",
+      "options": ["KeyError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "js-error-184f66",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import json\n\ndate = {\"nivel\": 3}\nprint(json.dumps(date) + 1)",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "js-error-6802eb",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import json\n\ndate = {\"lumina\": True}\nprint(dumps(date))",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "js-lines-57b2d9",
+      "text": "Care program afișează asta?",
+      "output": "{\n  \"nume\": \"Mia\",\n  \"varsta\": 12\n}",
+      "options": [
+        "import json\n\ndate = {\"nume\": \"Mia\", \"varsta\": 12}\nprint(json.dumps(date, indent=2))",
+        "import json\n\ndate = {\"nume\": \"Mia\", \"varsta\": 12}\nprint(json.dumps(date))",
+        "import json\n\ndate = {\"nume\": \"Mia\", \"varsta\": 12}\nprint(date)",
+        "import json\n\ndate = {\"nume\": \"Mia\", \"varsta\": 12}\nprint(json.loads(date))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-lines-73b4f5",
+      "text": "Care program afișează asta?",
+      "output": "{\n  \"volum\": 5,\n  \"lumina\": false\n}",
+      "options": [
+        "import json\n\ndate = {\"volum\": 5, \"lumina\": False}\nprint(json.dumps(date, indent=2))",
+        "import json\n\ndate = {\"volum\": 5, \"lumina\": False}\nprint(json.dumps(date))",
+        "import json\n\ndate = {\"volum\": 5, \"lumina\": False}\nprint(date)",
+        "import json\n\ndate = {\"volum\": 5, \"lumina\": False}\nprint(json.loads(date))"
+      ],
+      "answer": 0
+    }
+  ]
+}

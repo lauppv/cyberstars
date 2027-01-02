@@ -1,0 +1,345 @@
+{
+  "questions": [
+    {
+      "id": "st-what",
+      "text": "La ce folosește `__str__`?",
+      "options": [
+        "Transformă atributele în string-uri",
+        "Spune cum arată obiectul ca text",
+        "Îi dă obiectului un nume",
+        "Salvează obiectul într-un fișier text de pe disc"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "st-without",
+      "text": "Clasa nu are `__str__`. Ce arată `print(marte)`?",
+      "options": [
+        "Clasa și locul din memorie",
+        "Toate atributele, câte unul pe linie",
+        "Nimic",
+        "Un AttributeError"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-return",
+      "text": "Ce trebuie să returneze `__str__`?",
+      "options": [
+        "O listă de string-uri",
+        "Un string",
+        "Obiectul însuși",
+        "Nimic, trebuie să afișeze"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "st-who",
+      "text": "Cine apelează `__str__`?",
+      "options": [
+        "Noi, cu marte.__str__()",
+        "Nimeni, rulează când e făcută clasa",
+        "Python, când obiectul trebuie să devină text",
+        "__init__ al clasei"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "st-params",
+      "text": "Care linie începe metoda?",
+      "options": [
+        "def __str__():",
+        "def __str__(self):",
+        "def str(self):",
+        "def __str__(self, text):"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "st-fstring",
+      "text": "Clasa are `__str__`. Unde mai e folosit, în afară de `print()`?",
+      "options": [
+        "În len(), în range() și în input()",
+        "Doar în __init__",
+        "Nicăieri altundeva",
+        "În str() și în f-string-uri"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "st-print-inside",
+      "text": "Aici `__str__` afișează și nu returnează nimic. Ce face `print(Nava())`?",
+      "code": "class Nava:\n    def __str__(self):\n        print(\"nava\")",
+      "options": [
+        "Arată nava o dată și merge mai departe",
+        "Arată nava de două ori",
+        "Arată nava, apoi se oprește cu TypeError",
+        "Nu arată nimic"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "st-list",
+      "text": "Afișăm o listă de planete care au `__str__`. Ce vedem?",
+      "options": [
+        "Textele din __str__",
+        "Doar prima planetă din listă",
+        "Adrese din memorie",
+        "Numărul planetelor din listă"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "st-join",
+      "text": "Cum arătăm o listă de planete cu textele lor?",
+      "options": [
+        "\", \".join(str(p) for p in planets)",
+        "\", \".join(planets)",
+        "str(planets)",
+        "print(planets, \", \")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-simple",
+      "text": "Ce afișează?",
+      "code": "class Planeta:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return self.nume + \"!\"\n\nmarte = Planeta(\"Marte\")\nprint(marte)",
+      "options": ["Marte", "nume!", "marte!", "Marte!"],
+      "answer": 3
+    },
+    {
+      "id": "st-len",
+      "text": "Textul e un string ca oricare altul. Ce afișează?",
+      "code": "class Planeta:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return f\"<{self.nume}>\"\n\nprint(len(str(Planeta(\"Venus\"))))",
+      "options": ["7", "4", "1", "3"],
+      "answer": 0
+    },
+    {
+      "id": "st-number",
+      "text": "`self.luni` este 2. Care linie e bună pentru `__str__`?",
+      "options": [
+        "return self.luni",
+        "return \"self.luni\" + 2",
+        "print(self.luni)",
+        "return str(self.luni)"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "st-format",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{k}}):\n        self.nume = nume\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{{f}}\"\n\n{{o}} = {{C}}({{x}})\nprint({{o}})",
+      "values": [
+        {
+          "C": "Planeta",
+          "k": "luni",
+          "o": "marte",
+          "x": "\"Marte\", 2",
+          "f": "{self.nume}: {self.luni}",
+          "g": "{self.luni}: {self.nume}",
+          "h": "nume: luni"
+        },
+        {
+          "C": "Nava",
+          "k": "viteza",
+          "o": "speranta",
+          "x": "\"Speranta\", 12",
+          "f": "{self.nume} ({self.viteza})",
+          "g": "{self.nume} {self.viteza}",
+          "h": "{self.viteza} ({self.nume})"
+        },
+        {
+          "C": "Carte",
+          "k": "pagini",
+          "o": "carte",
+          "x": "\"Dune\", 412",
+          "f": "{self.pagini} - {self.nume}",
+          "g": "{self.nume} - {self.pagini}",
+          "h": "pagini - nume"
+        },
+        {
+          "C": "Camera",
+          "k": "locuri",
+          "o": "laborator",
+          "x": "\"laborator\", 4",
+          "f": "{self.nume}, {self.locuri * 2}",
+          "g": "{self.nume}, {self.locuri}",
+          "h": "{self.locuri * 2}, {self.nume}"
+        }
+      ],
+      "mistakes": [
+        ["\"{{f}}\"", "\"{{g}}\""],
+        ["\"{{f}}\"", "\"{{h}}\""],
+        ["print({{o}})", "print({{o}}.nume)"]
+      ]
+    },
+    {
+      "id": "st-if",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{k}}):\n        self.nume = nume\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        if self.{{k}} == 0:\n            return self.nume + \" {{u}}\"\n        return self.nume + \" {{v}}\"\n\nprint({{C}}({{a}}))\nprint({{C}}({{b}}))",
+      "values": [
+        {
+          "C": "Lada",
+          "k": "greutate",
+          "u": "goala",
+          "v": "plina",
+          "a": "\"mancare\", 30",
+          "b": "\"apa\", 0"
+        },
+        {
+          "C": "Bilet",
+          "k": "pret",
+          "u": "gratuit",
+          "v": "platit",
+          "a": "\"Ada\", 0",
+          "b": "\"Kai\", 15"
+        },
+        {
+          "C": "Robot",
+          "k": "energie",
+          "u": "adormit",
+          "v": "gata",
+          "a": "\"Bip\", 70",
+          "b": "\"Rob\", 0"
+        }
+      ],
+      "mistakes": [
+        ["== 0", "!= 0"],
+        ["if self.{{k}} == 0:", "if self.{{k}} >= 0:"],
+        ["if self.{{k}} == 0:", "if self.{{k}} < 0:"]
+      ]
+    },
+    {
+      "id": "st-upper",
+      "kind": "holds",
+      "text": "Ce conține `text` la final?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{k}}):\n        self.nume = nume\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{self.nume} {self.{{k}}}\"\n\n{{o}} = {{C}}({{x}})\ntext = str({{o}}).upper()",
+      "values": [
+        { "C": "Elev", "k": "nivel", "o": "primul", "x": "\"Mia\", 3" },
+        { "C": "Oras", "k": "locuitori", "o": "oras", "x": "\"Cluj\", 900" },
+        { "C": "Caine", "k": "varsta", "o": "rex", "x": "\"Rex\", 5" }
+      ],
+      "variable": "text",
+      "mistakes": [
+        [".upper()", ""],
+        ["str({{o}}).upper()", "{{o}}.nume.upper()"],
+        [".upper()", ".lower()"]
+      ]
+    },
+    {
+      "id": "st-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{k}}):\n        self.nume = nume\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return {{r}}\n\n{{o}} = {{C}}({{x}})\nprint({{e}})",
+      "values": [
+        {
+          "C": "Planeta",
+          "k": "luni",
+          "r": "self.luni",
+          "o": "terra",
+          "x": "\"Terra\", 1",
+          "e": "terra"
+        },
+        {
+          "C": "Nava",
+          "k": "viteza",
+          "r": "self.nume",
+          "o": "speranta",
+          "x": "\"Speranta\", 12",
+          "e": "speranta.upper()"
+        },
+        {
+          "C": "Carte",
+          "k": "pagini",
+          "r": "nume",
+          "o": "carte",
+          "x": "\"Dune\", 412",
+          "e": "carte"
+        },
+        {
+          "C": "Camera",
+          "k": "locuri",
+          "r": "self.nume",
+          "o": "sala",
+          "x": "\"sala\", 40",
+          "e": "str(sala)[9]"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "st-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def ___(self):\n        return \"{{w}} \" + self.nume\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Planeta", "w": "planeta", "x": "\"Venus\"" },
+        { "C": "Nava", "w": "nava", "x": "\"Fulger\"" },
+        { "C": "Oras", "w": "oras", "x": "\"Oslo\"" }
+      ],
+      "answer": "__str__",
+      "wrong": ["str", "_str_", "__print__"]
+    },
+    {
+      "id": "st-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{k}}):\n        self.nume = nume\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        ___\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Meniu", "k": "pret", "x": "\"pizza\", 30" },
+        { "C": "Elev", "k": "nivel", "x": "\"Ida\", 8" },
+        { "C": "Lada", "k": "greutate", "x": "\"mancare\", 25" }
+      ],
+      "answer": "return f\"{self.nume} {self.{{k}}}\"",
+      "wrong": [
+        "print(f\"{self.nume} {self.{{k}}}\")",
+        "return f\"{nume} {{{k}}}\"",
+        "return self.nume, self.{{k}}"
+      ]
+    },
+    {
+      "id": "st-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{k}}):\n        self.nume = nume\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{self.nume}: {self.{{k}}}\"\n\nlucruri = [{{x}}]\nprint(\" | \".join(str(i) for i in lucruri))",
+      "values": [
+        { "C": "Nava", "k": "viteza", "x": "Nava(\"Speranta\", 12), Nava(\"Fulger\", 30)" },
+        { "C": "Camera", "k": "locuri", "x": "Camera(\"laborator\", 6), Camera(\"sala\", 50)" },
+        { "C": "Planeta", "k": "luni", "x": "Planeta(\"Marte\", 2), Planeta(\"Venus\", 0)" }
+      ],
+      "bug": ["{self.{{k}}}\"", "{self.nume}\""]
+    },
+    {
+      "id": "st-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{self.{{k}}} {{u}}\"\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Bilet", "k": "pret", "u": "lei", "x": 20 },
+        { "C": "Nava", "k": "viteza", "u": "km", "x": 900 },
+        { "C": "Lada", "k": "greutate", "u": "kg", "x": 35 }
+      ],
+      "mistakes": [
+        ["return f\"{self.{{k}}} {{u}}\"", "print(f\"{self.{{k}}} {{u}}\")"],
+        ["return f\"{self.{{k}}} {{u}}\"", "return self.{{k}}"],
+        ["def __str__(self)", "def __str__()"]
+      ]
+    },
+    {
+      "id": "st-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "class Eticheta:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return f\"<{self.nume[0]}:{len(self.nume)}>\"\n\nprint(Eticheta(input()))",
+      "values": [
+        { "a": "luna", "b": "stea", "c": "soare", "d": "orbita" },
+        { "a": "soare", "b": "stea", "c": "luna", "d": "orbita" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

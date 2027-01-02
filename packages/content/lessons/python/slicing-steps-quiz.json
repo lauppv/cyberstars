@@ -1,0 +1,261 @@
+{
+  "questions": [
+    {
+      "id": "ss-last",
+      "text": "Counting from the end, which position does the last character of a string have?",
+      "options": ["0", "-1", "1", "-0"],
+      "answer": 1
+    },
+    {
+      "id": "ss-minus-two",
+      "text": "What does this print?",
+      "code": "planet = \"Saturn\"\nprint(planet[-2])",
+      "options": ["a", "n", "r", "u"],
+      "answer": 2
+    },
+    {
+      "id": "ss-step-means",
+      "text": "In `text[start:end:step]`, what does the step say?",
+      "options": [
+        "How far to jump each time",
+        "How many characters to take",
+        "The position where the slice stops",
+        "How many times the slice repeats"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-other-half",
+      "text": "`code = \"ABCDEFGH\"`. Which slice gives \"BDFH\"?",
+      "options": ["code[::2]", "code[2::1]", "code[1:2]", "code[1::2]"],
+      "answer": 3
+    },
+    {
+      "id": "ss-backwards",
+      "text": "What does `[::-1]` give for a string?",
+      "options": [
+        "The string backwards",
+        "The string without its last character",
+        "Only the last character",
+        "The same string, since the step is 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-all-but-last",
+      "text": "`planet = \"Saturn\"`. What does `planet[:-1]` take?",
+      "options": [
+        "Only the last character",
+        "Everything, from the end to the start",
+        "Everything except the first character",
+        "Everything except the last character"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ss-list-step",
+      "text": "What does this print?",
+      "code": "numbers = [10, 20, 30, 40, 50]\nprint(numbers[::2])",
+      "options": ["[10, 30, 50]", "[20, 40]", "[10, 20]", "[30, 40, 50]"],
+      "answer": 0
+    },
+    {
+      "id": "ss-last-three",
+      "text": "Which slice gives the last three characters of `word`, however long it is?",
+      "options": ["word[:3]", "word[-3:]", "word[3:]", "word[-3]"],
+      "answer": 1
+    },
+    {
+      "id": "ss-why-negative",
+      "text": "Why is `planet[-1]` handier than `planet[len(planet) - 1]`?",
+      "options": [
+        "It also works when the string is empty",
+        "It gives the last character without asking for the length",
+        "It gives the last two characters at once",
+        "It takes the last character out of the string"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ss-hidden",
+      "text": "What does this print?",
+      "code": "signal = \"S7R2A9T4S\"\nprint(signal[::-2])",
+      "options": ["4927", "SRATS", "S4T9A2R7S", "STARS"],
+      "answer": 3
+    },
+    {
+      "id": "ss-middle",
+      "text": "What does this print?",
+      "code": "word = \"rocket\"\nprint(word[-4:-1])",
+      "options": ["cket", "ocke", "cke", "rock"],
+      "answer": 2
+    },
+    {
+      "id": "ss-lists-too",
+      "text": "Do negative positions and steps work on lists?",
+      "options": [
+        "No, only strings take them",
+        "Only negative positions work, steps do not",
+        "Yes, the same way as on strings",
+        "Only on lists that hold numbers"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "ss-neg",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}[{{i}}])",
+      "values": [
+        { "v": "planet", "s": "Saturn", "i": -1, "j": 1 },
+        { "v": "word", "s": "rocket", "i": -2, "j": 2 },
+        { "v": "code", "s": "ABCDEFGH", "i": -3, "j": 3 },
+        { "v": "name", "s": "Cortez", "i": -4, "j": 4 }
+      ],
+      "mistakes": [
+        ["[{{i}}]", "[{{j}}]"],
+        ["[{{i}}]", "[{{i}}:]"],
+        ["[{{i}}]", "[:{{i}}]"],
+        ["[{{i}}]", "[{{i}} - 1]"]
+      ]
+    },
+    {
+      "id": "ss-step",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}[::{{st}}])",
+      "values": [
+        { "v": "code", "s": "ABCDEFGH", "st": 2 },
+        { "v": "signal", "s": "S1T2A3R", "st": 2 },
+        { "v": "word", "s": "navigator", "st": 3 }
+      ],
+      "mistakes": [
+        ["[::{{st}}]", "[{{st}}::]"],
+        ["[::{{st}}]", "[:{{st}}]"],
+        ["[::{{st}}]", "[::-{{st}}]"]
+      ]
+    },
+    {
+      "id": "ss-holds-rev",
+      "kind": "holds",
+      "text": "What is in `{{w}}` at the end?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}[::-1]",
+      "values": [
+        { "v": "planet", "s": "Saturn", "w": "back" },
+        { "v": "word", "s": "rocket", "w": "mirror" },
+        { "v": "code", "s": "A1B2", "w": "back" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        ["[::-1]", "[-1]"],
+        ["[::-1]", "[:-1]"],
+        ["[::-1]", "[::1]"]
+      ]
+    },
+    {
+      "id": "ss-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}[___])",
+      "values": [
+        { "v": "planet", "s": "Jupiter", "a": "-3:", "b": ":-3", "c": "3:", "d": "-3" },
+        { "v": "planet", "s": "Mercury", "a": ":-1", "b": "-1", "c": "1:", "d": "::-1" },
+        { "v": "code", "s": "ABCDEFGH", "a": "::2", "b": "1::2", "c": ":2", "d": "2:" },
+        { "v": "word", "s": "rocket", "a": "::-1", "b": "-1", "c": ":-1", "d": "::1" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "ss-bad-last",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = \"{{s}}\"\nfirst = {{v}}[0]\nlast = {{v}}[-1]\nprint(first + last)",
+      "values": [
+        { "v": "planet", "s": "Saturn" },
+        { "v": "word", "s": "rocket" },
+        { "v": "code", "s": "X7Y9" },
+        { "v": "name", "s": "Lance" }
+      ],
+      "bug": ["{{v}}[-1]", "{{v}}[1]"]
+    },
+    {
+      "id": "ss-which-list",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{v}} = [{{items}}]\nprint({{v}}[{{sl}}])",
+      "values": [
+        {
+          "v": "numbers",
+          "items": "10, 20, 30, 40, 50",
+          "sl": "::2",
+          "m1": "2:",
+          "m2": ":2",
+          "m3": "::-2"
+        },
+        {
+          "v": "crew",
+          "items": "\"Tommy\", \"Lance\", \"Ken\"",
+          "sl": "::-1",
+          "m1": "-1",
+          "m2": ":-1",
+          "m3": "::1"
+        },
+        {
+          "v": "levels",
+          "items": "1, 2, 3, 4, 5, 6",
+          "sl": "-2:",
+          "m1": ":-2",
+          "m2": "-2",
+          "m3": "::-2"
+        },
+        {
+          "v": "colors",
+          "items": "\"red\", \"green\", \"blue\", \"pink\", \"gray\"",
+          "sl": "1::2",
+          "m1": "::2",
+          "m2": "1:2",
+          "m3": ":1:2"
+        }
+      ],
+      "mistakes": [
+        ["[{{sl}}]", "[{{m1}}]"],
+        ["[{{sl}}]", "[{{m2}}]"],
+        ["[{{sl}}]", "[{{m3}}]"]
+      ]
+    },
+    {
+      "id": "ss-input-rev",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "{{v}} = input()\nprint({{v}}[::-1])",
+      "values": [
+        { "v": "word", "a": "stars", "b": "srats", "c": "star", "d": "rats" },
+        { "v": "name", "a": "Mars", "b": "sraM", "c": "mars", "d": "Mar" },
+        { "v": "text", "a": "planet", "b": "tenalp", "c": "plane", "d": "lanet" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "ss-gap-tail",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{items}}]\n___\nprint({{w}})",
+      "values": [
+        { "v": "numbers", "items": "10, 20, 30, 40, 50", "w": "tail" },
+        { "v": "crew", "items": "\"Tommy\", \"Lance\", \"Ken\", \"Mia\", \"Phil\"", "w": "last" },
+        { "v": "scores", "items": "7, 3, 9, 4, 8", "w": "end" }
+      ],
+      "answer": "{{w}} = {{v}}[-2:]",
+      "wrong": [
+        "{{w}} = {{v}}[:-2]",
+        "{{w}} = {{v}}[-2]",
+        "{{w}} = {{v}}[2:]",
+        "{{w}} = {{v}}[::2]"
+      ]
+    }
+  ]
+}

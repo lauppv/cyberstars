@@ -1,0 +1,274 @@
+{
+  "note": "Made by npm run make:quiz from the templates in split-join-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "sj-split-0101f9",
+      "text": "What does this print?",
+      "code": "sentence = \"we are going\"\nprint(sentence.split())",
+      "options": ["['we', 'are', 'going']", "['we are going']", "3", "WE ARE GOING"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-44338e",
+      "text": "What does this print?",
+      "code": "message = \"fuel is low\"\nprint(message.split())",
+      "options": ["['fuel', 'is', 'low']", "['fuel is low']", "3", "FUEL IS LOW"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-4fe657",
+      "text": "What does this print?",
+      "code": "line = \"Tommy Lance Ken\"\nprint(line.split())",
+      "options": ["['Tommy', 'Lance', 'Ken']", "['Tommy Lance Ken']", "3", "TOMMY LANCE KEN"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-sep-fec459",
+      "text": "What does this print?",
+      "code": "line = \"Mercury,Venus,Earth,Mars\"\nplanets = line.split(\",\")\nprint(planets[2])",
+      "options": ["Earth", "r", "Venus", "4"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-sep-17cb15",
+      "text": "What does this print?",
+      "code": "text = \"10-20-30\"\nparts = text.split(\"-\")\nprint(parts[0])",
+      "options": ["10", "1", "20", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-sep-92811e",
+      "text": "What does this print?",
+      "code": "row = \"red;green;blue\"\ncolors = row.split(\";\")\nprint(colors[1])",
+      "options": ["green", "e", "blue", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-join-8c9d6f",
+      "text": "What does this print?",
+      "code": "planets = [\"Mercury\", \"Venus\", \"Earth\"]\nprint(\" - \".join(planets))",
+      "options": [
+        "Mercury - Venus - Earth",
+        "['Mercury', 'Venus', 'Earth']",
+        "MercuryVenusEarth",
+        "Mercury - Venus - Earth -"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-join-1bacd9",
+      "text": "What does this print?",
+      "code": "names = [\"ada\", \"alan\", \"grace\"]\nprint(\", \".join(names))",
+      "options": [
+        "ada, alan, grace",
+        "['ada', 'alan', 'grace']",
+        "adaalangrace",
+        "ada, alan, grace,"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-join-f6059b",
+      "text": "What does this print?",
+      "code": "codes = [\"A1\", \"B2\", \"C3\", \"D4\"]\nprint(\"/\".join(codes))",
+      "options": ["A1/B2/C3/D4", "['A1', 'B2', 'C3', 'D4']", "A1B2C3D4", "A1/B2/C3/D4/"],
+      "answer": 0
+    },
+    {
+      "id": "sj-holds-7dd417",
+      "text": "What is in `names` at the end?",
+      "code": "line = \"ada,alan,grace\"\nnames = line.split(\",\")",
+      "options": ["['ada', 'alan', 'grace']", "['ada,alan,grace']", "'ada'", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-holds-a86a4b",
+      "text": "What is in `times` at the end?",
+      "code": "text = \"7:45:10\"\ntimes = text.split(\":\")",
+      "options": ["['7', '45', '10']", "['7:45:10']", "'7'", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-holds-44e308",
+      "text": "What is in `codes` at the end?",
+      "code": "row = \"A1-B2\"\ncodes = row.split(\"-\")",
+      "options": ["['A1', 'B2']", "['A1-B2']", "'A1'", "2"],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-2ba060",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "data = \"a-b,c-d\"\nprint(data.split(___))",
+      "output": "['a-b', 'c-d']",
+      "options": ["\",\"", "\"-\"", "\";\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-38024e",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "hours = \"10:30-11:45\"\nprint(hours.split(___))",
+      "output": "['10:30', '11:45']",
+      "options": ["\"-\"", "\":\"", "\",\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-fb03c1",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "colors = \"red, green, blue\"\nprint(colors.split(___))",
+      "output": "['red', 'green', 'blue']",
+      "options": ["\", \"", "\",\"", "\";\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-12b944",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "pairs = \"x=1;y=2\"\nprint(pairs.split(___))",
+      "output": "['x=1', 'y=2']",
+      "options": ["\";\"", "\"=\"", "\",\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-join-749bf3",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "parts = [\"7\", \"45\", \"10\"]\n___\nprint(text)",
+      "output": "7:45:10",
+      "options": [
+        "text = \":\".join(parts)",
+        "text = parts.join(\":\")",
+        "text = \"\".join(parts)",
+        "text = parts.split(\":\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-join-c0fdf9",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "crew = [\"Tommy\", \"Lance\"]\n___\nprint(line)",
+      "output": "Tommy and Lance",
+      "options": [
+        "line = \" and \".join(crew)",
+        "line = crew.join(\" and \")",
+        "line = \"\".join(crew)",
+        "line = crew.split(\" and \")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-join-2d8c95",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "codes = [\"A1\", \"B2\", \"C3\"]\n___\nprint(badge)",
+      "output": "A1-B2-C3",
+      "options": [
+        "badge = \"-\".join(codes)",
+        "badge = codes.join(\"-\")",
+        "badge = \"\".join(codes)",
+        "badge = codes.split(\"-\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-bad-split-5a8bf0",
+      "text": "Which line stops this program from printing this?",
+      "code": "line = \"ada,alan,grace\"\nnames = line.split()\nloud = []\nfor name in names:\n    loud.append(name.upper())\nprint(\" / \".join(loud))",
+      "output": "ADA / ALAN / GRACE",
+      "options": [
+        "names = line.split()",
+        "line = \"ada,alan,grace\"",
+        "loud = []",
+        "loud.append(name.upper())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-bad-split-fa8001",
+      "text": "Which line stops this program from printing this?",
+      "code": "row = \"tommy,lance\"\ncrew = row.split()\nloud = []\nfor name in crew:\n    loud.append(name.upper())\nprint(\" / \".join(loud))",
+      "output": "TOMMY / LANCE",
+      "options": [
+        "crew = row.split()",
+        "row = \"tommy,lance\"",
+        "loud = []",
+        "loud.append(name.upper())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-bad-split-2536b0",
+      "text": "Which line stops this program from printing this?",
+      "code": "text = \"mia,ken,phil,ida\"\npilots = text.split()\nloud = []\nfor name in pilots:\n    loud.append(name.upper())\nprint(\" / \".join(loud))",
+      "output": "MIA / KEN / PHIL / IDA",
+      "options": [
+        "pilots = text.split()",
+        "text = \"mia,ken,phil,ida\"",
+        "loud = []",
+        "loud.append(name.upper())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-which-count-cd2bee",
+      "text": "Which program shows this?",
+      "output": "4",
+      "options": [
+        "line = \"Mercury,Venus,Earth,Mars\"\nprint(len(line.split(\",\")))",
+        "line = \"Mercury,Venus,Earth,Mars\"\nprint(len(line.split()))",
+        "line = \"Mercury,Venus,Earth,Mars\"\nprint(len(line))",
+        "line = \"Mercury,Venus,Earth,Mars\"\nprint(line.split(\",\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-which-count-c7136c",
+      "text": "Which program shows this?",
+      "output": "3",
+      "options": [
+        "text = \"7:45:10\"\nprint(len(text.split(\":\")))",
+        "text = \"7:45:10\"\nprint(len(text.split()))",
+        "text = \"7:45:10\"\nprint(len(text))",
+        "text = \"7:45:10\"\nprint(text.split(\":\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-which-count-14e4a5",
+      "text": "Which program shows this?",
+      "output": "5",
+      "options": [
+        "order = \"bread;milk;tea;salt;rice\"\nprint(len(order.split(\";\")))",
+        "order = \"bread;milk;tea;salt;rice\"\nprint(len(order.split()))",
+        "order = \"bread;milk;tea;salt;rice\"\nprint(len(order))",
+        "order = \"bread;milk;tea;salt;rice\"\nprint(order.split(\";\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-input-words-3b5899",
+      "text": "What did the user type?",
+      "code": "sentence = input()\nwords = sentence.split()\nprint(len(words), words[-1])",
+      "output": "3 Mars",
+      "options": ["fly to Mars", "fly,to,Mars", "to Mars", "fly to Mars now"],
+      "answer": 0
+    },
+    {
+      "id": "sj-input-words-7bfb0c",
+      "text": "What did the user type?",
+      "code": "line = input()\nnames = line.split()\nprint(len(names), names[-1])",
+      "output": "4 Mia",
+      "options": [
+        "Tommy Lance Ken Mia",
+        "Tommy Lance Mia",
+        "Tommy,Lance,Ken,Mia",
+        "Mia Ken Lance Tommy"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-input-words-5d0858",
+      "text": "What did the user type?",
+      "code": "text = input()\nparts = text.split()\nprint(len(parts), parts[-1])",
+      "output": "2 20",
+      "options": ["10 20", "10-20", "20 10", "10 20 30"],
+      "answer": 0
+    }
+  ]
+}

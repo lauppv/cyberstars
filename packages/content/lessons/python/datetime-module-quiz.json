@@ -1,0 +1,280 @@
+{
+  "questions": [
+    {
+      "id": "dt-order",
+      "text": "In which order does `date()` take its numbers?",
+      "options": ["Day, month, year", "Month, day, year", "Year, month, day", "Any order"],
+      "answer": 2
+    },
+    {
+      "id": "dt-print",
+      "text": "What does this print?",
+      "code": "from datetime import date\n\nprint(date(2031, 5, 14))",
+      "options": ["14/05/2031", "(2031, 5, 14)", "14 May 2031", "2031-05-14"],
+      "answer": 3
+    },
+    {
+      "id": "dt-next-year",
+      "text": "The trip goes over the end of the year. What does this print?",
+      "code": "from datetime import date, timedelta\n\nstart = date(2031, 12, 30)\nprint(start + timedelta(days=5))",
+      "options": ["2031-12-35", "2031-01-04", "2032-01-05", "2032-01-04"],
+      "answer": 3
+    },
+    {
+      "id": "dt-delta",
+      "text": "What is a `timedelta`?",
+      "options": [
+        "The time right now",
+        "An amount of time",
+        "A date in the past",
+        "The name of a month"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "dt-minus",
+      "text": "We take one date away from another. What do we get?",
+      "options": [
+        "A timedelta, with the days in .days",
+        "A new date between the two",
+        "A string with both dates",
+        "A whole number of years"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-iso",
+      "text": "Which line turns the text \"2031-05-14\" into a date?",
+      "options": [
+        "date(\"2031-05-14\")",
+        "timedelta(\"2031-05-14\")",
+        "date.strftime(\"2031-05-14\")",
+        "date.fromisoformat(\"2031-05-14\")"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "dt-year-code",
+      "text": "In `strftime`, which code stands for the year?",
+      "options": ["%d", "%Y", "%B", "%A"],
+      "answer": 1
+    },
+    {
+      "id": "dt-weekday",
+      "text": "14 May 2031 is a Wednesday. What does `.weekday()` give for it?",
+      "code": "from datetime import date\n\nprint(date(2031, 5, 14).weekday())",
+      "options": ["3", "4", "2", "Wednesday"],
+      "answer": 2
+    },
+    {
+      "id": "dt-weekend",
+      "text": "What does `launch.weekday() >= 5` tell us?",
+      "options": [
+        "If the date is after the 5th",
+        "If the month is May or later",
+        "If the date is on a Saturday or a Sunday",
+        "If 5 days are left"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "dt-today",
+      "text": "Why give a program fixed dates when we test it?",
+      "options": [
+        "Today changes every day",
+        "date.today() is slow to read",
+        "Fixed dates use less memory",
+        "Python knows only past dates"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dt-copied",
+      "text": "What happens to the slash in `strftime(\"%d/%m\")`?",
+      "options": [
+        "It divides the day by the month",
+        "It is copied as it is",
+        "It is left out",
+        "It is an error"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "dt-days",
+      "text": "What does this print?",
+      "code": "from datetime import date\n\nstart = date(2031, 5, 14)\nend = date(2031, 5, 20)\nprint((end - start).days)",
+      "options": ["6", "-6", "34", "7"],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "dt-parts",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from datetime import date\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}}.day, {{v}}.month)",
+      "values": [
+        { "v": "launch", "y": 2031, "m": 5, "d": 14 },
+        { "v": "birthday", "y": 2029, "m": 11, "d": 3 },
+        { "v": "exam", "y": 2030, "m": 6, "d": 21 }
+      ],
+      "mistakes": [
+        ["{{v}}.day, {{v}}.month", "{{v}}.month, {{v}}.day"],
+        ["{{v}}.day, {{v}}.month", "{{v}}.day, {{v}}.year"],
+        ["{{v}}.day, {{v}}.month", "{{v}}"]
+      ]
+    },
+    {
+      "id": "dt-add",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from datetime import date, timedelta\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}} + timedelta(days={{k}}))",
+      "values": [
+        { "v": "start", "y": 2031, "m": 5, "d": 14, "k": 10 },
+        { "v": "trip", "y": 2030, "m": 1, "d": 30, "k": 3 },
+        { "v": "repair", "y": 2029, "m": 8, "d": 2, "k": 7 },
+        { "v": "match", "y": 2031, "m": 12, "d": 31, "k": 1 }
+      ],
+      "mistakes": [
+        ["{{v}} + timedelta", "{{v}} - timedelta"],
+        ["{{v}} + timedelta(days={{k}})", "{{v}}"],
+        ["days={{k}}", "days={{k}} + 1"],
+        ["days={{k}}", "days={{k}} - 1"]
+      ]
+    },
+    {
+      "id": "dt-holds",
+      "kind": "holds",
+      "text": "What is in `left` at the end?",
+      "code": "from datetime import date\n\n{{a}} = date({{y}}, {{m}}, {{d}})\n{{b}} = date({{y}}, {{m}}, {{e}})\nleft = ({{b}} - {{a}}).days",
+      "values": [
+        { "a": "start", "b": "deadline", "y": 2031, "m": 3, "d": 5, "e": 25 },
+        { "a": "launch", "b": "landing", "y": 2030, "m": 9, "d": 11, "e": 19 },
+        { "a": "first", "b": "second", "y": 2029, "m": 4, "d": 1, "e": 30 },
+        { "a": "visit", "b": "party", "y": 2032, "m": 7, "d": 8, "e": 20 }
+      ],
+      "variable": "left",
+      "mistakes": [
+        ["{{b}} - {{a}}", "{{a}} - {{b}}"],
+        ["({{b}} - {{a}}).days", "{{b}}.day + {{a}}.day"],
+        ["({{b}} - {{a}}).days", "({{b}} - {{a}}).days + 1"]
+      ]
+    },
+    {
+      "id": "dt-format",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from datetime import date\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}}.strftime(\"{{f}}\"))",
+      "values": [
+        {
+          "v": "launch",
+          "y": 2031,
+          "m": 5,
+          "d": 14,
+          "f": "%d/%m/%Y",
+          "g": "%m/%d/%Y",
+          "h": "%Y/%m/%d"
+        },
+        { "v": "party", "y": 2030, "m": 7, "d": 9, "f": "%d %B", "g": "%B %d", "h": "%d %m" },
+        { "v": "exam", "y": 2029, "m": 6, "d": 3, "f": "%d.%m", "g": "%m.%d", "h": "%d.%m.%Y" }
+      ],
+      "mistakes": [
+        ["\"{{f}}\"", "\"{{g}}\""],
+        ["\"{{f}}\"", "\"{{h}}\""],
+        ["{{v}}.strftime(\"{{f}}\")", "{{v}}"]
+      ]
+    },
+    {
+      "id": "dt-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from datetime import date\n\n{{v}} = date({{y}}, {{m}}, {{d}})\nprint({{v}}.strftime(___))",
+      "values": [
+        {
+          "v": "landing",
+          "y": 2031,
+          "m": 5,
+          "d": 4,
+          "a": "\"%d/%m/%Y\"",
+          "b": "\"%m/%d/%Y\"",
+          "c": "\"%Y/%m/%d\"",
+          "e": "\"%d-%m-%Y\""
+        },
+        {
+          "v": "holiday",
+          "y": 2030,
+          "m": 8,
+          "d": 15,
+          "a": "\"%d %B %Y\"",
+          "b": "\"%d %m %Y\"",
+          "c": "\"%B %d %Y\"",
+          "e": "\"%d %A %Y\""
+        },
+        {
+          "v": "training",
+          "y": 2032,
+          "m": 10,
+          "d": 6,
+          "a": "\"%B\"",
+          "b": "\"%m\"",
+          "c": "\"%A\"",
+          "e": "\"%d\""
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{e}}"]
+    },
+    {
+      "id": "dt-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "from datetime import date, timedelta\n\n{{a}} = date({{y}}, {{m}}, {{d}})\n{{b}} = {{a}} + timedelta(days={{k}})\nprint({{a}})\nprint({{b}})",
+      "values": [
+        { "a": "launch", "b": "landing", "y": 2031, "m": 5, "d": 14, "k": 7 },
+        { "a": "start", "b": "end", "y": 2030, "m": 3, "d": 10, "k": 9 },
+        { "a": "trip", "b": "back", "y": 2029, "m": 7, "d": 20, "k": 5 }
+      ],
+      "bug": ["{{a}} + timedelta", "{{a}} - timedelta"]
+    },
+    {
+      "id": "dt-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "from datetime import date\n\n{{v}} = date({{x}})\nprint({{e}})",
+      "values": [
+        { "v": "launch", "x": "2031, 13, 5", "e": "launch" },
+        { "v": "party", "x": "2031, 5, 14", "e": "party + 5" },
+        { "v": "match", "x": "2031, 5, 14", "e": "match + timedelta(days=5)" }
+      ],
+      "wrong": ["ValueError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "dt-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "from datetime import date\n\n{{v}} = date.fromisoformat(\"{{t}}\")\nprint({{v}}.{{p}})",
+      "values": [
+        { "v": "visit", "t": "2031-05-14", "p": "month", "q": "day", "r": "year" },
+        { "v": "exam", "t": "2030-11-08", "p": "day", "q": "month", "r": "year" },
+        { "v": "open_day", "t": "2029-04-27", "p": "year", "q": "day", "r": "month" }
+      ],
+      "mistakes": [
+        ["{{v}}.{{p}}", "{{v}}.{{q}}"],
+        ["{{v}}.{{p}}", "{{v}}.{{r}}"],
+        ["{{v}}.{{p}}", "{{v}}"]
+      ]
+    },
+    {
+      "id": "dt-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from datetime import date, timedelta\n\ntext = \"{{t}}\"\n___\nprint({{v}} + timedelta(days={{k}}))",
+      "values": [
+        { "t": "2031-05-14", "v": "launch", "k": 3 },
+        { "t": "2030-02-10", "v": "repair", "k": 8 }
+      ],
+      "answer": "{{v}} = date.fromisoformat(text)",
+      "wrong": ["{{v}} = date(text)", "{{v}} = text", "{{v}} = date.today()"]
+    }
+  ]
+}

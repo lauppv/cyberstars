@@ -1,0 +1,279 @@
+{
+  "note": "Made by npm run make:quiz from the templates in split-join-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "sj-split-0101f9",
+      "text": "Ce afișează?",
+      "code": "propozitie = \"noi mergem acum\"\nprint(propozitie.split())",
+      "options": ["['noi', 'mergem', 'acum']", "['noi mergem acum']", "3", "NOI MERGEM ACUM"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-44338e",
+      "text": "Ce afișează?",
+      "code": "mesaj = \"avem combustibil putin\"\nprint(mesaj.split())",
+      "options": [
+        "['avem', 'combustibil', 'putin']",
+        "['avem combustibil putin']",
+        "3",
+        "AVEM COMBUSTIBIL PUTIN"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-4fe657",
+      "text": "Ce afișează?",
+      "code": "linie = \"Tommy Lance Ken\"\nprint(linie.split())",
+      "options": ["['Tommy', 'Lance', 'Ken']", "['Tommy Lance Ken']", "3", "TOMMY LANCE KEN"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-sep-fec459",
+      "text": "Ce afișează?",
+      "code": "linie = \"Mercur,Venus,Terra,Marte\"\nplanete = linie.split(\",\")\nprint(planete[2])",
+      "options": ["Terra", "r", "Venus", "4"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-sep-17cb15",
+      "text": "Ce afișează?",
+      "code": "text = \"10-20-30\"\nbucati = text.split(\"-\")\nprint(bucati[0])",
+      "options": ["10", "1", "20", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-split-sep-92811e",
+      "text": "Ce afișează?",
+      "code": "rand = \"rosu;verde;albastru\"\nculori = rand.split(\";\")\nprint(culori[1])",
+      "options": ["verde", "o", "albastru", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-join-8c9d6f",
+      "text": "Ce afișează?",
+      "code": "planete = [\"Mercur\", \"Venus\", \"Terra\"]\nprint(\" - \".join(planete))",
+      "options": [
+        "Mercur - Venus - Terra",
+        "['Mercur', 'Venus', 'Terra']",
+        "MercurVenusTerra",
+        "Mercur - Venus - Terra -"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-join-1bacd9",
+      "text": "Ce afișează?",
+      "code": "lista_nume = [\"ada\", \"alan\", \"grace\"]\nprint(\", \".join(lista_nume))",
+      "options": [
+        "ada, alan, grace",
+        "['ada', 'alan', 'grace']",
+        "adaalangrace",
+        "ada, alan, grace,"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-join-f6059b",
+      "text": "Ce afișează?",
+      "code": "coduri = [\"A1\", \"B2\", \"C3\", \"D4\"]\nprint(\"/\".join(coduri))",
+      "options": ["A1/B2/C3/D4", "['A1', 'B2', 'C3', 'D4']", "A1B2C3D4", "A1/B2/C3/D4/"],
+      "answer": 0
+    },
+    {
+      "id": "sj-holds-7dd417",
+      "text": "Ce conține `lista_nume` la final?",
+      "code": "linie = \"ada,alan,grace\"\nlista_nume = linie.split(\",\")",
+      "options": ["['ada', 'alan', 'grace']", "['ada,alan,grace']", "'ada'", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-holds-a86a4b",
+      "text": "Ce conține `timpi` la final?",
+      "code": "text = \"7:45:10\"\ntimpi = text.split(\":\")",
+      "options": ["['7', '45', '10']", "['7:45:10']", "'7'", "3"],
+      "answer": 0
+    },
+    {
+      "id": "sj-holds-44e308",
+      "text": "Ce conține `coduri` la final?",
+      "code": "rand = \"A1-B2\"\ncoduri = rand.split(\"-\")",
+      "options": ["['A1', 'B2']", "['A1-B2']", "'A1'", "2"],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-2ba060",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "date = \"a-b,c-d\"\nprint(date.split(___))",
+      "output": "['a-b', 'c-d']",
+      "options": ["\",\"", "\"-\"", "\";\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-38024e",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "ore = \"10:30-11:45\"\nprint(ore.split(___))",
+      "output": "['10:30', '11:45']",
+      "options": ["\"-\"", "\":\"", "\",\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-fb03c1",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "culori = \"rosu, verde, albastru\"\nprint(culori.split(___))",
+      "output": "['rosu', 'verde', 'albastru']",
+      "options": ["\", \"", "\",\"", "\";\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-sep-12b944",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "perechi = \"x=1;y=2\"\nprint(perechi.split(___))",
+      "output": "['x=1', 'y=2']",
+      "options": ["\";\"", "\"=\"", "\",\"", "\" \""],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-join-749bf3",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "bucati = [\"7\", \"45\", \"10\"]\n___\nprint(text)",
+      "output": "7:45:10",
+      "options": [
+        "text = \":\".join(bucati)",
+        "text = bucati.join(\":\")",
+        "text = \"\".join(bucati)",
+        "text = bucati.split(\":\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-join-c0fdf9",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "echipaj = [\"Tommy\", \"Lance\"]\n___\nprint(linie)",
+      "output": "Tommy si Lance",
+      "options": [
+        "linie = \" si \".join(echipaj)",
+        "linie = echipaj.join(\" si \")",
+        "linie = \"\".join(echipaj)",
+        "linie = echipaj.split(\" si \")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-gap-join-2d8c95",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "coduri = [\"A1\", \"B2\", \"C3\"]\n___\nprint(ecuson)",
+      "output": "A1-B2-C3",
+      "options": [
+        "ecuson = \"-\".join(coduri)",
+        "ecuson = coduri.join(\"-\")",
+        "ecuson = \"\".join(coduri)",
+        "ecuson = coduri.split(\"-\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-bad-split-5a8bf0",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "linie = \"ada,alan,grace\"\nlista_nume = linie.split()\nmari = []\nfor nume in lista_nume:\n    mari.append(nume.upper())\nprint(\" / \".join(mari))",
+      "output": "ADA / ALAN / GRACE",
+      "options": [
+        "lista_nume = linie.split()",
+        "linie = \"ada,alan,grace\"",
+        "mari = []",
+        "mari.append(nume.upper())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-bad-split-fa8001",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "rand = \"tommy,lance\"\nechipaj = rand.split()\nmari = []\nfor nume in echipaj:\n    mari.append(nume.upper())\nprint(\" / \".join(mari))",
+      "output": "TOMMY / LANCE",
+      "options": [
+        "echipaj = rand.split()",
+        "rand = \"tommy,lance\"",
+        "mari = []",
+        "mari.append(nume.upper())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-bad-split-2536b0",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "text = \"mia,ken,phil,ida\"\npiloti = text.split()\nmari = []\nfor nume in piloti:\n    mari.append(nume.upper())\nprint(\" / \".join(mari))",
+      "output": "MIA / KEN / PHIL / IDA",
+      "options": [
+        "piloti = text.split()",
+        "text = \"mia,ken,phil,ida\"",
+        "mari = []",
+        "mari.append(nume.upper())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-which-count-cd2bee",
+      "text": "Care program afișează asta?",
+      "output": "4",
+      "options": [
+        "linie = \"Mercur,Venus,Terra,Marte\"\nprint(len(linie.split(\",\")))",
+        "linie = \"Mercur,Venus,Terra,Marte\"\nprint(len(linie.split()))",
+        "linie = \"Mercur,Venus,Terra,Marte\"\nprint(len(linie))",
+        "linie = \"Mercur,Venus,Terra,Marte\"\nprint(linie.split(\",\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-which-count-c7136c",
+      "text": "Care program afișează asta?",
+      "output": "3",
+      "options": [
+        "text = \"7:45:10\"\nprint(len(text.split(\":\")))",
+        "text = \"7:45:10\"\nprint(len(text.split()))",
+        "text = \"7:45:10\"\nprint(len(text))",
+        "text = \"7:45:10\"\nprint(text.split(\":\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-which-count-14e4a5",
+      "text": "Care program afișează asta?",
+      "output": "5",
+      "options": [
+        "comanda = \"paine;lapte;ceai;sare;orez\"\nprint(len(comanda.split(\";\")))",
+        "comanda = \"paine;lapte;ceai;sare;orez\"\nprint(len(comanda.split()))",
+        "comanda = \"paine;lapte;ceai;sare;orez\"\nprint(len(comanda))",
+        "comanda = \"paine;lapte;ceai;sare;orez\"\nprint(comanda.split(\";\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-input-words-3b5899",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "propozitie = input()\ncuvinte = propozitie.split()\nprint(len(cuvinte), cuvinte[-1])",
+      "output": "3 Marte",
+      "options": ["zburam spre Marte", "zburam,spre,Marte", "spre Marte", "zburam spre Marte acum"],
+      "answer": 0
+    },
+    {
+      "id": "sj-input-words-7bfb0c",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "linie = input()\nlista_nume = linie.split()\nprint(len(lista_nume), lista_nume[-1])",
+      "output": "4 Mia",
+      "options": [
+        "Tommy Lance Ken Mia",
+        "Tommy Lance Mia",
+        "Tommy,Lance,Ken,Mia",
+        "Mia Ken Lance Tommy"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-input-words-5d0858",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "text = input()\nbucati = text.split()\nprint(len(bucati), bucati[-1])",
+      "output": "2 20",
+      "options": ["10 20", "10-20", "20 10", "10 20 30"],
+      "answer": 0
+    }
+  ]
+}

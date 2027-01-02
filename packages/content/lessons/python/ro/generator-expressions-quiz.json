@@ -1,0 +1,298 @@
+{
+  "questions": [
+    {
+      "id": "gx-brackets",
+      "text": "Prin ce arată altfel o generator expression față de un list comprehension?",
+      "options": [
+        "Are acolade în loc de paranteze pătrate",
+        "Are cuvântul yield în ea",
+        "Are paranteze rotunde",
+        "Nu are niciun for în ea"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "gx-list",
+      "text": "Ce afișează?",
+      "code": "numere = [1, 2, 3]\ngen = (n * n for n in numere)\nprint(list(gen))",
+      "options": ["(1, 4, 9)", "[1, 4, 9]", "14", "[1, 2, 3]"],
+      "answer": 1
+    },
+    {
+      "id": "gx-print",
+      "text": "Afișăm chiar generator expression-ul, fără `list()`. Ce vedem?",
+      "options": [
+        "Toate valorile lui, în paranteze rotunde",
+        "Un text ca <generator object ...>",
+        "Doar prima lui valoare",
+        "O linie goală"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "gx-sum",
+      "text": "Ce afișează?",
+      "code": "preturi = [4, 10, 25]\ncantitati = [3, 0, 2]\nprint(sum(p * c for p, c in zip(preturi, cantitati)))",
+      "options": ["62", "39", "5", "[12, 0, 50]"],
+      "answer": 0
+    },
+    {
+      "id": "gx-drop",
+      "text": "Când putem lăsa pe dinafară parantezele unei generator expression?",
+      "options": [
+        "Când are un if la final",
+        "Când dă doar numere",
+        "Când e singurul lucru din apel",
+        "Oricând vrem"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "gx-any",
+      "text": "Ce ne spune `any()`?",
+      "options": [
+        "Sunt toate valorile adevărate?",
+        "E cel puțin o valoare adevărată?",
+        "Câte valori sunt adevărate?",
+        "Care valoare e prima adevărată?"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "gx-any-all",
+      "text": "Ce afișează?",
+      "code": "temperaturi = [21, 35, 19]\nprint(any(t > 30 for t in temperaturi))\nprint(all(t > 20 for t in temperaturi))",
+      "options": ["True\nFalse", "True\nTrue", "False\nFalse", "35\n19"],
+      "answer": 0
+    },
+    {
+      "id": "gx-stops",
+      "text": "La ce valori se uită aici `any()`?",
+      "code": "temperaturi = [21, 35, 19]\nprint(any(t > 30 for t in temperaturi))",
+      "options": ["21, 35 și 19", "Doar 35", "Doar 21", "21 și 35"],
+      "answer": 3
+    },
+    {
+      "id": "gx-twice",
+      "text": "Același generator e folosit de două ori. Ce afișează?",
+      "code": "gen = (n for n in [1, 2, 3])\nprint(sum(gen))\nprint(sum(gen))",
+      "options": ["6\n6", "6\n12", "0\n6", "6\n0"],
+      "answer": 3
+    },
+    {
+      "id": "gx-why",
+      "text": "De ce `sum(n for n in ...)` și nu `sum([n for n in ...])` pentru un milion de numere?",
+      "options": [
+        "Suma iese mai exactă",
+        "O listă nu poate ține un milion de numere",
+        "sum() nu merge pe liste",
+        "Nu se ține o listă mare în memorie"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "gx-longest",
+      "text": "Care linie afișează lungimea celui mai lung cuvânt?",
+      "code": "cuvinte = [\"Mars\", \"Jupiter\", \"Venus\"]",
+      "options": [
+        "print(len(max(w for w in cuvinte)))",
+        "print(max(w for w in len(cuvinte)))",
+        "print(max(len(w) for w in cuvinte))",
+        "print(sum(len(w) for w in cuvinte))"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "gx-values",
+      "text": "Când își face valorile o generator expression?",
+      "options": [
+        "Pe rând, la cerere",
+        "Toate deodată, când e scrisă",
+        "Toate deodată, când e afișată",
+        "După ce se termină programul"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "gx-total",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{x}}]\nprint({{f}}({{e}} for n in {{v}}))",
+      "values": [
+        { "v": "cutii", "x": "2, 5, 3", "f": "sum", "e": "n * 10", "g": "max" },
+        {
+          "v": "cuvinte",
+          "x": "\"luna\", \"racheta\", \"stea\"",
+          "f": "max",
+          "e": "len(n)",
+          "g": "sum"
+        },
+        { "v": "distante", "x": "-4, 3, 1", "f": "max", "e": "n * n", "g": "min" },
+        { "v": "locuri", "x": "4, 6", "f": "sum", "e": "n - 1", "g": "min" }
+      ],
+      "mistakes": [
+        ["{{f}}({{e}}", "{{g}}({{e}}"],
+        ["{{f}}({{e}} for n in {{v}})", "[{{e}} for n in {{v}}]"],
+        ["{{f}}({{e}} for n in {{v}})", "len({{v}})"]
+      ]
+    },
+    {
+      "id": "gx-if",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{x}}]\nprint({{f}}(n for n in {{v}} if {{t}}))",
+      "values": [
+        { "v": "punctaje", "x": "40, 70, 90", "f": "sum", "t": "n >= 50", "u": "n < 50" },
+        { "v": "numere", "x": "3, 8, 6, 5", "f": "max", "t": "n % 2 == 1", "u": "n % 2 == 0" },
+        { "v": "greutati", "x": "12, 4, 30", "f": "min", "t": "n > 10", "u": "n < 10" }
+      ],
+      "mistakes": [
+        [" if {{t}}", ""],
+        ["if {{t}}", "if {{u}}"],
+        ["{{f}}(n for n in {{v}} if {{t}})", "[n for n in {{v}} if {{t}}]"],
+        ["{{f}}(n for n in {{v}} if {{t}})", "len([n for n in {{v}} if {{t}}])"]
+      ]
+    },
+    {
+      "id": "gx-holds",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "{{v}} = [{{x}}]\nrezultat = {{f}}(n {{op}} {{k}} for n in {{v}})",
+      "values": [
+        { "v": "citiri", "x": "12, 31, 7", "f": "any", "op": ">", "k": 30 },
+        { "v": "varste", "x": "20, 17, 41", "f": "all", "op": ">=", "k": 18 },
+        { "v": "niveluri", "x": "5, 5, 2", "f": "sum", "op": "*", "k": 2 },
+        { "v": "viteze", "x": "80, 95", "f": "all", "op": "<", "k": 100 }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "not {{f}}(n {{op}} {{k}} for n in {{v}})"],
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "[n {{op}} {{k}} for n in {{v}}]"],
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "len([n {{op}} {{k}} for n in {{v}}])"],
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "max({{v}})"]
+      ]
+    },
+    {
+      "id": "gx-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\nprint(___(n > {{k}} for n in {{v}}))",
+      "values": [
+        {
+          "v": "intarzieri",
+          "x": "0, 15, 3",
+          "k": 10,
+          "a": "any",
+          "b": "all",
+          "c": "list",
+          "d": "sum"
+        },
+        {
+          "v": "rezervoare",
+          "x": "90, 40, 75",
+          "k": 50,
+          "a": "all",
+          "b": "any",
+          "c": "max",
+          "d": "sum"
+        },
+        {
+          "v": "punctaje",
+          "x": "7, 2, 9, 6",
+          "k": 5,
+          "a": "sum",
+          "b": "any",
+          "c": "all",
+          "d": "max"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "gx-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\ntotal = {{f}}(n * {{k}} for n in {{v}})\nprint({{v}})\nprint(total)",
+      "values": [
+        { "v": "numere", "x": "1, 2, 4", "k": 2, "f": "sum", "g": "max" },
+        { "v": "greutati", "x": "10, 30", "k": 3, "f": "max", "g": "sum" },
+        { "v": "niveluri", "x": "5, 1, 6, 2", "k": 10, "f": "min", "g": "max" }
+      ],
+      "bug": ["{{f}}(n * {{k}}", "{{g}}(n * {{k}}"]
+    },
+    {
+      "id": "gx-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{v}} = [{{x}}]\ngen = ({{e}} for n in {{v}})\nprint({{p}})",
+      "values": [
+        { "v": "numere", "x": "4, 0, 2", "e": "8 / n", "p": "sum(gen)" },
+        { "v": "cuvinte", "x": "\"soare\", \"luna\"", "e": "len(n)", "p": "gen[1]" },
+        { "v": "nume", "x": "\"Ada\", \"x\"", "e": "int(n)", "p": "list(gen)" }
+      ],
+      "wrong": ["ZeroDivisionError", "TypeError", "ValueError", "IndexError", "NameError"]
+    },
+    {
+      "id": "gx-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "{{v}} = [{{x}}]\nprint(sum(1 for n in {{v}} if {{t}}))",
+      "values": [
+        { "v": "punctaje", "x": "40, 70, 90, 55, 50", "t": "n >= 50" },
+        { "v": "cuvinte", "x": "\"cometa\", \"stea\", \"orbita\"", "t": "len(n) > 4" },
+        { "v": "temperaturi", "x": "31, 18, 35, 33", "t": "n > 30" }
+      ],
+      "mistakes": [
+        ["sum(1 for n in {{v}} if {{t}})", "[1 for n in {{v}} if {{t}}]"],
+        [" if {{t}}", ""],
+        ["sum(1 for n in {{v}} if {{t}})", "any({{t}} for n in {{v}})"]
+      ]
+    },
+    {
+      "id": "gx-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\n___\nprint({{w}})",
+      "values": [
+        { "v": "varste", "x": "20, 17, 41", "w": "sigur", "f": "all", "g": "any", "t": "n >= 18" },
+        {
+          "v": "temperaturi",
+          "x": "25, 38, 30",
+          "w": "cald",
+          "f": "any",
+          "g": "all",
+          "t": "n > 35"
+        },
+        {
+          "v": "intarzieri",
+          "x": "0, 4, 0",
+          "w": "vreun_tarziu",
+          "f": "any",
+          "g": "all",
+          "t": "n > 0"
+        }
+      ],
+      "answer": "{{w}} = {{f}}({{t}} for n in {{v}})",
+      "wrong": [
+        "{{w}} = {{g}}({{t}} for n in {{v}})",
+        "{{w}} = ({{t}} for n in {{v}})",
+        "{{w}} = [{{t}} for n in {{v}}]"
+      ]
+    },
+    {
+      "id": "gx-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "numere = input().split()\nprint(sum(int(n) for n in numere), all(int(n) > 0 for n in numere))",
+      "values": [
+        { "a": "4 6", "b": "10 0", "c": "4 5", "d": "46" },
+        { "a": "9 -2", "b": "5 2", "c": "7 1 -2", "d": "9 2" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

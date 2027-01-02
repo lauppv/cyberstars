@@ -1,0 +1,255 @@
+{
+  "note": "Made by npm run make:quiz from the templates in read-lines-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "rl-sum-726a65",
+      "text": "What does this print?",
+      "code": "total = 0\nwith open(\"scores.txt\", \"w\") as f:\n    f.write(\"12\\n7\\n30\\n\")\nwith open(\"scores.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)",
+      "options": ["49", "3", "30", "5"],
+      "answer": 0
+    },
+    {
+      "id": "rl-sum-32ae33",
+      "text": "What does this print?",
+      "code": "total = 0\nwith open(\"weights.txt\", \"w\") as f:\n    f.write(\"100\\n25\\n\")\nwith open(\"weights.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)",
+      "options": ["125", "2", "25", "5"],
+      "answer": 0
+    },
+    {
+      "id": "rl-sum-1d0da7",
+      "text": "What does this print?",
+      "code": "total = 0\nwith open(\"temps.txt\", \"w\") as f:\n    f.write(\"18\\n21\\n20\\n\")\nwith open(\"temps.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)",
+      "options": ["59", "3", "20", "6"],
+      "answer": 0
+    },
+    {
+      "id": "rl-sum-d5e328",
+      "text": "What does this print?",
+      "code": "total = 0\nwith open(\"seats.txt\", \"w\") as f:\n    f.write(\"40\\n6\\n14\\n\")\nwith open(\"seats.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)",
+      "options": ["60", "3", "14", "5"],
+      "answer": 0
+    },
+    {
+      "id": "rl-kept-c06e82",
+      "text": "What is in `kept` at the end?",
+      "code": "kept = []\nwith open(\"steps.txt\", \"w\") as f:\n    f.write(\"wake\\n\\n# old\\nlaunch\\n\")\nwith open(\"steps.txt\") as f:\n    for line in f:\n        line = line.strip()\n        if line == \"\" or line.startswith(\"#\"):\n            continue\n        kept.append(line)",
+      "options": [
+        "['wake', 'launch']",
+        "['wake', '', 'launch']",
+        "['wake', '# old', 'launch']",
+        "['wake']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-kept-3ab643",
+      "text": "What is in `kept` at the end?",
+      "code": "kept = []\nwith open(\"menu.txt\", \"w\") as f:\n    f.write(\"soup\\n# plan\\nrice\\n\\ntea\\n\")\nwith open(\"menu.txt\") as f:\n    for line in f:\n        line = line.strip()\n        if line == \"\" or line.startswith(\"#\"):\n            continue\n        kept.append(line)",
+      "options": [
+        "['soup', 'rice', 'tea']",
+        "['soup', 'rice', '', 'tea']",
+        "['soup', '# plan', 'rice', 'tea']",
+        "['soup']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-kept-dec138",
+      "text": "What is in `kept` at the end?",
+      "code": "kept = []\nwith open(\"colors.txt\", \"w\") as f:\n    f.write(\"red\\n\\n\\n# blue\\ngreen\\n\")\nwith open(\"colors.txt\") as f:\n    for line in f:\n        line = line.strip()\n        if line == \"\" or line.startswith(\"#\"):\n            continue\n        kept.append(line)",
+      "options": [
+        "['red', 'green']",
+        "['red', '', '', 'green']",
+        "['red', '# blue', 'green']",
+        "['red']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-list-33e843",
+      "text": "What is in `lines` at the end?",
+      "code": "with open(\"crew.txt\", \"w\") as f:\n    f.write(\"Ada\\nMia\\n\")\nwith open(\"crew.txt\") as f:\n    lines = f.readlines()",
+      "options": ["['Ada\\n', 'Mia\\n']", "['Ada', 'Mia']", "'Ada\\nMia\\n'", "'Ada\\n'"],
+      "answer": 0
+    },
+    {
+      "id": "rl-list-ccfc50",
+      "text": "What is in `lines` at the end?",
+      "code": "with open(\"rooms.txt\", \"w\") as f:\n    f.write(\"lab\\ngym\\n\")\nwith open(\"rooms.txt\") as f:\n    lines = f.readlines()",
+      "options": ["['lab\\n', 'gym\\n']", "['lab', 'gym']", "'lab\\ngym\\n'", "'lab\\n'"],
+      "answer": 0
+    },
+    {
+      "id": "rl-list-f4a224",
+      "text": "What is in `lines` at the end?",
+      "code": "with open(\"codes.txt\", \"w\") as f:\n    f.write(\"40\\n50\\n\")\nwith open(\"codes.txt\") as f:\n    lines = f.readlines()",
+      "options": ["['40\\n', '50\\n']", "['40', '50']", "'40\\n50\\n'", "'40\\n'"],
+      "answer": 0
+    },
+    {
+      "id": "rl-where-270fe2",
+      "text": "What does this print?",
+      "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"boot\\nerror\\nstop\\n\")\nwith open(\"log.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        if \"error\" in line:\n            print(number, line.strip())",
+      "options": ["2 error", "1 error", "error 2", "error"],
+      "answer": 0
+    },
+    {
+      "id": "rl-where-eb79cf",
+      "text": "What does this print?",
+      "code": "with open(\"planets.txt\", \"w\") as f:\n    f.write(\"Venus\\nEarth\\nMars\\n\")\nwith open(\"planets.txt\") as f:\n    for number, line in enumerate(f, start=0):\n        if \"Mars\" in line:\n            print(number, line.strip())",
+      "options": ["2 Mars", "3 Mars", "Mars 2", "Mars"],
+      "answer": 0
+    },
+    {
+      "id": "rl-where-15c5b3",
+      "text": "What does this print?",
+      "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"wake\\neat\\nsave\\nlaunch\\n\")\nwith open(\"steps.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        if \"save\" in line:\n            print(number, line.strip())",
+      "options": ["3 save", "2 save", "save 3", "save"],
+      "answer": 0
+    },
+    {
+      "id": "rl-pairs-55428d",
+      "text": "What does this print?",
+      "code": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Ada 12\\nAlan 7\\nKai 30\\n\")\nwith open(\"scores.txt\") as f:\n    for line in f:\n        name, points = line.split()\n        if int(points) > 10:\n            print(name)",
+      "options": ["Ada\nKai", "Alan", "12\n30", "Ada\nAlan\nKai"],
+      "answer": 0
+    },
+    {
+      "id": "rl-pairs-c685b6",
+      "text": "What does this print?",
+      "code": "with open(\"stock.txt\", \"w\") as f:\n    f.write(\"rice 4\\ntea 9\\nmilk 2\\n\")\nwith open(\"stock.txt\") as f:\n    for line in f:\n        name, count = line.split()\n        if int(count) > 3:\n            print(name)",
+      "options": ["rice\ntea", "milk", "4\n9", "rice\ntea\nmilk"],
+      "answer": 0
+    },
+    {
+      "id": "rl-pairs-83f5b7",
+      "text": "What does this print?",
+      "code": "with open(\"weights.txt\", \"w\") as f:\n    f.write(\"Mia 41\\nKen 38\\nIda 40\\n\")\nwith open(\"weights.txt\") as f:\n    for line in f:\n        name, kilos = line.split()\n        if int(kilos) > 40:\n            print(name)",
+      "options": ["Mia", "Ken", "41", "Mia\nKen\nIda"],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-8643d3",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"crew.txt\", \"w\") as f:\n    f.write(\"Ken\\nAda\\n\")\nwith open(\"crew.txt\") as f:\n    for line in ___:\n        print(line.strip())",
+      "output": "Ken\nAda",
+      "options": ["f", "f.read()", "f.readline()", "\"crew.txt\""],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-ce0338",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"menu.txt\", \"w\") as f:\n    f.write(\"milk\\nbread\\n\")\nwith open(\"menu.txt\") as f:\n    for line in ___:\n        print(line.strip().upper())",
+      "output": "MILK\nBREAD",
+      "options": ["f", "f.read()", "f.readline()", "\"menu.txt\""],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-f75d14",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"rooms.txt\", \"w\") as f:\n    f.write(\"dock\\nlab\\n\")\nwith open(\"rooms.txt\") as f:\n    for line in ___:\n        print(line.strip(), \"ok\")",
+      "output": "dock ok\nlab ok",
+      "options": ["f", "f.read()", "f.readline()", "\"rooms.txt\""],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-line-61f3b6",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"Ada 5\\nMia 8\\n\")\nwith open(\"scores.txt\") as f:\n    for line in f:\n        ___\n        print(name, int(points) + 1)",
+      "output": "Ada 6\nMia 9",
+      "options": [
+        "name, points = line.split()",
+        "name, points = line",
+        "name = line.split()",
+        "points, name = line.split()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-line-a60847",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "with open(\"stock.txt\", \"w\") as f:\n    f.write(\"soup 20\\ntea 15\\n\")\nwith open(\"stock.txt\") as f:\n    for line in f:\n        ___\n        print(name, int(count) + 10)",
+      "output": "soup 30\ntea 25",
+      "options": [
+        "name, count = line.split()",
+        "name, count = line",
+        "name = line.split()",
+        "count, name = line.split()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-gap-line-c460a2",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "with open(\"seats.txt\", \"w\") as f:\n    f.write(\"lab 4\\ngym 30\\n\")\nwith open(\"seats.txt\") as f:\n    for line in f:\n        ___\n        print(name, int(seats) + 2)",
+      "output": "lab 6\ngym 32",
+      "options": [
+        "name, seats = line.split()",
+        "name, seats = line",
+        "name = line.split()",
+        "seats, name = line.split()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-bad-e2a097",
+      "text": "Which line stops this program from printing this?",
+      "code": "total = 0\nwith open(\"scores.txt\", \"w\") as f:\n    f.write(\"Kai 9\\nIda 14\\n\")\nwith open(\"scores.txt\") as f:\n    for line in f:\n        name, points = line.split()\n        total = int(points)\nprint(total)",
+      "output": "23",
+      "options": [
+        "total = int(points)",
+        "name, points = line.split()",
+        "with open(\"scores.txt\") as f:",
+        "f.write(\"Kai 9\\nIda 14\\n\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-bad-cd1828",
+      "text": "Which line stops this program from printing this?",
+      "code": "total = 0\nwith open(\"weights.txt\", \"w\") as f:\n    f.write(\"rice 5\\nbread 2\\nmilk 3\\n\")\nwith open(\"weights.txt\") as f:\n    for line in f:\n        name, kilos = line.split()\n        total = int(kilos)\nprint(total)",
+      "output": "10",
+      "options": [
+        "total = int(kilos)",
+        "name, kilos = line.split()",
+        "with open(\"weights.txt\") as f:",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-bad-cceb6f",
+      "text": "Which line stops this program from printing this?",
+      "code": "total = 0\nwith open(\"stock.txt\", \"w\") as f:\n    f.write(\"red 11\\nblue 6\\n\")\nwith open(\"stock.txt\") as f:\n    for line in f:\n        name, count = line.split()\n        total = int(count)\nprint(total)",
+      "output": "17",
+      "options": [
+        "total = int(count)",
+        "name, count = line.split()",
+        "with open(\"stock.txt\") as f:",
+        "f.write(\"red 11\\nblue 6\\n\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-error-ba8fde",
+      "text": "Which error stops this program?",
+      "code": "with open(\"stock.txt\", \"w\") as f:\n    f.write(\"rice 5\\ntea many\\n\")\nwith open(\"stock.txt\") as f:\n    lines = f.readlines()\nfor line in lines:\n    name, count = line.split()\n    print(int(count))",
+      "options": ["ValueError", "IndexError", "TypeError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rl-error-6cc4d8",
+      "text": "Which error stops this program?",
+      "code": "with open(\"crew.txt\", \"w\") as f:\n    f.write(\"Ada\\nKai\\n\")\nwith open(\"crew.txt\") as f:\n    lines = f.readlines()\nprint(lines[2])",
+      "options": ["IndexError", "ValueError", "TypeError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rl-error-9ab63a",
+      "text": "Which error stops this program?",
+      "code": "with open(\"temps.txt\", \"w\") as f:\n    f.write(\"21\\n19\\n\")\nwith open(\"temps.txt\") as f:\n    lines = f.readlines()\nprint(lines[0] + 1)",
+      "options": ["TypeError", "ValueError", "IndexError", "KeyError"],
+      "answer": 0
+    }
+  ]
+}

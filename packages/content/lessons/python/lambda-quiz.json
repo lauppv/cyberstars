@@ -1,0 +1,317 @@
+{
+  "questions": [
+    {
+      "id": "la-what",
+      "text": "What is a lambda?",
+      "options": [
+        "A loop without a counter",
+        "A list that cannot change",
+        "A function written in one short line",
+        "A variable for big numbers"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "la-call",
+      "text": "What does this print?",
+      "code": "double = lambda x: x * 2\nprint(double(5))",
+      "options": ["5", "10", "55", "7"],
+      "answer": 1
+    },
+    {
+      "id": "la-return",
+      "text": "What does a lambda give back?",
+      "options": [
+        "Nothing, unless we write return",
+        "The value of its expression",
+        "Its parameters, as a tuple",
+        "Always True or False"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "la-same",
+      "text": "Which lambda does the same as this function?",
+      "code": "def add(a, b):\n    return a + b",
+      "options": [
+        "lambda a + b: a, b",
+        "lambda a: a + b",
+        "lambda (a, b): a + b",
+        "lambda a, b: a + b"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "la-none",
+      "text": "This lambda has no parameters. Which line prints hello?",
+      "code": "hello = lambda: \"hello\"",
+      "options": ["print(hello())", "print(hello)", "print(lambda)", "print(hello(hello))"],
+      "answer": 0
+    },
+    {
+      "id": "la-twice",
+      "text": "What does this print?",
+      "code": "def apply_twice(rule, value):\n    return rule(rule(value))\n\nprint(apply_twice(lambda x: x + 10, 1))",
+      "options": ["11", "20", "21", "31"],
+      "answer": 2
+    },
+    {
+      "id": "la-cannot",
+      "text": "What can a lambda not hold?",
+      "options": [
+        "An x + 1 expression",
+        "Two parameters",
+        "A for loop",
+        "A call to another function"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "la-if",
+      "text": "Two calls, two answers. What does this print?",
+      "code": "label = lambda t: \"hot\" if t > 30 else \"fine\"\nprint(label(35))\nprint(label(20))",
+      "options": ["fine\nhot", "hot\nhot", "True\nFalse", "hot\nfine"],
+      "answer": 3
+    },
+    {
+      "id": "la-power",
+      "text": "Why is a lambda handy?",
+      "options": [
+        "We can write a small function right where we give it to another one",
+        "It runs without being called",
+        "It can hold a whole program",
+        "It remembers its last result"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-def",
+      "text": "When is `def` the better choice?",
+      "options": [
+        "When there is one parameter",
+        "When the function returns a number",
+        "When we call the function only one time",
+        "When the logic needs several lines"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "la-rule",
+      "text": "In `apply_twice`, what is inside `rule`?",
+      "code": "def apply_twice(rule, value):\n    return rule(rule(value))\n\nprint(apply_twice(lambda x: x * x, 3))",
+      "options": ["A function", "The number 3", "The number 9", "The string \"x * x\""],
+      "answer": 0
+    },
+    {
+      "id": "la-order",
+      "text": "The order of the values matters here. What is the result?",
+      "code": "minus = lambda a, b: a - b\nprint(minus(2, 5))",
+      "options": ["3", "-3", "7", "10"],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "la-one",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{f}} = lambda {{p}}: {{e}}\nprint({{f}}({{x}}))",
+      "values": [
+        { "f": "triple", "p": "x", "e": "x * 3", "x": 4, "w": "x + 3", "u": "x", "v": "x ** 3" },
+        { "f": "area", "p": "a, b", "e": "a * b", "x": "3, 5", "w": "a + b", "u": "a", "v": "b" },
+        {
+          "f": "shout",
+          "p": "word",
+          "e": "word.upper() + \"!\"",
+          "x": "\"moon\"",
+          "w": "word + \"!\"",
+          "u": "word.upper()",
+          "v": "word"
+        },
+        { "f": "half", "p": "n", "e": "n / 2", "x": 9, "w": "n // 2", "u": "n * 2", "v": "n - 2" }
+      ],
+      "mistakes": [
+        [": {{e}}", ": {{w}}"],
+        [": {{e}}", ": {{u}}"],
+        [": {{e}}", ": {{v}}"]
+      ]
+    },
+    {
+      "id": "la-choose",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{f}} = lambda n: \"{{a}}\" if n {{op}} {{k}} else \"{{b}}\"\nprint({{f}}({{x}}), {{f}}({{y}}))",
+      "values": [
+        { "f": "size", "a": "big", "b": "small", "op": ">", "k": 10, "x": 4, "y": 12 },
+        { "f": "fuel", "a": "low", "b": "ok", "op": "<", "k": 20, "x": 5, "y": 80 },
+        { "f": "where", "a": "near", "b": "far", "op": "<=", "k": 100, "x": 250, "y": 100 }
+      ],
+      "mistakes": [
+        [
+          "\"{{a}}\" if n {{op}} {{k}} else \"{{b}}\"",
+          "\"{{b}}\" if n {{op}} {{k}} else \"{{a}}\""
+        ],
+        ["n {{op}} {{k}}", "n == n"],
+        ["n {{op}} {{k}}", "n != n"]
+      ]
+    },
+    {
+      "id": "la-apply",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}(rule, value):\n    return rule(rule(value))\n\nprint({{f}}(lambda {{p}}: {{e}}, {{x}}))",
+      "values": [
+        { "f": "apply", "p": "x", "e": "x * 3", "x": 2 },
+        { "f": "twice", "p": "n", "e": "n - 4", "x": 20 },
+        { "f": "run", "p": "w", "e": "w + \"!\"", "x": "\"star\"" }
+      ],
+      "mistakes": [
+        ["rule(rule(value))", "rule(value)"],
+        ["rule(rule(value))", "value"],
+        ["rule(rule(value))", "rule(rule(rule(value)))"]
+      ]
+    },
+    {
+      "id": "la-holds",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "def {{f}}({{g}}, value):\n    return {{g}}(value)\n\nresult = {{f}}(lambda {{p}}: {{e}}, {{x}})",
+      "values": [
+        { "f": "use", "g": "rule", "p": "x", "e": "x + 7", "x": 3, "w": "x * 7", "u": "x - 7" },
+        {
+          "f": "apply",
+          "g": "job",
+          "p": "w",
+          "e": "w.upper()",
+          "x": "\"star\"",
+          "w": "w * 2",
+          "u": "w.title()"
+        },
+        { "f": "run", "g": "rule", "p": "n", "e": "n > 5", "x": 8, "w": "n < 5", "u": "n + 5" }
+      ],
+      "variable": "result",
+      "mistakes": [
+        [": {{e}},", ": {{p}},"],
+        [": {{e}},", ": {{w}},"],
+        [": {{e}},", ": {{u}},"]
+      ]
+    },
+    {
+      "id": "la-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{f}} = ___\nprint({{f}}({{x}}), {{f}}({{y}}))",
+      "values": [
+        {
+          "f": "double",
+          "x": 3,
+          "y": 8,
+          "a": "lambda x: x * 2",
+          "b": "lambda: x * 2",
+          "c": "lambda x: 2",
+          "d": "lambda x: x + 2"
+        },
+        {
+          "f": "minus",
+          "x": "9, 2",
+          "y": "5, 4",
+          "a": "lambda a, b: a - b",
+          "b": "lambda a, b: b - a",
+          "c": "lambda a: a - b",
+          "d": "lambda: a - b"
+        },
+        {
+          "f": "price",
+          "x": 10,
+          "y": 0,
+          "a": "lambda n: n + 5",
+          "b": "lambda n: 5",
+          "c": "lambda 5: n + 5",
+          "d": "lambda n: n * 5"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "la-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{f}} = lambda n: {{e}}\n{{g}} = lambda n: {{h}}\nprint({{f}}({{x}}))\nprint({{g}}({{y}}))",
+      "values": [
+        {
+          "f": "double",
+          "e": "n * 2",
+          "g": "next_one",
+          "h": "n + 1",
+          "x": 6,
+          "y": 9,
+          "w": "n ** 2"
+        },
+        { "f": "triple", "e": "n * 3", "g": "half", "h": "n / 2", "x": 5, "y": 8, "w": "n + 3" },
+        {
+          "f": "shout",
+          "e": "n.upper()",
+          "g": "size",
+          "h": "len(n)",
+          "x": "\"moon\"",
+          "y": "\"rocket\"",
+          "w": "n.lower()"
+        }
+      ],
+      "bug": ["lambda n: {{e}}", "lambda n: {{w}}"]
+    },
+    {
+      "id": "la-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{f}} = lambda {{p}}: {{e}}\nprint({{f}}({{x}}))",
+      "values": [
+        { "f": "add", "p": "a", "e": "a + b", "x": 2 },
+        { "f": "half", "p": "n", "e": "10 / n", "x": 0 },
+        { "f": "greet", "p": "name", "e": "\"hello \" + name", "x": 7 }
+      ],
+      "wrong": ["NameError", "ZeroDivisionError", "TypeError", "IndexError", "SyntaxError"]
+    },
+    {
+      "id": "la-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "def {{f}}(rule, value):\n    print(rule(value))\n\n{{f}}(lambda {{p}}: {{e}}, {{x}})",
+      "values": [
+        { "f": "use", "p": "n", "e": "n * n", "x": 6, "w": "n + n", "u": "n * 2 + 1" },
+        {
+          "f": "check",
+          "p": "word",
+          "e": "len(word)",
+          "x": "\"rocket\"",
+          "w": "word",
+          "u": "len(word) + 1"
+        },
+        { "f": "run", "p": "x", "e": "x - 1", "x": 50, "w": "x + 1", "u": "1 - x" }
+      ],
+      "mistakes": [
+        [": {{e}},", ": {{w}},"],
+        [": {{e}},", ": {{u}},"],
+        ["rule(value)", "value * 2"]
+      ]
+    },
+    {
+      "id": "la-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\nprint({{f}}({{x}}))\nprint({{f}}({{y}}))",
+      "values": [
+        { "f": "state", "a": "open", "b": "closed", "t": "n > 0", "x": 3, "y": 0 },
+        { "f": "label", "a": "hot", "b": "fine", "t": "n > 30", "x": 20, "y": 31 },
+        { "f": "size", "a": "deep", "b": "shallow", "t": "n >= 50", "x": 50, "y": 8 }
+      ],
+      "answer": "{{f}} = lambda n: \"{{a}}\" if {{t}} else \"{{b}}\"",
+      "wrong": [
+        "{{f}} = lambda n: \"{{b}}\" if {{t}} else \"{{a}}\"",
+        "{{f}} = lambda n: if {{t}} \"{{a}}\" else \"{{b}}\"",
+        "{{f}} = lambda: \"{{a}}\" if {{t}} else \"{{b}}\""
+      ]
+    }
+  ]
+}

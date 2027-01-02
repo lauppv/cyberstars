@@ -51,11 +51,14 @@ const ERROR_FROM: Record<string, string> = {
   SyntaxError: 'default-params',
   ValueError: 'try-except',
   ZeroDivisionError: 'try-except',
+  FileNotFoundError: 'read-file',
+  AttributeError: 'classes-objects',
 };
 // Of a planet's hand-written questions, how many may have the right option as
 // the longest of the four, and as the shortest: about what chance gives, so
-// neither picking the longest nor ruling it out helps (CYB-105)
-const BY_LENGTH = { min: 3, max: 7 };
+// neither picking the longest nor ruling it out helps (CYB-105). A tenth to a
+// quarter of them: 3 to 7 of 30, 2 to 3 of 12
+const byLength = (count: number) => ({ min: Math.ceil(count / 10), max: Math.floor(count / 4) });
 
 describe('Laniakea questions', () => {
   const slugs = quizSlugs();
@@ -86,7 +89,8 @@ describe('Laniakea questions', () => {
         if (right > Math.max(...others)) longest++;
         if (right < Math.min(...others)) shortest++;
       }
-      const outside = (n: number) => n < BY_LENGTH.min || n > BY_LENGTH.max;
+      const { min, max } = byLength(hand.length);
+      const outside = (n: number) => n < min || n > max;
       return outside(longest) || outside(shortest)
         ? [`${lang}: longest in ${longest}, shortest in ${shortest} of ${hand.length}`]
         : [];

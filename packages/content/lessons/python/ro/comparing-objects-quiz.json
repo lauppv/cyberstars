@@ -1,0 +1,390 @@
+{
+  "questions": [
+    {
+      "id": "cp-default",
+      "text": "Clasa nu are `__eq__`. Când e `a == b` True?",
+      "options": [
+        "Când a și b sunt același obiect",
+        "Când toate atributele lor sunt egale",
+        "Când vin din aceeași clasă",
+        "Niciodată, e eroare"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-eq",
+      "text": "Care metodă decide ce înseamnă `==` pentru obiectele noastre?",
+      "options": ["__init__", "__same__", "__lt__", "__eq__"],
+      "answer": 3
+    },
+    {
+      "id": "cp-lt",
+      "text": "Ce semn înseamnă `__lt__`?",
+      "options": ["<", ">", "==", "<="],
+      "answer": 0
+    },
+    {
+      "id": "cp-other",
+      "text": "În `__eq__(self, other)`, ce e `other` când scriem `a == b`?",
+      "options": [
+        "Din nou obiectul a",
+        "Clasa lui a și b",
+        "Obiectul b",
+        "O listă cu ambele obiecte"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cp-give",
+      "text": "Ce ar trebui să returneze `__eq__`?",
+      "options": [
+        "True sau False",
+        "Obiectul mai mare",
+        "Un număr",
+        "Textul \"egal\" sau \"diferit\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cp-free",
+      "text": "Am scris `__eq__`. Ce mai merge acum, gratis?",
+      "options": ["<, >", "sorted(), max()", "print(), str()", "!=, in"],
+      "answer": 3
+    },
+    {
+      "id": "cp-sort",
+      "text": "De ce are nevoie `sorted()` ca să ne ordoneze obiectele?",
+      "options": [
+        "De un atribut numit order în fiecare obiect",
+        "De metoda __lt__ în clasa lor",
+        "De metoda __str__ în clasa lor",
+        "De nimic, merge mereu"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "cp-tuple",
+      "text": "Cum compară Python `(2, 5) < (2, 9)`?",
+      "options": [
+        "Adună numerele din fiecare tuple",
+        "Compară doar primele valori",
+        "Primele valori sunt egale, deci decid cele de pe locul doi",
+        "Compară lungimile celor două tuple-uri"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cp-tie",
+      "text": "Sortăm navele după viteză, iar la viteze egale după nume. Ce returnează `__lt__`?",
+      "options": [
+        "(self.nume, self.viteza) < (other.nume, other.viteza)",
+        "self.viteza + self.nume < other.viteza + other.nume",
+        "self.viteza < other.viteza < self.nume < other.nume",
+        "(self.viteza, self.nume) < (other.viteza, other.nume)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "cp-same-data",
+      "text": "Aici nu există `__eq__`. Ce afișează?",
+      "code": "class Punct:\n    def __init__(self, x):\n        self.x = x\n\nprint(Punct(5) == Punct(5))",
+      "options": ["True", "False", "5", "None"],
+      "answer": 1
+    },
+    {
+      "id": "cp-in",
+      "text": "Cum găsește `p in puncte` un punct, după ce clasa are `__eq__`?",
+      "options": [
+        "Se uită doar la primul element",
+        "Cere poziția lui p",
+        "Îl compară pe p cu fiecare element, prin ==",
+        "Sortează lista și se uită la mijloc"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cp-min",
+      "text": "Clasa are `__lt__` după greutate. Ce dă `min(lazi)`?",
+      "options": [
+        "Cea mai mică greutate, ca număr",
+        "Lada cea mai ușoară",
+        "Prima ladă din listă",
+        "Numărul de lăzi din listă"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "cp-equal",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __eq__(self, other):\n        return {{e}}\n\nprint({{C}}({{x}}) == {{C}}({{y}}), {{C}}({{x}}) == {{C}}({{z}}))",
+      "values": [
+        {
+          "C": "Punct",
+          "p": "x",
+          "q": "y",
+          "e": "self.x == other.x and self.y == other.y",
+          "x": "1, 2",
+          "y": "1, 2",
+          "z": "2, 1"
+        },
+        {
+          "C": "Cartonas",
+          "p": "numar",
+          "q": "culoare",
+          "e": "self.numar == other.numar",
+          "x": "7, \"rosu\"",
+          "y": "8, \"rosu\"",
+          "z": "7, \"albastru\""
+        },
+        {
+          "C": "Lada",
+          "p": "eticheta",
+          "q": "greutate",
+          "e": "self.greutate == other.greutate",
+          "x": "\"mancare\", 40",
+          "y": "\"unelte\", 40",
+          "z": "\"seminte\", 40"
+        },
+        {
+          "C": "Nava",
+          "p": "nume",
+          "q": "viteza",
+          "e": "self.nume == other.nume",
+          "x": "\"Speranta\", 12",
+          "y": "\"Speranta\", 30",
+          "z": "\"Fulger\", 12"
+        }
+      ],
+      "mistakes": [
+        ["({{y}}), {{C}}({{x}}) == ", "({{y}}), {{C}}({{x}}) != "],
+        ["print({{C}}({{x}}) == ", "print({{C}}({{x}}) != "],
+        ["return {{e}}", "return not ({{e}})"]
+      ]
+    },
+    {
+      "id": "cp-same",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}):\n        self.{{p}} = {{p}}\n\na = {{C}}({{x}})\nb = {{C}}({{x}})\nc = {{d}}\nprint({{u}}, {{v}})",
+      "values": [
+        { "C": "Carte", "p": "pagini", "x": 200, "d": "a", "u": "a == b", "v": "a == c" },
+        { "C": "Planeta", "p": "luni", "x": 2, "d": "b", "u": "c == b", "v": "c == a" },
+        {
+          "C": "Nava",
+          "p": "viteza",
+          "x": 30,
+          "d": "a",
+          "u": "a.viteza == b.viteza",
+          "v": "c == a"
+        }
+      ],
+      "mistakes": [
+        ["print({{u}}", "print(not {{u}}"],
+        [", {{v}})", ", not {{v}})"],
+        ["{{u}}, {{v}}", "not {{u}}, not {{v}}"]
+      ]
+    },
+    {
+      "id": "cp-order",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __lt__(self, other):\n        return self.{{q}} < other.{{q}}\n\nlucruri = [{{x}}]\nrezultat = [i.{{p}} for i in sorted(lucruri)]",
+      "values": [
+        {
+          "C": "Nava",
+          "p": "nume",
+          "q": "viteza",
+          "x": "Nava(\"Speranta\", 12), Nava(\"Fulger\", 30), Nava(\"Bob\", 5)"
+        },
+        {
+          "C": "Lada",
+          "p": "eticheta",
+          "q": "greutate",
+          "x": "Lada(\"unelte\", 25), Lada(\"mancare\", 40), Lada(\"seminte\", 3)"
+        },
+        {
+          "C": "Planeta",
+          "p": "nume",
+          "q": "luni",
+          "x": "Planeta(\"Terra\", 1), Planeta(\"Marte\", 2), Planeta(\"Venus\", 0)"
+        },
+        {
+          "C": "Elev",
+          "p": "nume",
+          "q": "puncte",
+          "x": "Elev(\"Mia\", 50), Elev(\"Ada\", 90), Elev(\"Kai\", 70)"
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["self.{{q}} < other", "self.{{q}} > other"],
+        ["sorted(lucruri)", "lucruri"],
+        ["i.{{p}} for", "i.{{q}} for"]
+      ]
+    },
+    {
+      "id": "cp-ends",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __lt__(self, other):\n        return self.{{q}} < other.{{q}}\n\nlucruri = [{{x}}]\nprint(max(lucruri).{{p}}, min(lucruri).{{p}})",
+      "values": [
+        {
+          "C": "Carte",
+          "p": "nume",
+          "q": "pagini",
+          "x": "Carte(\"Dune\", 412), Carte(\"Emma\", 474), Carte(\"Momo\", 300)"
+        },
+        {
+          "C": "Camera",
+          "p": "nume",
+          "q": "locuri",
+          "x": "Camera(\"laborator\", 6), Camera(\"sala\", 50), Camera(\"hangar\", 20)"
+        },
+        {
+          "C": "Nava",
+          "p": "nume",
+          "q": "viteza",
+          "x": "Nava(\"Vega\", 9), Nava(\"Speranta\", 12), Nava(\"Bob\", 5)"
+        }
+      ],
+      "mistakes": [
+        ["self.{{q}} < other", "self.{{q}} > other"],
+        ["lucruri).{{p}}, min(lucruri).{{p}}", "lucruri).{{q}}, min(lucruri).{{q}}"],
+        ["max(lucruri).{{p}}, min(lucruri).{{p}}", "lucruri[0].{{p}}, lucruri[-1].{{p}}"],
+        ["max(lucruri).{{p}}, min(lucruri).{{p}}", "max(lucruri).{{p}}, max(lucruri).{{p}}"]
+      ]
+    },
+    {
+      "id": "cp-tuples",
+      "kind": "prints",
+      "text": "Tuple-urile se compară valoare cu valoare. Ce afișează?",
+      "code": "{{a}} = ({{x}})\n{{b}} = ({{y}})\nprint({{a}} < {{b}}, {{a}} == {{b}})",
+      "values": [
+        { "a": "prima", "b": "a_doua", "x": "3, 8", "y": "3, 5" },
+        { "a": "prima", "b": "a_doua", "x": "2, 9", "y": "4, 1" },
+        { "a": "prima", "b": "a_doua", "x": "\"Ada\", 7", "y": "\"Ada\", 7" }
+      ],
+      "mistakes": [
+        ["{{a}} < {{b}}", "not {{a}} < {{b}}"],
+        ["{{a}} == {{b}}", "{{a}} != {{b}}"],
+        ["{{a}} < {{b}}, {{a}} == {{b}}", "not {{a}} < {{b}}, {{a}} != {{b}}"]
+      ]
+    },
+    {
+      "id": "cp-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def ___(self, other):\n        return {{e}}\n\nlucruri = [{{x}}]\nprint({{r}})",
+      "values": [
+        {
+          "C": "Nava",
+          "p": "nume",
+          "q": "viteza",
+          "e": "self.viteza < other.viteza",
+          "x": "Nava(\"Speranta\", 12), Nava(\"Bob\", 5)",
+          "r": "min(lucruri).nume",
+          "a": "__lt__",
+          "b": "__eq__",
+          "c": "__min__",
+          "d": "lt"
+        },
+        {
+          "C": "Punct",
+          "p": "x",
+          "q": "y",
+          "e": "self.x == other.x",
+          "x": "Punct(1, 5), Punct(4, 2)",
+          "r": "Punct(4, 9) in lucruri",
+          "a": "__eq__",
+          "b": "__lt__",
+          "c": "__in__",
+          "d": "eq"
+        },
+        {
+          "C": "Lada",
+          "p": "eticheta",
+          "q": "greutate",
+          "e": "self.greutate < other.greutate",
+          "x": "Lada(\"mancare\", 40), Lada(\"seminte\", 3)",
+          "r": "sorted(lucruri)[0].eticheta",
+          "a": "__lt__",
+          "b": "__eq__",
+          "c": "__sort__",
+          "d": "lt"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "cp-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __eq__(self, other):\n        ___\n\nprint({{C}}({{x}}) == {{C}}({{y}}))",
+      "values": [
+        { "C": "Cartonas", "p": "culoare", "q": "numar", "x": "\"rosu\", 4", "y": "\"rosu\", 9" },
+        { "C": "Loc", "p": "rand", "q": "numar", "x": "3, 11", "y": "3, 12" },
+        { "C": "Carte", "p": "nume", "q": "pagini", "x": "\"Dune\", 412", "y": "\"Dune\", 600" }
+      ],
+      "answer": "return self.{{p}} == other.{{p}}",
+      "wrong": [
+        "return self.{{q}} == other.{{q}}",
+        "return self.{{p}} == {{p}}",
+        "return self.{{p}} != other.{{p}}"
+      ]
+    },
+    {
+      "id": "cp-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __lt__(self, other):\n        return self.{{q}} < other.{{q}}\n\nlucruri = [{{x}}]\nprint(len(lucruri))\nprint([i.{{p}} for i in sorted(lucruri)])",
+      "values": [
+        {
+          "C": "Elev",
+          "p": "nume",
+          "q": "puncte",
+          "x": "Elev(\"Mia\", 70), Elev(\"Kai\", 50), Elev(\"Ada\", 90)"
+        },
+        {
+          "C": "Camera",
+          "p": "nume",
+          "q": "etaj",
+          "x": "Camera(\"sala\", 2), Camera(\"hangar\", 0), Camera(\"laborator\", 5)"
+        },
+        {
+          "C": "Lada",
+          "p": "eticheta",
+          "q": "greutate",
+          "x": "Lada(\"unelte\", 25), Lada(\"mancare\", 40), Lada(\"seminte\", 3)"
+        }
+      ],
+      "bug": ["self.{{q}} < other", "self.{{q}} > other"]
+    },
+    {
+      "id": "cp-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n    def __eq__(self, other):\n        return self.{{p}} == other.{{p}}\n\nlucruri = [{{x}}]\nprint({{e}})",
+      "values": [
+        {
+          "C": "Nava",
+          "p": "nume",
+          "q": "viteza",
+          "x": "Nava(\"Speranta\", 12), Nava(\"Bob\", 5)",
+          "e": "sorted(lucruri)[0].nume"
+        },
+        {
+          "C": "Punct",
+          "p": "x",
+          "q": "y",
+          "x": "Punct(1, 2), Punct(3, 4)",
+          "e": "lucruri[0] == 1"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "IndexError", "KeyError"]
+    }
+  ]
+}

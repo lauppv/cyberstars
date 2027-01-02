@@ -1,0 +1,272 @@
+{
+  "note": "Made by npm run make:quiz from the templates in str-method-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "st-format-636316",
+      "text": "Ce afișează?",
+      "code": "class Planeta:\n    def __init__(self, nume, luni):\n        self.nume = nume\n        self.luni = luni\n\n    def __str__(self):\n        return f\"{self.nume}: {self.luni}\"\n\nmarte = Planeta(\"Marte\", 2)\nprint(marte)",
+      "options": ["Marte: 2", "2: Marte", "nume: luni", "Marte"],
+      "answer": 0
+    },
+    {
+      "id": "st-format-931567",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def __str__(self):\n        return f\"{self.nume} ({self.viteza})\"\n\nsperanta = Nava(\"Speranta\", 12)\nprint(speranta)",
+      "options": ["Speranta (12)", "Speranta 12", "12 (Speranta)", "Speranta"],
+      "answer": 0
+    },
+    {
+      "id": "st-format-778aee",
+      "text": "Ce afișează?",
+      "code": "class Carte:\n    def __init__(self, nume, pagini):\n        self.nume = nume\n        self.pagini = pagini\n\n    def __str__(self):\n        return f\"{self.pagini} - {self.nume}\"\n\ncarte = Carte(\"Dune\", 412)\nprint(carte)",
+      "options": ["412 - Dune", "Dune - 412", "pagini - nume", "Dune"],
+      "answer": 0
+    },
+    {
+      "id": "st-format-535307",
+      "text": "Ce afișează?",
+      "code": "class Camera:\n    def __init__(self, nume, locuri):\n        self.nume = nume\n        self.locuri = locuri\n\n    def __str__(self):\n        return f\"{self.nume}, {self.locuri * 2}\"\n\nlaborator = Camera(\"laborator\", 4)\nprint(laborator)",
+      "options": ["laborator, 8", "laborator, 4", "8, laborator", "laborator"],
+      "answer": 0
+    },
+    {
+      "id": "st-if-ddd765",
+      "text": "Ce afișează?",
+      "code": "class Lada:\n    def __init__(self, nume, greutate):\n        self.nume = nume\n        self.greutate = greutate\n\n    def __str__(self):\n        if self.greutate == 0:\n            return self.nume + \" goala\"\n        return self.nume + \" plina\"\n\nprint(Lada(\"mancare\", 30))\nprint(Lada(\"apa\", 0))",
+      "options": [
+        "mancare plina\napa goala",
+        "mancare goala\napa plina",
+        "mancare goala\napa goala",
+        "mancare plina\napa plina"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-if-7ce397",
+      "text": "Ce afișează?",
+      "code": "class Bilet:\n    def __init__(self, nume, pret):\n        self.nume = nume\n        self.pret = pret\n\n    def __str__(self):\n        if self.pret == 0:\n            return self.nume + \" gratuit\"\n        return self.nume + \" platit\"\n\nprint(Bilet(\"Ada\", 0))\nprint(Bilet(\"Kai\", 15))",
+      "options": [
+        "Ada gratuit\nKai platit",
+        "Ada platit\nKai gratuit",
+        "Ada gratuit\nKai gratuit",
+        "Ada platit\nKai platit"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-if-a87636",
+      "text": "Ce afișează?",
+      "code": "class Robot:\n    def __init__(self, nume, energie):\n        self.nume = nume\n        self.energie = energie\n\n    def __str__(self):\n        if self.energie == 0:\n            return self.nume + \" adormit\"\n        return self.nume + \" gata\"\n\nprint(Robot(\"Bip\", 70))\nprint(Robot(\"Rob\", 0))",
+      "options": [
+        "Bip gata\nRob adormit",
+        "Bip adormit\nRob gata",
+        "Bip adormit\nRob adormit",
+        "Bip gata\nRob gata"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-upper-078184",
+      "text": "Ce conține `text` la final?",
+      "code": "class Elev:\n    def __init__(self, nume, nivel):\n        self.nume = nume\n        self.nivel = nivel\n\n    def __str__(self):\n        return f\"{self.nume} {self.nivel}\"\n\nprimul = Elev(\"Mia\", 3)\ntext = str(primul).upper()",
+      "options": ["'MIA 3'", "'Mia 3'", "'MIA'", "'mia 3'"],
+      "answer": 0
+    },
+    {
+      "id": "st-upper-89deee",
+      "text": "Ce conține `text` la final?",
+      "code": "class Oras:\n    def __init__(self, nume, locuitori):\n        self.nume = nume\n        self.locuitori = locuitori\n\n    def __str__(self):\n        return f\"{self.nume} {self.locuitori}\"\n\noras = Oras(\"Cluj\", 900)\ntext = str(oras).upper()",
+      "options": ["'CLUJ 900'", "'Cluj 900'", "'CLUJ'", "'cluj 900'"],
+      "answer": 0
+    },
+    {
+      "id": "st-upper-52ddfa",
+      "text": "Ce conține `text` la final?",
+      "code": "class Caine:\n    def __init__(self, nume, varsta):\n        self.nume = nume\n        self.varsta = varsta\n\n    def __str__(self):\n        return f\"{self.nume} {self.varsta}\"\n\nrex = Caine(\"Rex\", 5)\ntext = str(rex).upper()",
+      "options": ["'REX 5'", "'Rex 5'", "'REX'", "'rex 5'"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-4bbbd1",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Planeta:\n    def __init__(self, nume, luni):\n        self.nume = nume\n        self.luni = luni\n\n    def __str__(self):\n        return self.luni\n\nterra = Planeta(\"Terra\", 1)\nprint(terra)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-cec2aa",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def __str__(self):\n        return self.nume\n\nsperanta = Nava(\"Speranta\", 12)\nprint(speranta.upper())",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-4930fa",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Carte:\n    def __init__(self, nume, pagini):\n        self.nume = nume\n        self.pagini = pagini\n\n    def __str__(self):\n        return nume\n\ncarte = Carte(\"Dune\", 412)\nprint(carte)",
+      "options": ["NameError", "TypeError", "AttributeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "st-error-b26e37",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Camera:\n    def __init__(self, nume, locuri):\n        self.nume = nume\n        self.locuri = locuri\n\n    def __str__(self):\n        return self.nume\n\nsala = Camera(\"sala\", 40)\nprint(str(sala)[9])",
+      "options": ["IndexError", "TypeError", "AttributeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-71804a",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Planeta:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def ___(self):\n        return \"planeta \" + self.nume\n\nprint(Planeta(\"Venus\"))",
+      "output": "planeta Venus",
+      "options": ["__str__", "str", "_str_", "__print__"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-b8f1d6",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def ___(self):\n        return \"nava \" + self.nume\n\nprint(Nava(\"Fulger\"))",
+      "output": "nava Fulger",
+      "options": ["__str__", "str", "_str_", "__print__"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-4ee865",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Oras:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def ___(self):\n        return \"oras \" + self.nume\n\nprint(Oras(\"Oslo\"))",
+      "output": "oras Oslo",
+      "options": ["__str__", "str", "_str_", "__print__"],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-line-840d42",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Meniu:\n    def __init__(self, nume, pret):\n        self.nume = nume\n        self.pret = pret\n\n    def __str__(self):\n        ___\n\nprint(Meniu(\"pizza\", 30))",
+      "output": "pizza 30",
+      "options": [
+        "return f\"{self.nume} {self.pret}\"",
+        "print(f\"{self.nume} {self.pret}\")",
+        "return f\"{nume} {pret}\"",
+        "return self.nume, self.pret"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-line-8edebc",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Elev:\n    def __init__(self, nume, nivel):\n        self.nume = nume\n        self.nivel = nivel\n\n    def __str__(self):\n        ___\n\nprint(Elev(\"Ida\", 8))",
+      "output": "Ida 8",
+      "options": [
+        "return f\"{self.nume} {self.nivel}\"",
+        "print(f\"{self.nume} {self.nivel}\")",
+        "return f\"{nume} {nivel}\"",
+        "return self.nume, self.nivel"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-gap-line-353204",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Lada:\n    def __init__(self, nume, greutate):\n        self.nume = nume\n        self.greutate = greutate\n\n    def __str__(self):\n        ___\n\nprint(Lada(\"mancare\", 25))",
+      "output": "mancare 25",
+      "options": [
+        "return f\"{self.nume} {self.greutate}\"",
+        "print(f\"{self.nume} {self.greutate}\")",
+        "return f\"{nume} {greutate}\"",
+        "return self.nume, self.greutate"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-bad-e790f4",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\n    def __str__(self):\n        return f\"{self.nume}: {self.nume}\"\n\nlucruri = [Nava(\"Speranta\", 12), Nava(\"Fulger\", 30)]\nprint(\" | \".join(str(i) for i in lucruri))",
+      "output": "Speranta: 12 | Fulger: 30",
+      "options": [
+        "return f\"{self.nume}: {self.nume}\"",
+        "self.viteza = viteza",
+        "lucruri = [Nava(\"Speranta\", 12), Nava(\"Fulger\", 30)]",
+        "print(\" | \".join(str(i) for i in lucruri))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-bad-92e5ff",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Camera:\n    def __init__(self, nume, locuri):\n        self.nume = nume\n        self.locuri = locuri\n\n    def __str__(self):\n        return f\"{self.nume}: {self.nume}\"\n\nlucruri = [Camera(\"laborator\", 6), Camera(\"sala\", 50)]\nprint(\" | \".join(str(i) for i in lucruri))",
+      "output": "laborator: 6 | sala: 50",
+      "options": [
+        "return f\"{self.nume}: {self.nume}\"",
+        "self.locuri = locuri",
+        "self.nume = nume",
+        "lucruri = [Camera(\"laborator\", 6), Camera(\"sala\", 50)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-bad-1aeb0f",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Planeta:\n    def __init__(self, nume, luni):\n        self.nume = nume\n        self.luni = luni\n\n    def __str__(self):\n        return f\"{self.nume}: {self.nume}\"\n\nlucruri = [Planeta(\"Marte\", 2), Planeta(\"Venus\", 0)]\nprint(\" | \".join(str(i) for i in lucruri))",
+      "output": "Marte: 2 | Venus: 0",
+      "options": [
+        "return f\"{self.nume}: {self.nume}\"",
+        "self.luni = luni",
+        "self.nume = nume",
+        "class Planeta:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-which-ca6e7c",
+      "text": "Care program afișează asta?",
+      "output": "20 lei",
+      "options": [
+        "class Bilet:\n    def __init__(self, pret):\n        self.pret = pret\n\n    def __str__(self):\n        return f\"{self.pret} lei\"\n\nprint(Bilet(20))",
+        "class Bilet:\n    def __init__(self, pret):\n        self.pret = pret\n\n    def __str__(self):\n        print(f\"{self.pret} lei\")\n\nprint(Bilet(20))",
+        "class Bilet:\n    def __init__(self, pret):\n        self.pret = pret\n\n    def __str__(self):\n        return self.pret\n\nprint(Bilet(20))",
+        "class Bilet:\n    def __init__(self, pret):\n        self.pret = pret\n\n    def __str__():\n        return f\"{self.pret} lei\"\n\nprint(Bilet(20))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-which-eb6a9f",
+      "text": "Care program afișează asta?",
+      "output": "900 km",
+      "options": [
+        "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\n    def __str__(self):\n        return f\"{self.viteza} km\"\n\nprint(Nava(900))",
+        "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\n    def __str__(self):\n        print(f\"{self.viteza} km\")\n\nprint(Nava(900))",
+        "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\n    def __str__(self):\n        return self.viteza\n\nprint(Nava(900))",
+        "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\n    def __str__():\n        return f\"{self.viteza} km\"\n\nprint(Nava(900))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-which-c50e04",
+      "text": "Care program afișează asta?",
+      "output": "35 kg",
+      "options": [
+        "class Lada:\n    def __init__(self, greutate):\n        self.greutate = greutate\n\n    def __str__(self):\n        return f\"{self.greutate} kg\"\n\nprint(Lada(35))",
+        "class Lada:\n    def __init__(self, greutate):\n        self.greutate = greutate\n\n    def __str__(self):\n        print(f\"{self.greutate} kg\")\n\nprint(Lada(35))",
+        "class Lada:\n    def __init__(self, greutate):\n        self.greutate = greutate\n\n    def __str__(self):\n        return self.greutate\n\nprint(Lada(35))",
+        "class Lada:\n    def __init__(self, greutate):\n        self.greutate = greutate\n\n    def __str__():\n        return f\"{self.greutate} kg\"\n\nprint(Lada(35))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-input-7ca8cb",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "class Eticheta:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return f\"<{self.nume[0]}:{len(self.nume)}>\"\n\nprint(Eticheta(input()))",
+      "output": "<l:4>",
+      "options": ["luna", "stea", "soare", "orbita"],
+      "answer": 0
+    },
+    {
+      "id": "st-input-440fc9",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "class Eticheta:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return f\"<{self.nume[0]}:{len(self.nume)}>\"\n\nprint(Eticheta(input()))",
+      "output": "<s:5>",
+      "options": ["soare", "stea", "luna", "orbita"],
+      "answer": 0
+    }
+  ]
+}

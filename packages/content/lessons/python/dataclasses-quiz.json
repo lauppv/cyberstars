@@ -1,0 +1,439 @@
+{
+  "questions": [
+    {
+      "id": "da-what",
+      "text": "What does `@dataclass` write for us?",
+      "options": [
+        "Only the names of the fields",
+        "The __init__, the __eq__ and the way to print",
+        "A list with all the objects",
+        "The methods we will need later"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "da-where",
+      "text": "Where does `@dataclass` go?",
+      "options": [
+        "Inside the class, before the fields",
+        "In the brackets after the class name",
+        "On the line above the class",
+        "After the class"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "da-name",
+      "text": "What do we call something like `@dataclass`, that changes a class right after it is made?",
+      "options": ["A parent", "A field", "A constructor", "A decorator"],
+      "answer": 3
+    },
+    {
+      "id": "da-types",
+      "text": "The field is `weight: int`. What does `Crate(\"food\", \"heavy\")` do?",
+      "options": [
+        "It works, as Python does not check the types",
+        "It stops with a TypeError",
+        "It turns heavy into 0",
+        "It leaves the weight empty"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-field",
+      "text": "Which line is a field of a dataclass?",
+      "options": ["self.label = label", "def label(self):", "label: str", "print(label)"],
+      "answer": 2
+    },
+    {
+      "id": "da-default-place",
+      "text": "A field with a default value: where may it stand?",
+      "options": [
+        "Before the fields without one",
+        "Only on the first line",
+        "Only in the last method",
+        "After the fields without one"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "da-order",
+      "text": "What does `@dataclass(order=True)` add?",
+      "options": [
+        "The signs < and >",
+        "A field called order",
+        "Sorted field names",
+        "A number for each object"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-first-field",
+      "text": "With `order=True`, which field decides first when we sort?",
+      "options": [
+        "The first one in the class",
+        "The last one in the class",
+        "The one with numbers",
+        "The one with the longest name"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-methods",
+      "text": "Can a dataclass have methods of its own?",
+      "options": [
+        "No, only fields",
+        "Only __str__",
+        "Yes, like any class",
+        "Only if it has no fields"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "da-equal",
+      "text": "We wrote no `__eq__`. What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Crate:\n    label: str\n    weight: int\n\nprint(Crate(\"food\", 40) == Crate(\"food\", 40))",
+      "options": ["False", "40", "None", "True"],
+      "answer": 3
+    },
+    {
+      "id": "da-import",
+      "text": "Which line must come before we use `@dataclass`?",
+      "options": [
+        "from dataclass import dataclasses",
+        "from dataclasses import dataclass",
+        "import dataclass",
+        "import class from dataclasses"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "da-values",
+      "text": "The fields are `label: str` and `weight: int`, in this order. Which line makes a crate of 40?",
+      "options": [
+        "Crate(40, \"food\")",
+        "Crate(\"food\", 40)",
+        "Crate(\"food\": 40)",
+        "Crate[\"food\", 40]"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "da-show",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}} = {{d}}\n\nprint({{C}}({{x}}))",
+      "values": [
+        {
+          "C": "Crate",
+          "p": "label",
+          "s": "str",
+          "q": "weight",
+          "t": "int",
+          "d": 10,
+          "x": "\"tools\"",
+          "e": "\"tools\", 0",
+          "f": "print(\"Crate(tools, 10)\")",
+          "g": "print(\"tools\", 10)"
+        },
+        {
+          "C": "Ship",
+          "p": "name",
+          "s": "str",
+          "q": "fast",
+          "t": "bool",
+          "d": "False",
+          "x": "\"Swift\", fast=True",
+          "e": "\"Swift\"",
+          "f": "print(\"Ship(Swift, True)\")",
+          "g": "print(\"Swift\", True)"
+        },
+        {
+          "C": "Room",
+          "p": "seats",
+          "s": "int",
+          "q": "floor",
+          "t": "int",
+          "d": 1,
+          "x": "20",
+          "e": "1, 20",
+          "f": "print(\"Room(20, 1)\")",
+          "g": "print(20, 1)"
+        },
+        {
+          "C": "Player",
+          "p": "name",
+          "s": "str",
+          "q": "level",
+          "t": "int",
+          "d": 1,
+          "x": "\"Mia\", 6",
+          "e": "\"Mia\"",
+          "f": "print(\"Player(Mia, 6)\")",
+          "g": "print(\"Mia\", 6)"
+        }
+      ],
+      "mistakes": [
+        ["{{C}}({{x}})", "{{C}}({{e}})"],
+        ["print({{C}}({{x}}))", "{{f}}"],
+        ["print({{C}}({{x}}))", "{{g}}"]
+      ]
+    },
+    {
+      "id": "da-sorted",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\nitems = [{{x}}]\nresult = [i.{{r}} for i in sorted(items)]",
+      "values": [
+        {
+          "C": "Crate",
+          "p": "weight",
+          "s": "int",
+          "q": "label",
+          "t": "str",
+          "x": "Crate(40, \"food\"), Crate(5, \"tools\"), Crate(40, \"books\")",
+          "r": "label"
+        },
+        {
+          "C": "Room",
+          "p": "floor",
+          "s": "int",
+          "q": "name",
+          "t": "str",
+          "x": "Room(2, \"gym\"), Room(3, \"dock\"), Room(2, \"big\")",
+          "r": "name"
+        },
+        {
+          "C": "Player",
+          "p": "level",
+          "s": "int",
+          "q": "name",
+          "t": "str",
+          "x": "Player(4, \"Mia\"), Player(9, \"Ada\"), Player(4, \"Ken\")",
+          "r": "name"
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["sorted(items)", "items"],
+        ["sorted(items)", "sorted(items)[::-1]"],
+        ["[i.{{r}} for i in sorted(items)]", "sorted([i.{{r}} for i in items])"]
+      ]
+    },
+    {
+      "id": "da-same",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\nfirst = {{C}}({{x}})\nsecond = {{C}}({{y}})\nprint(first == second, first is second)",
+      "values": [
+        {
+          "C": "Planet",
+          "p": "name",
+          "s": "str",
+          "q": "moons",
+          "t": "int",
+          "x": "\"Mars\", 2",
+          "y": "\"Mars\", 2"
+        },
+        {
+          "C": "Ticket",
+          "p": "price",
+          "s": "int",
+          "q": "count",
+          "t": "int",
+          "x": "15, 3",
+          "y": "3, 15"
+        },
+        { "C": "Point", "p": "x", "s": "int", "q": "y", "t": "int", "x": "4, 7", "y": "4, 7" }
+      ],
+      "mistakes": [
+        ["first == second", "first != second"],
+        ["first is second", "first is not second"],
+        ["first == second, first is second", "first != second, first is not second"]
+      ]
+    },
+    {
+      "id": "da-method",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\n    def {{m}}(self):\n        return self.{{p}} {{o}} self.{{q}}\n\nprint({{C}}({{x}}, {{y}}).{{m}}())",
+      "values": [
+        {
+          "C": "Box",
+          "p": "width",
+          "s": "int",
+          "q": "height",
+          "t": "int",
+          "m": "area",
+          "o": "*",
+          "w": "+",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "C": "Ticket",
+          "p": "price",
+          "s": "int",
+          "q": "count",
+          "t": "int",
+          "m": "total",
+          "o": "*",
+          "w": "-",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "C": "Order",
+          "p": "total",
+          "s": "int",
+          "q": "price",
+          "t": "int",
+          "m": "left",
+          "o": "-",
+          "w": "+",
+          "x": 50,
+          "y": 18
+        }
+      ],
+      "mistakes": [
+        ["self.{{p}} {{o}} self.{{q}}", "self.{{p}} {{w}} self.{{q}}"],
+        ["self.{{p}} {{o}} self.{{q}}", "self.{{p}}"],
+        ["self.{{p}} {{o}} self.{{q}}", "self.{{q}}"]
+      ]
+    },
+    {
+      "id": "da-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass {{C}}:\n    {{p}}: str\n    {{q}}: int\n\nprint({{C}}({{x}}).{{q}})",
+      "values": [
+        { "C": "Planet", "c": "planet", "p": "name", "q": "moons", "x": "\"Earth\", 1" },
+        { "C": "Book", "c": "book", "p": "name", "q": "pages", "x": "\"Dune\", 412" },
+        { "C": "Ship", "c": "ship", "p": "name", "q": "speed", "x": "\"Hope\", 12" }
+      ],
+      "answer": "dataclass",
+      "wrong": ["dataclasses", "class", "{{c}}"]
+    },
+    {
+      "id": "da-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: str\n    ___\n\nprint({{C}}({{x}}).{{q}}, {{C}}({{x}}, {{y}}).{{q}})",
+      "values": [
+        { "C": "Crate", "p": "label", "q": "weight", "x": "\"food\"", "d": 10, "y": 40 },
+        { "C": "Lamp", "p": "color", "q": "light", "x": "\"red\"", "d": 5, "y": 8 },
+        { "C": "Player", "p": "name", "q": "points", "x": "\"Kai\"", "d": 0, "y": 70 }
+      ],
+      "answer": "{{q}}: int = {{d}}",
+      "wrong": ["{{q}}: int", "{{q}} = {{d}}", "self.{{q}} = {{d}}"]
+    },
+    {
+      "id": "da-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\n{{o}} = {{C}}({{x}})\nprint({{e}})",
+      "values": [
+        {
+          "C": "Crate",
+          "p": "label",
+          "s": "str",
+          "q": "weight",
+          "t": "int",
+          "o": "first",
+          "x": "\"food\"",
+          "e": "first"
+        },
+        {
+          "C": "Planet",
+          "p": "name",
+          "s": "str",
+          "q": "moons",
+          "t": "int",
+          "o": "mars",
+          "x": "\"Mars\", 2",
+          "e": "mars.weight"
+        },
+        {
+          "C": "Room",
+          "p": "name",
+          "s": "str",
+          "q": "seats",
+          "t": "int",
+          "o": "room",
+          "x": "\"lab\", 6",
+          "e": "seats"
+        },
+        {
+          "C": "Ship",
+          "p": "name",
+          "s": "str",
+          "q": "speed",
+          "t": "int",
+          "o": "hope",
+          "x": "\"Hope\", 12",
+          "e": "hope < Ship(\"Swift\", 30)"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "da-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\n    def {{m}}(self):\n        return self.{{q}} > {{k}}\n\n{{o}} = {{C}}({{x}})\nprint({{o}})\nprint({{o}}.{{m}}())",
+      "values": [
+        {
+          "C": "Crate",
+          "p": "label",
+          "s": "str",
+          "q": "weight",
+          "t": "int",
+          "m": "heavy",
+          "k": 30,
+          "o": "crate",
+          "x": "\"food\", 45"
+        },
+        {
+          "C": "Book",
+          "p": "name",
+          "s": "str",
+          "q": "pages",
+          "t": "int",
+          "m": "long",
+          "k": 400,
+          "o": "book",
+          "x": "\"Momo\", 300"
+        },
+        {
+          "C": "Room",
+          "p": "name",
+          "s": "str",
+          "q": "seats",
+          "t": "int",
+          "m": "big",
+          "k": 50,
+          "o": "room",
+          "x": "\"gym\", 80"
+        }
+      ],
+      "bug": ["self.{{q}} > {{k}}", "self.{{q}} < {{k}}"]
+    },
+    {
+      "id": "da-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass {{C}}:\n    {{p}}: {{s}}\n    {{q}}: {{t}}\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Player", "p": "name", "s": "str", "q": "points", "t": "int", "x": "\"Ada\", 90" },
+        { "C": "Point", "p": "x", "s": "int", "q": "y", "t": "int", "x": "3, 8" }
+      ],
+      "mistakes": [
+        ["@dataclass\n", ""],
+        ["print({{C}}({{x}}))", "print({{x}})"],
+        ["print({{C}}({{x}}))", "print({{C}})"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "note": "Made by npm run make:quiz from the templates in lambda-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "la-one-7d821f",
+      "text": "Ce afișează?",
+      "code": "triplu = lambda x: x * 3\nprint(triplu(4))",
+      "options": ["12", "7", "4", "64"],
+      "answer": 0
+    },
+    {
+      "id": "la-one-88b414",
+      "text": "Ce afișează?",
+      "code": "arie = lambda a, b: a * b\nprint(arie(3, 5))",
+      "options": ["15", "8", "3", "5"],
+      "answer": 0
+    },
+    {
+      "id": "la-one-429bb9",
+      "text": "Ce afișează?",
+      "code": "striga = lambda cuvant: cuvant.upper() + \"!\"\nprint(striga(\"luna\"))",
+      "options": ["LUNA!", "luna!", "LUNA", "luna"],
+      "answer": 0
+    },
+    {
+      "id": "la-one-f6b8bd",
+      "text": "Ce afișează?",
+      "code": "jumatate = lambda n: n / 2\nprint(jumatate(9))",
+      "options": ["4.5", "4", "18", "7"],
+      "answer": 0
+    },
+    {
+      "id": "la-choose-1c7e55",
+      "text": "Ce afișează?",
+      "code": "marime = lambda n: \"mare\" if n > 10 else \"mic\"\nprint(marime(4), marime(12))",
+      "options": ["mic mare", "mare mic", "mare mare", "mic mic"],
+      "answer": 0
+    },
+    {
+      "id": "la-choose-cfe6ce",
+      "text": "Ce afișează?",
+      "code": "combustibil = lambda n: \"putin\" if n < 20 else \"destul\"\nprint(combustibil(5), combustibil(80))",
+      "options": ["putin destul", "destul putin", "putin putin", "destul destul"],
+      "answer": 0
+    },
+    {
+      "id": "la-choose-919a4a",
+      "text": "Ce afișează?",
+      "code": "unde = lambda n: \"aproape\" if n <= 100 else \"departe\"\nprint(unde(250), unde(100))",
+      "options": ["departe aproape", "aproape departe", "aproape aproape", "departe departe"],
+      "answer": 0
+    },
+    {
+      "id": "la-apply-629556",
+      "text": "Ce afișează?",
+      "code": "def aplica(regula, valoare):\n    return regula(regula(valoare))\n\nprint(aplica(lambda x: x * 3, 2))",
+      "options": ["18", "6", "2", "54"],
+      "answer": 0
+    },
+    {
+      "id": "la-apply-0ecfb9",
+      "text": "Ce afișează?",
+      "code": "def de_doua_ori(regula, valoare):\n    return regula(regula(valoare))\n\nprint(de_doua_ori(lambda n: n - 4, 20))",
+      "options": ["12", "16", "20", "8"],
+      "answer": 0
+    },
+    {
+      "id": "la-apply-fb6a7d",
+      "text": "Ce afișează?",
+      "code": "def ruleaza(regula, valoare):\n    return regula(regula(valoare))\n\nprint(ruleaza(lambda w: w + \"!\", \"stea\"))",
+      "options": ["stea!!", "stea!", "stea", "stea!!!"],
+      "answer": 0
+    },
+    {
+      "id": "la-holds-828dd1",
+      "text": "Ce conține `result` la final?",
+      "code": "def foloseste(regula, valoare):\n    return regula(valoare)\n\nrezultat = foloseste(lambda x: x + 7, 3)",
+      "options": ["10", "3", "21", "-4"],
+      "answer": 0
+    },
+    {
+      "id": "la-holds-d455d3",
+      "text": "Ce conține `result` la final?",
+      "code": "def aplica(treaba, valoare):\n    return treaba(valoare)\n\nrezultat = aplica(lambda w: w.upper(), \"stea\")",
+      "options": ["'STEA'", "'stea'", "'steastea'", "'Stea'"],
+      "answer": 0
+    },
+    {
+      "id": "la-holds-c50cf3",
+      "text": "Ce conține `result` la final?",
+      "code": "def ruleaza(regula, valoare):\n    return regula(valoare)\n\nrezultat = ruleaza(lambda n: n > 5, 8)",
+      "options": ["True", "8", "False", "13"],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-e6bf49",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "dublu = ___\nprint(dublu(3), dublu(8))",
+      "output": "6 16",
+      "options": ["lambda x: x * 2", "lambda: x * 2", "lambda x: 2", "lambda x: x + 2"],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-863c8c",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "scade = ___\nprint(scade(9, 2), scade(5, 4))",
+      "output": "7 1",
+      "options": ["lambda a, b: a - b", "lambda a, b: b - a", "lambda a: a - b", "lambda: a - b"],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-0d6555",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "pret = ___\nprint(pret(10), pret(0))",
+      "output": "15 5",
+      "options": ["lambda n: n + 5", "lambda n: 5", "lambda 5: n + 5", "lambda n: n * 5"],
+      "answer": 0
+    },
+    {
+      "id": "la-bad-b6ac83",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "dublu = lambda n: n ** 2\nurmatorul = lambda n: n + 1\nprint(dublu(6))\nprint(urmatorul(9))",
+      "output": "12\n10",
+      "options": [
+        "dublu = lambda n: n ** 2",
+        "urmatorul = lambda n: n + 1",
+        "print(dublu(6))",
+        "print(urmatorul(9))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-bad-7a2166",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "triplu = lambda n: n + 3\njumatate = lambda n: n / 2\nprint(triplu(5))\nprint(jumatate(8))",
+      "output": "15\n4.0",
+      "options": [
+        "triplu = lambda n: n + 3",
+        "jumatate = lambda n: n / 2",
+        "print(triplu(5))",
+        "print(jumatate(8))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-bad-365728",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "striga = lambda n: n.lower()\nmarime = lambda n: len(n)\nprint(striga(\"luna\"))\nprint(marime(\"racheta\"))",
+      "output": "LUNA\n7",
+      "options": [
+        "striga = lambda n: n.lower()",
+        "marime = lambda n: len(n)",
+        "print(striga(\"luna\"))",
+        "print(marime(\"racheta\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-error-211122",
+      "text": "Ce eroare oprește acest program?",
+      "code": "aduna = lambda a: a + b\nprint(aduna(2))",
+      "options": ["NameError", "ZeroDivisionError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "la-error-ca80b3",
+      "text": "Ce eroare oprește acest program?",
+      "code": "jumatate = lambda n: 10 / n\nprint(jumatate(0))",
+      "options": ["ZeroDivisionError", "NameError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "la-error-044191",
+      "text": "Ce eroare oprește acest program?",
+      "code": "saluta = lambda nume: \"salut \" + nume\nprint(saluta(7))",
+      "options": ["TypeError", "NameError", "ZeroDivisionError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "la-which-11b5ab",
+      "text": "Care program afișează asta?",
+      "output": "36",
+      "options": [
+        "def foloseste(regula, valoare):\n    print(regula(valoare))\n\nfoloseste(lambda n: n * n, 6)",
+        "def foloseste(regula, valoare):\n    print(regula(valoare))\n\nfoloseste(lambda n: n + n, 6)",
+        "def foloseste(regula, valoare):\n    print(regula(valoare))\n\nfoloseste(lambda n: n * 2 + 1, 6)",
+        "def foloseste(regula, valoare):\n    print(valoare * 2)\n\nfoloseste(lambda n: n * n, 6)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-which-01050e",
+      "text": "Care program afișează asta?",
+      "output": "7",
+      "options": [
+        "def verifica(regula, valoare):\n    print(regula(valoare))\n\nverifica(lambda cuvant: len(cuvant), \"racheta\")",
+        "def verifica(regula, valoare):\n    print(regula(valoare))\n\nverifica(lambda cuvant: cuvant, \"racheta\")",
+        "def verifica(regula, valoare):\n    print(regula(valoare))\n\nverifica(lambda cuvant: len(cuvant) + 1, \"racheta\")",
+        "def verifica(regula, valoare):\n    print(valoare * 2)\n\nverifica(lambda cuvant: len(cuvant), \"racheta\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-which-5f3965",
+      "text": "Care program afișează asta?",
+      "output": "49",
+      "options": [
+        "def ruleaza(regula, valoare):\n    print(regula(valoare))\n\nruleaza(lambda x: x - 1, 50)",
+        "def ruleaza(regula, valoare):\n    print(regula(valoare))\n\nruleaza(lambda x: x + 1, 50)",
+        "def ruleaza(regula, valoare):\n    print(regula(valoare))\n\nruleaza(lambda x: 1 - x, 50)",
+        "def ruleaza(regula, valoare):\n    print(valoare * 2)\n\nruleaza(lambda x: x - 1, 50)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-line-c5e463",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\nprint(stare(3))\nprint(stare(0))",
+      "output": "deschis\ninchis",
+      "options": [
+        "stare = lambda n: \"deschis\" if n > 0 else \"inchis\"",
+        "stare = lambda n: \"inchis\" if n > 0 else \"deschis\"",
+        "stare = lambda n: if n > 0 \"deschis\" else \"inchis\"",
+        "stare = lambda: \"deschis\" if n > 0 else \"inchis\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-line-98bd73",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\nprint(eticheta(20))\nprint(eticheta(31))",
+      "output": "bine\ncald",
+      "options": [
+        "eticheta = lambda n: \"cald\" if n > 30 else \"bine\"",
+        "eticheta = lambda n: \"bine\" if n > 30 else \"cald\"",
+        "eticheta = lambda n: if n > 30 \"cald\" else \"bine\"",
+        "eticheta = lambda: \"cald\" if n > 30 else \"bine\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-line-624ffe",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\nprint(marime(50))\nprint(marime(8))",
+      "output": "adanc\nputin_adanc",
+      "options": [
+        "marime = lambda n: \"adanc\" if n >= 50 else \"putin_adanc\"",
+        "marime = lambda n: \"putin_adanc\" if n >= 50 else \"adanc\"",
+        "marime = lambda n: if n >= 50 \"adanc\" else \"putin_adanc\"",
+        "marime = lambda: \"adanc\" if n >= 50 else \"putin_adanc\""
+      ],
+      "answer": 0
+    }
+  ]
+}

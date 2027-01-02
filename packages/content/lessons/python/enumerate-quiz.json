@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "id": "en-gives",
+      "text": "What does `enumerate()` hand us each time around the loop?",
+      "options": [
+        "Only the item",
+        "A number and an item, together",
+        "Only the position",
+        "The whole list"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "en-start",
+      "text": "What does this print?",
+      "code": "crew = [\"Ada\", \"Alan\", \"Grace\"]\nfor number, name in enumerate(crew, start=1):\n    print(f\"{number}. {name}\")",
+      "options": [
+        "1. Ada\n2. Alan\n3. Grace",
+        "0. Ada\n1. Alan\n2. Grace",
+        "1. Alan\n2. Grace",
+        "1. Ada\n2. Ada\n3. Ada"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-start-items",
+      "text": "With `start=1`, which item comes first?",
+      "options": [
+        "The second item, at position 1",
+        "The last item of the list",
+        "No item: the first is skipped",
+        "The first item, as before"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "en-string",
+      "text": "Where are the letters \"o\"? What does this print?",
+      "code": "for i, letter in enumerate(\"moon\"):\n    if letter == \"o\":\n        print(i)",
+      "options": ["2\n3", "1\n2", "o\no", "0\n1"],
+      "answer": 1
+    },
+    {
+      "id": "en-two-vars",
+      "text": "Which line loops over `crew` with the position in `i` and the item in `name`?",
+      "options": [
+        "for i, name in enumerate(crew):",
+        "for name, i in enumerate(crew):",
+        "for i in enumerate(crew, name):",
+        "for i, name in crew:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-change",
+      "text": "What does this print?",
+      "code": "scores = [7, 12, 9]\nfor i, score in enumerate(scores):\n    scores[i] = score * 10\nprint(scores)",
+      "options": ["[7, 12, 9]", "[0, 10, 20]", "[70, 12, 9]", "[70, 120, 90]"],
+      "answer": 3
+    },
+    {
+      "id": "en-only-variable",
+      "text": "Inside `for i, score in enumerate(scores):`, what does `score = 0` change?",
+      "options": [
+        "The item in the list at position i",
+        "Only the variable, not the list",
+        "Every item in the list, one by one",
+        "The position that the loop is at"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "en-first-check",
+      "text": "In `if i > 0 and t > temperatures[i - 1]:`, why does `i > 0` come first?",
+      "options": [
+        "The item at position 0 has nothing before it",
+        "Python checks the bigger number first",
+        "The order makes no difference here",
+        "Position 0 holds the smallest item"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "en-went-up",
+      "text": "On which days did the temperature go up? What does this print?",
+      "code": "temperatures = [20, 22, 21, 25]\nfor i, t in enumerate(temperatures):\n    if i > 0 and t > temperatures[i - 1]:\n        print(i)",
+      "options": ["0\n1\n3", "2", "1\n3", "1\n2\n3"],
+      "answer": 2
+    },
+    {
+      "id": "en-default",
+      "text": "Without `start=`, which number does `enumerate()` begin with?",
+      "options": ["1", "-1", "0", "The length of the list"],
+      "answer": 2
+    },
+    {
+      "id": "en-long-day",
+      "text": "What does this print?",
+      "code": "distances = [800, 750, 1200]\nfor day, d in enumerate(distances, start=1):\n    if d > 1000:\n        print(\"Day\", day)",
+      "options": ["Day 2", "Day 1200", "Day 0", "Day 3"],
+      "answer": 3
+    },
+    {
+      "id": "en-works-on",
+      "text": "What can `enumerate()` loop over?",
+      "options": [
+        "Only lists, nothing else",
+        "Only lists that hold numbers",
+        "Anything a for loop can",
+        "Lists and tuples, but not strings"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "en-basic",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{items}}]\nfor i, {{x}} in enumerate({{v}}):\n    print(i, {{x}})",
+      "values": [
+        { "v": "crew", "items": "\"Ada\", \"Alan\", \"Grace\"", "x": "name" },
+        { "v": "levels", "items": "10, 20", "x": "n" },
+        { "v": "planets", "items": "\"Mars\", \"Venus\", \"Earth\"", "x": "planet" },
+        { "v": "cargo", "items": "\"fuel\", \"water\"", "x": "item" }
+      ],
+      "mistakes": [
+        ["enumerate({{v}})", "enumerate({{v}}, start=1)"],
+        ["print(i, {{x}})", "print({{x}})"],
+        ["print(i, {{x}})", "print(i)"]
+      ]
+    },
+    {
+      "id": "en-from",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "for n, {{x}} in enumerate([{{items}}], start={{s}}):\n    print(f\"{n}. {{{x}}}\")",
+      "values": [
+        { "items": "\"Tommy\", \"Lance\"", "x": "pilot", "s": 1 },
+        { "items": "\"fuel\", \"water\", \"food\"", "x": "item", "s": 1 },
+        { "items": "\"Ida\", \"Ben\"", "x": "name", "s": 10 }
+      ],
+      "mistakes": [
+        [", start={{s}}", ""],
+        ["start={{s}}", "start={{s}} + 1"],
+        ["{n}. ", ""]
+      ]
+    },
+    {
+      "id": "en-holds",
+      "kind": "holds",
+      "text": "What is in `{{v}}` at the end?",
+      "code": "{{v}} = [{{items}}]\nfor i, x in enumerate({{v}}):\n    {{v}}[i] = x * {{k}}",
+      "values": [
+        { "v": "scores", "items": "7, 12, 9", "k": 10 },
+        { "v": "prices", "items": "3, 5", "k": 2 },
+        { "v": "speeds", "items": "4, 1, 2, 5", "k": 3 }
+      ],
+      "variable": "{{v}}",
+      "mistakes": [
+        ["{{v}}[i] = x * {{k}}", "x = x * {{k}}"],
+        ["x * {{k}}", "i * {{k}}"],
+        ["x * {{k}}", "x + {{k}}"]
+      ]
+    },
+    {
+      "id": "en-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{items}}]\nfor n, x in enumerate({{v}}, start=___):\n    print(n, x)",
+      "values": [
+        { "v": "crew", "items": "\"Ada\", \"Alan\", \"Grace\"", "a": 1, "b": 0, "c": 2, "d": 3 },
+        { "v": "tasks", "items": "\"fuel\", \"water\"", "a": 0, "b": 1, "c": 2, "d": -1 },
+        { "v": "levels", "items": "10, 20, 30", "a": 5, "b": 0, "c": 1, "d": 4 },
+        { "v": "pilots", "items": "\"Tommy\", \"Lance\"", "a": 7, "b": 1, "c": 0, "d": 8 }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "en-bad-before",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{items}}]\nfor i, t in enumerate({{v}}):\n    if i > 0 and t > {{v}}[i - 1]:\n        print(f\"{{w}} {i}: up to {t}\")",
+      "values": [
+        { "v": "temperatures", "items": "20, 22, 21, 25", "w": "Day" },
+        { "v": "heights", "items": "100, 140, 130, 190, 195", "w": "Day" },
+        { "v": "prices", "items": "9, 8, 12", "w": "Month" }
+      ],
+      "bug": ["{{v}}[i - 1]", "{{v}}[i + 1]"]
+    },
+    {
+      "id": "en-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{v}} = [{{items}}]\nfor i, x in enumerate({{v}}{{st}}):\n    print({{expr}})",
+      "values": [
+        {
+          "v": "crew",
+          "items": "\"Ada\", \"Alan\", \"Grace\"",
+          "st": ", start=1",
+          "expr": "crew[i]"
+        },
+        { "v": "scores", "items": "7, 12, 9", "st": "", "expr": "i + score" },
+        { "v": "pilots", "items": "\"Tommy\", \"Lance\"", "st": "", "expr": "i + x" }
+      ],
+      "wrong": ["IndexError", "TypeError", "NameError", "KeyError", "ValueError"]
+    },
+    {
+      "id": "en-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "for i, ch in enumerate(\"{{s}}\"):\n    if ch == \"{{c}}\":\n        print(i)",
+      "values": [
+        { "s": "moon", "c": "o" },
+        { "s": "banana", "c": "a" },
+        { "s": "level", "c": "l" }
+      ],
+      "mistakes": [
+        ["print(i)", "print(ch)"],
+        ["enumerate(\"{{s}}\")", "enumerate(\"{{s}}\", start=1)"],
+        ["ch == \"{{c}}\"", "ch != \"{{c}}\""]
+      ]
+    },
+    {
+      "id": "en-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{items}}]\n___\n    print(f\"{n}. {x}\")",
+      "values": [
+        { "v": "crew", "items": "\"Ada\", \"Alan\"" },
+        { "v": "tasks", "items": "\"fuel\", \"water\", \"food\"" },
+        { "v": "planets", "items": "\"Mars\", \"Venus\"" }
+      ],
+      "answer": "for n, x in enumerate({{v}}, start=1):",
+      "wrong": [
+        "for n, x in enumerate({{v}}):",
+        "for x, n in enumerate({{v}}, start=1):",
+        "for n, x in {{v}}:"
+      ]
+    },
+    {
+      "id": "en-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "{{v}} = input()\nfor i, ch in enumerate({{v}}):\n    if ch == \"a\":\n        print(i)",
+      "values": [
+        { "v": "word", "a": "radar", "b": "alarm", "c": "banana", "d": "salsa" },
+        { "v": "name", "a": "mars", "b": "arms", "c": "moon", "d": "mama" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

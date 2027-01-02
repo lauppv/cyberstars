@@ -1,0 +1,260 @@
+{
+  "questions": [
+    {
+      "id": "rn-randint",
+      "text": "Which numbers can `random.randint(1, 6)` give?",
+      "options": [
+        "1, 2, 3, 4 and 5",
+        "2, 3, 4 and 5",
+        "Any number with a dot between 1 and 6",
+        "1, 2, 3, 4, 5 and 6"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rn-choice",
+      "text": "Which call picks one name from the list `crew`?",
+      "options": [
+        "random.randint(crew)",
+        "random.shuffle(crew)",
+        "random.random(crew)",
+        "random.choice(crew)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rn-shuffle",
+      "text": "What does `random.shuffle(deck)` do?",
+      "options": [
+        "Gives back a new mixed list",
+        "Picks a card and takes it out",
+        "Mixes the list itself",
+        "Sorts the list backwards"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rn-shuffle-none",
+      "text": "What does `random.shuffle()` give back?",
+      "code": "import random\n\ndeck = [\"A\", \"K\", \"Q\"]\nprint(random.shuffle(deck))",
+      "options": ["['Q', 'A', 'K']", "None", "K", "True"],
+      "answer": 1
+    },
+    {
+      "id": "rn-same-seed",
+      "text": "The same seed is set twice. What does this print?",
+      "code": "import random\n\nrandom.seed(42)\nfirst = random.randint(1, 1000)\nrandom.seed(42)\nsecond = random.randint(1, 1000)\nprint(first == second)",
+      "options": ["True", "False", "42", "None"],
+      "answer": 0
+    },
+    {
+      "id": "rn-seed-why",
+      "text": "When is a fixed seed useful?",
+      "options": [
+        "When a test has to get the same numbers every time",
+        "When nobody may guess the numbers",
+        "When we want bigger numbers",
+        "When a list is empty"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-random",
+      "text": "Which of these can `random.random()` give?",
+      "options": ["1", "0.37", "3.7", "-0.5"],
+      "answer": 1
+    },
+    {
+      "id": "rn-chance",
+      "text": "How often is `random.random() < 0.3` True?",
+      "options": [
+        "About 7 times out of 10",
+        "About 3 times out of 10",
+        "Once every 3 times",
+        "Always"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rn-sample-list",
+      "text": "After `random.sample(names, 2)`, what is the list `names` like?",
+      "options": [
+        "Two items shorter",
+        "In another order",
+        "The same as before",
+        "Only the two picked items are left"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rn-sample-len",
+      "text": "How many numbers are picked? What does this print?",
+      "code": "import random\n\npicked = random.sample(range(1, 50), 3)\nprint(len(picked))",
+      "options": ["49", "50", "1", "3"],
+      "answer": 3
+    },
+    {
+      "id": "rn-formula",
+      "text": "Where do the numbers of the module `random` come from?",
+      "options": [
+        "From a list on the internet",
+        "From the files on the computer",
+        "From a formula that starts from the seed",
+        "From the keyboard"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rn-extra-call",
+      "text": "The seed stays the same, but we add one more random call at the start. What about the numbers after it?",
+      "options": [
+        "They change too",
+        "They stay the same",
+        "They all become 0",
+        "They stop being whole numbers"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "rn-same",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import random\n\nrandom.seed({{k}})\nfirst = random.randint({{a}}, {{b}})\nrandom.seed({{k}})\nsecond = random.randint({{a}}, {{b}})\nprint(first == second, {{a}} <= first <= {{b}})",
+      "values": [
+        { "k": 7, "a": 1, "b": 1000 },
+        { "k": 3, "a": 100, "b": 900 },
+        { "k": 12, "a": 0, "b": 5000 }
+      ],
+      "mistakes": [
+        ["first == second, {{a}} <= first <= {{b}}", "first != second, {{a}} <= first <= {{b}}"],
+        ["{{a}} <= first <= {{b}}", "first > {{b}}"],
+        ["first == second, {{a}} <= first <= {{b}}", "first != second, first > {{b}}"]
+      ]
+    },
+    {
+      "id": "rn-sample",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import random\n\n{{v}} = [{{x}}]\npicked = random.sample({{v}}, {{k}})\nprint(len(picked), len({{v}}))",
+      "values": [
+        { "v": "names", "x": "\"Ada\", \"Alan\", \"Grace\", \"Kai\"", "k": 2 },
+        { "v": "colors", "x": "\"red\", \"green\", \"blue\"", "k": 1 },
+        { "v": "questions", "x": "11, 12, 13, 14, 15", "k": 3 },
+        { "v": "rooms", "x": "\"lab\", \"gym\", \"dock\"", "k": 2 }
+      ],
+      "mistakes": [
+        ["len(picked), len({{v}})", "len({{v}}), len(picked)"],
+        ["len(picked), len({{v}})", "len(picked), len({{v}}) - len(picked)"],
+        ["len(picked), len({{v}})", "len({{v}}), len({{v}})"]
+      ]
+    },
+    {
+      "id": "rn-sorted",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "import random\n\n{{v}} = [{{x}}]\nrandom.shuffle({{v}})\nresult = {{e}}",
+      "values": [
+        { "v": "numbers", "x": "3, 1, 2", "e": "sorted(numbers)", "m": "[1, 2]", "n": "[3, 1, 2]" },
+        {
+          "v": "deck",
+          "x": "\"K\", \"A\", \"Q\"",
+          "e": "sorted(deck)",
+          "m": "[\"A\", \"K\"]",
+          "n": "[\"K\", \"A\", \"Q\"]"
+        },
+        { "v": "temps", "x": "20, 35, 10", "e": "max(temps)", "m": "10", "n": "3" },
+        { "v": "songs", "x": "5, 8, 6, 7", "e": "len(songs)", "m": "5", "n": "3" }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["result = {{e}}", "result = random.shuffle({{v}})"],
+        ["result = {{e}}", "result = {{m}}"],
+        ["result = {{e}}", "result = {{n}}"]
+      ]
+    },
+    {
+      "id": "rn-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import random\n\nrolls = [random.randint(___) for i in range(2000)]\nprint(min(rolls), max(rolls))",
+      "values": [
+        { "a": "1, 6", "b": "0, 6", "c": "1, 7", "d": "6" },
+        { "a": "0, 9", "b": "1, 9", "c": "0, 10", "d": "9" },
+        { "a": "10, 20", "b": "10, 21", "c": "11, 20", "d": "20, 10" },
+        { "a": "1, 4", "b": "0, 4", "c": "1, 5", "d": "4" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "rn-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "import random\n\n{{v}} = [{{x}}]\nrandom.shuffle({{v}})\nprint(len({{v}}))\nprint(sorted({{v}}))",
+      "values": [
+        { "v": "cards", "x": "\"A\", \"K\", \"Q\", \"J\"" },
+        { "v": "rooms", "x": "\"lab\", \"gym\", \"dock\"" },
+        { "v": "numbers", "x": "4, 2, 9" },
+        { "v": "songs", "x": "8, 5, 7, 6, 9" }
+      ],
+      "bug": ["random.shuffle({{v}})", "{{v}} = random.shuffle({{v}})"]
+    },
+    {
+      "id": "rn-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "import random\n\n{{v}} = [{{x}}]\n{{e}}\nprint({{p}})",
+      "values": [
+        {
+          "v": "deck",
+          "x": "\"A\", \"K\", \"Q\"",
+          "e": "deck = random.shuffle(deck)",
+          "p": "deck[0]"
+        },
+        { "v": "crew", "x": "\"Ada\", \"Kai\"", "e": "random.shuffle(crew)", "p": "crew[2]" },
+        {
+          "v": "planets",
+          "x": "\"Mars\", \"Earth\"",
+          "e": "picked = choice(planets)",
+          "p": "picked"
+        }
+      ],
+      "wrong": ["TypeError", "IndexError", "NameError", "KeyError", "ZeroDivisionError"]
+    },
+    {
+      "id": "rn-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "import random\n\n{{v}} = [{{x}}]\n{{w}} = random.{{f}}\nprint({{w}} in {{v}}, len({{v}}))",
+      "values": [
+        { "v": "crew", "x": "\"Ada\", \"Alan\", \"Kai\"", "w": "winner", "f": "choice(crew)" },
+        { "v": "cards", "x": "\"A\", \"K\", \"Q\", \"J\"", "w": "card", "f": "choice(cards)" },
+        { "v": "teams", "x": "\"red\", \"blue\"", "w": "team", "f": "choice(teams)" }
+      ],
+      "mistakes": [
+        ["random.{{f}}", "random.sample({{v}}, 1)"],
+        ["random.{{f}}", "{{v}}.pop()"],
+        ["random.{{f}}", "random.randint({{v}})"]
+      ]
+    },
+    {
+      "id": "rn-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import random\n\n{{v}} = [{{x}}]\n___\nprint(len(picked), len(set(picked)))",
+      "values": [
+        { "v": "names", "x": "\"Ada\", \"Alan\", \"Grace\", \"Kai\"", "k": 2, "j": 3 },
+        { "v": "stars", "x": "3, 5, 8, 9, 12", "k": 4, "j": 2 },
+        { "v": "rooms", "x": "\"lab\", \"gym\", \"dock\"", "k": 2, "j": 1 }
+      ],
+      "answer": "picked = random.sample({{v}}, {{k}})",
+      "wrong": [
+        "picked = random.choice({{v}}, {{k}})",
+        "picked = random.sample({{k}}, {{v}})",
+        "picked = random.sample({{v}}, {{j}})"
+      ]
+    }
+  ]
+}

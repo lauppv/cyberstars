@@ -1,0 +1,258 @@
+{
+  "questions": [
+    {
+      "id": "rs-negative",
+      "text": "What does a negative step do in `range()`?",
+      "options": [
+        "Skips the negative numbers",
+        "Counts down",
+        "Starts the count from zero",
+        "Gives the numbers in a random order"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rs-countdown",
+      "text": "What does this print?",
+      "code": "for second in range(3, 0, -1):\n    print(second)",
+      "options": ["3\n2\n1", "3\n2\n1\n0", "2\n1\n0", "0\n1\n2\n3"],
+      "answer": 0
+    },
+    {
+      "id": "rs-reach-zero",
+      "text": "Which range counts 5, 4, 3, 2, 1, 0?",
+      "options": ["range(5, 0, -1)", "range(5, -1)", "range(5, -1, -1)", "range(0, 5, -1)"],
+      "answer": 2
+    },
+    {
+      "id": "rs-list",
+      "text": "What does this print?",
+      "code": "print(list(range(10, 0, -3)))",
+      "options": ["[10, 7, 4]", "[10, 7, 4, 1, -2]", "[7, 4, 1]", "[10, 7, 4, 1]"],
+      "answer": 3
+    },
+    {
+      "id": "rs-why-list",
+      "text": "Why do we wrap `range()` in `list()` when we print it?",
+      "options": [
+        "To sort the numbers",
+        "To see all of its numbers at once, as a list",
+        "To make the loop faster",
+        "To count the numbers"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rs-every-second",
+      "text": "What does this print?",
+      "code": "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\nfor i in range(0, len(planets), 2):\n    print(planets[i])",
+      "options": ["Venus\nMars", "Mercury\nEarth\nJupiter", "Mercury\nVenus", "Mercury\nEarth"],
+      "answer": 1
+    },
+    {
+      "id": "rs-from-end",
+      "text": "A list has 4 items. Which range walks its positions from the last one to the first?",
+      "options": ["range(3, -1, -1)", "range(4, 0, -1)", "range(3, 0, -1)", "range(4, -1, -1)"],
+      "answer": 0
+    },
+    {
+      "id": "rs-stop-left",
+      "text": "`range(5, 0, -1)` ends with 1, not 0. Why?",
+      "options": [
+        "Zero is not a number for range()",
+        "The step is too big to reach it",
+        "The stop is left out",
+        "A negative step always ends at 1"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rs-vs-slice",
+      "text": "What does a loop with `range()` give us that `planets[::-1]` does not?",
+      "options": [
+        "The position of each item",
+        "The items in reverse order",
+        "A copy of the whole list",
+        "The length of the list"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-how-many",
+      "text": "How many numbers does `range(1, 10, 4)` give? What does this print?",
+      "code": "print(len(list(range(1, 10, 4))))",
+      "options": ["9", "2", "4", "3"],
+      "answer": 3
+    },
+    {
+      "id": "rs-night-shift",
+      "text": "Which readings does this check?",
+      "code": "readings = [12, 15, 11, 18, 20]\nfor i in range(len(readings) - 1, -1, -2):\n    print(i, readings[i])",
+      "options": ["4 20\n3 18\n2 11", "0 12\n2 11\n4 20", "4 20\n2 11\n0 12", "4 20\n2 11"],
+      "answer": 2
+    },
+    {
+      "id": "rs-next-number",
+      "text": "In `range(10, 0, -3)`, how do we get each next number?",
+      "options": [
+        "Multiply the one before by the step",
+        "Divide the start by the step",
+        "Take the stop away from the start",
+        "Add the step to the one before"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "rs-down",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "for {{v}} in range({{a}}, {{b}}, -{{s}}):\n    print({{v}})",
+      "values": [
+        { "v": "second", "a": 5, "b": 0, "s": 1 },
+        { "v": "n", "a": 10, "b": 0, "s": 3 },
+        { "v": "i", "a": 8, "b": 2, "s": 2 },
+        { "v": "n", "a": 3, "b": -1, "s": 1 }
+      ],
+      "mistakes": [
+        ["{{b}}, -{{s}}", "{{b}} - 1, -{{s}}"],
+        ["range({{a}}, {{b}}, -{{s}})", "range({{b}}, {{a}}, {{s}})"],
+        ["range({{a}},", "range({{a}} - 1,"],
+        ["print({{v}})", "print({{v}} - 1)"]
+      ]
+    },
+    {
+      "id": "rs-list-of",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "print(list(range({{a}}, {{b}}, {{s}})))",
+      "values": [
+        { "a": 1, "b": 10, "s": 4 },
+        { "a": 0, "b": 20, "s": 5 },
+        { "a": 20, "b": 0, "s": -5 }
+      ],
+      "mistakes": [
+        [", {{s}})))", ")))"],
+        ["{{a}}, {{b}}", "{{a}}, {{b}} + {{s}}"],
+        ["range({{a}},", "range({{a}} + {{s}},"]
+      ]
+    },
+    {
+      "id": "rs-holds",
+      "kind": "holds",
+      "text": "What is in `{{w}}` at the end?",
+      "code": "{{v}} = [{{items}}]\n{{w}} = []\nfor i in range(0, len({{v}}), 2):\n    {{w}}.append({{v}}[i])",
+      "values": [
+        {
+          "v": "planets",
+          "items": "\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"",
+          "w": "picked"
+        },
+        { "v": "scores", "items": "7, 3, 9, 4", "w": "half" },
+        { "v": "codes", "items": "\"A1\", \"B2\", \"C3\"", "w": "picked" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        ["range(0, len({{v}}), 2)", "range(1, len({{v}}), 2)"],
+        ["range(0, len({{v}}), 2)", "range(0, len({{v}}))"],
+        ["{{w}}.append({{v}}[i])", "{{w}}.append(i)"]
+      ]
+    },
+    {
+      "id": "rs-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for i in range(___):\n    print(i)",
+      "values": [
+        { "a": "5, 0, -1", "b": "5, 1, -1", "c": "0, 5, -1", "d": "5, -1, -1" },
+        { "a": "10, 0, -5", "b": "10, -1, -5", "c": "0, 10, 5", "d": "10, 0, 5" },
+        { "a": "2, 9, 3", "b": "2, 8, 3", "c": "3, 9, 2", "d": "2, 9, 2" },
+        { "a": "6, -1, -2", "b": "6, 0, -2", "c": "6, 1, -2", "d": "0, 6, 2" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "rs-bad-start",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{items}}]\nfor i in range(len({{v}}) - 1, -1, -1):\n    print(i, {{v}}[i])\nprint(\"{{end}}\")",
+      "values": [
+        { "v": "planets", "items": "\"Mercury\", \"Venus\", \"Earth\"", "end": "Done" },
+        { "v": "readings", "items": "12, 15, 11, 18", "end": "End of list" },
+        { "v": "crew", "items": "\"Tommy\", \"Lance\"", "end": "No more" }
+      ],
+      "bug": ["range(len({{v}}) - 1, -1, -1)", "range(len({{v}}), -1, -1)"]
+    },
+    {
+      "id": "rs-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{v}} = [{{items}}]\nfor i in range({{a}}, {{b}}, {{s}}):\n    print({{v}}[{{x}}])",
+      "values": [
+        {
+          "v": "planets",
+          "items": "\"Mercury\", \"Venus\", \"Earth\"",
+          "a": 3,
+          "b": -1,
+          "s": -1,
+          "x": "i"
+        },
+        { "v": "scores", "items": "7, 3, 9, 4", "a": 0, "b": "\"4\"", "s": 2, "x": "i" },
+        { "v": "crew", "items": "\"Tommy\", \"Lance\"", "a": 1, "b": -1, "s": -1, "x": "j" }
+      ],
+      "wrong": ["IndexError", "TypeError", "NameError", "KeyError"]
+    },
+    {
+      "id": "rs-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{v}} = [{{items}}]\nfor i in range({{a}}, len({{v}}), {{s}}):\n    print(i, {{v}}[i])",
+      "values": [
+        {
+          "v": "planets",
+          "items": "\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"",
+          "a": 0,
+          "s": 2
+        },
+        { "v": "crew", "items": "\"Tommy\", \"Lance\", \"Ken\", \"Mia\"", "a": 1, "s": 2 },
+        { "v": "levels", "items": "10, 20, 30, 40, 50, 60", "a": 0, "s": 3 }
+      ],
+      "mistakes": [
+        ["range({{a}}, len({{v}}), {{s}})", "range(len({{v}}))"],
+        ["range({{a}},", "range({{a}} + 1,"],
+        ["print(i, {{v}}[i])", "print({{v}}[i])"]
+      ]
+    },
+    {
+      "id": "rs-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{items}}]\n___\n    print({{v}}[i])",
+      "values": [
+        { "v": "colors", "items": "\"red\", \"green\", \"blue\"" },
+        { "v": "levels", "items": "1, 2, 3, 4" },
+        { "v": "crew", "items": "\"Ida\", \"Ben\", \"Cal\"" }
+      ],
+      "answer": "for i in range(len({{v}}) - 1, -1, -1):",
+      "wrong": [
+        "for i in range(len({{v}}), 0, -1):",
+        "for i in range(len({{v}})):",
+        "for i in range(len({{v}}) - 1, 0, -1):"
+      ]
+    },
+    {
+      "id": "rs-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"{{end}}\")",
+      "values": [
+        { "end": "Liftoff", "a": 3, "b": 4, "c": 2, "d": -3 },
+        { "end": "Go", "a": 5, "b": 4, "c": 6, "d": 0 }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

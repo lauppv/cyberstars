@@ -1,0 +1,263 @@
+{
+  "questions": [
+    {
+      "id": "rn-randint",
+      "text": "Ce numere poate da `random.randint(1, 6)`?",
+      "options": [
+        "1, 2, 3, 4 și 5",
+        "2, 3, 4 și 5",
+        "Orice număr cu virgulă între 1 și 6",
+        "1, 2, 3, 4, 5 și 6"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rn-choice",
+      "text": "Care apel alege un nume din lista `echipaj`?",
+      "options": [
+        "random.randint(echipaj)",
+        "random.shuffle(echipaj)",
+        "random.random(echipaj)",
+        "random.choice(echipaj)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rn-shuffle",
+      "text": "Ce face `random.shuffle(pachet)`?",
+      "options": [
+        "Returnează o listă nouă, amestecată",
+        "Alege o carte și o scoate",
+        "Amestecă lista însăși",
+        "Sortează lista invers"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rn-shuffle-none",
+      "text": "Ce returnează `random.shuffle()`?",
+      "code": "import random\n\npachet = [\"A\", \"K\", \"Q\"]\nprint(random.shuffle(pachet))",
+      "options": ["['Q', 'A', 'K']", "None", "K", "True"],
+      "answer": 1
+    },
+    {
+      "id": "rn-same-seed",
+      "text": "Același seed e pus de două ori. Ce afișează?",
+      "code": "import random\n\nrandom.seed(42)\nprimul = random.randint(1, 1000)\nrandom.seed(42)\nal_doilea = random.randint(1, 1000)\nprint(primul == al_doilea)",
+      "options": ["True", "False", "42", "None"],
+      "answer": 0
+    },
+    {
+      "id": "rn-seed-why",
+      "text": "Când e util un seed fix?",
+      "options": [
+        "Când un test trebuie să primească aceleași numere de fiecare dată",
+        "Când nimeni nu are voie să ghicească numerele",
+        "Când vrem numere mai mari",
+        "Când o listă e goală"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rn-random",
+      "text": "Pe care dintre acestea îl poate da `random.random()`?",
+      "options": ["1", "0.37", "3.7", "-0.5"],
+      "answer": 1
+    },
+    {
+      "id": "rn-chance",
+      "text": "Cât de des e True `random.random() < 0.3`?",
+      "options": ["Cam de 7 ori din 10", "Cam de 3 ori din 10", "O dată la 3 încercări", "Mereu"],
+      "answer": 1
+    },
+    {
+      "id": "rn-sample-list",
+      "text": "După `random.sample(nume, 2)`, cum e lista `nume`?",
+      "options": [
+        "Cu două elemente mai scurtă",
+        "În altă ordine decât înainte",
+        "La fel ca înainte",
+        "Au rămas doar cele două alese"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rn-sample-len",
+      "text": "Câte numere sunt alese? Ce afișează?",
+      "code": "import random\n\nalese = random.sample(range(1, 50), 3)\nprint(len(alese))",
+      "options": ["49", "50", "1", "3"],
+      "answer": 3
+    },
+    {
+      "id": "rn-formula",
+      "text": "De unde vin numerele modulului `random`?",
+      "options": [
+        "Dintr-o listă de pe internet",
+        "Din fișierele de pe calculator",
+        "Dintr-o formulă care pornește de la seed",
+        "De la tastatură"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rn-extra-call",
+      "text": "Seed-ul rămâne același, dar adăugăm încă un apel random la început. Ce se întâmplă cu numerele de după?",
+      "options": ["Se schimbă", "Rămân aceleași", "Devin toate 0", "Nu mai sunt numere întregi"],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "rn-same",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import random\n\nrandom.seed({{k}})\nprimul = random.randint({{a}}, {{b}})\nrandom.seed({{k}})\nal_doilea = random.randint({{a}}, {{b}})\nprint(primul == al_doilea, {{a}} <= primul <= {{b}})",
+      "values": [
+        { "k": 7, "a": 1, "b": 1000 },
+        { "k": 3, "a": 100, "b": 900 },
+        { "k": 12, "a": 0, "b": 5000 }
+      ],
+      "mistakes": [
+        [
+          "primul == al_doilea, {{a}} <= primul <= {{b}}",
+          "primul != al_doilea, {{a}} <= primul <= {{b}}"
+        ],
+        ["{{a}} <= primul <= {{b}}", "primul > {{b}}"],
+        ["primul == al_doilea, {{a}} <= primul <= {{b}}", "primul != al_doilea, primul > {{b}}"]
+      ]
+    },
+    {
+      "id": "rn-sample",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import random\n\n{{v}} = [{{x}}]\nalese = random.sample({{v}}, {{k}})\nprint(len(alese), len({{v}}))",
+      "values": [
+        { "v": "nume", "x": "\"Ada\", \"Alan\", \"Grace\", \"Kai\"", "k": 2 },
+        { "v": "culori", "x": "\"rosu\", \"verde\", \"albastru\"", "k": 1 },
+        { "v": "intrebari", "x": "11, 12, 13, 14, 15", "k": 3 },
+        { "v": "camere", "x": "\"laborator\", \"sala\", \"hangar\"", "k": 2 }
+      ],
+      "mistakes": [
+        ["len(alese), len({{v}})", "len({{v}}), len(alese)"],
+        ["len(alese), len({{v}})", "len(alese), len({{v}}) - len(alese)"],
+        ["len(alese), len({{v}})", "len({{v}}), len({{v}})"]
+      ]
+    },
+    {
+      "id": "rn-sorted",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "import random\n\n{{v}} = [{{x}}]\nrandom.shuffle({{v}})\nrezultat = {{e}}",
+      "values": [
+        { "v": "numere", "x": "3, 1, 2", "e": "sorted(numere)", "m": "[1, 2]", "n": "[3, 1, 2]" },
+        {
+          "v": "pachet",
+          "x": "\"K\", \"A\", \"Q\"",
+          "e": "sorted(pachet)",
+          "m": "[\"A\", \"K\"]",
+          "n": "[\"K\", \"A\", \"Q\"]"
+        },
+        { "v": "temperaturi", "x": "20, 35, 10", "e": "max(temperaturi)", "m": "10", "n": "3" },
+        { "v": "melodii", "x": "5, 8, 6, 7", "e": "len(melodii)", "m": "5", "n": "3" }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["rezultat = {{e}}", "rezultat = random.shuffle({{v}})"],
+        ["rezultat = {{e}}", "rezultat = {{m}}"],
+        ["rezultat = {{e}}", "rezultat = {{n}}"]
+      ]
+    },
+    {
+      "id": "rn-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\naruncari = [random.randint(___) for i in range(2000)]\nprint(min(aruncari), max(aruncari))",
+      "values": [
+        { "a": "1, 6", "b": "0, 6", "c": "1, 7", "d": "6" },
+        { "a": "0, 9", "b": "1, 9", "c": "0, 10", "d": "9" },
+        { "a": "10, 20", "b": "10, 21", "c": "11, 20", "d": "20, 10" },
+        { "a": "1, 4", "b": "0, 4", "c": "1, 5", "d": "4" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "rn-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import random\n\n{{v}} = [{{x}}]\nrandom.shuffle({{v}})\nprint(len({{v}}))\nprint(sorted({{v}}))",
+      "values": [
+        { "v": "carti", "x": "\"A\", \"K\", \"Q\", \"J\"" },
+        { "v": "camere", "x": "\"laborator\", \"sala\", \"hangar\"" },
+        { "v": "numere", "x": "4, 2, 9" },
+        { "v": "melodii", "x": "8, 5, 7, 6, 9" }
+      ],
+      "bug": ["random.shuffle({{v}})", "{{v}} = random.shuffle({{v}})"]
+    },
+    {
+      "id": "rn-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import random\n\n{{v}} = [{{x}}]\n{{e}}\nprint({{p}})",
+      "values": [
+        {
+          "v": "pachet",
+          "x": "\"A\", \"K\", \"Q\"",
+          "e": "pachet = random.shuffle(pachet)",
+          "p": "pachet[0]"
+        },
+        {
+          "v": "echipaj",
+          "x": "\"Ada\", \"Kai\"",
+          "e": "random.shuffle(echipaj)",
+          "p": "echipaj[2]"
+        },
+        {
+          "v": "planete",
+          "x": "\"Marte\", \"Terra\"",
+          "e": "alese = choice(planete)",
+          "p": "alese"
+        }
+      ],
+      "wrong": ["TypeError", "IndexError", "NameError", "KeyError", "ZeroDivisionError"]
+    },
+    {
+      "id": "rn-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "import random\n\n{{v}} = [{{x}}]\n{{w}} = random.{{f}}\nprint({{w}} in {{v}}, len({{v}}))",
+      "values": [
+        {
+          "v": "echipaj",
+          "x": "\"Ada\", \"Alan\", \"Kai\"",
+          "w": "castigator",
+          "f": "choice(echipaj)"
+        },
+        { "v": "carti", "x": "\"A\", \"K\", \"Q\", \"J\"", "w": "carte", "f": "choice(carti)" },
+        { "v": "echipe", "x": "\"rosu\", \"albastru\"", "w": "echipa", "f": "choice(echipe)" }
+      ],
+      "mistakes": [
+        ["random.{{f}}", "random.sample({{v}}, 1)"],
+        ["random.{{f}}", "{{v}}.pop()"],
+        ["random.{{f}}", "random.randint({{v}})"]
+      ]
+    },
+    {
+      "id": "rn-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import random\n\n{{v}} = [{{x}}]\n___\nprint(len(alese), len(set(alese)))",
+      "values": [
+        { "v": "nume", "x": "\"Ada\", \"Alan\", \"Grace\", \"Kai\"", "k": 2, "j": 3 },
+        { "v": "stele", "x": "3, 5, 8, 9, 12", "k": 4, "j": 2 },
+        { "v": "camere", "x": "\"laborator\", \"sala\", \"hangar\"", "k": 2, "j": 1 }
+      ],
+      "answer": "alese = random.sample({{v}}, {{k}})",
+      "wrong": [
+        "alese = random.choice({{v}}, {{k}})",
+        "alese = random.sample({{k}}, {{v}})",
+        "alese = random.sample({{v}}, {{j}})"
+      ]
+    }
+  ]
+}

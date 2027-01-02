@@ -1,0 +1,410 @@
+{
+  "questions": [
+    {
+      "id": "kw-stars",
+      "text": "What do two stars do in `def show(**details):`?",
+      "options": [
+        "Catch the values given in order",
+        "Raise the value to a power",
+        "Catch the values given with names",
+        "Make two copies of each value"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "kw-type",
+      "text": "What does `**details` put the values in?",
+      "options": ["A dictionary", "A tuple", "A list of all the names", "A string"],
+      "answer": 0
+    },
+    {
+      "id": "kw-show",
+      "text": "What does this print?",
+      "code": "def show(**details):\n    print(details)\n\nshow(age=36, city=\"London\")",
+      "options": [
+        "('age', 'city')",
+        "(36, 'London')",
+        "{'age': 36, 'city': 'London'}",
+        "{36: 'age', 'London': 'city'}"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "kw-pair",
+      "text": "In the call `badge(\"Ada\", deck=3)`, what do `deck` and 3 become in `**details`?",
+      "options": [
+        "deck is the value, 3 is the key",
+        "Two items, one after the other",
+        "Only 3 is kept",
+        "deck is the key, 3 is the value"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "kw-empty",
+      "text": "The call gives nothing at all. What does this print?",
+      "code": "def show(**details):\n    print(details)\n\nshow()",
+      "options": ["()", "None", "[]", "{}"],
+      "answer": 3
+    },
+    {
+      "id": "kw-loop",
+      "text": "What does this print?",
+      "code": "def badge(name, **details):\n    for key, value in details.items():\n        print(key, value)\n\nbadge(\"Ada\", role=\"engineer\", deck=3)",
+      "options": ["role\ndeck", "engineer\n3", "role engineer\ndeck 3", "Ada role\nAda deck"],
+      "answer": 2
+    },
+    {
+      "id": "kw-spread",
+      "text": "What do two stars do in the call `badge(\"Alan\", **info)`?",
+      "options": [
+        "Turn each pair of the dictionary into a keyword argument",
+        "Give the whole dictionary as one value",
+        "Give only the keys, in order",
+        "Empty the dictionary"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-len",
+      "text": "How many pairs are in `details`? What does this print?",
+      "code": "def badge(name, **details):\n    print(len(details))\n\nbadge(\"Ada\", role=\"pilot\", deck=1)",
+      "options": ["3", "2", "1", "5"],
+      "answer": 1
+    },
+    {
+      "id": "kw-order",
+      "text": "A function takes all three kinds of parameters. In which order?",
+      "options": [
+        "Normal, *args, **kwargs",
+        "**kwargs, *args, then the normal ones",
+        "*args, **kwargs, then the normal ones",
+        "Any order works the same"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-all",
+      "text": "Where does each value go? What does this print?",
+      "code": "def log(event, *numbers, **tags):\n    print(event, numbers, tags)\n\nlog(\"dock\", 4, 7, ship=\"Hope\")",
+      "options": [
+        "dock [4, 7] ['ship', 'Hope']",
+        "dock (4, 7) {'ship': 'Hope'}",
+        "dock 4 7 Hope",
+        "('dock', 4, 7) {'ship': 'Hope'}"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "kw-read",
+      "text": "Which line prints the role inside the function?",
+      "code": "def badge(name, **details):\n    ___\n\nbadge(\"Ada\", role=\"pilot\")",
+      "options": [
+        "print(details.role)",
+        "print(details[\"role\"][0])",
+        "print(details[0])",
+        "print(details[\"role\"])"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "kw-in-order",
+      "text": "We loop over `details.items()`. In which order do the pairs come?",
+      "options": [
+        "In alphabetical order of the keys",
+        "In the order they were given",
+        "From the smallest value to the biggest",
+        "In a different order each time"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "kw-prints",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}(**{{d}}):\n    print({{d}})\n\n{{f}}({{a}}={{x}}, {{b}}={{y}})",
+      "values": [
+        { "f": "show", "d": "details", "a": "planet", "x": "\"Mars\"", "b": "moons", "y": 2 },
+        { "f": "order", "d": "options", "a": "size", "x": "\"big\"", "b": "count", "y": 3 },
+        { "f": "make", "d": "settings", "a": "sound", "x": "\"on\"", "b": "light", "y": "\"off\"" }
+      ],
+      "mistakes": [
+        ["print({{d}})", "print(list({{d}}))"],
+        ["print({{d}})", "print(list({{d}}.values()))"],
+        ["print({{d}})", "print(len({{d}}))"]
+      ]
+    },
+    {
+      "id": "kw-loop-p",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{n}})\n    for k, v in {{d}}.items():\n        print(k, v)\n\n{{f}}({{x}}, {{a}}={{y}}, {{b}}={{z}})",
+      "values": [
+        {
+          "f": "card",
+          "n": "name",
+          "d": "details",
+          "x": "\"Mia\"",
+          "a": "role",
+          "y": "\"doctor\"",
+          "b": "level",
+          "z": 4
+        },
+        {
+          "f": "log",
+          "n": "event",
+          "d": "tags",
+          "x": "\"landing\"",
+          "a": "day",
+          "y": 12,
+          "b": "ship",
+          "z": "\"Hope\""
+        },
+        {
+          "f": "order",
+          "n": "item",
+          "d": "options",
+          "x": "\"lamp\"",
+          "a": "color",
+          "y": "\"red\"",
+          "b": "size",
+          "z": "\"big\""
+        }
+      ],
+      "mistakes": [
+        ["print(k, v)", "print(v)"],
+        ["print(k, v)", "print(k)"],
+        ["print({{n}})", "print({{d}})"]
+      ]
+    },
+    {
+      "id": "kw-holds",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    return {{d}}\n\nresult = {{f}}({{x}}, {{a}}={{y}}{{more}})",
+      "values": [
+        {
+          "f": "badge",
+          "n": "name",
+          "d": "details",
+          "x": "\"Ada\"",
+          "a": "deck",
+          "y": 3,
+          "more": ""
+        },
+        {
+          "f": "log",
+          "n": "event",
+          "d": "tags",
+          "x": "\"dock\"",
+          "a": "room",
+          "y": "\"lab\"",
+          "more": ", day=5"
+        },
+        {
+          "f": "order",
+          "n": "item",
+          "d": "options",
+          "x": "\"fuel\"",
+          "a": "count",
+          "y": 8,
+          "more": ""
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["return {{d}}", "return {{n}}"],
+        ["return {{d}}", "return ({{n}}, {{d}})"],
+        ["return {{d}}", "return list({{d}})"],
+        ["return {{d}}", "return {{d}}[\"{{a}}\"]"]
+      ]
+    },
+    {
+      "id": "kw-gap-def",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def {{f}}({{n}}, ___):\n    print({{n}}, {{d}})\n\n{{f}}({{x}}, {{a}}={{y}})",
+      "values": [
+        { "f": "badge", "n": "name", "d": "details", "x": "\"Alan\"", "a": "deck", "y": 1 },
+        { "f": "log", "n": "event", "d": "tags", "x": "\"landing\"", "a": "ship", "y": "\"Hope\"" },
+        {
+          "f": "order",
+          "n": "item",
+          "d": "options",
+          "x": "\"lamp\"",
+          "a": "color",
+          "y": "\"green\""
+        }
+      ],
+      "answer": "**{{d}}",
+      "wrong": ["*{{d}}", "{{d}}", "{{a}}"]
+    },
+    {
+      "id": "kw-gap-call",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{n}}, len({{d}}))\n\n{{i}} = {{dict}}\n{{f}}({{x}}, ___)",
+      "values": [
+        {
+          "f": "badge",
+          "n": "name",
+          "d": "details",
+          "i": "info",
+          "dict": "{\"role\": \"pilot\", \"deck\": 1}",
+          "x": "\"Grace\""
+        },
+        {
+          "f": "order",
+          "n": "item",
+          "d": "options",
+          "i": "settings",
+          "dict": "{\"color\": \"red\", \"size\": \"big\", \"count\": 2}",
+          "x": "\"lamp\""
+        },
+        {
+          "f": "log",
+          "n": "event",
+          "d": "tags",
+          "i": "info",
+          "dict": "{\"day\": 9, \"ship\": \"Vega\"}",
+          "x": "\"dock\""
+        }
+      ],
+      "answer": "**{{i}}",
+      "wrong": ["*{{i}}", "{{i}}", "info={{i}}"]
+    },
+    {
+      "id": "kw-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{n}})\n    for k, v in {{d}}.items():\n        print(k, v)\n\n{{i}} = {{dict}}\n{{f}}({{x}}, **{{i}})",
+      "values": [
+        {
+          "f": "badge",
+          "n": "name",
+          "d": "details",
+          "i": "info",
+          "dict": "{\"role\": \"pilot\", \"deck\": 1}",
+          "x": "\"Alan\""
+        },
+        {
+          "f": "card",
+          "n": "room",
+          "d": "stock",
+          "i": "scores",
+          "dict": "{\"water\": 40, \"food\": 12}",
+          "x": "\"lab\""
+        },
+        {
+          "f": "book",
+          "n": "name",
+          "d": "options",
+          "i": "info",
+          "dict": "{\"seats\": 2, \"window\": True}",
+          "x": "\"Mia\""
+        }
+      ],
+      "bug": ["{{f}}({{x}}, **{{i}})", "{{f}}({{x}}, {{i}})"]
+    },
+    {
+      "id": "kw-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "def {{f}}({{n}}, **{{d}}):\n    print({{e}})\n\n{{f}}({{x}}, {{a}}={{y}})",
+      "values": [
+        {
+          "f": "badge",
+          "n": "name",
+          "d": "details",
+          "e": "details[\"deck\"]",
+          "x": "\"Ada\"",
+          "a": "role",
+          "y": "\"pilot\""
+        },
+        {
+          "f": "log",
+          "n": "event",
+          "d": "tags",
+          "e": "event + tags[\"day\"]",
+          "x": "\"dock\"",
+          "a": "day",
+          "y": 5
+        },
+        {
+          "f": "order",
+          "n": "item",
+          "d": "options",
+          "e": "color",
+          "x": "\"lamp\"",
+          "a": "color",
+          "y": "\"red\""
+        }
+      ],
+      "wrong": ["KeyError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "kw-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "def {{f}}(*{{a}}, **{{b}}):\n    print({{a}}, {{b}})\n\n{{f}}({{x}}, {{k}}={{y}})",
+      "values": [
+        {
+          "f": "log",
+          "a": "numbers",
+          "b": "tags",
+          "x": "4, 7",
+          "k": "ship",
+          "y": "\"Hope\"",
+          "z": "4"
+        },
+        {
+          "f": "show",
+          "a": "numbers",
+          "b": "details",
+          "x": "1, 2, 3",
+          "k": "size",
+          "y": 8,
+          "z": "1"
+        },
+        {
+          "f": "make",
+          "a": "numbers",
+          "b": "options",
+          "x": "\"red\", 5",
+          "k": "speed",
+          "y": 30,
+          "z": "\"red\""
+        }
+      ],
+      "mistakes": [
+        ["{{x}}, {{k}}={{y}}", "{{x}}, {{y}}"],
+        ["print({{a}}, {{b}})", "print({{b}}, {{a}})"],
+        ["print({{a}}, {{b}})", "print({{a}}, list({{b}}))"]
+      ]
+    },
+    {
+      "id": "kw-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def {{f}}(**{{d}}):\n    ___\n        print(k, v)\n\n{{f}}({{a}}={{x}}, {{b}}={{y}})",
+      "values": [
+        { "f": "show", "d": "details", "a": "age", "x": 36, "b": "city", "y": "\"London\"" },
+        { "f": "stock", "d": "options", "a": "fuel", "x": 40, "b": "water", "y": 25 },
+        { "f": "card", "d": "details", "a": "role", "x": "\"cook\"", "b": "deck", "y": 2 }
+      ],
+      "answer": "for k, v in {{d}}.items():",
+      "wrong": ["for k, v in {{d}}:", "for k in {{d}}.items():", "for v, k in {{d}}.items():"]
+    },
+    {
+      "id": "kw-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "def badge(**details):\n    print(details)\n\nbadge(role=input(), deck=int(input()))",
+      "values": [{ "a": "pilot\n3", "b": "3\npilot", "c": "pilot\n4", "d": "cook\n3" }],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

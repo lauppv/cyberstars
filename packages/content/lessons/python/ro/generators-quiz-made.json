@@ -1,0 +1,227 @@
+{
+  "note": "Made by npm run make:quiz from the templates in generators-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ge-list-75ca7f",
+      "text": "Ce afișează?",
+      "code": "def zeci(limita):\n    n = 10\n    while n <= limita:\n        yield n\n        n += 10\n\nprint(list(zeci(40)))",
+      "options": ["[10, 20, 30, 40]", "10", "[20, 30, 40, 50]", "[20, 30, 40]"],
+      "answer": 0
+    },
+    {
+      "id": "ge-list-0fd1cd",
+      "text": "Ce afișează?",
+      "code": "def puteri(limita):\n    n = 1\n    while n < limita:\n        yield n\n        n *= 2\n\nprint(list(puteri(20)))",
+      "options": ["[1, 2, 4, 8, 16]", "1", "[2, 4, 8, 16, 32]", "[2, 4, 8, 16]"],
+      "answer": 0
+    },
+    {
+      "id": "ge-list-59d34b",
+      "text": "Ce afișează?",
+      "code": "def pasi(limita):\n    n = 9\n    while n > limita:\n        yield n\n        n -= 3\n\nprint(list(pasi(0)))",
+      "options": ["[9, 6, 3]", "9", "[6, 3, 0]", "[6, 3]"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-ce6ff4",
+      "text": "Ce afișează?",
+      "code": "def culori():\n    yield \"rosu\"\n    yield \"verde\"\n    yield \"albastru\"\n\ngen = culori()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["rosu\nverde", "rosu\nrosu", "rosu\n['verde', 'albastru']", "verde\nalbastru"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-e39397",
+      "text": "Ce afișează?",
+      "code": "def etape():\n    yield \"gata\"\n    yield \"start\"\n    yield \"sus\"\n\ngen = etape()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["gata\nstart", "gata\ngata", "gata\n['start', 'sus']", "start\nsus"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-deb7c9",
+      "text": "Ce afișează?",
+      "code": "def numere():\n    yield 7\n    yield 4\n    yield 9\n\ngen = numere()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["7\n4", "7\n7", "7\n[4, 9]", "4\n9"],
+      "answer": 0
+    },
+    {
+      "id": "ge-next-c5f3b3",
+      "text": "Ce afișează?",
+      "code": "def echipaj():\n    yield \"Ada\"\n    yield \"Ken\"\n    yield \"Mia\"\n\ngen = echipaj()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["Ada\nKen", "Ada\nAda", "Ada\n['Ken', 'Mia']", "Ken\nMia"],
+      "answer": 0
+    },
+    {
+      "id": "ge-holds-72710b",
+      "text": "Ce conține `left` la final?",
+      "code": "def duble(limita):\n    for n in range(1, limita):\n        yield n * 2\n\ngen = duble(5)\nnext(gen)\nramase = list(gen)",
+      "options": ["[4, 6, 8]", "[2, 4, 6, 8]", "[6, 8]", "4"],
+      "answer": 0
+    },
+    {
+      "id": "ge-holds-67f457",
+      "text": "Ce conține `left` la final?",
+      "code": "def patrate(limita):\n    for n in range(limita):\n        yield n * n\n\ngen = patrate(4)\nnext(gen)\nramase = list(gen)",
+      "options": ["[1, 4, 9]", "[0, 1, 4, 9]", "[4, 9]", "1"],
+      "answer": 0
+    },
+    {
+      "id": "ge-holds-f1d514",
+      "text": "Ce conține `left` la final?",
+      "code": "def multipli(limita):\n    for n in range(1, limita + 1):\n        yield n * 5\n\ngen = multipli(3)\nnext(gen)\nramase = list(gen)",
+      "options": ["[10, 15]", "[5, 10, 15]", "[15]", "10"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-ac5f96",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def mari(numere):\n    for x in numere:\n        if x > 10:\n            ___ x\n\nprint(list(mari([4, 12, 30])))",
+      "output": "[12, 30]",
+      "options": ["yield", "return", "print", "next"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-a03b8a",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def mici(citiri):\n    for x in citiri:\n        if x < 5:\n            ___ x\n\nprint(list(mici([3, 8, 1])))",
+      "output": "[3, 1]",
+      "options": ["yield", "return", "print", "next"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-4e8c6f",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def scaneaza(nume):\n    for x in nume:\n        if len(x) == 3:\n            ___ x\n\nprint(list(scaneaza([\"Ada\", \"Alan\", \"Ken\"])))",
+      "output": "['Ada', 'Ken']",
+      "options": ["yield", "return", "print", "next"],
+      "answer": 0
+    },
+    {
+      "id": "ge-bad-8d780e",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def zeci(limita):\n    n = 10\n    while n <= limita:\n        yield n\n        n += 10\n\ngen = zeci(40)\nprint(next(gen))\nprint(next(gen))",
+      "output": "10\n[20, 30, 40]",
+      "options": ["print(next(gen))", "gen = zeci(40)", "n += 10", "yield n"],
+      "answer": 0
+    },
+    {
+      "id": "ge-bad-77efe5",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def pasi(limita):\n    n = 1\n    while n <= limita:\n        yield n\n        n += 3\n\ngen = pasi(10)\nprint(next(gen))\nprint(next(gen))",
+      "output": "1\n[4, 7, 10]",
+      "options": ["print(next(gen))", "gen = pasi(10)", "n += 3", "yield n"],
+      "answer": 0
+    },
+    {
+      "id": "ge-bad-35d29b",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def pare_pana_la(limita):\n    n = 2\n    while n <= limita:\n        yield n\n        n += 2\n\ngen = pare_pana_la(8)\nprint(next(gen))\nprint(next(gen))",
+      "output": "2\n[4, 6, 8]",
+      "options": ["print(next(gen))", "gen = pare_pana_la(8)", "n += 2", "yield n"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-6c764e",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def culori():\n    yield \"rosu\"\n    yield \"albastru\"\n\ngen = culori()\nprint(next(gen), cuvant)\nprint(next(gen))",
+      "options": ["NameError", "TypeError", "ZeroDivisionError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-43b7cf",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def numere():\n    yield 5\n    yield 8\n\ngen = numere()\nprint(gen[0])\nprint(next(gen))",
+      "options": ["TypeError", "ZeroDivisionError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-1e60f4",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def etape():\n    yield \"gata\"\n    yield \"start\"\n\ngen = etape()\nprint(int(next(gen)))\nprint(next(gen))",
+      "options": ["ValueError", "TypeError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-error-0801b1",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def valori():\n    yield 3\n    yield 3 / 0\n\ngen = valori()\nprint(next(gen))\nprint(next(gen))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ge-which-4d8de3",
+      "text": "Care program afișează asta?",
+      "output": "3\n2\n1",
+      "options": [
+        "def numaratoare(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor x in numaratoare(3):\n    print(x)",
+        "def numaratoare(n):\n    while n > 0:\n        return n\n        n -= 1\n\nfor x in numaratoare(3):\n    print(x)",
+        "def numaratoare(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(numaratoare(3)))",
+        "def numaratoare(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(next(numaratoare(3)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ge-which-0f6685",
+      "text": "Care program afișează asta?",
+      "output": "15\n10\n5",
+      "options": [
+        "def pasi(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nfor x in pasi(15):\n    print(x)",
+        "def pasi(n):\n    while n > 0:\n        return n\n        n -= 5\n\nfor x in pasi(15):\n    print(x)",
+        "def pasi(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(list(pasi(15)))",
+        "def pasi(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(next(pasi(15)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ge-which-e7fa7e",
+      "text": "Care program afișează asta?",
+      "output": "6\n4\n2",
+      "options": [
+        "def ceas(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nfor x in ceas(6):\n    print(x)",
+        "def ceas(n):\n    while n > 0:\n        return n\n        n -= 2\n\nfor x in ceas(6):\n    print(x)",
+        "def ceas(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(list(ceas(6)))",
+        "def ceas(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(next(ceas(6)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-line-96d536",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def puteri():\n    n = 1\n    while n < 200:\n        yield n\n        n *= 3\n\ngasite = []\nfor x in puteri():\n    if x > 30:\n        ___\n    gasite.append(x)\nprint(gasite)",
+      "output": "[1, 3, 9, 27]",
+      "options": ["break", "gasite = []", "return", "gasite.append(x)"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-line-8b787b",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def multipli():\n    n = 4\n    while n < 200:\n        yield n\n        n += 4\n\ngasite = []\nfor x in multipli():\n    if x > 15:\n        ___\n    gasite.append(x)\nprint(gasite)",
+      "output": "[4, 8, 12]",
+      "options": ["break", "gasite = []", "return", "gasite.append(x)"],
+      "answer": 0
+    },
+    {
+      "id": "ge-gap-line-8822c8",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def zeci():\n    n = 10\n    while n < 200:\n        yield n\n        n += 10\n\ngasite = []\nfor x in zeci():\n    if x > 50:\n        ___\n    gasite.append(x)\nprint(gasite)",
+      "output": "[10, 20, 30, 40, 50]",
+      "options": ["break", "gasite = []", "return", "gasite.append(x)"],
+      "answer": 0
+    },
+    {
+      "id": "ge-input-44fa1f",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def duble(limita):\n    for n in range(1, limita + 1):\n        yield n * 2\n\nprint(list(duble(int(input()))))",
+      "output": "[2, 4, 6]",
+      "options": ["3", "6", "4", "2"],
+      "answer": 0
+    },
+    {
+      "id": "ge-input-3bacd3",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def duble(limita):\n    for n in range(1, limita + 1):\n        yield n * 2\n\nprint(list(duble(int(input()))))",
+      "output": "[2, 4, 6, 8, 10]",
+      "options": ["5", "10", "4", "6"],
+      "answer": 0
+    }
+  ]
+}

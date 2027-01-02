@@ -1,0 +1,260 @@
+{
+  "note": "Made by npm run make:quiz from the templates in dataclasses-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "da-show-2dfdf2",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Crate:\n    label: str\n    weight: int = 10\n\nprint(Crate(\"tools\"))",
+      "options": [
+        "Crate(label='tools', weight=10)",
+        "Crate(label='tools', weight=0)",
+        "Crate(tools, 10)",
+        "tools 10"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-show-811e9b",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Ship:\n    name: str\n    fast: bool = False\n\nprint(Ship(\"Swift\", fast=True))",
+      "options": [
+        "Ship(name='Swift', fast=True)",
+        "Ship(name='Swift', fast=False)",
+        "Ship(Swift, True)",
+        "Swift True"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-show-29ce9b",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Room:\n    seats: int\n    floor: int = 1\n\nprint(Room(20))",
+      "options": ["Room(seats=20, floor=1)", "Room(seats=1, floor=20)", "Room(20, 1)", "20 1"],
+      "answer": 0
+    },
+    {
+      "id": "da-show-f3d2e1",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    level: int = 1\n\nprint(Player(\"Mia\", 6))",
+      "options": [
+        "Player(name='Mia', level=6)",
+        "Player(name='Mia', level=1)",
+        "Player(Mia, 6)",
+        "Mia 6"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-sorted-53cecf",
+      "text": "What is in `result` at the end?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Crate:\n    weight: int\n    label: str\n\nitems = [Crate(40, \"food\"), Crate(5, \"tools\"), Crate(40, \"books\")]\nresult = [i.label for i in sorted(items)]",
+      "options": [
+        "['tools', 'books', 'food']",
+        "['food', 'tools', 'books']",
+        "['food', 'books', 'tools']",
+        "['books', 'food', 'tools']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-sorted-9850be",
+      "text": "What is in `result` at the end?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Room:\n    floor: int\n    name: str\n\nitems = [Room(2, \"gym\"), Room(3, \"dock\"), Room(2, \"big\")]\nresult = [i.name for i in sorted(items)]",
+      "options": [
+        "['big', 'gym', 'dock']",
+        "['gym', 'dock', 'big']",
+        "['dock', 'gym', 'big']",
+        "['big', 'dock', 'gym']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-sorted-c07e68",
+      "text": "What is in `result` at the end?",
+      "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass Player:\n    level: int\n    name: str\n\nitems = [Player(4, \"Mia\"), Player(9, \"Ada\"), Player(4, \"Ken\")]\nresult = [i.name for i in sorted(items)]",
+      "options": [
+        "['Ken', 'Mia', 'Ada']",
+        "['Mia', 'Ada', 'Ken']",
+        "['Ada', 'Mia', 'Ken']",
+        "['Ada', 'Ken', 'Mia']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-same-ad1740",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Planet:\n    name: str\n    moons: int\n\nfirst = Planet(\"Mars\", 2)\nsecond = Planet(\"Mars\", 2)\nprint(first == second, first is second)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "da-same-9d01f9",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Ticket:\n    price: int\n    count: int\n\nfirst = Ticket(15, 3)\nsecond = Ticket(3, 15)\nprint(first == second, first is second)",
+      "options": ["False False", "True False", "False True", "True True"],
+      "answer": 0
+    },
+    {
+      "id": "da-same-56cc2c",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\nfirst = Point(4, 7)\nsecond = Point(4, 7)\nprint(first == second, first is second)",
+      "options": ["True False", "False False", "True True", "False True"],
+      "answer": 0
+    },
+    {
+      "id": "da-method-a805e1",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Box:\n    width: int\n    height: int\n\n    def area(self):\n        return self.width * self.height\n\nprint(Box(6, 7).area())",
+      "options": ["42", "13", "6", "7"],
+      "answer": 0
+    },
+    {
+      "id": "da-method-9dff7d",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Ticket:\n    price: int\n    count: int\n\n    def total(self):\n        return self.price * self.count\n\nprint(Ticket(12, 5).total())",
+      "options": ["60", "7", "12", "5"],
+      "answer": 0
+    },
+    {
+      "id": "da-method-f16dfe",
+      "text": "What does this print?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Order:\n    total: int\n    price: int\n\n    def left(self):\n        return self.total - self.price\n\nprint(Order(50, 18).left())",
+      "options": ["32", "68", "50", "18"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-ea4217",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass Planet:\n    name: str\n    moons: int\n\nprint(Planet(\"Earth\", 1).moons)",
+      "output": "1",
+      "options": ["dataclass", "dataclasses", "class", "planet"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-6c1a23",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass Book:\n    name: str\n    pages: int\n\nprint(Book(\"Dune\", 412).pages)",
+      "output": "412",
+      "options": ["dataclass", "dataclasses", "class", "book"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-14ce61",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@___\nclass Ship:\n    name: str\n    speed: int\n\nprint(Ship(\"Hope\", 12).speed)",
+      "output": "12",
+      "options": ["dataclass", "dataclasses", "class", "ship"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-line-d47f62",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Crate:\n    label: str\n    ___\n\nprint(Crate(\"food\").weight, Crate(\"food\", 40).weight)",
+      "output": "10 40",
+      "options": ["weight: int = 10", "weight: int", "weight = 10", "self.weight = 10"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-line-26dd52",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lamp:\n    color: str\n    ___\n\nprint(Lamp(\"red\").light, Lamp(\"red\", 8).light)",
+      "output": "5 8",
+      "options": ["light: int = 5", "light: int", "light = 5", "self.light = 5"],
+      "answer": 0
+    },
+    {
+      "id": "da-gap-line-69f0e1",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    ___\n\nprint(Player(\"Kai\").points, Player(\"Kai\", 70).points)",
+      "output": "0 70",
+      "options": ["points: int = 0", "points: int", "points = 0", "self.points = 0"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-92db3f",
+      "text": "Which error stops this program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Crate:\n    label: str\n    weight: int\n\nfirst = Crate(\"food\")\nprint(first)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-2601ad",
+      "text": "Which error stops this program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Planet:\n    name: str\n    moons: int\n\nmars = Planet(\"Mars\", 2)\nprint(mars.weight)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-c55896",
+      "text": "Which error stops this program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Room:\n    name: str\n    seats: int\n\nroom = Room(\"lab\", 6)\nprint(seats)",
+      "options": ["NameError", "TypeError", "AttributeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-error-6aa964",
+      "text": "Which error stops this program?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Ship:\n    name: str\n    speed: int\n\nhope = Ship(\"Hope\", 12)\nprint(hope < Ship(\"Swift\", 30))",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "da-bad-2eb6c1",
+      "text": "Which line stops this program from printing this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Crate:\n    label: str\n    weight: int\n\n    def heavy(self):\n        return self.weight < 30\n\ncrate = Crate(\"food\", 45)\nprint(crate)\nprint(crate.heavy())",
+      "output": "Crate(label='food', weight=45)\nTrue",
+      "options": [
+        "return self.weight < 30",
+        "weight: int",
+        "label: str",
+        "crate = Crate(\"food\", 45)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-bad-10e063",
+      "text": "Which line stops this program from printing this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Book:\n    name: str\n    pages: int\n\n    def long(self):\n        return self.pages < 400\n\nbook = Book(\"Momo\", 300)\nprint(book)\nprint(book.long())",
+      "output": "Book(name='Momo', pages=300)\nFalse",
+      "options": [
+        "return self.pages < 400",
+        "book = Book(\"Momo\", 300)",
+        "print(book)",
+        "print(book.long())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-bad-b15fe0",
+      "text": "Which line stops this program from printing this?",
+      "code": "from dataclasses import dataclass\n\n@dataclass\nclass Room:\n    name: str\n    seats: int\n\n    def big(self):\n        return self.seats < 50\n\nroom = Room(\"gym\", 80)\nprint(room)\nprint(room.big())",
+      "output": "Room(name='gym', seats=80)\nTrue",
+      "options": ["return self.seats < 50", "seats: int", "name: str", "room = Room(\"gym\", 80)"],
+      "answer": 0
+    },
+    {
+      "id": "da-which-9e9c8a",
+      "text": "Which program shows this?",
+      "output": "Player(name='Ada', points=90)",
+      "options": [
+        "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    points: int\n\nprint(Player(\"Ada\", 90))",
+        "from dataclasses import dataclass\n\nclass Player:\n    name: str\n    points: int\n\nprint(Player(\"Ada\", 90))",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    points: int\n\nprint(\"Ada\", 90)",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    points: int\n\nprint(Player)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "da-which-c61f41",
+      "text": "Which program shows this?",
+      "output": "Point(x=3, y=8)",
+      "options": [
+        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\nprint(Point(3, 8))",
+        "from dataclasses import dataclass\n\nclass Point:\n    x: int\n    y: int\n\nprint(Point(3, 8))",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\nprint(3, 8)",
+        "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\nprint(Point)"
+      ],
+      "answer": 0
+    }
+  ]
+}

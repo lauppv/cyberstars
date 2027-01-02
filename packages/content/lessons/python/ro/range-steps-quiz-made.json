@@ -1,0 +1,268 @@
+{
+  "note": "Made by npm run make:quiz from the templates in range-steps-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "rs-down-9bc4c1",
+      "text": "Ce afișează?",
+      "code": "for secunda in range(5, 0, -1):\n    print(secunda)",
+      "options": ["5\n4\n3\n2\n1", "5\n4\n3\n2\n1\n0", "0\n1\n2\n3\n4", "4\n3\n2\n1"],
+      "answer": 0
+    },
+    {
+      "id": "rs-down-dbbaf1",
+      "text": "Ce afișează?",
+      "code": "for n in range(10, 0, -3):\n    print(n)",
+      "options": ["10\n7\n4\n1", "0\n3\n6\n9", "9\n6\n3", "9\n6\n3\n0"],
+      "answer": 0
+    },
+    {
+      "id": "rs-down-3fd564",
+      "text": "Ce afișează?",
+      "code": "for i in range(8, 2, -2):\n    print(i)",
+      "options": ["8\n6\n4", "8\n6\n4\n2", "2\n4\n6", "7\n5\n3"],
+      "answer": 0
+    },
+    {
+      "id": "rs-down-495a4a",
+      "text": "Ce afișează?",
+      "code": "for n in range(3, -1, -1):\n    print(n)",
+      "options": ["3\n2\n1\n0", "3\n2\n1\n0\n-1", "-1\n0\n1\n2", "2\n1\n0"],
+      "answer": 0
+    },
+    {
+      "id": "rs-list-of-e4c078",
+      "text": "Ce afișează?",
+      "code": "print(list(range(1, 10, 4)))",
+      "options": ["[1, 5, 9]", "[1, 2, 3, 4, 5, 6, 7, 8, 9]", "[1, 5, 9, 13]", "[5, 9]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-list-of-255f2f",
+      "text": "Ce afișează?",
+      "code": "print(list(range(0, 20, 5)))",
+      "options": [
+        "[0, 5, 10, 15]",
+        "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]",
+        "[0, 5, 10, 15, 20]",
+        "[5, 10, 15]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-list-of-f07a71",
+      "text": "Ce afișează?",
+      "code": "print(list(range(20, 0, -5)))",
+      "options": ["[20, 15, 10, 5]", "[]", "[20, 15, 10, 5, 0]", "[15, 10, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-holds-6b1cd4",
+      "text": "Ce conține `alese` la final?",
+      "code": "planete = [\"Mercur\", \"Venus\", \"Terra\", \"Marte\", \"Jupiter\"]\nalese = []\nfor i in range(0, len(planete), 2):\n    alese.append(planete[i])",
+      "options": [
+        "['Mercur', 'Terra', 'Jupiter']",
+        "['Venus', 'Marte']",
+        "['Mercur', 'Venus', 'Terra', 'Marte', 'Jupiter']",
+        "[0, 2, 4]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-holds-fb345a",
+      "text": "Ce conține `jumatate` la final?",
+      "code": "scoruri = [7, 3, 9, 4]\njumatate = []\nfor i in range(0, len(scoruri), 2):\n    jumatate.append(scoruri[i])",
+      "options": ["[7, 9]", "[3, 4]", "[7, 3, 9, 4]", "[0, 2]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-holds-eb012f",
+      "text": "Ce conține `alese` la final?",
+      "code": "coduri = [\"A1\", \"B2\", \"C3\"]\nalese = []\nfor i in range(0, len(coduri), 2):\n    alese.append(coduri[i])",
+      "options": ["['A1', 'C3']", "['B2']", "['A1', 'B2', 'C3']", "[0, 2]"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-b1a433",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "5\n4\n3\n2\n1",
+      "options": ["5, 0, -1", "5, 1, -1", "0, 5, -1", "5, -1, -1"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-795ef4",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "10\n5",
+      "options": ["10, 0, -5", "10, -1, -5", "0, 10, 5", "10, 0, 5"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-e2a6bc",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "2\n5\n8",
+      "options": ["2, 9, 3", "2, 8, 3", "3, 9, 2", "2, 9, 2"],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-e9b085",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for i in range(___):\n    print(i)",
+      "output": "6\n4\n2\n0",
+      "options": ["6, -1, -2", "6, 0, -2", "6, 1, -2", "0, 6, 2"],
+      "answer": 0
+    },
+    {
+      "id": "rs-bad-start-4dc822",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "planete = [\"Mercur\", \"Venus\", \"Terra\"]\nfor i in range(len(planete), -1, -1):\n    print(i, planete[i])\nprint(\"Gata\")",
+      "output": "2 Terra\n1 Venus\n0 Mercur\nGata",
+      "options": [
+        "for i in range(len(planete), -1, -1):",
+        "planete = [\"Mercur\", \"Venus\", \"Terra\"]",
+        "print(i, planete[i])",
+        "print(\"Gata\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-bad-start-f47712",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "citiri = [12, 15, 11, 18]\nfor i in range(len(citiri), -1, -1):\n    print(i, citiri[i])\nprint(\"Sfarsitul listei\")",
+      "output": "3 18\n2 11\n1 15\n0 12\nSfarsitul listei",
+      "options": [
+        "for i in range(len(citiri), -1, -1):",
+        "citiri = [12, 15, 11, 18]",
+        "print(i, citiri[i])",
+        "print(\"Sfarsitul listei\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-bad-start-b68869",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "echipaj = [\"Tommy\", \"Lance\"]\nfor i in range(len(echipaj), -1, -1):\n    print(i, echipaj[i])\nprint(\"Atat\")",
+      "output": "1 Lance\n0 Tommy\nAtat",
+      "options": [
+        "for i in range(len(echipaj), -1, -1):",
+        "echipaj = [\"Tommy\", \"Lance\"]",
+        "print(i, echipaj[i])",
+        "print(\"Atat\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-error-d731cc",
+      "text": "Ce eroare oprește acest program?",
+      "code": "planete = [\"Mercur\", \"Venus\", \"Terra\"]\nfor i in range(3, -1, -1):\n    print(planete[i])",
+      "options": ["IndexError", "TypeError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rs-error-b31899",
+      "text": "Ce eroare oprește acest program?",
+      "code": "scoruri = [7, 3, 9, 4]\nfor i in range(0, \"4\", 2):\n    print(scoruri[i])",
+      "options": ["TypeError", "IndexError", "NameError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rs-error-5ffc54",
+      "text": "Ce eroare oprește acest program?",
+      "code": "echipaj = [\"Tommy\", \"Lance\"]\nfor i in range(1, -1, -1):\n    print(echipaj[j])",
+      "options": ["NameError", "IndexError", "TypeError", "KeyError"],
+      "answer": 0
+    },
+    {
+      "id": "rs-which-3bc06a",
+      "text": "Care program afișează asta?",
+      "output": "0 Mercur\n2 Terra\n4 Jupiter",
+      "options": [
+        "planete = [\"Mercur\", \"Venus\", \"Terra\", \"Marte\", \"Jupiter\"]\nfor i in range(0, len(planete), 2):\n    print(i, planete[i])",
+        "planete = [\"Mercur\", \"Venus\", \"Terra\", \"Marte\", \"Jupiter\"]\nfor i in range(len(planete)):\n    print(i, planete[i])",
+        "planete = [\"Mercur\", \"Venus\", \"Terra\", \"Marte\", \"Jupiter\"]\nfor i in range(0 + 1, len(planete), 2):\n    print(i, planete[i])",
+        "planete = [\"Mercur\", \"Venus\", \"Terra\", \"Marte\", \"Jupiter\"]\nfor i in range(0, len(planete), 2):\n    print(planete[i])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-which-0353c4",
+      "text": "Care program afișează asta?",
+      "output": "1 Lance\n3 Mia",
+      "options": [
+        "echipaj = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1, len(echipaj), 2):\n    print(i, echipaj[i])",
+        "echipaj = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(len(echipaj)):\n    print(i, echipaj[i])",
+        "echipaj = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1 + 1, len(echipaj), 2):\n    print(i, echipaj[i])",
+        "echipaj = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1, len(echipaj), 2):\n    print(echipaj[i])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-which-9979fc",
+      "text": "Care program afișează asta?",
+      "output": "0 10\n3 40",
+      "options": [
+        "niveluri = [10, 20, 30, 40, 50, 60]\nfor i in range(0, len(niveluri), 3):\n    print(i, niveluri[i])",
+        "niveluri = [10, 20, 30, 40, 50, 60]\nfor i in range(len(niveluri)):\n    print(i, niveluri[i])",
+        "niveluri = [10, 20, 30, 40, 50, 60]\nfor i in range(0 + 1, len(niveluri), 3):\n    print(i, niveluri[i])",
+        "niveluri = [10, 20, 30, 40, 50, 60]\nfor i in range(0, len(niveluri), 3):\n    print(niveluri[i])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-line-f3bd1c",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "culori = [\"rosu\", \"verde\", \"albastru\"]\n___\n    print(culori[i])",
+      "output": "albastru\nverde\nrosu",
+      "options": [
+        "for i in range(len(culori) - 1, -1, -1):",
+        "for i in range(len(culori), 0, -1):",
+        "for i in range(len(culori)):",
+        "for i in range(len(culori) - 1, 0, -1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-line-acc9d1",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "niveluri = [1, 2, 3, 4]\n___\n    print(niveluri[i])",
+      "output": "4\n3\n2\n1",
+      "options": [
+        "for i in range(len(niveluri) - 1, -1, -1):",
+        "for i in range(len(niveluri), 0, -1):",
+        "for i in range(len(niveluri)):",
+        "for i in range(len(niveluri) - 1, 0, -1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-gap-line-044171",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "echipaj = [\"Ida\", \"Ben\", \"Cal\"]\n___\n    print(echipaj[i])",
+      "output": "Cal\nBen\nIda",
+      "options": [
+        "for i in range(len(echipaj) - 1, -1, -1):",
+        "for i in range(len(echipaj), 0, -1):",
+        "for i in range(len(echipaj)):",
+        "for i in range(len(echipaj) - 1, 0, -1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rs-input-0ead96",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"Decolare\")",
+      "output": "3\n2\n1\nDecolare",
+      "options": ["3", "4", "2", "-3"],
+      "answer": 0
+    },
+    {
+      "id": "rs-input-36f7d4",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "n = int(input())\nfor i in range(n, 0, -1):\n    print(i)\nprint(\"Start\")",
+      "output": "5\n4\n3\n2\n1\nStart",
+      "options": ["5", "4", "6", "0"],
+      "answer": 0
+    }
+  ]
+}

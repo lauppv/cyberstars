@@ -1,0 +1,280 @@
+{
+  "note": "Made by npm run make:quiz from the templates in sorted-key-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "sk-basic-1fe1bf",
+      "text": "Ce afișează?",
+      "code": "numere = [-9, 4, -1]\nprint(sorted(numere, key=lambda n: n * n))",
+      "options": ["[-1, 4, -9]", "[-9, -1, 4]", "[-9, 4, -1]", "[4, -1, -9]"],
+      "answer": 0
+    },
+    {
+      "id": "sk-basic-ac5a1a",
+      "text": "Ce afișează?",
+      "code": "temperaturi = [12, 37, 21]\nprint(sorted(temperaturi, key=lambda t: t % 10))",
+      "options": ["[21, 12, 37]", "[12, 21, 37]", "[12, 37, 21]", "[37, 12, 21]"],
+      "answer": 0
+    },
+    {
+      "id": "sk-basic-26979b",
+      "text": "Ce afișează?",
+      "code": "coduri = [\"b2\", \"c9\", \"a5\"]\nprint(sorted(coduri, key=lambda c: c[1]))",
+      "options": [
+        "['b2', 'a5', 'c9']",
+        "['a5', 'b2', 'c9']",
+        "['b2', 'c9', 'a5']",
+        "['c9', 'a5', 'b2']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-dicts-5627e7",
+      "text": "Ce afișează?",
+      "code": "nave = [\n    {\"nume\": \"Vega\", \"viteza\": 12},\n    {\"nume\": \"Apollo\", \"viteza\": 30},\n    {\"nume\": \"Speranta\", \"viteza\": 5},\n]\nfor x in sorted(nave, key=lambda s: s[\"viteza\"]):\n    print(x[\"nume\"])",
+      "options": [
+        "Speranta\nVega\nApollo",
+        "Apollo\nSperanta\nVega",
+        "Apollo\nVega\nSperanta",
+        "Vega\nApollo\nSperanta"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-dicts-725b7f",
+      "text": "Ce afișează?",
+      "code": "echipaj = [\n    {\"nume\": \"Mia\", \"varsta\": 41},\n    {\"nume\": \"Ken\", \"varsta\": 29},\n    {\"nume\": \"Ada\", \"varsta\": 36},\n]\nfor x in sorted(echipaj, key=lambda s: s[\"varsta\"]):\n    print(x[\"nume\"])",
+      "options": ["Ken\nAda\nMia", "Ada\nKen\nMia", "Mia\nAda\nKen", "Mia\nKen\nAda"],
+      "answer": 0
+    },
+    {
+      "id": "sk-dicts-449de2",
+      "text": "Ce afișează?",
+      "code": "camere = [\n    {\"nume\": \"laborator\", \"etaj\": 3},\n    {\"nume\": \"sala\", \"etaj\": 1},\n    {\"nume\": \"hangar\", \"etaj\": 2},\n]\nfor x in sorted(camere, key=lambda s: s[\"etaj\"]):\n    print(x[\"nume\"])",
+      "options": [
+        "sala\nhangar\nlaborator",
+        "hangar\nlaborator\nsala",
+        "laborator\nhangar\nsala",
+        "laborator\nsala\nhangar"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-holds-e4e61f",
+      "text": "Ce conține `result` la final?",
+      "code": "piloti = [(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)]\nrezultat = piloti[:]\nrezultat.sort(key=lambda n: n[1])",
+      "options": [
+        "[('Ben', 42), ('Ada', 47), ('Kai', 50)]",
+        "[('Ada', 47), ('Ben', 42), ('Kai', 50)]",
+        "[('Kai', 50), ('Ada', 47), ('Ben', 42), 0]",
+        "None"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-holds-9befb4",
+      "text": "Ce conține `result` la final?",
+      "code": "numere = [-5, 2, 3, -1]\nrezultat = numere[:]\nrezultat.sort(key=lambda n: n * n)",
+      "options": ["[-1, 2, 3, -5]", "[-5, -1, 2, 3]", "[-5, 2, 3, -1, 0]", "None"],
+      "answer": 0
+    },
+    {
+      "id": "sk-holds-950bc8",
+      "text": "Ce conține `result` la final?",
+      "code": "echipe = [(\"rosu\", 3), (\"albastru\", 9), (\"verde\", 1)]\nrezultat = echipe[:]\nrezultat.sort(key=lambda n: n[1], reverse=True)",
+      "options": [
+        "[('albastru', 9), ('rosu', 3), ('verde', 1)]",
+        "[('verde', 1), ('rosu', 3), ('albastru', 9)]",
+        "[('rosu', 3), ('albastru', 9), ('verde', 1), 0]",
+        "None"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-4135a4",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "piloti = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 61)]\nprint(sorted(piloti, key=___))",
+      "output": "[('Ada', 42), ('Kai', 50), ('Ben', 61)]",
+      "options": ["lambda n: n[1]", "lambda n: n[0]", "n[1]", "lambda n: -n[1]"],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-822a8c",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "niveluri = [3, 8, 5]\nprint(sorted(niveluri, key=___))",
+      "output": "[8, 5, 3]",
+      "options": ["lambda n: -n", "lambda n: n", "-n", "lambda n: n * n"],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-6a8ce5",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "nume = [\"Zoe\", \"ben\", \"Ada\"]\nprint(sorted(nume, key=___))",
+      "output": "['Ada', 'ben', 'Zoe']",
+      "options": ["lambda n: n.lower()", "lambda n: n", "n.lower()", "len"],
+      "answer": 0
+    },
+    {
+      "id": "sk-bad-2475f6",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "piloti = [(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)]\nordine = sorted(piloti, key=lambda p: p[0])\nfor n, t in ordine:\n    print(n, t)\nprint(len(piloti))",
+      "output": "Ben 42\nAda 47\nKai 50\n3",
+      "options": [
+        "ordine = sorted(piloti, key=lambda p: p[0])",
+        "print(n, t)",
+        "print(len(piloti))",
+        "for n, t in ordine:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-bad-ac80c0",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "camere = [(\"laborator\", 3), (\"sala\", 1), (\"hangar\", 2)]\nnoua = sorted(camere, key=lambda p: p[0])\nfor r, f in noua:\n    print(r, f)\nprint(len(camere))",
+      "output": "sala 1\nhangar 2\nlaborator 3\n3",
+      "options": [
+        "noua = sorted(camere, key=lambda p: p[0])",
+        "print(r, f)",
+        "print(len(camere))",
+        "for r, f in noua:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-bad-dffb8f",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "produse = [(\"franghie\", 12), (\"lampa\", 30), (\"bormasina\", 25)]\nrezultat = sorted(produse, key=lambda p: p[0])\nfor i, c in rezultat:\n    print(i, c)\nprint(len(produse))",
+      "output": "franghie 12\nbormasina 25\nlampa 30\n3",
+      "options": [
+        "rezultat = sorted(produse, key=lambda p: p[0])",
+        "produse = [(\"franghie\", 12), (\"lampa\", 30), (\"bormasina\", 25)]",
+        "print(i, c)",
+        "print(len(produse))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-error-8b0982",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [7, 2, 9]\nnoua = numere.sort()\nprint(noua[0])",
+      "options": ["TypeError", "IndexError", "KeyError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "sk-error-0185cc",
+      "text": "Ce eroare oprește acest program?",
+      "code": "piloti = [(\"Kai\", 50), (\"Ada\", 42)]\nordine = sorted(piloti, key=lambda r: r[2])\nprint(ordine[0])",
+      "options": ["IndexError", "TypeError", "KeyError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "sk-error-47ec44",
+      "text": "Ce eroare oprește acest program?",
+      "code": "nave = [{\"nume\": \"Vega\", \"viteza\": 12}]\nrezultat = sorted(nave, key=lambda s: s[\"varsta\"])\nprint(rezultat[0])",
+      "options": ["KeyError", "TypeError", "IndexError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "sk-which-112816",
+      "text": "Care program afișează asta?",
+      "output": "[11, 7, 4]",
+      "options": [
+        "marimi = [4, 11, 7]\nprint(sorted(marimi, key=lambda n: n, reverse=True))",
+        "marimi = [4, 11, 7]\nprint(sorted(marimi, key=lambda n: n))",
+        "marimi = [4, 11, 7]\nprint(marimi)",
+        "marimi = [4, 11, 7]\nprint(marimi.sort(reverse=True))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-which-f95eff",
+      "text": "Care program afișează asta?",
+      "output": "['x3', 'y2', 'z1']",
+      "options": [
+        "coduri = [\"x3\", \"z1\", \"y2\"]\nprint(sorted(coduri, key=lambda c: c[1], reverse=True))",
+        "coduri = [\"x3\", \"z1\", \"y2\"]\nprint(sorted(coduri, key=lambda c: c[1]))",
+        "coduri = [\"x3\", \"z1\", \"y2\"]\nprint(coduri)",
+        "coduri = [\"x3\", \"z1\", \"y2\"]\nprint(coduri.sort(reverse=True))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-which-1e8450",
+      "text": "Care program afișează asta?",
+      "output": "[-6, 5, 2]",
+      "options": [
+        "numere = [-6, 2, 5]\nprint(sorted(numere, key=lambda n: n * n, reverse=True))",
+        "numere = [-6, 2, 5]\nprint(sorted(numere, key=lambda n: n * n))",
+        "numere = [-6, 2, 5]\nprint(numere)",
+        "numere = [-6, 2, 5]\nprint(numere.sort(reverse=True))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-line-c58680",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "punctaje = [7, 2, 9]\n___\nprint(punctaje)",
+      "output": "[9, 7, 2]",
+      "options": [
+        "punctaje.sort(reverse=True)",
+        "sorted(punctaje, reverse=True)",
+        "punctaje = punctaje.sort(reverse=True)",
+        "punctaje.sort()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-line-ea7229",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "temperaturi = [-8, 3, 5]\n___\nprint(temperaturi)",
+      "output": "[3, 5, -8]",
+      "options": [
+        "temperaturi.sort(key=lambda n: n * n)",
+        "sorted(temperaturi, key=lambda n: n * n)",
+        "temperaturi = temperaturi.sort(key=lambda n: n * n)",
+        "temperaturi.sort()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-line-6b26d5",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "citiri = [14, 30, 22]\n___\nprint(citiri)",
+      "output": "[30, 22, 14]",
+      "options": [
+        "citiri.sort(reverse=True)",
+        "sorted(citiri, reverse=True)",
+        "citiri = citiri.sort(reverse=True)",
+        "citiri.sort()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-e50233",
+      "text": "Cine vine ultimul? Ce afișează?",
+      "code": "piloti = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)]\nordine = sorted(piloti, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
+      "options": ["Kai", "Ada", "('Kai', 50)", "Ben"],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-6b8597",
+      "text": "Cine vine ultimul? Ce afișează?",
+      "code": "echipaj = [(\"Mia\", 3), (\"Ken\", 8), (\"Tom\", 8), (\"Zoe\", 1)]\nordine = sorted(echipaj, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
+      "options": ["Tom", "Zoe", "('Tom', 8)", "Ken"],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-f3c4d3",
+      "text": "Cine vine ultimul? Ce afișează?",
+      "code": "echipe = [(\"rosu\", 7), (\"albastru\", 7), (\"verde\", 4)]\nordine = sorted(echipe, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
+      "options": ["rosu", "verde", "('rosu', 7)", "albastru"],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-f4c8c5",
+      "text": "Cine vine ultimul? Ce afișează?",
+      "code": "orase = [(\"Oslo\", 2), (\"Rome\", 9), (\"Cairo\", 5)]\nordine = sorted(orase, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
+      "options": ["Rome", "Oslo", "('Rome', 9)", "Cairo"],
+      "answer": 0
+    }
+  ]
+}

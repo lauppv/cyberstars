@@ -1,0 +1,235 @@
+{
+  "note": "Made by npm run make:quiz from the templates in classes-objects-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "cl-two-17da63",
+      "text": "What does this print?",
+      "code": "class Ship:\n    pass\n\nhope = Ship()\nswift = Ship()\nhope.speed = 12\nswift.speed = 30\nswift.speed += 5\nprint(hope.speed, swift.speed)",
+      "options": ["12 35", "35 12", "12 5", "17 30"],
+      "answer": 0
+    },
+    {
+      "id": "cl-two-bafede",
+      "text": "What does this print?",
+      "code": "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energy = 80\nbip.energy = 50\nbip.energy += 20\nprint(rob.energy, bip.energy)",
+      "options": ["80 70", "70 80", "80 20", "100 50"],
+      "answer": 0
+    },
+    {
+      "id": "cl-two-cb2754",
+      "text": "What does this print?",
+      "code": "class Planet:\n    pass\n\nmars = Planet()\nearth = Planet()\nmars.moons = 2\nearth.moons = 1\nearth.moons += 3\nprint(mars.moons, earth.moons)",
+      "options": ["2 4", "4 2", "2 3", "5 1"],
+      "answer": 0
+    },
+    {
+      "id": "cl-two-ba6626",
+      "text": "What does this print?",
+      "code": "class Book:\n    pass\n\nfirst = Book()\nsecond = Book()\nfirst.pages = 90\nsecond.pages = 200\nsecond.pages += 10\nprint(first.pages, second.pages)",
+      "options": ["90 210", "210 90", "90 10", "100 200"],
+      "answer": 0
+    },
+    {
+      "id": "cl-alias-747b98",
+      "text": "The two names stand for one object. What does this print?",
+      "code": "class Lamp:\n    pass\n\nfirst = Lamp()\nfirst.light = 3\nsecond = first\nsecond.light = 7\nprint(first.light)",
+      "options": ["7", "3", "3 7", "10"],
+      "answer": 0
+    },
+    {
+      "id": "cl-alias-ef8f22",
+      "text": "The two names stand for one object. What does this print?",
+      "code": "class Dog:\n    pass\n\nrex = Dog()\nrex.age = 4\ndog = rex\ndog.age = 5\nprint(rex.age)",
+      "options": ["5", "4", "4 5", "9"],
+      "answer": 0
+    },
+    {
+      "id": "cl-alias-b09eba",
+      "text": "The two names stand for one object. What does this print?",
+      "code": "class Cup:\n    pass\n\ncup = Cup()\ncup.size = \"small\"\nitem = cup\nitem.size = \"big\"\nprint(cup.size)",
+      "options": ["big", "small", "small big", "smallbig"],
+      "answer": 0
+    },
+    {
+      "id": "cl-fleet-4c2c03",
+      "text": "What is in `result` at the end?",
+      "code": "class Ship:\n    pass\n\ndef make(name, value):\n    item = Ship()\n    item.name = name\n    item.speed = value\n    return item\n\nitems = [make(\"Hope\", 12), make(\"Swift\", 30), make(\"Vega\", 21)]\nresult = [i.name for i in items if i.speed > 20]",
+      "options": ["['Swift', 'Vega']", "['Hope']", "[30, 21]", "['Hope', 'Swift', 'Vega']"],
+      "answer": 0
+    },
+    {
+      "id": "cl-fleet-be52e8",
+      "text": "What is in `result` at the end?",
+      "code": "class Room:\n    pass\n\ndef make(name, value):\n    item = Room()\n    item.name = name\n    item.seats = value\n    return item\n\nitems = [make(\"lab\", 4), make(\"gym\", 40), make(\"bar\", 15)]\nresult = [i.name for i in items if i.seats > 10]",
+      "options": ["['gym', 'bar']", "['lab']", "[40, 15]", "['lab', 'gym', 'bar']"],
+      "answer": 0
+    },
+    {
+      "id": "cl-fleet-ebfd7e",
+      "text": "What is in `result` at the end?",
+      "code": "class Planet:\n    pass\n\ndef make(name, value):\n    item = Planet()\n    item.name = name\n    item.moons = value\n    return item\n\nitems = [make(\"Mars\", 2), make(\"Venus\", 0), make(\"Pluto\", 5)]\nresult = [i.name for i in items if i.moons > 1]",
+      "options": ["['Mars', 'Pluto']", "['Venus']", "[2, 5]", "['Mars', 'Venus', 'Pluto']"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-89498a",
+      "text": "Which error stops this program?",
+      "code": "class Ship:\n    pass\n\nhope = Ship()\nhope.speed = 12\nprint(hope.name)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-c39058",
+      "text": "Which error stops this program?",
+      "code": "class Robot:\n    pass\n\nrob = Robot()\nrob.name = \"Rob\"\nprint(rob.name + 1)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-ac3678",
+      "text": "Which error stops this program?",
+      "code": "class Lamp:\n    pass\n\nfirst = Lamp()\nfirst.light = 5\nprint(light)",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-c60dde",
+      "text": "Which error stops this program?",
+      "code": "class Book:\n    pass\n\nfirst = Book()\nfirst.pages = [3, 8]\nprint(first.pages[2])",
+      "options": ["IndexError", "AttributeError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-line-ed487c",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Ship:\n    pass\n\n___\nhope.speed = 40\nprint(hope.speed + 1)",
+      "output": "41",
+      "options": ["hope = Ship()", "hope = ship()", "Ship = hope()", "hope = class(Ship)"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-line-651553",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Dog:\n    pass\n\n___\nrex.age = 6\nprint(rex.age + 1)",
+      "output": "7",
+      "options": ["rex = Dog()", "rex = dog()", "Dog = rex()", "rex = class(Dog)"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-line-8e89e3",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Planet:\n    pass\n\n___\nearth.moons = 1\nprint(earth.moons + 1)",
+      "output": "2",
+      "options": [
+        "earth = Planet()",
+        "earth = planet()",
+        "Planet = earth()",
+        "earth = class(Planet)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-71c136",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Ship:\n    pass\n\ndef make(value):\n    ship = Ship()\n    ship.speed = value\n    return ___\n\nprint(make(25).speed)",
+      "output": "25",
+      "options": ["ship", "Ship", "value", "ship.speed"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-461765",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Cup:\n    pass\n\ndef make(value):\n    cup = Cup()\n    cup.size = value\n    return ___\n\nprint(make(\"big\").size)",
+      "output": "big",
+      "options": ["cup", "Cup", "value", "cup.size"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-05f5fe",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Dog:\n    pass\n\ndef make(value):\n    dog = Dog()\n    dog.age = value\n    return ___\n\nprint(make(3).age)",
+      "output": "3",
+      "options": ["dog", "Dog", "value", "dog.age"],
+      "answer": 0
+    },
+    {
+      "id": "cl-bad-a80676",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Ship:\n    pass\n\ndef make(name, speed):\n    item = Ship()\n    item.name = name\n    item.speed = name\n    return item\n\nswift = make(\"Swift\", 30)\nprint(swift.name, swift.speed)",
+      "output": "Swift 30",
+      "options": [
+        "item.speed = name",
+        "item.name = name",
+        "return item",
+        "swift = make(\"Swift\", 30)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-bad-de68e7",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Book:\n    pass\n\ndef make(name, pages):\n    item = Book()\n    item.name = name\n    item.pages = name\n    return item\n\nfirst = make(\"Dune\", 412)\nprint(first.name, first.pages)",
+      "output": "Dune 412",
+      "options": ["item.pages = name", "item.name = name", "item = Book()", "pass"],
+      "answer": 0
+    },
+    {
+      "id": "cl-bad-7b74b2",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Room:\n    pass\n\ndef make(name, seats):\n    item = Room()\n    item.name = name\n    item.seats = name\n    return item\n\ngym = make(\"gym\", 50)\nprint(gym.name, gym.seats)",
+      "output": "gym 50",
+      "options": ["item.seats = name", "item.name = name", "item = Room()", "return item"],
+      "answer": 0
+    },
+    {
+      "id": "cl-which-19e2ca",
+      "text": "Which program shows this?",
+      "output": "40 10",
+      "options": [
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energy = 40\nbip.energy = 10\nprint(rob.energy, bip.energy)",
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = rob\nrob.energy = 40\nbip.energy = 10\nprint(rob.energy, bip.energy)",
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energy = 40\nrob.energy = 10\nprint(rob.energy, bip.energy)",
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energy = 40\nbip.energy = 10\nprint(bip.energy, rob.energy)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-which-c8f77b",
+      "text": "Which program shows this?",
+      "output": "3 9",
+      "options": [
+        "class Ship:\n    pass\n\nhope = Ship()\nswift = Ship()\nhope.crew = 3\nswift.crew = 9\nprint(hope.crew, swift.crew)",
+        "class Ship:\n    pass\n\nhope = Ship()\nswift = hope\nhope.crew = 3\nswift.crew = 9\nprint(hope.crew, swift.crew)",
+        "class Ship:\n    pass\n\nhope = Ship()\nswift = Ship()\nhope.crew = 3\nhope.crew = 9\nprint(hope.crew, swift.crew)",
+        "class Ship:\n    pass\n\nhope = Ship()\nswift = Ship()\nhope.crew = 3\nswift.crew = 9\nprint(swift.crew, hope.crew)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-which-0f75eb",
+      "text": "Which program shows this?",
+      "output": "red blue",
+      "options": [
+        "class Lamp:\n    pass\n\nfirst = Lamp()\nsecond = Lamp()\nfirst.light = \"red\"\nsecond.light = \"blue\"\nprint(first.light, second.light)",
+        "class Lamp:\n    pass\n\nfirst = Lamp()\nsecond = first\nfirst.light = \"red\"\nsecond.light = \"blue\"\nprint(first.light, second.light)",
+        "class Lamp:\n    pass\n\nfirst = Lamp()\nsecond = Lamp()\nfirst.light = \"red\"\nfirst.light = \"blue\"\nprint(first.light, second.light)",
+        "class Lamp:\n    pass\n\nfirst = Lamp()\nsecond = Lamp()\nfirst.light = \"red\"\nsecond.light = \"blue\"\nprint(second.light, first.light)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-is-d4dea2",
+      "text": "What does this print?",
+      "code": "class Cup:\n    pass\n\nold = Cup()\nold.size = 3\nnew = Cup()\nnew.size = 3\nprint(old is new, old.size == new.size)",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cl-is-36072b",
+      "text": "What does this print?",
+      "code": "class Ship:\n    pass\n\nhope = Ship()\nhope.speed = 15\nship = hope\nship.speed = 15\nprint(hope is ship, hope.speed == ship.speed)",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    }
+  ]
+}

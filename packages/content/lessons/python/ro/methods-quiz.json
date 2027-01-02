@@ -1,0 +1,292 @@
+{
+  "questions": [
+    {
+      "id": "me-what",
+      "text": "Ce e o metodă?",
+      "options": [
+        "O valoare ținută pe un obiect",
+        "O listă cu toate obiectele",
+        "Alt cuvânt pentru clasă",
+        "O funcție scrisă într-o clasă"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "me-self",
+      "text": "Apelăm `clickuri.adauga()`. Ce e `self` în `adauga`?",
+      "options": [
+        "Toată clasa Numarator",
+        "Numărul de apeluri",
+        "Obiectul clickuri",
+        "Nimic, fiindcă parantezele sunt goale"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "me-param",
+      "text": "Care e primul parametru al oricărei metode scrise de noi?",
+      "options": ["self", "name", "class", "object"],
+      "answer": 0
+    },
+    {
+      "id": "me-twice",
+      "text": "Ce afișează?",
+      "code": "class Numarator:\n    def __init__(self):\n        self.numar = 0\n\n    def adauga(self):\n        self.numar += 1\n\nclickuri = Numarator()\nclickuri.adauga()\nclickuri.adauga()\nprint(clickuri.numar)",
+      "options": ["1", "0", "2", "3"],
+      "answer": 2
+    },
+    {
+      "id": "me-call",
+      "text": "Metoda este `def plateste(self, pret):`. Cum o apelăm pe `portofel`?",
+      "options": [
+        "plateste(portofel.4)",
+        "portofel.plateste(4)",
+        "portofel.plateste(self, 4)",
+        "self.plateste(4)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "me-inside",
+      "text": "Într-o metodă, cum apelăm altă metodă a aceluiași obiect?",
+      "options": ["plateste(5)", "class.plateste(5)", "plateste.self(5)", "self.plateste(5)"],
+      "answer": 3
+    },
+    {
+      "id": "me-no-self",
+      "text": "În `adauga` scriem `numar += 1`, nu `self.numar += 1`. Ce e greșit?",
+      "options": [
+        "Atributul crește de două ori",
+        "Nimic, ambele linii fac același lucru",
+        "Python caută o variabilă simplă, nu atributul",
+        "Clasa primește un nume nou"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "me-known",
+      "text": "Care dintre ele apelează o metodă folosită cu mult înainte să scriem clase?",
+      "options": ["len(crew)", "crew.append(\"Ada\")", "crew[0]", "print(crew)"],
+      "answer": 1
+    },
+    {
+      "id": "me-rule",
+      "text": "Portofelul are o metodă `plateste()` care refuză când banii nu ajung. De ce luăm bani doar prin ea?",
+      "options": [
+        "Regula e verificată de fiecare dată",
+        "Metoda e mai rapidă decât semnul minus",
+        "Atributele nu pot fi citite din afară",
+        "Python afișează fiecare plată"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-separate",
+      "text": "Două portofele vin din aceeași clasă. Ada plătește 4. Ce se întâmplă cu banii lui Alan?",
+      "options": ["Scad și ei cu 4", "Cresc în schimb cu 4", "Scad până la 0", "Rămân la fel"],
+      "answer": 3
+    },
+    {
+      "id": "me-return",
+      "text": "Metoda returnează un rezultat. Ce afișează?",
+      "code": "class Cutie:\n    def __init__(self, marime):\n        self.marime = marime\n\n    def dublu(self):\n        return self.marime * 2\n\nprint(Cutie(5).dublu())",
+      "options": ["10", "5", "7", "None"],
+      "answer": 0
+    },
+    {
+      "id": "me-none",
+      "text": "Metoda nu are `return`. Ce afișează?",
+      "code": "class Numarator:\n    def __init__(self):\n        self.numar = 0\n\n    def adauga(self):\n        self.numar += 1\n\nprint(Numarator().adauga())",
+      "options": ["1", "None", "0", "True"],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "me-adds",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def adauga(self, n):\n        self.{{k}} += n\n\n{{o}} = {{C}}({{x}})\n{{o}}.adauga({{y}})\n{{o}}.adauga({{z}})\nprint({{o}}.{{k}})",
+      "values": [
+        { "C": "Scor", "k": "puncte", "o": "scor", "x": 10, "y": 5, "z": 20 },
+        { "C": "Banca", "k": "monede", "o": "banca", "x": 100, "y": 30, "z": 7 },
+        { "C": "Rezervor", "k": "combustibil", "o": "rezervor", "x": 40, "y": 12, "z": 3 },
+        { "C": "Lampa", "k": "lumina", "o": "lampa", "x": 2, "y": 5, "z": 6 }
+      ],
+      "mistakes": [
+        ["+= n", "= n"],
+        ["+= n", "+= 1"],
+        ["{{o}}.adauga({{z}})\n", ""]
+      ]
+    },
+    {
+      "id": "me-pay",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def consuma(self, n):\n        if n > self.{{k}}:\n            return False\n        self.{{k}} -= n\n        return True\n\n{{o}} = {{C}}({{x}})\nprint({{o}}.consuma({{y}}), {{o}}.{{k}})",
+      "values": [
+        { "C": "Rezervor", "k": "combustibil", "o": "rezervor", "x": 50, "y": 20 },
+        { "C": "Portofel", "k": "bani", "o": "portofel", "x": 12, "y": 15 },
+        { "C": "Baterie", "k": "nivel", "o": "baterie", "x": 90, "y": 35 }
+      ],
+      "mistakes": [
+        ["n > self", "n < self"],
+        ["self.{{k}} -= n\n        ", ""],
+        ["print({{o}}", "print(not {{o}}"],
+        ["            return False", "            self.{{k}} = 0\n            return False"]
+      ]
+    },
+    {
+      "id": "me-both",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def adauga(self, n):\n        self.{{k}} += n\n\nprimul = {{C}}({{x}})\nal_doilea = {{C}}({{y}})\nprimul.adauga({{z}})\nrezultat = [primul.{{k}}, al_doilea.{{k}}]",
+      "values": [
+        { "C": "Portofel", "k": "bani", "x": 10, "y": 3, "z": 5 },
+        { "C": "Robot", "k": "energie", "x": 60, "y": 20, "z": 15 },
+        { "C": "Nava", "k": "viteza", "x": 7, "y": 9, "z": 4 }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["primul.adauga", "al_doilea.adauga"],
+        ["primul.adauga({{z}})", "primul.adauga(0)"],
+        ["primul.adauga({{z}})", "primul.adauga({{z}})\nal_doilea.adauga({{z}})"]
+      ]
+    },
+    {
+      "id": "me-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def {{d}}:\n        {{l}}\n\n{{o}} = {{C}}({{x}})\n{{o}}.{{c}}",
+      "values": [
+        {
+          "C": "Robot",
+          "k": "energie",
+          "d": "mergi(self)",
+          "l": "self.energie -= 1",
+          "o": "rob",
+          "x": 50,
+          "c": "gateste()"
+        },
+        {
+          "C": "Numarator",
+          "k": "numar",
+          "d": "adauga(n)",
+          "l": "print(n)",
+          "o": "clickuri",
+          "x": 0,
+          "c": "adauga(2)"
+        },
+        {
+          "C": "Cutie",
+          "k": "marime",
+          "d": "dublu(self)",
+          "l": "print(marime * 2)",
+          "o": "cutie",
+          "x": 8,
+          "c": "dublu()"
+        },
+        {
+          "C": "Excursie",
+          "k": "km",
+          "d": "media(self, ore)",
+          "l": "print(self.km / ore)",
+          "o": "excursie",
+          "x": 120,
+          "c": "media(0)"
+        }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "ZeroDivisionError", "IndexError"]
+    },
+    {
+      "id": "me-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def dublu(self):\n        return ___ * 2\n\n{{o}} = {{C}}({{x}})\nprint({{o}}.dublu())",
+      "values": [
+        { "C": "Cutie", "k": "marime", "o": "cutie", "x": 7 },
+        { "C": "Portofel", "k": "bani", "o": "portofel", "x": 15 },
+        { "C": "Planta", "k": "inaltime", "o": "planta", "x": 30 }
+      ],
+      "answer": "self.{{k}}",
+      "wrong": ["{{k}}", "self", "{{k}}.self"]
+    },
+    {
+      "id": "me-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self):\n        self.{{k}} = []\n\n    def {{m}}(self, {{i}}):\n        ___\n\n{{o}} = {{C}}()\n{{o}}.{{m}}({{x}})\nprint({{o}}.{{k}})",
+      "values": [
+        {
+          "C": "Echipa",
+          "k": "membri",
+          "m": "adauga",
+          "i": "membru",
+          "o": "echipa",
+          "x": "\"Ada\""
+        },
+        {
+          "C": "Nava",
+          "k": "marfa",
+          "m": "incarca",
+          "i": "obiect",
+          "o": "speranta",
+          "x": "\"apa\""
+        },
+        {
+          "C": "Lista",
+          "k": "sarcini",
+          "m": "adauga",
+          "i": "sarcina",
+          "o": "primul",
+          "x": "\"gateste\""
+        }
+      ],
+      "answer": "self.{{k}}.append({{i}})",
+      "wrong": ["{{k}}.append({{i}})", "self.append({{i}})", "self.{{k}} = {{i}}"]
+    },
+    {
+      "id": "me-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def consuma(self, n):\n        self.{{k}} -= n\n\n{{o}} = {{C}}({{x}})\n{{o}}.consuma({{y}})\n{{o}}.consuma({{z}})\nprint({{o}}.{{k}})",
+      "values": [
+        { "C": "Baterie", "k": "nivel", "o": "baterie", "x": 100, "y": 30, "z": 25 },
+        { "C": "Rezervor", "k": "combustibil", "o": "rezervor", "x": 60, "y": 10, "z": 15 },
+        { "C": "Portofel", "k": "bani", "o": "portofel", "x": 45, "y": 5, "z": 12 }
+      ],
+      "bug": ["-= n", "= n"]
+    },
+    {
+      "id": "me-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{C}}:\n    def __init__(self):\n        self.{{k}} = 0\n\n    def adauga(self, n):\n        self.{{k}} += n\n\n    def adauga_dublu(self, n):\n        self.adauga(n)\n        self.adauga(n)\n\n{{o}} = {{C}}()\n{{o}}.adauga_dublu({{x}})\nprint({{o}}.{{k}})",
+      "values": [
+        { "C": "Scor", "k": "puncte", "o": "scor", "x": 6 },
+        { "C": "Banca", "k": "monede", "o": "banca", "x": 25 },
+        { "C": "Numarator", "k": "numar", "o": "clickuri", "x": 3 }
+      ],
+      "mistakes": [
+        ["self.adauga(n)\n        self.adauga(n)", "adauga(n)\n        adauga(n)"],
+        ["self.adauga(n)\n        self.adauga(n)", "self.adauga(n)"],
+        ["def adauga_dublu(self, n)", "def adauga_dublu(n)"]
+      ]
+    },
+    {
+      "id": "me-grow",
+      "kind": "prints",
+      "text": "Metoda schimbă obiectul și returnează valoarea nouă. Ce afișează?",
+      "code": "class Planta:\n    def __init__(self, inaltime):\n        self.inaltime = inaltime\n\n    def creste(self):\n        self.inaltime {{o}}\n        return self.inaltime\n\nplanta = Planta({{x}})\nprint(planta.creste(), planta.creste())",
+      "values": [
+        { "x": 5, "o": "*= 2" },
+        { "x": 10, "o": "+= 3" }
+      ],
+      "mistakes": [
+        ["planta.creste(), planta.creste()", "planta.creste(), planta.inaltime"],
+        ["planta.creste(), planta.creste()", "planta.inaltime, planta.creste()"],
+        ["planta.creste(), planta.creste()", "planta.inaltime, planta.inaltime"]
+      ]
+    }
+  ]
+}

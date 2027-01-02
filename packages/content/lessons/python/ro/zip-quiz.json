@@ -1,0 +1,307 @@
+{
+  "questions": [
+    {
+      "id": "zp-gives",
+      "text": "Ce ne dă `zip()` la fiecare tur al buclei?",
+      "options": [
+        "Toate elementele din prima listă",
+        "Poziția și elementul",
+        "Câte un element din fiecare listă",
+        "Cele două liste lipite într-una"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "zp-three",
+      "text": "Ce afișează?",
+      "code": "echipaj = [\"Ada\", \"Alan\"]\nvarste = [36, 41]\norase = [\"Londra\", \"Paris\"]\nfor nume, varsta, oras in zip(echipaj, varste, orase):\n    print(nume, varsta, oras)",
+      "options": [
+        "Ada 36 Londra\nAlan 41 Paris",
+        "Ada Alan\n36 41\nLondra Paris",
+        "Ada 36 Londra",
+        "Ada 36\nAlan 41"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-shortest",
+      "text": "Ce afișează?",
+      "code": "planete = [\"Marte\", \"Jupiter\", \"Venus\"]\nluni = [2, 95]\nfor planeta, numar in zip(planete, luni):\n    print(planeta, numar)",
+      "options": [
+        "Marte 2\nJupiter 95\nVenus 0",
+        "Marte 2\nJupiter 95\nVenus",
+        "Marte 2\nJupiter 95",
+        "Marte 2"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "zp-different-lengths",
+      "text": "Listele nu au aceeași lungime. Ce face `zip()`?",
+      "options": [
+        "Oprește programul cu o eroare",
+        "Umple golurile cu zerouri",
+        "Ia lista scurtă de la capăt",
+        "Se oprește la capătul celei mai scurte"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "zp-dict",
+      "text": "Ce afișează?",
+      "code": "obiecte = [\"combustibil\", \"apa\", \"mancare\"]\ncantitati = [40, 25, 10]\nstoc = dict(zip(obiecte, cantitati))\nprint(stoc[\"apa\"])",
+      "options": ["40", "25", "apa", "1"],
+      "answer": 1
+    },
+    {
+      "id": "zp-dict-keys",
+      "text": "În `dict(zip(coduri, camere))`, ce devin elementele din `coduri`?",
+      "options": [
+        "Cheile",
+        "Valorile dicționarului",
+        "Pozițiile camerelor",
+        "O listă în interiorul dicționarului"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-self",
+      "text": "Ce afișează?",
+      "code": "inaltimi = [100, 140, 130]\nfor inainte, dupa in zip(inaltimi, inaltimi[1:]):\n    print(dupa - inainte)",
+      "options": ["-40\n10", "40\n-10\n-130", "0\n0\n0", "40\n-10"],
+      "answer": 3
+    },
+    {
+      "id": "zp-self-count",
+      "text": "Câte perechi primește bucla? Ce afișează?",
+      "code": "temperaturi = [20, 22, 21, 25]\nnumar = 0\nfor a, b in zip(temperaturi, temperaturi[1:]):\n    numar += 1\nprint(numar)",
+      "options": ["3", "4", "2", "8"],
+      "answer": 0
+    },
+    {
+      "id": "zp-variables",
+      "text": "O buclă parcurge `zip()` cu trei liste. De câte variabile are nevoie?",
+      "options": ["Una, ca de obicei", "Trei", "Două", "Șase"],
+      "answer": 1
+    },
+    {
+      "id": "zp-with-enumerate",
+      "text": "Care linie face programul să afișeze asta?",
+      "output": "1 Ada 36\n2 Alan 41",
+      "options": [
+        "for numar, nume, varsta in enumerate(zip(echipaj, varste), start=1):",
+        "for numar, (nume, varsta) in zip(enumerate(echipaj, varste), start=1):",
+        "for numar, (nume, varsta) in enumerate(zip(echipaj, varste), start=1):",
+        "for numar, (nume, varsta) in enumerate(zip(echipaj, varste)):"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "zp-brackets",
+      "text": "În `for numar, (nume, varsta) in enumerate(zip(echipaj, varste)):`, la ce ajută parantezele?",
+      "options": [
+        "Fac un tuplu nou",
+        "Fac bucla mai rapidă",
+        "Sortează cele două liste",
+        "Prind perechea"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "zp-no-warning",
+      "text": "O listă e mai scurtă din greșeală. Cum ne anunță `zip()`?",
+      "options": [
+        "Cu un IndexError",
+        "Nu ne anunță: elementele în plus sunt lăsate pe dinafară",
+        "Cu o linie de avertizare",
+        "Afișează elementele în plus"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "zp-pairs",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\nfor a, b in zip({{x}}, {{y}}):\n    print(a, b)",
+      "values": [
+        { "x": "piloti", "a": "\"Tommy\", \"Lance\"", "y": "nave", "b": "\"Apollo\", \"Vega\"" },
+        { "x": "culori", "a": "\"rosu\", \"verde\", \"albastru\"", "y": "locuri", "b": "4, 2, 6" },
+        { "x": "echipaj", "a": "\"Ada\", \"Alan\", \"Grace\"", "y": "scoruri", "b": "7, 9" },
+        {
+          "x": "niveluri",
+          "a": "1, 2",
+          "y": "unelte",
+          "b": "\"bormasina\", \"franghie\", \"lampa\""
+        }
+      ],
+      "mistakes": [
+        ["print(a, b)", "print(b, a)"],
+        ["print(a, b)", "print(a)"],
+        ["zip({{x}}, {{y}})", "zip({{x}}, {{y}}[1:])"],
+        ["zip({{x}}, {{y}})", "zip({{x}}[1:], {{y}})"]
+      ]
+    },
+    {
+      "id": "zp-dict-holds",
+      "kind": "holds",
+      "text": "Ce conține `{{d}}` la final?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\n{{d}} = dict(zip({{x}}, {{y}}))",
+      "values": [
+        {
+          "x": "obiecte",
+          "a": "\"combustibil\", \"apa\"",
+          "y": "cantitati",
+          "b": "40, 25",
+          "d": "stoc"
+        },
+        {
+          "x": "coduri",
+          "a": "\"a1\", \"b2\"",
+          "y": "camere",
+          "b": "\"laborator\", \"sala\"",
+          "d": "ecusoane"
+        },
+        {
+          "x": "echipaj",
+          "a": "\"Ada\", \"Alan\", \"Grace\"",
+          "y": "puncte",
+          "b": "7, 9",
+          "d": "scoruri"
+        }
+      ],
+      "variable": "{{d}}",
+      "mistakes": [
+        ["zip({{x}}, {{y}})", "zip({{y}}, {{x}})"],
+        ["zip({{x}}, {{y}})", "zip({{x}}, {{x}})"],
+        ["zip({{x}}, {{y}})", "zip({{x}}, {{y}}[1:])"]
+      ]
+    },
+    {
+      "id": "zp-next",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{items}}]\nfor inainte, dupa in zip({{v}}, {{v}}[1:]):\n    print(dupa - inainte)",
+      "values": [
+        { "v": "inaltimi", "items": "100, 140, 130, 190" },
+        { "v": "temperaturi", "items": "20, 25, 22" },
+        { "v": "viteze", "items": "5, 9, 14, 10" }
+      ],
+      "mistakes": [
+        ["dupa - inainte", "inainte - dupa"],
+        ["{{v}}[1:]", "{{v}}"],
+        ["{{v}}[1:]", "{{v}}[2:]"]
+      ]
+    },
+    {
+      "id": "zp-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{items}}]\nfor a, b in zip({{v}}, {{v}}[___]):\n    print(a, b)",
+      "values": [
+        { "v": "niveluri", "items": "1, 2, 3" },
+        { "v": "culori", "items": "\"rosu\", \"verde\", \"albastru\", \"rosu\"" },
+        { "v": "echipaj", "items": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "v": "temperaturi", "items": "20, 25, 22, 30" }
+      ],
+      "answer": "1:",
+      "wrong": ["2:", ":1", ":-1"]
+    },
+    {
+      "id": "zp-bad-total",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\ntotal = 0\nfor a, b in zip({{x}}, {{y}}):\n    total += a * b\nprint(\"{{w}}:\", total)",
+      "values": [
+        { "x": "preturi", "a": "3, 5, 2", "y": "cantitati", "b": "2, 1, 4", "w": "Total" },
+        { "x": "greutati", "a": "10, 20", "y": "locuri", "b": "3, 7", "w": "Suma" },
+        { "x": "ore", "a": "8, 6, 4", "y": "tarife", "b": "5, 10, 20", "w": "Plata" }
+      ],
+      "bug": ["zip({{x}}, {{y}})", "zip({{x}}, {{x}})"]
+    },
+    {
+      "id": "zp-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\n{{d}} = dict(zip({{x}}, {{y}}))\nfor k, v in zip({{x}}, {{y}}):\n    print({{expr}})",
+      "values": [
+        {
+          "x": "obiecte",
+          "a": "\"combustibil\", \"apa\"",
+          "y": "cantitati",
+          "b": "40, 25",
+          "d": "stoc",
+          "expr": "stoc[\"mancare\"]"
+        },
+        {
+          "x": "echipaj",
+          "a": "\"Ada\", \"Alan\"",
+          "y": "varste",
+          "b": "36, 41",
+          "d": "scoruri",
+          "expr": "k + v"
+        },
+        {
+          "x": "coduri",
+          "a": "\"a1\", \"b2\"",
+          "y": "camere",
+          "b": "\"laborator\", \"sala\"",
+          "d": "ecusoane",
+          "expr": "k, room"
+        }
+      ],
+      "wrong": ["KeyError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "zp-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\nfor a, b in zip({{x}}, {{y}}):\n    print(a, b)",
+      "values": [
+        { "x": "echipaj", "a": "\"Ada\", \"Alan\"", "y": "varste", "b": "36, 41" },
+        { "x": "planete", "a": "\"Marte\", \"Terra\"", "y": "luni", "b": "2, 1" },
+        {
+          "x": "obiecte",
+          "a": "\"combustibil\", \"apa\", \"mancare\"",
+          "y": "cantitati",
+          "b": "40, 25, 10"
+        }
+      ],
+      "mistakes": [
+        ["zip({{x}}, {{y}})", "zip({{y}}, {{x}})"],
+        ["zip({{x}}, {{y}})", "enumerate({{x}})"],
+        ["print(a, b)", "print(a)"]
+      ]
+    },
+    {
+      "id": "zp-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{x}} = [{{a}}]\n{{y}} = [{{b}}]\n___\n    print(n, a, b)",
+      "values": [
+        { "x": "echipaj", "a": "\"Ada\", \"Alan\"", "y": "varste", "b": "36, 41" },
+        { "x": "piloti", "a": "\"Tommy\", \"Lance\"", "y": "nave", "b": "\"Apollo\", \"Vega\"" },
+        { "x": "culori", "a": "\"rosu\", \"albastru\"", "y": "locuri", "b": "4, 6" }
+      ],
+      "answer": "for n, (a, b) in enumerate(zip({{x}}, {{y}}), start=1):",
+      "wrong": [
+        "for n, a, b in enumerate(zip({{x}}, {{y}}), start=1):",
+        "for n, (a, b) in enumerate(zip({{x}}, {{y}})):",
+        "for n, (a, b) in zip({{x}}, {{y}}):"
+      ]
+    },
+    {
+      "id": "zp-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "cuvant = input()\nfor a, b in zip(cuvant, cuvant[1:]):\n    if a == b:\n        print(a)",
+      "values": [
+        { "a": "moon", "b": "mono", "c": "mall", "d": "meet" },
+        { "a": "letter", "b": "later", "c": "sleep", "d": "hello" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "questions": [
+    {
+      "id": "ss-last",
+      "text": "Numărând de la final, pe ce poziție e ultimul caracter dintr-un string?",
+      "options": ["0", "-1", "1", "-0"],
+      "answer": 1
+    },
+    {
+      "id": "ss-minus-two",
+      "text": "Ce afișează?",
+      "code": "planeta = \"Saturn\"\nprint(planeta[-2])",
+      "options": ["a", "n", "r", "u"],
+      "answer": 2
+    },
+    {
+      "id": "ss-step-means",
+      "text": "În `text[start:sfarsit:pas]`, ce spune pasul?",
+      "options": [
+        "Cât de departe sărim",
+        "Câte caractere luăm în total",
+        "Poziția la care se oprește slice-ul",
+        "De câte ori se repetă slice-ul"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-other-half",
+      "text": "`cod = \"ABCDEFGH\"`. Care slice dă \"BDFH\"?",
+      "options": ["cod[::2]", "cod[2::1]", "cod[1:2]", "cod[1::2]"],
+      "answer": 3
+    },
+    {
+      "id": "ss-backwards",
+      "text": "Ce dă `[::-1]` pentru un string?",
+      "options": [
+        "String-ul de la coadă la cap",
+        "String-ul fără ultimul lui caracter",
+        "Doar ultimul caracter",
+        "Același string, pentru că pasul e 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-all-but-last",
+      "text": "`planeta = \"Saturn\"`. Ce ia `planeta[:-1]`?",
+      "options": [
+        "Doar ultimul caracter",
+        "Tot string-ul, de la final spre început",
+        "Tot, în afară de primul caracter",
+        "Tot, în afară de ultimul caracter"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ss-list-step",
+      "text": "Ce afișează?",
+      "code": "numere = [10, 20, 30, 40, 50]\nprint(numere[::2])",
+      "options": ["[10, 30, 50]", "[20, 40]", "[10, 20]", "[30, 40, 50]"],
+      "answer": 0
+    },
+    {
+      "id": "ss-last-three",
+      "text": "Care slice dă ultimele trei caractere din `cuvant`, oricât de lung e?",
+      "options": ["cuvant[:3]", "cuvant[-3:]", "cuvant[3:]", "cuvant[-3]"],
+      "answer": 1
+    },
+    {
+      "id": "ss-why-negative",
+      "text": "De ce e `planeta[-1]` mai comod decât `planeta[len(planeta) - 1]`?",
+      "options": [
+        "Merge și când string-ul e gol",
+        "Dă ultimul caracter fără să ceară lungimea",
+        "Dă ultimele două caractere deodată",
+        "Scoate ultimul caracter din string"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ss-hidden",
+      "text": "Ce afișează?",
+      "code": "semnal = \"S7R2A9T4S\"\nprint(semnal[::-2])",
+      "options": ["4927", "SRATS", "S4T9A2R7S", "STARS"],
+      "answer": 3
+    },
+    {
+      "id": "ss-middle",
+      "text": "Ce afișează?",
+      "code": "cuvant = \"rocket\"\nprint(cuvant[-4:-1])",
+      "options": ["cket", "ocke", "cke", "rock"],
+      "answer": 2
+    },
+    {
+      "id": "ss-lists-too",
+      "text": "Merg pozițiile negative și pașii și pe liste?",
+      "options": [
+        "Nu, merg doar pe string-uri",
+        "Merg doar pozițiile negative, pașii nu",
+        "Da, la fel ca pe string-uri",
+        "Doar pe liste care țin numere"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "ss-neg",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}[{{i}}])",
+      "values": [
+        { "v": "planeta", "s": "Saturn", "i": -1, "j": 1 },
+        { "v": "cuvant", "s": "rocket", "i": -2, "j": 2 },
+        { "v": "cod", "s": "ABCDEFGH", "i": -3, "j": 3 },
+        { "v": "nume", "s": "Cortez", "i": -4, "j": 4 }
+      ],
+      "mistakes": [
+        ["[{{i}}]", "[{{j}}]"],
+        ["[{{i}}]", "[{{i}}:]"],
+        ["[{{i}}]", "[:{{i}}]"],
+        ["[{{i}}]", "[{{i}} - 1]"]
+      ]
+    },
+    {
+      "id": "ss-step",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}[::{{st}}])",
+      "values": [
+        { "v": "cod", "s": "ABCDEFGH", "st": 2 },
+        { "v": "semnal", "s": "S1T2A3R", "st": 2 },
+        { "v": "cuvant", "s": "navigator", "st": 3 }
+      ],
+      "mistakes": [
+        ["[::{{st}}]", "[{{st}}::]"],
+        ["[::{{st}}]", "[:{{st}}]"],
+        ["[::{{st}}]", "[::-{{st}}]"]
+      ]
+    },
+    {
+      "id": "ss-holds-rev",
+      "kind": "holds",
+      "text": "Ce conține `{{w}}` la final?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}[::-1]",
+      "values": [
+        { "v": "planeta", "s": "Saturn", "w": "invers" },
+        { "v": "cuvant", "s": "rocket", "w": "oglinda" },
+        { "v": "cod", "s": "A1B2", "w": "invers" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        ["[::-1]", "[-1]"],
+        ["[::-1]", "[:-1]"],
+        ["[::-1]", "[::1]"]
+      ]
+    },
+    {
+      "id": "ss-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}[___])",
+      "values": [
+        { "v": "planeta", "s": "Jupiter", "a": "-3:", "b": ":-3", "c": "3:", "d": "-3" },
+        { "v": "planeta", "s": "Mercury", "a": ":-1", "b": "-1", "c": "1:", "d": "::-1" },
+        { "v": "cod", "s": "ABCDEFGH", "a": "::2", "b": "1::2", "c": ":2", "d": "2:" },
+        { "v": "cuvant", "s": "rocket", "a": "::-1", "b": "-1", "c": ":-1", "d": "::1" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "ss-bad-last",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = \"{{s}}\"\nprimul = {{v}}[0]\nultimul = {{v}}[-1]\nprint(primul + ultimul)",
+      "values": [
+        { "v": "planeta", "s": "Saturn" },
+        { "v": "cuvant", "s": "rocket" },
+        { "v": "cod", "s": "X7Y9" },
+        { "v": "nume", "s": "Lance" }
+      ],
+      "bug": ["{{v}}[-1]", "{{v}}[1]"]
+    },
+    {
+      "id": "ss-which-list",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "{{v}} = [{{items}}]\nprint({{v}}[{{sl}}])",
+      "values": [
+        {
+          "v": "numere",
+          "items": "10, 20, 30, 40, 50",
+          "sl": "::2",
+          "m1": "2:",
+          "m2": ":2",
+          "m3": "::-2"
+        },
+        {
+          "v": "echipaj",
+          "items": "\"Tommy\", \"Lance\", \"Ken\"",
+          "sl": "::-1",
+          "m1": "-1",
+          "m2": ":-1",
+          "m3": "::1"
+        },
+        {
+          "v": "niveluri",
+          "items": "1, 2, 3, 4, 5, 6",
+          "sl": "-2:",
+          "m1": ":-2",
+          "m2": "-2",
+          "m3": "::-2"
+        },
+        {
+          "v": "culori",
+          "items": "\"rosu\", \"verde\", \"albastru\", \"roz\", \"gri\"",
+          "sl": "1::2",
+          "m1": "::2",
+          "m2": "1:2",
+          "m3": ":1:2"
+        }
+      ],
+      "mistakes": [
+        ["[{{sl}}]", "[{{m1}}]"],
+        ["[{{sl}}]", "[{{m2}}]"],
+        ["[{{sl}}]", "[{{m3}}]"]
+      ]
+    },
+    {
+      "id": "ss-input-rev",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "{{v}} = input()\nprint({{v}}[::-1])",
+      "values": [
+        { "v": "cuvant", "a": "stele", "b": "elets", "c": "stel", "d": "tele" },
+        { "v": "nume", "a": "Mars", "b": "sraM", "c": "mars", "d": "Mar" },
+        { "v": "text", "a": "planeta", "b": "atenalp", "c": "planet", "d": "laneta" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "ss-gap-tail",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{items}}]\n___\nprint({{w}})",
+      "values": [
+        { "v": "numere", "items": "10, 20, 30, 40, 50", "w": "coada" },
+        {
+          "v": "echipaj",
+          "items": "\"Tommy\", \"Lance\", \"Ken\", \"Mia\", \"Phil\"",
+          "w": "ultimul"
+        },
+        { "v": "scoruri", "items": "7, 3, 9, 4, 8", "w": "final" }
+      ],
+      "answer": "{{w}} = {{v}}[-2:]",
+      "wrong": [
+        "{{w}} = {{v}}[:-2]",
+        "{{w}} = {{v}}[-2]",
+        "{{w}} = {{v}}[2:]",
+        "{{w}} = {{v}}[::2]"
+      ]
+    }
+  ]
+}

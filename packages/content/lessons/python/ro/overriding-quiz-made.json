@@ -1,0 +1,260 @@
+{
+  "note": "Made by npm run make:quiz from the templates in overriding-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ov-two-9a6f51",
+      "text": "Ce afișează?",
+      "code": "class Animal:\n    def sunet(self):\n        return \"hm\"\n\nclass Caine(Animal):\n    def sunet(self):\n        return \"ham\"\n\nprint(Animal().sunet(), Caine().sunet())",
+      "options": ["hm ham", "ham hm", "hm hm", "ham ham"],
+      "answer": 0
+    },
+    {
+      "id": "ov-two-186750",
+      "text": "Ce afișează?",
+      "code": "class Bilet:\n    def cost(self):\n        return 20\n\nclass BiletCopil(Bilet):\n    def cost(self):\n        return 8\n\nprint(Bilet().cost(), BiletCopil().cost())",
+      "options": ["20 8", "8 20", "20 20", "8 8"],
+      "answer": 0
+    },
+    {
+      "id": "ov-two-ba216a",
+      "text": "Ce afișează?",
+      "code": "class Robot:\n    def treaba(self):\n        return \"asteapta\"\n\nclass Aspirator(Robot):\n    def treaba(self):\n        return \"curata\"\n\nprint(Robot().treaba(), Aspirator().treaba())",
+      "options": ["asteapta curata", "curata asteapta", "asteapta asteapta", "curata curata"],
+      "answer": 0
+    },
+    {
+      "id": "ov-two-fd24b9",
+      "text": "Ce afișează?",
+      "code": "class Lampa:\n    def culoare(self):\n        return \"alba\"\n\nclass LampaRosie(Lampa):\n    def culoare(self):\n        return \"rosie\"\n\nprint(Lampa().culoare(), LampaRosie().culoare())",
+      "options": ["alba rosie", "rosie alba", "alba alba", "rosie rosie"],
+      "answer": 0
+    },
+    {
+      "id": "ov-more-cf6d94",
+      "text": "Ce afișează?",
+      "code": "class Bilet:\n    def cost(self):\n        return 30\n\nclass BiletVip(Bilet):\n    def cost(self):\n        return super().cost() + 25\n\nprint(BiletVip().cost())",
+      "options": ["55", "25", "30", "60"],
+      "answer": 0
+    },
+    {
+      "id": "ov-more-48a673",
+      "text": "Ce afișează?",
+      "code": "class Modul:\n    def text(self):\n        return \"pornit\"\n\nclass PanouSolar(Modul):\n    def text(self):\n        return super().text() + \", curent\"\n\nprint(PanouSolar().text())",
+      "options": ["pornit, curent", ", curent", "pornit", "pornitpornit"],
+      "answer": 0
+    },
+    {
+      "id": "ov-more-a20296",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def viteza(self):\n        return 40\n\nclass NavaRapida(Nava):\n    def viteza(self):\n        return super().viteza() + 35\n\nprint(NavaRapida().viteza())",
+      "options": ["75", "35", "40", "80"],
+      "answer": 0
+    },
+    {
+      "id": "ov-list-e72249",
+      "text": "Ce conține `result` la final?",
+      "code": "class Animal:\n    def sunet(self):\n        return \"hm\"\n\nclass Pisica(Animal):\n    def sunet(self):\n        return \"miau\"\n\nclass Peste(Animal):\n    pass\n\nrezultat = [i.sunet() for i in [Pisica(), Peste(), Animal()]]",
+      "options": [
+        "['miau', 'hm', 'hm']",
+        "['hm', 'hm', 'hm']",
+        "['miau', 'miau', 'hm']",
+        "['miau', 'miau', 'miau']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-list-ff1e0f",
+      "text": "Ce conține `result` la final?",
+      "code": "class Bilet:\n    def cost(self):\n        return 15\n\nclass BiletCopil(Bilet):\n    def cost(self):\n        return 5\n\nclass BiletVip(Bilet):\n    pass\n\nrezultat = [i.cost() for i in [BiletCopil(), BiletVip(), Bilet()]]",
+      "options": ["[5, 15, 15]", "[15, 15, 15]", "[5, 5, 15]", "[5, 5, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "ov-list-d302bb",
+      "text": "Ce conține `result` la final?",
+      "code": "class Robot:\n    def treaba(self):\n        return \"asteapta\"\n\nclass Bucatar(Robot):\n    def treaba(self):\n        return \"gateste\"\n\nclass Aspirator(Robot):\n    pass\n\nrezultat = [i.treaba() for i in [Bucatar(), Aspirator(), Robot()]]",
+      "options": [
+        "['gateste', 'asteapta', 'asteapta']",
+        "['asteapta', 'asteapta', 'asteapta']",
+        "['gateste', 'gateste', 'asteapta']",
+        "['gateste', 'gateste', 'gateste']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-str-a9aba5",
+      "text": "Ce afișează?",
+      "code": "class Persoana:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return self.nume\n\nclass Pilot(Persoana):\n    def __str__(self):\n        return \"capitan \" + super().__str__()\n\nprint(Persoana(\"Mia\"))\nprint(Pilot(\"Ada\"))",
+      "options": ["Mia\ncapitan Ada", "Mia\nAda", "Mia\nAda capitan", "Mia\ncapitan"],
+      "answer": 0
+    },
+    {
+      "id": "ov-str-7d8697",
+      "text": "Ce afișează?",
+      "code": "class Alarma:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return self.nume\n\nclass AlarmaIncendiu(Alarma):\n    def __str__(self):\n        return super().__str__() + \": incendiu\"\n\nprint(Alarma(\"Sala\"))\nprint(AlarmaIncendiu(\"Laborator\"))",
+      "options": [
+        "Sala\nLaborator: incendiu",
+        "Sala\nLaborator",
+        "Sala\nincendiu: Laborator",
+        "Sala\n: incendiu"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-str-8a4285",
+      "text": "Ce afișează?",
+      "code": "class Vehicul:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def __str__(self):\n        return self.nume\n\nclass Camion(Vehicul):\n    def __str__(self):\n        return super().__str__().upper()\n\nprint(Vehicul(\"vw\"))\nprint(Camion(\"man\"))",
+      "options": ["vw\nMAN", "vw\nman", "vw\nMan", "vw\nm"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-17ca6f",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Cutie:\n    def pret(self):\n        return 10\n\nclass CutieCadou(Cutie):\n    def pret(self):\n        return ___.pret() + 4\n\nprint(CutieCadou().pret())",
+      "output": "14",
+      "options": ["super()", "self", "Cutie", "super"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-cc1681",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Alarma:\n    def mesaj(self):\n        return \"alarma\"\n\nclass AlarmaIncendiu(Alarma):\n    def mesaj(self):\n        return ___.mesaj() + \": incendiu\"\n\nprint(AlarmaIncendiu().mesaj())",
+      "output": "alarma: incendiu",
+      "options": ["super()", "self", "Alarma", "super"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-60aa00",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    def viteza(self):\n        return 100\n\nclass NavaRapida(Nava):\n    def viteza(self):\n        return ___.viteza() + 60\n\nprint(NavaRapida().viteza())",
+      "output": "160",
+      "options": ["super()", "self", "Nava", "super"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-line-a338e4",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Animal:\n    def sunet(self):\n        return \"hm\"\n\nclass Pisica(Animal):\n    ___\n        return \"miau\"\n\nprint(Pisica().sunet())",
+      "output": "miau",
+      "options": ["def sunet(self):", "def sunete(self):", "def Sunet(self):", "def sunet():"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-line-246889",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Robot:\n    def treaba(self):\n        return \"asteapta\"\n\nclass Bucatar(Robot):\n    ___\n        return \"gateste\"\n\nprint(Bucatar().treaba())",
+      "output": "gateste",
+      "options": ["def treaba(self):", "def treburi(self):", "def Treaba(self):", "def treaba():"],
+      "answer": 0
+    },
+    {
+      "id": "ov-gap-line-b11c7f",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Lampa:\n    def culoare(self):\n        return \"alba\"\n\nclass LampaRosie(Lampa):\n    ___\n        return \"rosie\"\n\nprint(LampaRosie().culoare())",
+      "output": "rosie",
+      "options": [
+        "def culoare(self):",
+        "def culori(self):",
+        "def Culoare(self):",
+        "def culoare():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-bad-ab4ee6",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Bilet:\n    def cost(self):\n        return 30\n\nclass BiletVip(Bilet):\n    def cost(self):\n        return super().cost() - 25\n\nprint(Bilet().cost())\nprint(BiletVip().cost())",
+      "output": "30\n55",
+      "options": [
+        "return super().cost() - 25",
+        "class BiletVip(Bilet):",
+        "return 30",
+        "class Bilet:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-bad-b6e5d7",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Nava:\n    def viteza(self):\n        return 70\n\nclass NavaRapida(Nava):\n    def viteza(self):\n        return super().viteza() - 20\n\nprint(Nava().viteza())\nprint(NavaRapida().viteza())",
+      "output": "70\n90",
+      "options": [
+        "return super().viteza() - 20",
+        "class NavaRapida(Nava):",
+        "return 70",
+        "class Nava:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-bad-abc9e2",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Cutie:\n    def pret(self):\n        return 12\n\nclass CutieCadou(Cutie):\n    def pret(self):\n        return super().pret() - 5\n\nprint(Cutie().pret())\nprint(CutieCadou().pret())",
+      "output": "12\n17",
+      "options": [
+        "return super().pret() - 5",
+        "class CutieCadou(Cutie):",
+        "print(Cutie().pret())",
+        "print(CutieCadou().pret())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-error-ae982d",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Alarma:\n    def sunet(self):\n        return \"bip\"\n\nclass AlarmaIncendiu(Alarma):\n    def sunet(self):\n        return super().mesaj()\n\nprint(AlarmaIncendiu().sunet())",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ov-error-e9e1e2",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Bilet:\n    def cost(self):\n        return 30\n\nclass BiletVip(Bilet):\n    def cost(self):\n        return super().cost() + \"5\"\n\nprint(BiletVip().cost())",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ov-error-fbc0b2",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Robot:\n    def treaba(self):\n        return \"asteapta\"\n\nclass Aspirator(Robot):\n    def treaba(self):\n        return treaba() + \"!\"\n\nprint(Aspirator().treaba())",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ov-which-39044d",
+      "text": "Care program afișează asta?",
+      "output": "hm\nham",
+      "options": [
+        "class Animal:\n    def sunet(self):\n        return \"hm\"\n\nclass Caine(Animal):\n    def sunet(self):\n        return \"ham\"\n\nfor i in [Animal(), Caine()]:\n    print(i.sunet())",
+        "class Animal:\n    def sunet(self):\n        return \"hm\"\n\nclass Caine(Animal):\n    def sunet(self):\n        return \"ham\"\n\nfor i in [Caine(), Animal()]:\n    print(i.sunet())",
+        "class Animal:\n    def sunet(self):\n        return \"hm\"\n\nclass Caine(Animal):\n    def sunet(self):\n        return super().sunet()\n\nfor i in [Animal(), Caine()]:\n    print(i.sunet())",
+        "class Animal:\n    def sunet(self):\n        return \"hm\"\n\nclass Caine(Animal):\n    def sunet(self):\n        return \"ham\"\n\nfor i in [Animal(), Caine()]:\n    print(sunet(i))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-which-c069be",
+      "text": "Care program afișează asta?",
+      "output": "repede\nincet",
+      "options": [
+        "class Vehicul:\n    def viteza(self):\n        return \"repede\"\n\nclass Camion(Vehicul):\n    def viteza(self):\n        return \"incet\"\n\nfor i in [Vehicul(), Camion()]:\n    print(i.viteza())",
+        "class Vehicul:\n    def viteza(self):\n        return \"repede\"\n\nclass Camion(Vehicul):\n    def viteza(self):\n        return \"incet\"\n\nfor i in [Camion(), Vehicul()]:\n    print(i.viteza())",
+        "class Vehicul:\n    def viteza(self):\n        return \"repede\"\n\nclass Camion(Vehicul):\n    def viteza(self):\n        return super().viteza()\n\nfor i in [Vehicul(), Camion()]:\n    print(i.viteza())",
+        "class Vehicul:\n    def viteza(self):\n        return \"repede\"\n\nclass Camion(Vehicul):\n    def viteza(self):\n        return \"incet\"\n\nfor i in [Vehicul(), Camion()]:\n    print(viteza(i))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ov-which-999a7b",
+      "text": "Care program afișează asta?",
+      "output": "40\n90",
+      "options": [
+        "class Copac:\n    def cost(self):\n        return 40\n\nclass Stejar(Copac):\n    def cost(self):\n        return 90\n\nfor i in [Copac(), Stejar()]:\n    print(i.cost())",
+        "class Copac:\n    def cost(self):\n        return 40\n\nclass Stejar(Copac):\n    def cost(self):\n        return 90\n\nfor i in [Stejar(), Copac()]:\n    print(i.cost())",
+        "class Copac:\n    def cost(self):\n        return 40\n\nclass Stejar(Copac):\n    def cost(self):\n        return super().cost()\n\nfor i in [Copac(), Stejar()]:\n    print(i.cost())",
+        "class Copac:\n    def cost(self):\n        return 40\n\nclass Stejar(Copac):\n    def cost(self):\n        return 90\n\nfor i in [Copac(), Stejar()]:\n    print(cost(i))"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "note": "Made by npm run make:quiz from the templates in class-attributes-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ca-counter-604711",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    facute = 10\n\n    def __init__(self, nume):\n        self.nume = nume\n        Nava.facute += 1\n\nfor nume in [\"Speranta\", \"Fulger\"]:\n    Nava(nume)\nprint(Nava.facute)",
+      "options": ["12", "1", "10", "2"],
+      "answer": 0
+    },
+    {
+      "id": "ca-counter-39bc5f",
+      "text": "Ce afișează?",
+      "code": "class Bilet:\n    vandute = 5\n\n    def __init__(self, nume):\n        self.nume = nume\n        Bilet.vandute += 2\n\nfor nume in [\"Ada\", \"Kai\", \"Mia\"]:\n    Bilet(nume)\nprint(Bilet.vandute)",
+      "options": ["11", "2", "5", "6"],
+      "answer": 0
+    },
+    {
+      "id": "ca-counter-940c34",
+      "text": "Ce afișează?",
+      "code": "class Robot:\n    energie = 100\n\n    def __init__(self, nume):\n        self.nume = nume\n        Robot.energie += 20\n\nfor nume in [\"Bip\", \"Rob\"]:\n    Robot(nume)\nprint(Robot.energie)",
+      "options": ["140", "20", "100", "40"],
+      "answer": 0
+    },
+    {
+      "id": "ca-counter-376ac5",
+      "text": "Ce afișează?",
+      "code": "class Elev:\n    numar = 8\n\n    def __init__(self, nume):\n        self.nume = nume\n        Elev.numar += 1\n\nfor nume in [\"Ken\", \"Ida\", \"Lea\"]:\n    Elev(nume)\nprint(Elev.numar)",
+      "options": ["11", "1", "8", "3"],
+      "answer": 0
+    },
+    {
+      "id": "ca-hide-86a51c",
+      "text": "Ce afișează?",
+      "code": "class Robot:\n    energie = 80\n\nrob = Robot()\nbip = Robot()\nrob.energie = 30\nprint(rob.energie, bip.energie, Robot.energie)",
+      "options": ["30 80 80", "30 30 30", "80 80 80", "80 30 80"],
+      "answer": 0
+    },
+    {
+      "id": "ca-hide-9a8fb7",
+      "text": "Ce afișează?",
+      "code": "class Camera:\n    locuri = 20\n\nsala = Camera()\nlaborator = Camera()\nsala.locuri = 45\nprint(sala.locuri, laborator.locuri, Camera.locuri)",
+      "options": ["45 20 20", "45 45 45", "20 20 20", "20 45 20"],
+      "answer": 0
+    },
+    {
+      "id": "ca-hide-e1e2b5",
+      "text": "Ce afișează?",
+      "code": "class Lampa:\n    lumina = 5\n\nuna = Lampa()\ndoua = Lampa()\nuna.lumina = 9\nprint(una.lumina, doua.lumina, Lampa.lumina)",
+      "options": ["9 5 5", "9 9 9", "5 5 5", "5 9 5"],
+      "answer": 0
+    },
+    {
+      "id": "ca-shared-26108d",
+      "text": "Ce conține `result` la final?",
+      "code": "class Nava:\n    marfa = []\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.marfa.append(\"apa\")\nfulger.marfa.append(\"mancare\")\nrezultat = fulger.marfa",
+      "options": ["['apa', 'mancare']", "['mancare']", "['apa']", "['mancare', 'apa']"],
+      "answer": 0
+    },
+    {
+      "id": "ca-shared-fe4f6a",
+      "text": "Ce conține `result` la final?",
+      "code": "class Echipa:\n    membri = []\n\nrosii = Echipa()\nalbastri = Echipa()\nrosii.membri.append(\"Ada\")\nalbastri.membri.append(\"Kai\")\nrezultat = albastri.membri",
+      "options": ["['Ada', 'Kai']", "['Kai']", "['Ada']", "['Kai', 'Ada']"],
+      "answer": 0
+    },
+    {
+      "id": "ca-shared-e1f9e6",
+      "text": "Ce conține `result` la final?",
+      "code": "class Ghiozdan:\n    lucruri = []\n\nal_meu = Ghiozdan()\nal_tau = Ghiozdan()\nal_meu.lucruri.append(\"funie\")\nal_tau.lucruri.append(\"harta\")\nrezultat = al_tau.lucruri",
+      "options": ["['funie', 'harta']", "['harta']", "['funie']", "['harta', 'funie']"],
+      "answer": 0
+    },
+    {
+      "id": "ca-later-d57b0b",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    viteza_maxima = 100\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.viteza_maxima = 50\nNava.viteza_maxima = 80\nprint(speranta.viteza_maxima, fulger.viteza_maxima)",
+      "options": ["50 80", "80 80", "50 100", "80 50"],
+      "answer": 0
+    },
+    {
+      "id": "ca-later-3e80db",
+      "text": "Ce afișează?",
+      "code": "class Bilet:\n    pret = 10\n\nprimul = Bilet()\nal_doilea = Bilet()\nprimul.pret = 5\nBilet.pret = 12\nprint(primul.pret, al_doilea.pret)",
+      "options": ["5 12", "12 12", "5 10", "12 5"],
+      "answer": 0
+    },
+    {
+      "id": "ca-later-9b9f34",
+      "text": "Ce afișează?",
+      "code": "class Elev:\n    vieti = 3\n\nuna = Elev()\ndoua = Elev()\nuna.vieti = 9\nElev.vieti = 4\nprint(una.vieti, doua.vieti)",
+      "options": ["9 4", "4 4", "9 3", "4 9"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-152666",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    facute = 0\n\n    def __init__(self):\n        ___.facute += 1\n\nfor i in range(4):\n    Nava()\nprint(Nava.facute)",
+      "output": "4",
+      "options": ["Nava", "self", "nava", "facute"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-73decf",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Carte:\n    total = 0\n\n    def __init__(self):\n        ___.total += 1\n\nfor i in range(6):\n    Carte()\nprint(Carte.total)",
+      "output": "6",
+      "options": ["Carte", "self", "carte", "total"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-7c4dd6",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Bilet:\n    vandute = 0\n\n    def __init__(self):\n        ___.vandute += 1\n\nfor i in range(3):\n    Bilet()\nprint(Bilet.vandute)",
+      "output": "3",
+      "options": ["Bilet", "self", "bilet", "vandute"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-line-56029e",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Masina:\n    ___\n\n    def __init__(self, nume):\n        self.nume = nume\n\nprint(Masina(\"Vega\").nume, Masina.roti)",
+      "output": "Vega 4",
+      "options": ["roti = 4", "self.roti = 4", "Masina.roti = 4", "def roti = 4"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-line-cf0cfe",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Camera:\n    ___\n\n    def __init__(self, nume):\n        self.nume = nume\n\nprint(Camera(\"laborator\").nume, Camera.locuri)",
+      "output": "laborator 12",
+      "options": ["locuri = 12", "self.locuri = 12", "Camera.locuri = 12", "def locuri = 12"],
+      "answer": 0
+    },
+    {
+      "id": "ca-gap-line-797d58",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Robot:\n    ___\n\n    def __init__(self, nume):\n        self.nume = nume\n\nprint(Robot(\"Bip\").nume, Robot.energie)",
+      "output": "Bip 100",
+      "options": [
+        "energie = 100",
+        "self.energie = 100",
+        "Robot.energie = 100",
+        "def energie = 100"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-bad-07a507",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Nava:\n    facute = 0\n\n    def __init__(self, nume):\n        self.nume = nume\n        self.facute += 1\n\nprimul = Nava(\"Speranta\")\nal_doilea = Nava(\"Fulger\")\nprint(primul.nume, al_doilea.nume)\nprint(Nava.facute)",
+      "output": "Speranta Fulger\n2",
+      "options": ["self.facute += 1", "self.nume = nume", "facute = 0", "class Nava:"],
+      "answer": 0
+    },
+    {
+      "id": "ca-bad-b1380a",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Carte:\n    total = 0\n\n    def __init__(self, nume):\n        self.nume = nume\n        self.total += 1\n\nprimul = Carte(\"Dune\")\nal_doilea = Carte(\"Emma\")\nprint(primul.nume, al_doilea.nume)\nprint(Carte.total)",
+      "output": "Dune Emma\n2",
+      "options": [
+        "self.total += 1",
+        "primul = Carte(\"Dune\")",
+        "al_doilea = Carte(\"Emma\")",
+        "print(primul.nume, al_doilea.nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-bad-1ceee9",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Elev:\n    numar = 0\n\n    def __init__(self, nume):\n        self.nume = nume\n        self.numar += 1\n\nprimul = Elev(\"Mia\")\nal_doilea = Elev(\"Ken\")\nprint(primul.nume, al_doilea.nume)\nprint(Elev.numar)",
+      "output": "Mia Ken\n2",
+      "options": ["self.numar += 1", "self.nume = nume", "numar = 0", "primul = Elev(\"Mia\")"],
+      "answer": 0
+    },
+    {
+      "id": "ca-error-d3ca00",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Nava:\n    viteza_maxima = 100\n\n    def __init__(self, nume):\n        self.nume = nume\n\n    def arata(self):\n        print(viteza_maxima)\n\nNava(\"Speranta\").arata()",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ca-error-68c37d",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Robot:\n    energie = 50\n\n    def __init__(self, nume):\n        self.nume = nume\n\n    def arata(self):\n        print(energie)\n\nprint(Robot.nume)",
+      "options": ["AttributeError", "NameError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ca-error-f59207",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Camera:\n    locuri = 8\n\n    def __init__(self, nume):\n        self.nume = nume\n\n    def arata(self):\n        print(locuri)\n\nprint(Camera().locuri)",
+      "options": ["TypeError", "NameError", "AttributeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ca-which-f788b0",
+      "text": "Care program afișează asta?",
+      "output": "['harta'] []",
+      "options": [
+        "class Ghiozdan:\n    def __init__(self):\n        self.lucruri = []\n\nal_meu = Ghiozdan()\nal_tau = Ghiozdan()\nal_meu.lucruri.append(\"harta\")\nprint(al_meu.lucruri, al_tau.lucruri)",
+        "class Ghiozdan:\n    lucruri = []\n\nal_meu = Ghiozdan()\nal_tau = Ghiozdan()\nal_meu.lucruri.append(\"harta\")\nprint(al_meu.lucruri, al_tau.lucruri)",
+        "class Ghiozdan:\n    def __init__(self):\n        lucruri = []\n\nal_meu = Ghiozdan()\nal_tau = Ghiozdan()\nal_meu.lucruri.append(\"harta\")\nprint(al_meu.lucruri, al_tau.lucruri)",
+        "class Ghiozdan:\n    def __init__(self):\n        self.lucruri = []\n\nal_meu = Ghiozdan()\nal_tau = al_meu\nal_meu.lucruri.append(\"harta\")\nprint(al_meu.lucruri, al_tau.lucruri)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-which-9d159c",
+      "text": "Care program afișează asta?",
+      "output": "['Lea'] []",
+      "options": [
+        "class Echipa:\n    def __init__(self):\n        self.membri = []\n\nrosii = Echipa()\nalbastri = Echipa()\nrosii.membri.append(\"Lea\")\nprint(rosii.membri, albastri.membri)",
+        "class Echipa:\n    membri = []\n\nrosii = Echipa()\nalbastri = Echipa()\nrosii.membri.append(\"Lea\")\nprint(rosii.membri, albastri.membri)",
+        "class Echipa:\n    def __init__(self):\n        membri = []\n\nrosii = Echipa()\nalbastri = Echipa()\nrosii.membri.append(\"Lea\")\nprint(rosii.membri, albastri.membri)",
+        "class Echipa:\n    def __init__(self):\n        self.membri = []\n\nrosii = Echipa()\nalbastri = rosii\nrosii.membri.append(\"Lea\")\nprint(rosii.membri, albastri.membri)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-which-ea5adf",
+      "text": "Care program afișează asta?",
+      "output": "['apa'] []",
+      "options": [
+        "class Nava:\n    def __init__(self):\n        self.marfa = []\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.marfa.append(\"apa\")\nprint(speranta.marfa, fulger.marfa)",
+        "class Nava:\n    marfa = []\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.marfa.append(\"apa\")\nprint(speranta.marfa, fulger.marfa)",
+        "class Nava:\n    def __init__(self):\n        marfa = []\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.marfa.append(\"apa\")\nprint(speranta.marfa, fulger.marfa)",
+        "class Nava:\n    def __init__(self):\n        self.marfa = []\n\nsperanta = Nava()\nfulger = speranta\nsperanta.marfa.append(\"apa\")\nprint(speranta.marfa, fulger.marfa)"
+      ],
+      "answer": 0
+    }
+  ]
+}

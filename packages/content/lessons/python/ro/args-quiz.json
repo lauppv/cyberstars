@@ -1,0 +1,258 @@
+{
+  "questions": [
+    {
+      "id": "ar-star",
+      "text": "Ce face `*valori` în `def arata(*valori):`?",
+      "options": [
+        "Înmulțește valorile între ele",
+        "Prinde toate valorile date în ordine",
+        "Face valoarea opțională, fără una implicită",
+        "Ia doar prima valoare"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ar-type",
+      "text": "În ce pune `*valori` valorile?",
+      "options": ["O listă de valori", "Un tuplu", "Un dicționar", "Un string"],
+      "answer": 1
+    },
+    {
+      "id": "ar-empty",
+      "text": "Apelul nu dă nicio valoare. Ce afișează?",
+      "code": "def arata(*valori):\n    print(valori)\n\narata()",
+      "options": ["()", "[]", "0", "None"],
+      "answer": 0
+    },
+    {
+      "id": "ar-rest",
+      "text": "Ce afișează?",
+      "code": "def echipa(capitan, *altii):\n    print(len(altii))\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
+      "options": ["2", "3", "1", "0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-name",
+      "text": "Trebuie parametrul să se numească `args`?",
+      "options": [
+        "Da, altfel Python dă NameError",
+        "Da, dar numai la numere",
+        "Nu, după steluță merge orice nume",
+        "Nu, și steluța poate lipsi"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ar-spread-what",
+      "text": "Ce face steluța în apelul `media(*punctaje)`?",
+      "options": [
+        "Dă toată lista ca o singură valoare",
+        "Face o copie a listei",
+        "Înmulțește lista",
+        "Dă fiecare element al listei ca valoare separată"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ar-spread",
+      "text": "Ce afișează?",
+      "code": "def media(*numere):\n    return sum(numere) / len(numere)\n\npunctaje = [6, 8, 10]\nprint(media(*punctaje))",
+      "options": ["24.0", "6.0", "3.0", "8.0"],
+      "answer": 3
+    },
+    {
+      "id": "ar-zero",
+      "text": "De ce verifică `media` întâi dacă tuplul e gol?",
+      "code": "def media(*numere):\n    if len(numere) == 0:\n        return 0\n    return sum(numere) / len(numere)",
+      "options": [
+        "Ca să facă din tuplu o listă",
+        "Ca să nu împartă la zero",
+        "Ca suma să fie mult mai rapidă",
+        "Ca să oprească programul cu o eroare"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ar-first",
+      "text": "În `def echipa(capitan, *altii):`, ce valoare ajunge în `capitan`?",
+      "options": ["Ultima", "Toate", "Prima", "Cea mai mare"],
+      "answer": 2
+    },
+    {
+      "id": "ar-list-in",
+      "text": "Aici lipsește steluța din apel. Care e lungimea?",
+      "code": "def arata(*valori):\n    print(len(valori))\n\npunctaje = [6, 8, 10]\narata(punctaje)",
+      "options": ["3", "0", "24", "1"],
+      "answer": 3
+    },
+    {
+      "id": "ar-def",
+      "text": "Cu ce primă linie putem apela `total(2, 5)`, dar și `total(1, 2, 3, 4)`?",
+      "options": [
+        "def total(*numere):",
+        "def total(numere):",
+        "def total(a, b):",
+        "def total(numere*):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-tuple-can",
+      "text": "Ce putem face cu valorile prinse de `*numere`?",
+      "options": [
+        "Doar le afișăm, nimic mai mult",
+        "Adăugăm altele cu append()",
+        "Le parcurgem sau le adunăm",
+        "Le citim după cheie"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "ar-show",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}(*{{v}}):\n    print({{v}})\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "arata", "v": "valori", "x": "4, 8, 15", "y": "4, 8" },
+        { "f": "pune", "v": "obiecte", "x": "\"combustibil\", \"apa\"", "y": "\"combustibil\"" },
+        { "f": "striga", "v": "nume", "x": "\"Ada\", \"Mia\", \"Ken\"", "y": "\"Ada\", \"Mia\"" }
+      ],
+      "mistakes": [
+        ["print({{v}})", "print(list({{v}}))"],
+        ["print({{v}})", "print(len({{v}}))"],
+        ["print({{v}})", "print({{v}}[0])"]
+      ]
+    },
+    {
+      "id": "ar-others",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}({{a}}, *{{b}}):\n    for x in {{b}}:\n        print({{a}}, x)\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "echipa", "a": "capitan", "b": "altii", "x": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "f": "pune", "a": "cutie", "b": "obiecte", "x": "7, \"combustibil\", \"apa\"" },
+        { "f": "arata", "a": "primul", "b": "restul", "x": "1, 2, 3, 4" }
+      ],
+      "mistakes": [
+        ["print({{a}}, x)", "print(x)"],
+        ["print({{a}}, x)", "print({{a}})"],
+        ["in {{b}}:", "in {{b}}[1:]:"]
+      ]
+    },
+    {
+      "id": "ar-holds",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "def {{f}}(*{{v}}):\n    return {{e}}({{v}})\n\nrezultat = {{f}}({{x}})",
+      "values": [
+        { "f": "aduna", "v": "numere", "e": "sum", "x": "3, 4, 5" },
+        { "f": "cel_mare", "v": "greutati", "e": "max", "x": "12, 40, 7" },
+        { "f": "cate", "v": "nume", "e": "len", "x": "\"Tommy\", \"Lance\", \"Ken\"" }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["{{e}}({{v}})", "{{v}}"],
+        ["{{e}}({{v}})", "{{v}}[0]"],
+        ["{{e}}({{v}})", "list({{v}})"],
+        ["{{e}}({{v}})", "{{v}}[1]"]
+      ]
+    },
+    {
+      "id": "ar-gap-def",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}(___):\n    print({{a}}, len({{b}}))\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "echipa", "a": "capitan", "b": "altii", "x": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "f": "pune", "a": "cutie", "b": "obiecte", "x": "3, \"combustibil\"" },
+        { "f": "arata", "a": "primul", "b": "restul", "x": "9, 8, 7, 6" }
+      ],
+      "answer": "{{a}}, *{{b}}",
+      "wrong": ["{{a}}, {{b}}", "*{{a}}, {{b}}", "*{{b}}"]
+    },
+    {
+      "id": "ar-gap-call",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}(*{{v}}):\n    print(len({{v}}), {{e}}({{v}}))\n\n{{l}} = [{{x}}]\n{{f}}(___)",
+      "values": [
+        { "f": "arata", "v": "numere", "e": "sum", "l": "punctaje", "x": "6, 8, 10" },
+        { "f": "total", "v": "valori", "e": "sum", "l": "preturi", "x": "4, 9" }
+      ],
+      "answer": "*{{l}}",
+      "wrong": ["{{l}}", "{{l}}[0]", "{{l}}*"]
+    },
+    {
+      "id": "ar-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def {{f}}(*{{v}}):\n    total = 0\n    for n in {{v}}:\n        total += n\n    return total\n\nprint({{f}}(*[{{x}}]))",
+      "values": [
+        { "f": "aduna", "v": "numere", "x": "6, 8, 11" },
+        { "f": "incarca", "v": "greutati", "x": "20, 35" },
+        { "f": "magazin", "v": "valori", "x": "3, 14, 9, 2" }
+      ],
+      "bug": ["print({{f}}(*[{{x}}]))", "print({{f}}([{{x}}]))"]
+    },
+    {
+      "id": "ar-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def {{f}}(*{{v}}):\n    return {{e}}\n\nprint({{f}}({{x}}))",
+      "values": [
+        { "f": "media", "v": "numere", "e": "sum(numere) / len(numere)", "x": "" },
+        { "f": "primul", "v": "obiecte", "e": "obiecte[0]", "x": "" },
+        { "f": "aduna", "v": "valori", "e": "sum(valori)", "x": "[6, 8, 10]" }
+      ],
+      "wrong": ["ZeroDivisionError", "IndexError", "TypeError", "NameError", "KeyError"]
+    },
+    {
+      "id": "ar-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "def {{f}}({{a}}, *{{b}}):\n    print({{a}}, {{b}})\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "echipa", "a": "capitan", "b": "altii", "x": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "f": "arata", "a": "primul", "b": "restul", "x": "5, 6, 7" },
+        { "f": "pune", "a": "cutie", "b": "obiecte", "x": "2, \"combustibil\", \"apa\"" }
+      ],
+      "mistakes": [
+        ["({{a}}, *{{b}}):", "(*{{b}}, {{a}}=0):"],
+        ["print({{a}}, {{b}})", "print({{a}}, *{{b}})"],
+        ["print({{a}}, {{b}})", "print({{b}}, {{a}})"]
+      ]
+    },
+    {
+      "id": "ar-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    return {{e}}({{v}})\n\nprint({{f}}({{x}}), {{f}}({{y}}))",
+      "values": [
+        { "f": "aduna", "v": "numere", "e": "sum", "x": "1, 2", "y": "3, 4, 5" },
+        { "f": "cel_mare", "v": "greutati", "e": "max", "x": "7, 3", "y": "2, 9, 4" },
+        { "f": "cate", "v": "cuvinte", "e": "len", "x": "\"soare\"", "y": "\"luna\", \"stea\"" }
+      ],
+      "answer": "def {{f}}(*{{v}}):",
+      "wrong": ["def {{f}}({{v}}):", "def {{f}}({{v}}*):", "def {{f}}(a, {{v}}):"]
+    },
+    {
+      "id": "ar-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def arata(primul, *restul):\n    print(primul, len(restul))\n\ncuvinte = input().split()\narata(*cuvinte)",
+      "values": [
+        {
+          "a": "soare luna stea",
+          "b": "luna stea soare",
+          "c": "soare luna",
+          "d": "soare,luna,stea"
+        },
+        { "a": "Ada Mia Ken Cal", "b": "Ada Mia Ken", "c": "Cal Ken Mia Ada", "d": "Ada" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

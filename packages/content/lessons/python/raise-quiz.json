@@ -1,0 +1,428 @@
+{
+  "questions": [
+    {
+      "id": "ra-what",
+      "text": "What does `raise` do?",
+      "options": [
+        "Catches an error and hides it",
+        "Makes a number bigger",
+        "Prints a message and goes on",
+        "Starts an error from our own code"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ra-after",
+      "text": "A function raises an error and nobody catches it. What happens?",
+      "options": [
+        "The function gives back None",
+        "The program skips to the next line",
+        "The function runs again from the start",
+        "The program stops"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ra-why",
+      "text": "Why raise an error for a bad value, instead of going on?",
+      "options": [
+        "Errors make the program faster",
+        "Going on would give a wrong answer",
+        "Python asks each function to raise one",
+        "The value is then repaired by Python"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ra-write",
+      "text": "Which line raises an error with our own message?",
+      "options": [
+        "raise \"too big\"",
+        "ValueError.raise(\"too big\")",
+        "raise ValueError(\"too big\")",
+        "return ValueError(\"too big\")"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ra-value",
+      "text": "The speed is a number, but it is negative. Which error fits?",
+      "options": ["TypeError", "NameError", "ValueError", "IndexError"],
+      "answer": 2
+    },
+    {
+      "id": "ra-type",
+      "text": "The speed should be a number, but we got the word \"fast\". Which error fits?",
+      "options": ["KeyError", "ValueError", "IndexError", "TypeError"],
+      "answer": 3
+    },
+    {
+      "id": "ra-as",
+      "text": "What is `e` in `except ValueError as e:`?",
+      "options": [
+        "The error that was caught",
+        "The line where it happened",
+        "The value that was wrong",
+        "The name of the function"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-message",
+      "text": "How do we get the message of the error `e` as a string?",
+      "options": ["e()", "str(e)", "message(e)", "e[0:]"],
+      "answer": 1
+    },
+    {
+      "id": "ra-who",
+      "text": "Who decides what happens after a function raises an error?",
+      "options": [
+        "The code that calls the function",
+        "The function itself",
+        "The person who wrote Python",
+        "The first line of the program"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bare",
+      "text": "What does `raise` alone do inside an `except` block?",
+      "options": [
+        "Ends the block without an error",
+        "Runs the try block one more time",
+        "Raises the same error again",
+        "Raises a new error with no name"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ra-line",
+      "text": "What does this print?",
+      "code": "try:\n    raise ValueError(\"too big\")\n    print(\"after\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["after", "too big", "too big\nafter", "ValueError"],
+      "answer": 1
+    },
+    {
+      "id": "ra-other",
+      "text": "The function raises a TypeError, and we wrote only `except ValueError:`. What happens?",
+      "options": [
+        "The program stops with the TypeError",
+        "The except block runs",
+        "The TypeError turns into a ValueError",
+        "Nothing is shown and the program goes on"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "ra-loop",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\nfor value in [{{x}}]:\n    try:\n        print({{f}}(value))\n    except ValueError as e:\n        print(e)",
+      "values": [
+        {
+          "f": "set_speed",
+          "p": "speed",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negative",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "check_age",
+          "p": "age",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "too big",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "load",
+          "p": "kilos",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "too heavy",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        },
+        {
+          "f": "fly",
+          "p": "fuel",
+          "o": "<",
+          "r": ">",
+          "k": 10,
+          "m": "low",
+          "x": "80, 15, 4",
+          "a": 15,
+          "b": 4
+        }
+      ],
+      "mistakes": [
+        ["{{p}} {{o}} {{k}}", "{{p}} {{r}} {{k}}"],
+        ["print(e)", "print(\"ValueError\")"],
+        ["print(e)", "print(value, e)"],
+        ["        print(e)", "        pass"]
+      ]
+    },
+    {
+      "id": "ra-stop",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\ntry:\n    print({{f}}({{a}}))\n    print({{f}}({{b}}))\n    print(\"end\")\nexcept ValueError as e:\n    print(e)",
+      "values": [
+        {
+          "f": "set_speed",
+          "p": "speed",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negative",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "check_age",
+          "p": "age",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "too big",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "load",
+          "p": "kilos",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "too heavy",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        }
+      ],
+      "mistakes": [
+        ["print(e)", "print(e)\n    print(\"end\")"],
+        ["    print({{f}}({{b}}))\n", ""],
+        ["    print({{f}}({{a}}))\n", ""]
+      ]
+    },
+    {
+      "id": "ra-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "def share({{p}}, people):\n    if not isinstance(people, int):\n        raise TypeError(\"whole number\")\n    if people < 0:\n        raise ValueError(\"negative\")\n    return {{p}} / people\n\nprint({{e}})",
+      "values": [
+        { "p": "price", "e": "share(60, \"two\")" },
+        { "p": "kilos", "e": "share(12, -3)" },
+        { "p": "seats", "e": "share(40, 0)" },
+        { "p": "fuel", "e": "shrae(90, 3)" }
+      ],
+      "wrong": ["TypeError", "ValueError", "ZeroDivisionError", "NameError", "IndexError"]
+    },
+    {
+      "id": "ra-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        ___ ValueError(\"{{m}}\")\n    return {{p}}\n\ntry:\n    print({{f}}({{b}}))\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "values": [
+        {
+          "f": "check_age",
+          "p": "age",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "too big",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "load",
+          "p": "kilos",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "too heavy",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        },
+        {
+          "f": "fly",
+          "p": "fuel",
+          "o": "<",
+          "r": ">",
+          "k": 10,
+          "m": "low",
+          "x": "80, 15, 4",
+          "a": 15,
+          "b": 4
+        }
+      ],
+      "answer": "raise",
+      "wrong": ["return", "except", "try"]
+    },
+    {
+      "id": "ra-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        ___\n\ntry:\n    {{f}}({{b}})\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "values": [
+        {
+          "f": "set_speed",
+          "p": "speed",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negative",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "check_age",
+          "p": "age",
+          "o": ">",
+          "r": "<",
+          "k": 120,
+          "m": "too big",
+          "x": "200, 36, 41",
+          "a": 36,
+          "b": 200
+        },
+        {
+          "f": "load",
+          "p": "kilos",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "too heavy",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        }
+      ],
+      "answer": "raise ValueError(\"{{m}}\")",
+      "wrong": [
+        "return ValueError(\"{{m}}\")",
+        "print(ValueError(\"{{m}}\"))",
+        "raise TypeError(\"{{m}}\")"
+      ]
+    },
+    {
+      "id": "ra-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\nfor value in [{{x}}]:\n    try:\n        print({{f}}(value))\n    except ValueError as e:\n        print(\"refused:\", e)",
+      "values": [
+        { "f": "jump", "p": "height", "o": ">", "r": "<", "k": 3, "m": "too high", "x": "1, 9, 2" },
+        {
+          "f": "set_level",
+          "p": "level",
+          "o": "<",
+          "r": ">",
+          "k": 1,
+          "m": "too small",
+          "x": "4, 0, 7"
+        },
+        {
+          "f": "check_seats",
+          "p": "seats",
+          "o": ">",
+          "r": "<",
+          "k": 60,
+          "m": "too many",
+          "x": "90, 12, 33"
+        }
+      ],
+      "bug": ["{{p}} {{o}} {{k}}", "{{p}} {{r}} {{k}}"]
+    },
+    {
+      "id": "ra-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "def {{f}}({{p}}):\n    if {{p}} {{o}} {{k}}:\n        raise ValueError(\"{{m}}\")\n    return {{p}}\n\ntry:\n    print({{f}}({{b}}))\nexcept ValueError as e:\n    print(e)",
+      "values": [
+        {
+          "f": "set_speed",
+          "p": "speed",
+          "o": "<",
+          "r": ">",
+          "k": 0,
+          "m": "negative",
+          "x": "12, -5, 30",
+          "a": 12,
+          "b": -5
+        },
+        {
+          "f": "load",
+          "p": "kilos",
+          "o": ">",
+          "r": "<",
+          "k": 50,
+          "m": "too heavy",
+          "x": "20, 70, 45",
+          "a": 20,
+          "b": 70
+        },
+        {
+          "f": "fly",
+          "p": "fuel",
+          "o": "<",
+          "r": ">",
+          "k": 10,
+          "m": "low",
+          "x": "80, 15, 4",
+          "a": 15,
+          "b": 4
+        }
+      ],
+      "mistakes": [
+        ["        raise ValueError(\"{{m}}\")", "        return \"ValueError\""],
+        ["except ValueError as e", "except TypeError as e"],
+        ["{{p}} {{o}} {{k}}", "{{p}} {{r}} {{k}}"]
+      ]
+    },
+    {
+      "id": "ra-again",
+      "kind": "prints",
+      "text": "An error is raised again. What does this print?",
+      "code": "try:\n    try:\n        int(\"{{t}}\")\n    except ValueError:\n        print(\"{{a}}\")\n        raise\n    print(\"{{c}}\")\nexcept ValueError:\n    print(\"{{b}}\")",
+      "values": [
+        { "t": "five", "a": "noted", "b": "outside", "c": "done" },
+        { "t": "ten", "a": "seen", "b": "caught", "c": "later" },
+        { "t": "two", "a": "log", "b": "help", "c": "next" }
+      ],
+      "mistakes": [
+        ["        raise", "        pass"],
+        ["        print(\"{{a}}\")\n", ""],
+        ["        raise", "        print(\"{{c}}\")\n        raise"]
+      ]
+    },
+    {
+      "id": "ra-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "def check(n):\n    if n > {{k}}:\n        raise ValueError(\"too big\")\n    if n % 2 == 1:\n        raise ValueError(\"odd\")\n    return \"ok\"\n\ntry:\n    print(check(int(input())))\nexcept ValueError as e:\n    print(e)",
+      "values": [
+        { "k": 10, "a": 7, "b": 8, "c": 11, "d": 13 },
+        { "k": 20, "a": 25, "b": 19, "c": 20, "d": 7 }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

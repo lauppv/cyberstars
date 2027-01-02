@@ -1,0 +1,235 @@
+{
+  "note": "Made by npm run make:quiz from the templates in else-finally-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "el-all-71b096",
+      "text": "Ce afișează?",
+      "code": "try:\n    numar = int(\"42\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"bun\")\nfinally:\n    print(\"urmatorul\")",
+      "options": ["bun\nurmatorul", "gresit\nurmatorul", "bun", "gresit\nbun\nurmatorul"],
+      "answer": 0
+    },
+    {
+      "id": "el-all-b1a107",
+      "text": "Ce afișează?",
+      "code": "try:\n    numar = int(\"zece\")\nexcept ValueError:\n    print(\"eroare\")\nelse:\n    print(\"bine\")\nfinally:\n    print(\"gata\")",
+      "options": ["eroare\ngata", "bine\ngata", "eroare", "eroare\nbine\ngata"],
+      "answer": 0
+    },
+    {
+      "id": "el-all-7ebff0",
+      "text": "Ce afișează?",
+      "code": "try:\n    numar = int(\"7\")\nexcept ValueError:\n    print(\"pierdut\")\nelse:\n    print(\"salvat\")\nfinally:\n    print(\"inchis\")",
+      "options": ["salvat\ninchis", "pierdut\ninchis", "salvat", "pierdut\nsalvat\ninchis"],
+      "answer": 0
+    },
+    {
+      "id": "el-all-04e17f",
+      "text": "Ce afișează?",
+      "code": "try:\n    numar = int(\"cinci\")\nexcept ValueError:\n    print(\"stricat\")\nelse:\n    print(\"deschis\")\nfinally:\n    print(\"final\")",
+      "options": ["stricat\nfinal", "deschis\nfinal", "stricat", "stricat\ndeschis\nfinal"],
+      "answer": 0
+    },
+    {
+      "id": "el-return-p-023354",
+      "text": "Ce afișează?",
+      "code": "def citeste_numar(text):\n    try:\n        return int(text) * 2\n    except ValueError:\n        return 0\n    finally:\n        print(\"verificat\")\n\nprint(citeste_numar(\"7\"))",
+      "options": ["verificat\n14", "14", "verificat\n0", "14\nverificat"],
+      "answer": 0
+    },
+    {
+      "id": "el-return-p-7b96d4",
+      "text": "Ce afișează?",
+      "code": "def ca_numar(text):\n    try:\n        return int(text) + 1\n    except ValueError:\n        return -1\n    finally:\n        print(\"gata\")\n\nprint(ca_numar(\"sapte\"))",
+      "options": ["gata\n-1", "-1", "gata\n8", "-1\ngata"],
+      "answer": 0
+    },
+    {
+      "id": "el-return-p-ecbbbc",
+      "text": "Ce afișează?",
+      "code": "def citeste(text):\n    try:\n        return int(text) - 3\n    except ValueError:\n        return 100\n    finally:\n        print(\"urmatorul\")\n\nprint(citeste(\"12\"))",
+      "options": ["urmatorul\n9", "9", "urmatorul\n100", "9\nurmatorul"],
+      "answer": 0
+    },
+    {
+      "id": "el-list-177204",
+      "text": "Ce conține `dublate` la final?",
+      "code": "dublate = []\nfor text in [\"4\", \"x\", \"10\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    else:\n        dublate.append(numar * 2)",
+      "options": ["[8, 20]", "[4, 10]", "['4', '10']", "[8, 0, 20]"],
+      "answer": 0
+    },
+    {
+      "id": "el-list-92e14b",
+      "text": "Ce conține `marite` la final?",
+      "code": "marite = []\nfor text in [\"zece\", \"20\", \"30\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    else:\n        marite.append(numar + 5)",
+      "options": ["[25, 35]", "[20, 30]", "['20', '30']", "[0, 25, 35]"],
+      "answer": 0
+    },
+    {
+      "id": "el-list-2b0e6a",
+      "text": "Ce conține `numere` la final?",
+      "code": "numere = []\nfor text in [\"8\", \"9\", \"doi\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    else:\n        numere.append(numar - 1)",
+      "options": ["[7, 8]", "[8, 9]", "['8', '9']", "[7, 8, 0]"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-aa1d81",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [4, 0, 9]\ntry:\n    n = int(\"0\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(12 / n)\nfinally:\n    print(\"gata\")",
+      "options": ["ZeroDivisionError", "IndexError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-e36168",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [4, 0, 9]\ntry:\n    n = int(\"3\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(numere[n])\nfinally:\n    print(\"gata\")",
+      "options": ["IndexError", "ZeroDivisionError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-8346e4",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [4, 0, 9]\ntry:\n    n = int(\"5\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(n + \"5\")\nfinally:\n    print(\"gata\")",
+      "options": ["TypeError", "ZeroDivisionError", "IndexError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "el-error-169e71",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [4, 0, 9]\ntry:\n    n = int(\"cinci\")\nexcept TypeError:\n    print(\"gresit\")\nelse:\n    print(n)\nfinally:\n    print(\"gata\")",
+      "options": ["ValueError", "ZeroDivisionError", "IndexError", "TypeError"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-f81539",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for text in [\"5\", \"x\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    ___:\n        print(\"bun\")",
+      "output": "bun\ngresit",
+      "options": ["else", "finally", "except", "elif"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-9579e1",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for text in [\"doi\", \"2\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    ___:\n        print(\"urmatorul\")",
+      "output": "gresit\nurmatorul\nurmatorul",
+      "options": ["finally", "else", "except", "elif"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-6659a5",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for text in [\"x\", \"8\", \"9\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    ___:\n        print(\"salvat\")",
+      "output": "gresit\nsalvat\nsalvat",
+      "options": ["else", "finally", "except", "elif"],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-line-65b75a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "lumina = \"oprit\"\ntry:\n    lumina = \"pornit\"\n    numar = int(\"x\")\nexcept ValueError:\n    print(\"eroare\")\nfinally:\n    ___\nprint(lumina)",
+      "output": "eroare\noprit",
+      "options": [
+        "lumina = \"oprit\"",
+        "lumina == \"oprit\"",
+        "lumina = \"pornit\"",
+        "return \"oprit\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-line-d0f6f1",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "motor = \"oprit\"\ntry:\n    motor = \"pornit\"\n    numar = int(\"12\")\nexcept ValueError:\n    print(\"eroare\")\nfinally:\n    ___\nprint(motor)",
+      "output": "oprit",
+      "options": [
+        "motor = \"oprit\"",
+        "motor == \"oprit\"",
+        "motor = \"pornit\"",
+        "return \"oprit\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-gap-line-4b074d",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "usa = \"oprit\"\ntry:\n    usa = \"pornit\"\n    numar = int(\"zece\")\nexcept ValueError:\n    print(\"eroare\")\nfinally:\n    ___\nprint(usa)",
+      "output": "eroare\noprit",
+      "options": ["usa = \"oprit\"", "usa == \"oprit\"", "usa = \"pornit\"", "return \"oprit\""],
+      "answer": 0
+    },
+    {
+      "id": "el-bad-acbebf",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "bun = 0\nincercari = 0\nfor text in [\"4\", \"x\", \"10\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\", text)\n    else:\n        bun = 1\n    finally:\n        incercari += 1\nprint(bun, incercari)",
+      "output": "gresit x\n2 3",
+      "options": ["bun = 1", "finally:", "incercari += 1", "print(bun, incercari)"],
+      "answer": 0
+    },
+    {
+      "id": "el-bad-229216",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "total = 0\nincercari = 0\nfor text in [\"20\", \"30\", \"zece\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\", text)\n    else:\n        total = numar\n    finally:\n        incercari += 1\nprint(total, incercari)",
+      "output": "gresit zece\n50 3",
+      "options": ["total = numar", "print(\"gresit\", text)", "except ValueError:", "finally:"],
+      "answer": 0
+    },
+    {
+      "id": "el-bad-8ba53c",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "cate = 0\nincercari = 0\nfor text in [\"1\", \"doi\", \"3\", \"4\"]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\", text)\n    else:\n        cate = 1\n    finally:\n        incercari += 1\nprint(cate, incercari)",
+      "output": "gresit doi\n3 4",
+      "options": ["cate = 1", "finally:", "incercari += 1", "print(cate, incercari)"],
+      "answer": 0
+    },
+    {
+      "id": "el-which-cac9a2",
+      "text": "Care program afișează asta?",
+      "output": "bun 5\nurmatorul",
+      "options": [
+        "try:\n    numar = int(\"5\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"bun\", numar)\nfinally:\n    print(\"urmatorul\")",
+        "try:\n    numar = int(\"numar\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"bun\", numar)\nfinally:\n    print(\"urmatorul\")",
+        "try:\n    numar = int(\"5\")\nexcept ValueError:\n    print(\"gresit\")\nexcept TypeError:\n    print(\"bun\", numar)\nfinally:\n    print(\"urmatorul\")",
+        "try:\n    numar = int(\"5\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"bun\", numar)\nif numar < 0:\n    print(\"urmatorul\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-which-edbcd7",
+      "text": "Care program afișează asta?",
+      "output": "varsta 18\nverificat",
+      "options": [
+        "try:\n    numar = int(\"18\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"varsta\", numar)\nfinally:\n    print(\"verificat\")",
+        "try:\n    numar = int(\"numar\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"varsta\", numar)\nfinally:\n    print(\"verificat\")",
+        "try:\n    numar = int(\"18\")\nexcept ValueError:\n    print(\"gresit\")\nexcept TypeError:\n    print(\"varsta\", numar)\nfinally:\n    print(\"verificat\")",
+        "try:\n    numar = int(\"18\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"varsta\", numar)\nif numar < 0:\n    print(\"verificat\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-which-101f38",
+      "text": "Care program afișează asta?",
+      "output": "pret 30\npa",
+      "options": [
+        "try:\n    numar = int(\"30\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"pret\", numar)\nfinally:\n    print(\"pa\")",
+        "try:\n    numar = int(\"numar\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"pret\", numar)\nfinally:\n    print(\"pa\")",
+        "try:\n    numar = int(\"30\")\nexcept ValueError:\n    print(\"gresit\")\nexcept TypeError:\n    print(\"pret\", numar)\nfinally:\n    print(\"pa\")",
+        "try:\n    numar = int(\"30\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"pret\", numar)\nif numar < 0:\n    print(\"pa\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-pass-on-6cabdd",
+      "text": "`try`-ul dinăuntru nu are `except`. Ce afișează?",
+      "code": "try:\n    try:\n        int(\"sapte\")\n    finally:\n        print(\"curatat\")\n    print(\"dupa\")\nexcept ValueError:\n    print(\"prins\")",
+      "options": ["curatat\nprins", "curatat\ndupa", "prins", "curatat\nprins\nprins"],
+      "answer": 0
+    },
+    {
+      "id": "el-pass-on-300ab2",
+      "text": "`try`-ul dinăuntru nu are `except`. Ce afișează?",
+      "code": "try:\n    try:\n        int(\"40\")\n    finally:\n        print(\"inchis\")\n    print(\"salvat\")\nexcept ValueError:\n    print(\"afara\")",
+      "options": ["inchis\nsalvat", "inchis\nafara", "salvat", "inchis\nafara\nsalvat"],
+      "answer": 0
+    }
+  ]
+}

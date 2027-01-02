@@ -1,0 +1,257 @@
+{
+  "questions": [
+    {
+      "id": "el-else",
+      "text": "Când rulează blocul `else` al unui `try`?",
+      "options": [
+        "Când a fost prinsă o eroare",
+        "De fiecare dată",
+        "Când blocul try nu a avut eroare",
+        "Când niciun bloc except nu se potrivește cu eroarea"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "el-finally",
+      "text": "Când rulează blocul `finally`?",
+      "options": [
+        "Doar după o eroare",
+        "Doar când a mers totul bine",
+        "De fiecare dată",
+        "Doar când se termină programul"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "el-order",
+      "text": "Care ordine e corectă?",
+      "options": [
+        "try, else, except, finally",
+        "try, except, else, finally",
+        "try, finally, except, else",
+        "try, except, finally, else"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "el-why-else",
+      "text": "De ce punem cod în `else` și nu la finalul lui `try`?",
+      "options": [
+        "Ca să ruleze de două ori",
+        "Ca să ruleze și după o eroare",
+        "Blocul try poate avea o singură linie",
+        "Ca să prindem doar eroarea la care ne așteptăm"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "el-cleanup",
+      "text": "La ce e bun `finally`?",
+      "options": [
+        "La ascunderea erorii",
+        "La curățenie, ca oprirea unui lucru",
+        "La încercarea din nou a aceluiași cod",
+        "La codul care rulează doar după un succes"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "el-uncaught",
+      "text": "Niciun `except` nu se potrivește cu eroarea. Mai rulează `finally`?",
+      "options": [
+        "Da, apoi programul se oprește",
+        "Nu, programul se oprește înainte",
+        "Da, iar eroarea dispare",
+        "Doar dacă există un bloc else"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-return",
+      "text": "Blocul `try` returnează o valoare dintr-o funcție. Ce se întâmplă cu `finally`?",
+      "options": [
+        "Rulează înainte ca valoarea să plece înapoi",
+        "E sărit, fiindcă funcția s-a terminat",
+        "Rulează la apelul următor",
+        "Schimbă valoarea în None"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-with",
+      "text": "Ce bloc face același fel de curățenie pentru fișiere, fără `finally`?",
+      "options": ["for", "while", "with", "else"],
+      "answer": 2
+    },
+    {
+      "id": "el-both",
+      "text": "Pot rula și `else`, și blocul `except`, la o singură trecere prin `try`?",
+      "options": [
+        "Da, întâi except",
+        "Da, întâi else",
+        "Doar când există un finally",
+        "Nu, doar unul"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "el-simple",
+      "text": "Ce afișează?",
+      "code": "try:\n    print(\"a\")\nexcept ValueError:\n    print(\"b\")\nfinally:\n    print(\"c\")",
+      "options": ["a\nb\nc", "b\nc", "a", "a\nc"],
+      "answer": 3
+    },
+    {
+      "id": "el-skip",
+      "text": "Eroarea vine pe prima linie din `try`. Ce afișează?",
+      "code": "try:\n    int(\"x\")\n    print(\"a\")\nexcept ValueError:\n    print(\"b\")\nfinally:\n    print(\"c\")",
+      "options": ["b\nc", "a\nb\nc", "b", "c"],
+      "answer": 0
+    },
+    {
+      "id": "el-light",
+      "text": "O lumină trebuie stinsă chiar dacă treaba dă greș. Unde punem `lumina = False`?",
+      "options": ["În else", "În finally", "La finalul lui try", "În except ValueError"],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "el-all",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "try:\n    numar = int(\"{{t}}\")\nexcept ValueError:\n    print(\"{{a}}\")\nelse:\n    print(\"{{b}}\")\nfinally:\n    print(\"{{c}}\")",
+      "values": [
+        { "t": "42", "u": "x", "a": "gresit", "b": "bun", "c": "urmatorul" },
+        { "t": "zece", "u": "10", "a": "eroare", "b": "bine", "c": "gata" },
+        { "t": "7", "u": "x", "a": "pierdut", "b": "salvat", "c": "inchis" },
+        { "t": "cinci", "u": "5", "a": "stricat", "b": "deschis", "c": "final" }
+      ],
+      "mistakes": [
+        ["\"{{t}}\"", "\"{{u}}\""],
+        ["finally:", "if False:"],
+        ["print(\"{{b}}\")", "print(\"{{a}}\")\n    print(\"{{b}}\")"],
+        ["print(\"{{a}}\")", "print(\"{{a}}\")\n    print(\"{{b}}\")"]
+      ]
+    },
+    {
+      "id": "el-return-p",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}(text):\n    try:\n        return int(text) {{o}}\n    except ValueError:\n        return {{z}}\n    finally:\n        print(\"{{c}}\")\n\nprint({{f}}(\"{{t}}\"))",
+      "values": [
+        { "f": "citeste_numar", "o": "* 2", "z": 0, "c": "verificat", "t": "7", "u": "x" },
+        { "f": "ca_numar", "o": "+ 1", "z": -1, "c": "gata", "t": "sapte", "u": "7" },
+        { "f": "citeste", "o": "- 3", "z": 100, "c": "urmatorul", "t": "12", "u": "x" }
+      ],
+      "mistakes": [
+        ["    finally:\n        print(\"{{c}}\")\n", ""],
+        ["print({{f}}(\"{{t}}\"))", "print({{f}}(\"{{u}}\"))"],
+        [
+          "    finally:\n        print(\"{{c}}\")\n\nprint({{f}}(\"{{t}}\"))",
+          "\nprint({{f}}(\"{{t}}\"))\nprint(\"{{c}}\")"
+        ]
+      ]
+    },
+    {
+      "id": "el-list",
+      "kind": "holds",
+      "text": "Ce conține `{{v}}` la final?",
+      "code": "{{v}} = []\nfor text in [{{x}}]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    else:\n        {{v}}.append(numar {{o}})",
+      "values": [
+        { "v": "dublate", "x": "\"4\", \"x\", \"10\"", "o": "* 2" },
+        { "v": "marite", "x": "\"zece\", \"20\", \"30\"", "o": "+ 5" },
+        { "v": "numere", "x": "\"8\", \"9\", \"doi\"", "o": "- 1" }
+      ],
+      "variable": "{{v}}",
+      "mistakes": [
+        ["numar {{o}}", "numar"],
+        ["numar {{o}}", "text"],
+        ["print(\"gresit\")", "{{v}}.append(0)"]
+      ]
+    },
+    {
+      "id": "el-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [4, 0, 9]\ntry:\n    n = int(\"{{t}}\")\nexcept {{E}}:\n    print(\"gresit\")\nelse:\n    print({{e}})\nfinally:\n    print(\"gata\")",
+      "values": [
+        { "t": "0", "E": "ValueError", "e": "12 / n" },
+        { "t": "3", "E": "ValueError", "e": "numere[n]" },
+        { "t": "5", "E": "ValueError", "e": "n + \"5\"" },
+        { "t": "cinci", "E": "TypeError", "e": "n" }
+      ],
+      "wrong": ["ZeroDivisionError", "IndexError", "TypeError", "ValueError", "NameError"]
+    },
+    {
+      "id": "el-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "for text in [{{x}}]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\")\n    ___:\n        print(\"{{w}}\")",
+      "values": [
+        { "x": "\"5\", \"x\"", "w": "bun", "a": "else", "b": "finally", "c": "elif" },
+        { "x": "\"doi\", \"2\"", "w": "urmatorul", "a": "finally", "b": "else", "c": "elif" },
+        { "x": "\"x\", \"8\", \"9\"", "w": "salvat", "a": "else", "b": "finally", "c": "elif" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "except", "{{c}}"]
+    },
+    {
+      "id": "el-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = \"oprit\"\ntry:\n    {{v}} = \"pornit\"\n    numar = int(\"{{t}}\")\nexcept ValueError:\n    print(\"eroare\")\nfinally:\n    ___\nprint({{v}})",
+      "values": [
+        { "v": "lumina", "t": "x" },
+        { "v": "motor", "t": "12" },
+        { "v": "usa", "t": "zece" }
+      ],
+      "answer": "{{v}} = \"oprit\"",
+      "wrong": ["{{v}} == \"oprit\"", "{{v}} = \"pornit\"", "return \"oprit\""]
+    },
+    {
+      "id": "el-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{g}} = 0\nincercari = 0\nfor text in [{{x}}]:\n    try:\n        numar = int(text)\n    except ValueError:\n        print(\"gresit\", text)\n    else:\n        {{g}} += {{k}}\n    finally:\n        incercari += 1\nprint({{g}}, incercari)",
+      "values": [
+        { "g": "bun", "k": "1", "x": "\"4\", \"x\", \"10\"" },
+        { "g": "total", "k": "numar", "x": "\"20\", \"30\", \"zece\"" },
+        { "g": "cate", "k": "1", "x": "\"1\", \"doi\", \"3\", \"4\"" }
+      ],
+      "bug": ["{{g}} += {{k}}", "{{g}} = {{k}}"]
+    },
+    {
+      "id": "el-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "try:\n    numar = int(\"{{t}}\")\nexcept ValueError:\n    print(\"gresit\")\nelse:\n    print(\"{{b}}\", numar)\nfinally:\n    print(\"{{c}}\")",
+      "values": [
+        { "t": "5", "b": "bun", "c": "urmatorul" },
+        { "t": "18", "b": "varsta", "c": "verificat" },
+        { "t": "30", "b": "pret", "c": "pa" }
+      ],
+      "mistakes": [
+        ["int(\"{{t}}\")", "int(\"numar\")"],
+        ["else:", "except TypeError:"],
+        ["finally:", "if numar < 0:"]
+      ]
+    },
+    {
+      "id": "el-pass-on",
+      "kind": "prints",
+      "text": "`try`-ul dinăuntru nu are `except`. Ce afișează?",
+      "code": "try:\n    try:\n        int(\"{{t}}\")\n    finally:\n        print(\"{{a}}\")\n    print(\"{{b}}\")\nexcept ValueError:\n    print(\"{{c}}\")",
+      "values": [
+        { "t": "sapte", "u": "7", "a": "curatat", "b": "dupa", "c": "prins" },
+        { "t": "40", "u": "x", "a": "inchis", "b": "salvat", "c": "afara" }
+      ],
+      "mistakes": [
+        ["\"{{t}}\"", "\"{{u}}\""],
+        ["        print(\"{{a}}\")\n", "        pass\n"],
+        ["print(\"{{a}}\")", "print(\"{{a}}\")\n        print(\"{{c}}\")"],
+        ["print(\"{{a}}\")", "print(\"{{a}}\")\n        print(\"{{b}}\")"]
+      ]
+    }
+  ]
+}

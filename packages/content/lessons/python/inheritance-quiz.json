@@ -1,0 +1,398 @@
+{
+  "questions": [
+    {
+      "id": "ih-what",
+      "text": "What does it mean that a class inherits from another one?",
+      "options": [
+        "It takes all the other one has",
+        "It deletes the other one and takes its name",
+        "It makes an object of the other one",
+        "It hides its methods from the other one"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-write",
+      "text": "Which line makes `SolarPanel` a child of `Module`?",
+      "options": [
+        "class Module(SolarPanel):",
+        "class SolarPanel(Module):",
+        "class SolarPanel = Module:",
+        "class SolarPanel.Module:"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ih-parent",
+      "text": "In `class Truck(Vehicle):`, which one is the parent?",
+      "options": ["Vehicle", "Truck", "Both of them", "None of them"],
+      "answer": 0
+    },
+    {
+      "id": "ih-pass",
+      "text": "The child class holds only `pass`. Can its objects use the methods of the parent?",
+      "options": [
+        "No, pass blocks them",
+        "Yes, all of them",
+        "Only the __init__",
+        "Only after we copy them"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ih-init",
+      "text": "`Module` has `__init__(self, name)` and `SolarPanel(Module)` has none. How do we make a panel?",
+      "options": [
+        "SolarPanel()",
+        "Module(SolarPanel)",
+        "SolarPanel(Module, \"A\")",
+        "SolarPanel(\"A\")"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ih-isinstance",
+      "text": "Every truck is a vehicle. What does `isinstance(truck, Vehicle)` give?",
+      "options": ["False", "Vehicle", "None", "True"],
+      "answer": 3
+    },
+    {
+      "id": "ih-way-back",
+      "text": "The child has a method `energy()`. We call it on an object of the parent. What happens?",
+      "options": [
+        "The method of the child runs",
+        "We get 0",
+        "The program stops with an AttributeError",
+        "The object becomes a child"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ih-hasattr",
+      "text": "What does `hasattr(dock, \"energy\")` ask?",
+      "options": [
+        "If dock comes from the class energy",
+        "How much energy dock has",
+        "If dock has something with that name",
+        "If dock and energy are equal"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ih-why",
+      "text": "Why inherit, instead of copying the lines of the first class?",
+      "options": [
+        "A child class runs two times faster",
+        "Python does not let us copy lines",
+        "The common part is written once",
+        "The parent is then deleted"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ih-fits",
+      "text": "Which pair fits `class A(B):` best?",
+      "options": [
+        "A is Cat, B is Animal",
+        "A is Animal, B is Cat",
+        "A is Cat, B is Milk",
+        "A is House, B is Door"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ih-change",
+      "text": "We fix a mistake in a method of the parent. What about its children?",
+      "options": [
+        "Each one needs the same fix",
+        "They all get the fix",
+        "They stop working until we make them again",
+        "Only the first child gets it"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ih-pass-run",
+      "text": "What does this print?",
+      "code": "class Vehicle:\n    def __init__(self, name):\n        self.name = name\n\nclass Truck(Vehicle):\n    pass\n\nprint(Truck(\"Truck 7\").name)",
+      "options": ["Vehicle 7", "7", "Truck", "Truck 7"],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "ih-both",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\n    def {{m}}(self):\n        return self.name + \" {{w}}\"\n\nclass {{K}}({{P}}):\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{o}} = {{K}}(\"{{x}}\")\nprint({{o}}.{{m}}(), {{o}}.{{c}}({{h}}))",
+      "values": [
+        {
+          "P": "Module",
+          "m": "report",
+          "w": "is online",
+          "K": "SolarPanel",
+          "c": "energy",
+          "f": 5,
+          "o": "panel",
+          "x": "Panel",
+          "h": 4
+        },
+        {
+          "P": "Animal",
+          "m": "eat",
+          "w": "eats",
+          "K": "Bird",
+          "c": "fly",
+          "f": 10,
+          "o": "bird",
+          "x": "Crow",
+          "h": 3
+        },
+        {
+          "P": "Robot",
+          "m": "move",
+          "w": "moves",
+          "K": "Cleaner",
+          "c": "clean",
+          "f": 2,
+          "o": "cleaner",
+          "x": "Bip",
+          "h": 7
+        },
+        {
+          "P": "Vehicle",
+          "m": "move",
+          "w": "moves",
+          "K": "Truck",
+          "c": "load",
+          "f": 20,
+          "o": "truck",
+          "x": "Big",
+          "h": 6
+        }
+      ],
+      "mistakes": [
+        ["n * {{f}}", "n + {{f}}"],
+        ["{{o}}.{{m}}(), {{o}}.{{c}}({{h}})", "{{o}}.{{c}}({{h}}), {{o}}.{{m}}()"],
+        ["{{o}}.{{m}}(), ", "{{o}}.name, "]
+      ]
+    },
+    {
+      "id": "ih-kind",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    pass\n\nclass {{K}}({{P}}):\n    pass\n\n{{a}} = {{P}}()\n{{b}} = {{K}}()\nprint(isinstance({{u}}), isinstance({{v}}))",
+      "values": [
+        {
+          "P": "Module",
+          "K": "SolarPanel",
+          "a": "dock",
+          "b": "panel",
+          "u": "panel, Module",
+          "v": "dock, SolarPanel"
+        },
+        {
+          "P": "Animal",
+          "K": "Bird",
+          "a": "dog",
+          "b": "bird",
+          "u": "dog, Bird",
+          "v": "bird, Animal"
+        },
+        {
+          "P": "Vehicle",
+          "K": "Truck",
+          "a": "bike",
+          "b": "truck",
+          "u": "truck, Truck",
+          "v": "truck, Vehicle"
+        }
+      ],
+      "mistakes": [
+        ["(isinstance({{u}})", "(not isinstance({{u}})"],
+        [", isinstance({{v}})", ", not isinstance({{v}})"],
+        ["isinstance({{u}}), isinstance({{v}})", "not isinstance({{u}}), not isinstance({{v}})"]
+      ]
+    },
+    {
+      "id": "ih-has",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\n    def {{m}}(self):\n        return self.name + \" {{w}}\"\n\nclass {{K}}({{P}}):\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{a}} = {{P}}(\"A\")\n{{b}} = {{K}}(\"B\")\nprint(hasattr({{u}}), hasattr({{v}}))",
+      "values": [
+        {
+          "P": "Person",
+          "m": "hello",
+          "w": "says",
+          "K": "Pilot",
+          "c": "fly",
+          "f": 100,
+          "a": "cook",
+          "b": "pilot",
+          "u": "cook, \"fly\"",
+          "v": "pilot, \"hello\""
+        },
+        {
+          "P": "Tool",
+          "m": "move",
+          "w": "moves",
+          "K": "Saw",
+          "c": "cut",
+          "f": 2,
+          "a": "hammer",
+          "b": "saw",
+          "u": "saw, \"cut\"",
+          "v": "hammer, \"cut\""
+        },
+        {
+          "P": "Robot",
+          "m": "move",
+          "w": "moves",
+          "K": "Cleaner",
+          "c": "clean",
+          "f": 3,
+          "a": "robot",
+          "b": "cleaner",
+          "u": "robot, \"name\"",
+          "v": "cleaner, \"name\""
+        }
+      ],
+      "mistakes": [
+        ["(hasattr({{u}})", "(not hasattr({{u}})"],
+        [", hasattr({{v}})", ", not hasattr({{v}})"],
+        ["hasattr({{u}}), hasattr({{v}})", "not hasattr({{u}}), not hasattr({{v}})"]
+      ]
+    },
+    {
+      "id": "ih-pick",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\nclass {{K}}({{P}}):\n    pass\n\nitems = [{{x}}]\nresult = [i.name for i in items if isinstance(i, {{K}})]",
+      "values": [
+        { "P": "Animal", "K": "Bird", "x": "Bird(\"Crow\"), Animal(\"Cat\"), Bird(\"Owl\")" },
+        { "P": "Vehicle", "K": "Truck", "x": "Vehicle(\"Bike\"), Truck(\"Van\"), Truck(\"Big\")" },
+        {
+          "P": "Module",
+          "K": "SolarPanel",
+          "x": "Module(\"Lab\"), SolarPanel(\"A1\"), SolarPanel(\"A2\")"
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["isinstance(i, {{K}})", "isinstance(i, {{P}})"],
+        ["isinstance(i, {{K}})", "not isinstance(i, {{K}})"],
+        ["[i.name for", "[i.name[0] for"]
+      ]
+    },
+    {
+      "id": "ih-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\n    def {{m}}(self):\n        return self.name + \" {{w}}\"\n\nclass {{K}}({{B}}):\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{o}} = {{e}}\nprint({{o}}.{{c}}(2))",
+      "values": [
+        {
+          "P": "Module",
+          "m": "report",
+          "w": "is online",
+          "K": "SolarPanel",
+          "B": "Module",
+          "c": "energy",
+          "f": 5,
+          "o": "dock",
+          "e": "Module(\"Dock\")"
+        },
+        {
+          "P": "Animal",
+          "m": "eat",
+          "w": "eats",
+          "K": "Bird",
+          "B": "Animal",
+          "c": "fly",
+          "f": 10,
+          "o": "bird",
+          "e": "Bird()"
+        },
+        {
+          "P": "Vehicle",
+          "m": "move",
+          "w": "moves",
+          "K": "Truck",
+          "B": "vehicle",
+          "c": "load",
+          "f": 20,
+          "o": "truck",
+          "e": "Truck(\"Big\")"
+        },
+        {
+          "P": "Robot",
+          "m": "move",
+          "w": "moves",
+          "K": "Cleaner",
+          "B": "Robot",
+          "c": "clean",
+          "f": 3,
+          "o": "robot",
+          "e": "Robot(\"Bip\")"
+        }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ih-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return \"{{w}}\"\n\nclass {{K}}(___):\n    pass\n\nprint({{K}}().{{m}}())",
+      "values": [
+        { "P": "Person", "p": "person", "m": "hello", "w": "hello", "K": "Pilot" },
+        { "P": "Animal", "p": "animal", "m": "eat", "w": "eats", "K": "Cat" },
+        { "P": "Tool", "p": "tool", "m": "cut", "w": "works", "K": "Saw" }
+      ],
+      "answer": "{{P}}",
+      "wrong": ["{{K}}", "{{p}}", "self"]
+    },
+    {
+      "id": "ih-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{P}}:\n    def __init__(self, name):\n        self.name = name\n\n___\n    def {{c}}(self, n):\n        return n * {{f}}\n\n{{o}} = {{K}}(\"{{x}}\")\nprint({{o}}.name, {{o}}.{{c}}(3))",
+      "values": [
+        { "P": "Module", "K": "SolarPanel", "c": "energy", "f": 5, "o": "panel", "x": "A1" },
+        { "P": "Person", "K": "Pilot", "c": "fly", "f": 100, "o": "pilot", "x": "Ada" },
+        { "P": "Robot", "K": "Cleaner", "c": "clean", "f": 4, "o": "cleaner", "x": "Bip" }
+      ],
+      "answer": "class {{K}}({{P}}):",
+      "wrong": ["class {{K}}:", "class {{P}}({{K}}):", "def {{K}}({{P}}):"]
+    },
+    {
+      "id": "ih-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{P}}:\n    pass\n\nclass {{K}}({{P}}):\n    pass\n\nitems = [{{x}}]\nresult = 0\nfor i in items:\n    if isinstance(i, {{K}}):\n        result += 1\nprint(len(items), result)",
+      "values": [
+        { "P": "Animal", "K": "Bird", "x": "Bird(), Animal(), Animal()" },
+        { "P": "Vehicle", "K": "Truck", "x": "Truck(), Vehicle(), Vehicle(), Truck()" },
+        {
+          "P": "Module",
+          "K": "SolarPanel",
+          "x": "Module(), SolarPanel(), SolarPanel(), Module(), Module()"
+        }
+      ],
+      "bug": ["isinstance(i, {{K}})", "isinstance(i, {{P}})"]
+    },
+    {
+      "id": "ih-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{P}}:\n    def {{m}}(self):\n        return \"{{w}}\"\n\nclass {{K}}({{P}}):\n    pass\n\n{{o}} = {{K}}()\nprint({{o}}.{{m}}())",
+      "values": [
+        { "P": "Animal", "m": "eat", "w": "eats", "K": "Cat", "o": "animal" },
+        { "P": "Robot", "m": "move", "w": "moves", "K": "Cleaner", "o": "cleaner" }
+      ],
+      "mistakes": [
+        ["class {{K}}({{P}})", "class {{K}}"],
+        ["{{o}} = {{K}}()", "{{o}} = {{K}}"],
+        ["print({{o}}.{{m}}())", "print({{m}}({{o}}))"]
+      ]
+    }
+  ]
+}

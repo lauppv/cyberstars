@@ -1,0 +1,302 @@
+{
+  "questions": [
+    {
+      "id": "js-what",
+      "text": "Ce e JSON?",
+      "options": [
+        "Un format text pentru date",
+        "Un fel de listă Python",
+        "Un program care deschide fișiere",
+        "Un mod mai rapid de a afișa numere"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-dumps",
+      "text": "Ce returnează `json.dumps(date)`?",
+      "options": [
+        "Un dicționar Python",
+        "Un fișier deschis pentru scriere",
+        "Nimic, scrie într-un fișier",
+        "Un string JSON"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "js-letter-s",
+      "text": "Prin ce diferă `json.dump` și `json.dumps`?",
+      "options": [
+        "dump e pentru o valoare, dumps pentru mai multe",
+        "dump scrie într-un fișier deschis, dumps face un string",
+        "dump face un string, dumps scrie un fișier",
+        "dumps citește datele, dump le scrie"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "js-true",
+      "text": "Cum se scrie `True` în JSON?",
+      "options": ["True", "\"True\"", "1", "true"],
+      "answer": 3
+    },
+    {
+      "id": "js-none",
+      "text": "Valoarea e None. Ce afișează?",
+      "code": "import json\n\nprint(json.dumps({\"animal\": None}))",
+      "options": [
+        "{\"animal\": None}",
+        "{\"animal\": null}",
+        "{'animal': None}",
+        "{\"animal\": \"\"}"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "js-quotes",
+      "text": "Care dintre ele e JSON corect?",
+      "options": ["{'nivel': 3}", "{\"nivel\": 3}", "{nivel: 3}", "{\"nivel\": True}"],
+      "answer": 1
+    },
+    {
+      "id": "js-tuple",
+      "text": "Ce se întâmplă cu un tuplu care trece în JSON și înapoi?",
+      "options": ["Ca tuplu, ca înainte", "Ca dicționar", "Se întoarce ca listă", "Ca None"],
+      "answer": 2
+    },
+    {
+      "id": "js-keys",
+      "text": "Cheile unui dicționar sunt numerele 1 și 2. Ce sunt după ce trec prin JSON și înapoi?",
+      "options": ["Tot numere întregi", "Numere cu virgulă", "String-uri", "Poziții într-o listă"],
+      "answer": 2
+    },
+    {
+      "id": "js-remember",
+      "text": "Un joc trebuie să-și amintească scorurile între rulări. În ce ordine?",
+      "options": [
+        "Încarcă fișierul, schimbă datele, salvează fișierul",
+        "Salvează fișierul, schimbă datele, încarcă fișierul",
+        "Schimbă datele, încarcă fișierul, salvează fișierul",
+        "Încarcă fișierul, salvează fișierul, schimbă datele"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-indent",
+      "text": "La ce folosește `indent=2` în `json.dumps(date, indent=2)`?",
+      "options": [
+        "Textul e mai scurt",
+        "Numerele păstrează două zecimale",
+        "Textul e mai ușor de citit pentru oameni",
+        "Sunt scrise doar două chei"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "js-load-line",
+      "text": "Fișierul `f` e deschis pentru citire. Care linie aduce datele înapoi?",
+      "options": [
+        "date = json.load(f)",
+        "date = json.loads(f)",
+        "date = json.dump(f)",
+        "date = f.json()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-same",
+      "text": "Se schimbă datele pe drum? Ce afișează?",
+      "code": "import json\n\ndate = {\"nivel\": 3, \"obiecte\": [\"franghie\"]}\nprint(json.loads(json.dumps(date)) == date)",
+      "options": ["False", "None", "null", "True"],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "js-text",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import json\n\n{{v}} = {{d}}\nprint(json.dumps({{v}}))",
+      "values": [
+        { "v": "nava", "d": "{\"combustibil\": 40, \"gata\": True}" },
+        { "v": "usa", "d": "{\"incuiata\": False}" },
+        { "v": "echipa", "d": "{\"capitan\": \"Ada\", \"robot\": None}" },
+        { "v": "setari", "d": "{\"sunet\": True, \"volum\": 7}" }
+      ],
+      "mistakes": [
+        ["json.dumps({{v}})", "{{v}}"],
+        ["json.dumps({{v}})", "str({{v}}).replace(\"'\", '\"')"],
+        ["json.dumps({{v}})", "json.dumps({{v}}).replace('\"', \"'\")"]
+      ]
+    },
+    {
+      "id": "js-round",
+      "kind": "holds",
+      "text": "Ce conține `back` la final?",
+      "code": "import json\n\ntext = json.dumps({{x}})\ninapoi = json.loads(text)",
+      "values": [
+        { "x": "(4, 5)" },
+        { "x": "{1: \"rosu\", 2: \"albastru\"}" },
+        { "x": "{\"punct\": (3, 8)}" }
+      ],
+      "variable": "inapoi",
+      "mistakes": [
+        ["json.loads(text)", "{{x}}"],
+        ["json.loads(text)", "text"],
+        ["json.loads(text)", "str({{x}})"]
+      ]
+    },
+    {
+      "id": "js-get",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import json\n\ntext = '{{t}}'\ndate = json.loads(text)\nprint(date[\"{{k}}\"][{{i}}])",
+      "values": [
+        {
+          "t": "{\"nava\": \"Vega\", \"echipaj\": [\"Ada\", \"Kai\"]}",
+          "k": "echipaj",
+          "i": 1,
+          "j": 0,
+          "o": "nava"
+        },
+        {
+          "t": "{\"planeta\": \"Marte\", \"luni\": [22, 12]}",
+          "k": "luni",
+          "i": 0,
+          "j": 1,
+          "o": "planeta"
+        },
+        {
+          "t": "{\"membru\": \"Mia\", \"pasi\": [300, 450, 120]}",
+          "k": "pasi",
+          "i": 2,
+          "j": 1,
+          "o": "membru"
+        }
+      ],
+      "mistakes": [
+        ["[{{i}}]", "[{{j}}]"],
+        ["[\"{{k}}\"][{{i}}]", "[\"{{k}}\"]"],
+        ["[\"{{k}}\"][{{i}}]", "[\"{{o}}\"]"]
+      ]
+    },
+    {
+      "id": "js-file",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import json\n\n{{v}} = {{d}}\nwith open(\"{{v}}.json\", \"w\") as f:\n    json.dump({{v}}, f)\n{{v}}[\"{{k}}\"] = {{x}}\nwith open(\"{{v}}.json\") as f:\n    incarcate = json.load(f)\nprint(incarcate)",
+      "values": [
+        { "v": "scoruri", "d": "{\"Ada\": 12}", "k": "Ada", "x": 30 },
+        { "v": "stoc", "d": "{\"orez\": 5, \"ceai\": 2}", "k": "sare", "x": 1 },
+        { "v": "locuri", "d": "{\"laborator\": 4, \"sala\": 20}", "k": "sala", "x": 25 }
+      ],
+      "mistakes": [
+        ["print(incarcate)", "print({{v}})"],
+        ["print(incarcate)", "print(incarcate == {{v}})"],
+        ["print(incarcate)", "print({\"{{k}}\": {{x}}})"],
+        ["print(incarcate)", "print(list(incarcate))"]
+      ]
+    },
+    {
+      "id": "js-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\n{{v}} = {{d}}\nrezultat = json.___\nprint(rezultat{{p}})",
+      "values": [
+        {
+          "v": "text",
+          "d": "'{\"nivel\": 3}'",
+          "p": "[\"nivel\"] + 1",
+          "a": "loads(text)",
+          "b": "load(text)",
+          "c": "dumps(text)",
+          "e": "dump(text)"
+        },
+        {
+          "v": "culori",
+          "d": "[\"rosu\", \"albastru\"]",
+          "p": "",
+          "a": "dumps(culori)",
+          "b": "dump(culori)",
+          "c": "loads(culori)",
+          "e": "load(culori)"
+        },
+        {
+          "v": "text",
+          "d": "'[10, 20, 30]'",
+          "p": "[2]",
+          "a": "loads(text)",
+          "b": "load(text)",
+          "c": "dumps(text)",
+          "e": "list(text)"
+        },
+        {
+          "v": "nava",
+          "d": "{\"gata\": True}",
+          "p": "",
+          "a": "dumps(nava)",
+          "b": "dump(nava)",
+          "c": "loads(nava)",
+          "e": "load(nava)"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{e}}"]
+    },
+    {
+      "id": "js-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "import json\n\n{{v}} = {{d}}\nwith open(\"{{v}}.json\", \"w\") as f:\n    ___\nwith open(\"{{v}}.json\") as f:\n    print(json.load(f))",
+      "values": [
+        { "v": "jucator", "d": "{\"nume\": \"Ada\", \"nivel\": 2}" },
+        { "v": "camere", "d": "[\"laborator\", \"sala\"]" },
+        { "v": "baterie", "d": "{\"robot\": 80}" }
+      ],
+      "answer": "json.dump({{v}}, f)",
+      "wrong": ["json.dump(f, {{v}})", "json.dumps({{v}}, f)", "f.write({{v}})"]
+    },
+    {
+      "id": "js-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import json\n\ntext = '{{t}}'\ndate = json.loads(text)\ndate[\"{{k}}\"] += {{x}}\nprint(len(date))\nprint(json.dumps(date))",
+      "values": [
+        { "t": "{\"nume\": \"Kai\", \"nivel\": 4}", "k": "nivel", "x": 1 },
+        { "t": "{\"combustibil\": 50, \"echipaj\": 3}", "k": "combustibil", "x": 20 },
+        { "t": "{\"ceai\": 6, \"orez\": 9}", "k": "orez", "x": 5 }
+      ],
+      "bug": ["] += {{x}}", "] = {{x}}"]
+    },
+    {
+      "id": "js-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{i}}\n\ndate = {{d}}\n{{e}}",
+      "values": [
+        {
+          "i": "import json",
+          "d": "{1: \"rosu\"}",
+          "e": "inapoi = json.loads(json.dumps(date))\nprint(inapoi[1])"
+        },
+        { "i": "import json", "d": "{\"nivel\": 3}", "e": "print(json.dumps(date) + 1)" },
+        { "i": "import json", "d": "{\"lumina\": True}", "e": "print(dumps(date))" }
+      ],
+      "wrong": ["KeyError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "js-lines",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "import json\n\ndate = {{d}}\nprint(json.dumps(date, indent=2))",
+      "values": [
+        { "d": "{\"nume\": \"Mia\", \"varsta\": 12}" },
+        { "d": "{\"volum\": 5, \"lumina\": False}" }
+      ],
+      "mistakes": [
+        ["json.dumps(date, indent=2)", "json.dumps(date)"],
+        ["json.dumps(date, indent=2)", "date"],
+        ["json.dumps(date, indent=2)", "json.loads(date)"]
+      ]
+    }
+  ]
+}

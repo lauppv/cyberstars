@@ -1,0 +1,255 @@
+{
+  "note": "Made by npm run make:quiz from the templates in lambda-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "la-one-7d821f",
+      "text": "What does this print?",
+      "code": "triple = lambda x: x * 3\nprint(triple(4))",
+      "options": ["12", "7", "4", "64"],
+      "answer": 0
+    },
+    {
+      "id": "la-one-88b414",
+      "text": "What does this print?",
+      "code": "area = lambda a, b: a * b\nprint(area(3, 5))",
+      "options": ["15", "8", "3", "5"],
+      "answer": 0
+    },
+    {
+      "id": "la-one-429bb9",
+      "text": "What does this print?",
+      "code": "shout = lambda word: word.upper() + \"!\"\nprint(shout(\"moon\"))",
+      "options": ["MOON!", "moon!", "MOON", "moon"],
+      "answer": 0
+    },
+    {
+      "id": "la-one-f6b8bd",
+      "text": "What does this print?",
+      "code": "half = lambda n: n / 2\nprint(half(9))",
+      "options": ["4.5", "4", "18", "7"],
+      "answer": 0
+    },
+    {
+      "id": "la-choose-1c7e55",
+      "text": "What does this print?",
+      "code": "size = lambda n: \"big\" if n > 10 else \"small\"\nprint(size(4), size(12))",
+      "options": ["small big", "big small", "big big", "small small"],
+      "answer": 0
+    },
+    {
+      "id": "la-choose-cfe6ce",
+      "text": "What does this print?",
+      "code": "fuel = lambda n: \"low\" if n < 20 else \"ok\"\nprint(fuel(5), fuel(80))",
+      "options": ["low ok", "ok low", "low low", "ok ok"],
+      "answer": 0
+    },
+    {
+      "id": "la-choose-919a4a",
+      "text": "What does this print?",
+      "code": "where = lambda n: \"near\" if n <= 100 else \"far\"\nprint(where(250), where(100))",
+      "options": ["far near", "near far", "near near", "far far"],
+      "answer": 0
+    },
+    {
+      "id": "la-apply-629556",
+      "text": "What does this print?",
+      "code": "def apply(rule, value):\n    return rule(rule(value))\n\nprint(apply(lambda x: x * 3, 2))",
+      "options": ["18", "6", "2", "54"],
+      "answer": 0
+    },
+    {
+      "id": "la-apply-0ecfb9",
+      "text": "What does this print?",
+      "code": "def twice(rule, value):\n    return rule(rule(value))\n\nprint(twice(lambda n: n - 4, 20))",
+      "options": ["12", "16", "20", "8"],
+      "answer": 0
+    },
+    {
+      "id": "la-apply-fb6a7d",
+      "text": "What does this print?",
+      "code": "def run(rule, value):\n    return rule(rule(value))\n\nprint(run(lambda w: w + \"!\", \"star\"))",
+      "options": ["star!!", "star!", "star", "star!!!"],
+      "answer": 0
+    },
+    {
+      "id": "la-holds-828dd1",
+      "text": "What is in `result` at the end?",
+      "code": "def use(rule, value):\n    return rule(value)\n\nresult = use(lambda x: x + 7, 3)",
+      "options": ["10", "3", "21", "-4"],
+      "answer": 0
+    },
+    {
+      "id": "la-holds-d455d3",
+      "text": "What is in `result` at the end?",
+      "code": "def apply(job, value):\n    return job(value)\n\nresult = apply(lambda w: w.upper(), \"star\")",
+      "options": ["'STAR'", "'star'", "'starstar'", "'Star'"],
+      "answer": 0
+    },
+    {
+      "id": "la-holds-c50cf3",
+      "text": "What is in `result` at the end?",
+      "code": "def run(rule, value):\n    return rule(value)\n\nresult = run(lambda n: n > 5, 8)",
+      "options": ["True", "8", "False", "13"],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-e6bf49",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "double = ___\nprint(double(3), double(8))",
+      "output": "6 16",
+      "options": ["lambda x: x * 2", "lambda: x * 2", "lambda x: 2", "lambda x: x + 2"],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-863c8c",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "minus = ___\nprint(minus(9, 2), minus(5, 4))",
+      "output": "7 1",
+      "options": ["lambda a, b: a - b", "lambda a, b: b - a", "lambda a: a - b", "lambda: a - b"],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-0d6555",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "price = ___\nprint(price(10), price(0))",
+      "output": "15 5",
+      "options": ["lambda n: n + 5", "lambda n: 5", "lambda 5: n + 5", "lambda n: n * 5"],
+      "answer": 0
+    },
+    {
+      "id": "la-bad-b6ac83",
+      "text": "Which line stops this program from printing this?",
+      "code": "double = lambda n: n ** 2\nnext_one = lambda n: n + 1\nprint(double(6))\nprint(next_one(9))",
+      "output": "12\n10",
+      "options": [
+        "double = lambda n: n ** 2",
+        "next_one = lambda n: n + 1",
+        "print(double(6))",
+        "print(next_one(9))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-bad-7a2166",
+      "text": "Which line stops this program from printing this?",
+      "code": "triple = lambda n: n + 3\nhalf = lambda n: n / 2\nprint(triple(5))\nprint(half(8))",
+      "output": "15\n4.0",
+      "options": [
+        "triple = lambda n: n + 3",
+        "half = lambda n: n / 2",
+        "print(triple(5))",
+        "print(half(8))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-bad-365728",
+      "text": "Which line stops this program from printing this?",
+      "code": "shout = lambda n: n.lower()\nsize = lambda n: len(n)\nprint(shout(\"moon\"))\nprint(size(\"rocket\"))",
+      "output": "MOON\n6",
+      "options": [
+        "shout = lambda n: n.lower()",
+        "size = lambda n: len(n)",
+        "print(shout(\"moon\"))",
+        "print(size(\"rocket\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-error-211122",
+      "text": "Which error stops this program?",
+      "code": "add = lambda a: a + b\nprint(add(2))",
+      "options": ["NameError", "ZeroDivisionError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "la-error-ca80b3",
+      "text": "Which error stops this program?",
+      "code": "half = lambda n: 10 / n\nprint(half(0))",
+      "options": ["ZeroDivisionError", "NameError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "la-error-044191",
+      "text": "Which error stops this program?",
+      "code": "greet = lambda name: \"hello \" + name\nprint(greet(7))",
+      "options": ["TypeError", "NameError", "ZeroDivisionError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "la-which-11b5ab",
+      "text": "Which program shows this?",
+      "output": "36",
+      "options": [
+        "def use(rule, value):\n    print(rule(value))\n\nuse(lambda n: n * n, 6)",
+        "def use(rule, value):\n    print(rule(value))\n\nuse(lambda n: n + n, 6)",
+        "def use(rule, value):\n    print(rule(value))\n\nuse(lambda n: n * 2 + 1, 6)",
+        "def use(rule, value):\n    print(value * 2)\n\nuse(lambda n: n * n, 6)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-which-01050e",
+      "text": "Which program shows this?",
+      "output": "6",
+      "options": [
+        "def check(rule, value):\n    print(rule(value))\n\ncheck(lambda word: len(word), \"rocket\")",
+        "def check(rule, value):\n    print(rule(value))\n\ncheck(lambda word: word, \"rocket\")",
+        "def check(rule, value):\n    print(rule(value))\n\ncheck(lambda word: len(word) + 1, \"rocket\")",
+        "def check(rule, value):\n    print(value * 2)\n\ncheck(lambda word: len(word), \"rocket\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-which-5f3965",
+      "text": "Which program shows this?",
+      "output": "49",
+      "options": [
+        "def run(rule, value):\n    print(rule(value))\n\nrun(lambda x: x - 1, 50)",
+        "def run(rule, value):\n    print(rule(value))\n\nrun(lambda x: x + 1, 50)",
+        "def run(rule, value):\n    print(rule(value))\n\nrun(lambda x: 1 - x, 50)",
+        "def run(rule, value):\n    print(value * 2)\n\nrun(lambda x: x - 1, 50)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-line-c5e463",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\nprint(state(3))\nprint(state(0))",
+      "output": "open\nclosed",
+      "options": [
+        "state = lambda n: \"open\" if n > 0 else \"closed\"",
+        "state = lambda n: \"closed\" if n > 0 else \"open\"",
+        "state = lambda n: if n > 0 \"open\" else \"closed\"",
+        "state = lambda: \"open\" if n > 0 else \"closed\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-line-98bd73",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\nprint(label(20))\nprint(label(31))",
+      "output": "fine\nhot",
+      "options": [
+        "label = lambda n: \"hot\" if n > 30 else \"fine\"",
+        "label = lambda n: \"fine\" if n > 30 else \"hot\"",
+        "label = lambda n: if n > 30 \"hot\" else \"fine\"",
+        "label = lambda: \"hot\" if n > 30 else \"fine\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "la-gap-line-624ffe",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\nprint(size(50))\nprint(size(8))",
+      "output": "deep\nshallow",
+      "options": [
+        "size = lambda n: \"deep\" if n >= 50 else \"shallow\"",
+        "size = lambda n: \"shallow\" if n >= 50 else \"deep\"",
+        "size = lambda n: if n >= 50 \"deep\" else \"shallow\"",
+        "size = lambda: \"deep\" if n >= 50 else \"shallow\""
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "note": "Made by npm run make:quiz from the templates in slicing-steps-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ss-neg-db667e",
+      "text": "What does this print?",
+      "code": "planet = \"Saturn\"\nprint(planet[-1])",
+      "options": ["n", "a", "Satur", "r"],
+      "answer": 0
+    },
+    {
+      "id": "ss-neg-b71fcb",
+      "text": "What does this print?",
+      "code": "word = \"rocket\"\nprint(word[-2])",
+      "options": ["e", "c", "et", "rock"],
+      "answer": 0
+    },
+    {
+      "id": "ss-neg-16b35f",
+      "text": "What does this print?",
+      "code": "code = \"ABCDEFGH\"\nprint(code[-3])",
+      "options": ["F", "D", "FGH", "ABCDE"],
+      "answer": 0
+    },
+    {
+      "id": "ss-neg-52cfd0",
+      "text": "What does this print?",
+      "code": "name = \"Cortez\"\nprint(name[-4])",
+      "options": ["r", "e", "rtez", "Co"],
+      "answer": 0
+    },
+    {
+      "id": "ss-step-ec6e27",
+      "text": "What does this print?",
+      "code": "code = \"ABCDEFGH\"\nprint(code[::2])",
+      "options": ["ACEG", "CDEFGH", "AB", "HFDB"],
+      "answer": 0
+    },
+    {
+      "id": "ss-step-9b2004",
+      "text": "What does this print?",
+      "code": "signal = \"S1T2A3R\"\nprint(signal[::2])",
+      "options": ["STAR", "T2A3R", "S1", "RATS"],
+      "answer": 0
+    },
+    {
+      "id": "ss-step-b41dd8",
+      "text": "What does this print?",
+      "code": "word = \"navigator\"\nprint(word[::3])",
+      "options": ["nit", "igator", "nav", "rav"],
+      "answer": 0
+    },
+    {
+      "id": "ss-holds-rev-1e01cf",
+      "text": "What is in `back` at the end?",
+      "code": "planet = \"Saturn\"\nback = planet[::-1]",
+      "options": ["'nrutaS'", "'n'", "'Satur'", "'Saturn'"],
+      "answer": 0
+    },
+    {
+      "id": "ss-holds-rev-1e646b",
+      "text": "What is in `mirror` at the end?",
+      "code": "word = \"rocket\"\nmirror = word[::-1]",
+      "options": ["'tekcor'", "'t'", "'rocke'", "'rocket'"],
+      "answer": 0
+    },
+    {
+      "id": "ss-holds-rev-85aa19",
+      "text": "What is in `back` at the end?",
+      "code": "code = \"A1B2\"\nback = code[::-1]",
+      "options": ["'2B1A'", "'2'", "'A1B'", "'A1B2'"],
+      "answer": 0
+    },
+    {
+      "id": "ss-gap-8f38d7",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "planet = \"Jupiter\"\nprint(planet[___])",
+      "output": "ter",
+      "options": ["-3:", ":-3", "3:", "-3"],
+      "answer": 0
+    },
+    {
+      "id": "ss-gap-9b6cdf",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "planet = \"Mercury\"\nprint(planet[___])",
+      "output": "Mercur",
+      "options": [":-1", "-1", "1:", "::-1"],
+      "answer": 0
+    },
+    {
+      "id": "ss-gap-16fdd7",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "code = \"ABCDEFGH\"\nprint(code[___])",
+      "output": "ACEG",
+      "options": ["::2", "1::2", ":2", "2:"],
+      "answer": 0
+    },
+    {
+      "id": "ss-gap-185b68",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "word = \"rocket\"\nprint(word[___])",
+      "output": "tekcor",
+      "options": ["::-1", "-1", ":-1", "::1"],
+      "answer": 0
+    },
+    {
+      "id": "ss-bad-last-818d18",
+      "text": "Which line stops this program from printing this?",
+      "code": "planet = \"Saturn\"\nfirst = planet[0]\nlast = planet[1]\nprint(first + last)",
+      "output": "Sn",
+      "options": [
+        "last = planet[1]",
+        "first = planet[0]",
+        "planet = \"Saturn\"",
+        "print(first + last)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-bad-last-432a50",
+      "text": "Which line stops this program from printing this?",
+      "code": "word = \"rocket\"\nfirst = word[0]\nlast = word[1]\nprint(first + last)",
+      "output": "rt",
+      "options": ["last = word[1]", "first = word[0]", "word = \"rocket\"", "print(first + last)"],
+      "answer": 0
+    },
+    {
+      "id": "ss-bad-last-3b093c",
+      "text": "Which line stops this program from printing this?",
+      "code": "code = \"X7Y9\"\nfirst = code[0]\nlast = code[1]\nprint(first + last)",
+      "output": "X9",
+      "options": ["last = code[1]", "first = code[0]", "code = \"X7Y9\"", "print(first + last)"],
+      "answer": 0
+    },
+    {
+      "id": "ss-bad-last-c4d6fb",
+      "text": "Which line stops this program from printing this?",
+      "code": "name = \"Lance\"\nfirst = name[0]\nlast = name[1]\nprint(first + last)",
+      "output": "Le",
+      "options": ["last = name[1]", "first = name[0]", "name = \"Lance\"", "print(first + last)"],
+      "answer": 0
+    },
+    {
+      "id": "ss-which-list-0155f3",
+      "text": "Which program shows this?",
+      "output": "[10, 30, 50]",
+      "options": [
+        "numbers = [10, 20, 30, 40, 50]\nprint(numbers[::2])",
+        "numbers = [10, 20, 30, 40, 50]\nprint(numbers[2:])",
+        "numbers = [10, 20, 30, 40, 50]\nprint(numbers[:2])",
+        "numbers = [10, 20, 30, 40, 50]\nprint(numbers[::-2])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-which-list-5e59c0",
+      "text": "Which program shows this?",
+      "output": "['Ken', 'Lance', 'Tommy']",
+      "options": [
+        "crew = [\"Tommy\", \"Lance\", \"Ken\"]\nprint(crew[::-1])",
+        "crew = [\"Tommy\", \"Lance\", \"Ken\"]\nprint(crew[-1])",
+        "crew = [\"Tommy\", \"Lance\", \"Ken\"]\nprint(crew[:-1])",
+        "crew = [\"Tommy\", \"Lance\", \"Ken\"]\nprint(crew[::1])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-which-list-4fa48d",
+      "text": "Which program shows this?",
+      "output": "[5, 6]",
+      "options": [
+        "levels = [1, 2, 3, 4, 5, 6]\nprint(levels[-2:])",
+        "levels = [1, 2, 3, 4, 5, 6]\nprint(levels[:-2])",
+        "levels = [1, 2, 3, 4, 5, 6]\nprint(levels[-2])",
+        "levels = [1, 2, 3, 4, 5, 6]\nprint(levels[::-2])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-which-list-262223",
+      "text": "Which program shows this?",
+      "output": "['green', 'pink']",
+      "options": [
+        "colors = [\"red\", \"green\", \"blue\", \"pink\", \"gray\"]\nprint(colors[1::2])",
+        "colors = [\"red\", \"green\", \"blue\", \"pink\", \"gray\"]\nprint(colors[::2])",
+        "colors = [\"red\", \"green\", \"blue\", \"pink\", \"gray\"]\nprint(colors[1:2])",
+        "colors = [\"red\", \"green\", \"blue\", \"pink\", \"gray\"]\nprint(colors[:1:2])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-input-rev-b357c8",
+      "text": "What did the user type?",
+      "code": "word = input()\nprint(word[::-1])",
+      "output": "srats",
+      "options": ["stars", "srats", "star", "rats"],
+      "answer": 0
+    },
+    {
+      "id": "ss-input-rev-0f7623",
+      "text": "What did the user type?",
+      "code": "name = input()\nprint(name[::-1])",
+      "output": "sraM",
+      "options": ["Mars", "sraM", "mars", "Mar"],
+      "answer": 0
+    },
+    {
+      "id": "ss-input-rev-df6342",
+      "text": "What did the user type?",
+      "code": "text = input()\nprint(text[::-1])",
+      "output": "tenalp",
+      "options": ["planet", "tenalp", "plane", "lanet"],
+      "answer": 0
+    },
+    {
+      "id": "ss-gap-tail-afaee2",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "numbers = [10, 20, 30, 40, 50]\n___\nprint(tail)",
+      "output": "[40, 50]",
+      "options": [
+        "tail = numbers[-2:]",
+        "tail = numbers[:-2]",
+        "tail = numbers[-2]",
+        "tail = numbers[2:]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ss-gap-tail-ead271",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\", \"Phil\"]\n___\nprint(last)",
+      "output": "['Mia', 'Phil']",
+      "options": ["last = crew[-2:]", "last = crew[:-2]", "last = crew[-2]", "last = crew[2:]"],
+      "answer": 0
+    },
+    {
+      "id": "ss-gap-tail-a1a3fb",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "scores = [7, 3, 9, 4, 8]\n___\nprint(end)",
+      "output": "[4, 8]",
+      "options": ["end = scores[-2:]", "end = scores[:-2]", "end = scores[-2]", "end = scores[2:]"],
+      "answer": 0
+    }
+  ]
+}

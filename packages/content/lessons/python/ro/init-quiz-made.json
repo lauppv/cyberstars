@@ -1,0 +1,262 @@
+{
+  "note": "Made by npm run make:quiz from the templates in init-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "in-args-d81cfa",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza=10):\n        self.nume = nume\n        self.viteza = viteza\n\nsperanta = Nava(\"Speranta\")\nprint(speranta.nume, speranta.viteza)",
+      "options": ["Speranta 10", "Speranta None", "10 Speranta", "Speranta"],
+      "answer": 0
+    },
+    {
+      "id": "in-args-dc8592",
+      "text": "Ce afișează?",
+      "code": "class Camera:\n    def __init__(self, locuri, etaj=1):\n        self.locuri = locuri\n        self.etaj = etaj\n\nlaborator = Camera(4, 2)\nprint(laborator.locuri, laborator.etaj)",
+      "options": ["4 2", "4 1", "2 4", "2 1"],
+      "answer": 0
+    },
+    {
+      "id": "in-args-67f1d7",
+      "text": "Ce afișează?",
+      "code": "class Robot:\n    def __init__(self, energie, nivel=5):\n        self.energie = energie\n        self.nivel = nivel\n\nrob = Robot(nivel=3, energie=80)\nprint(rob.energie, rob.nivel)",
+      "options": ["80 3", "3 80", "80 5", "3 5"],
+      "answer": 0
+    },
+    {
+      "id": "in-args-aa9067",
+      "text": "Ce afișează?",
+      "code": "class Excursie:\n    def __init__(self, zile, locuri=20):\n        self.zile = zile\n        self.locuri = locuri\n\nexcursie = Excursie(7)\nprint(excursie.zile, excursie.locuri)",
+      "options": ["7 20", "20 7", "7 7", "7 0"],
+      "answer": 0
+    },
+    {
+      "id": "in-work-out-7ca00b",
+      "text": "Ce conține `result` la final?",
+      "code": "class Cutie:\n    def __init__(self, latime, inaltime):\n        self.arie = latime * inaltime\n\ncutie = Cutie(6, 4)\nrezultat = cutie.arie",
+      "options": ["24", "10", "6", "4"],
+      "answer": 0
+    },
+    {
+      "id": "in-work-out-24c617",
+      "text": "Ce conține `result` la final?",
+      "code": "class Comanda:\n    def __init__(self, pret, numar):\n        self.total = pret * numar\n\ncomanda = Comanda(15, 3)\nrezultat = comanda.total",
+      "options": ["45", "18", "15", "3"],
+      "answer": 0
+    },
+    {
+      "id": "in-work-out-127102",
+      "text": "Ce conține `result` la final?",
+      "code": "class Excursie:\n    def __init__(self, zile, ore):\n        self.total = zile * ore\n\nexcursie = Excursie(5, 8)\nrezultat = excursie.total",
+      "options": ["40", "13", "5", "8"],
+      "answer": 0
+    },
+    {
+      "id": "in-lists-60caed",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def __init__(self):\n        self.marfa = []\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.marfa.append(\"apa\")\nfulger.marfa.append(\"mancare\")\nprint(speranta.marfa, fulger.marfa)",
+      "options": [
+        "['apa'] ['mancare']",
+        "['apa', 'mancare'] ['apa', 'mancare']",
+        "['mancare'] ['apa']",
+        "['apa', 'mancare'] []"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-lists-a7af38",
+      "text": "Ce afișează?",
+      "code": "class Echipa:\n    def __init__(self):\n        self.membri = []\n\nrosii = Echipa()\nalbastri = Echipa()\nrosii.membri.append(\"Ada\")\nalbastri.membri.append(\"Kai\")\nprint(rosii.membri, albastri.membri)",
+      "options": [
+        "['Ada'] ['Kai']",
+        "['Ada', 'Kai'] ['Ada', 'Kai']",
+        "['Kai'] ['Ada']",
+        "['Ada', 'Kai'] []"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-lists-656caa",
+      "text": "Ce afișează?",
+      "code": "class Ghiozdan:\n    def __init__(self):\n        self.lucruri = []\n\nal_meu = Ghiozdan()\nal_tau = Ghiozdan()\nal_meu.lucruri.append(\"funie\")\nal_tau.lucruri.append(\"harta\")\nprint(al_meu.lucruri, al_tau.lucruri)",
+      "options": [
+        "['funie'] ['harta']",
+        "['funie', 'harta'] ['funie', 'harta']",
+        "['harta'] ['funie']",
+        "['funie', 'harta'] []"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-error-3e5b31",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\nsperanta = Nava(\"Speranta\")\nprint(speranta.viteza)",
+      "options": ["TypeError", "AttributeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "in-error-247197",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Robot:\n    def __init__(self, nume, energie):\n        self.nume = nume\n        energie = energie\n\nrob = Robot(\"Rob\", 40)\nprint(rob.energie)",
+      "options": ["AttributeError", "TypeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "in-error-056189",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Camera:\n    def __init__(self, nume, locuri):\n        self.nume = nume\n        self.locuri = locuri\n\nlaborator = Camera(\"laborator\", 4)\nprint(locuri)",
+      "options": ["NameError", "TypeError", "AttributeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "in-error-af46b0",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Planeta:\n    def __init__(self, nume, luni):\n        self.nume = nume\n        self.luni = int(luni)\n\nmarte = Planeta(\"Mars\", \"zece\")\nprint(marte.luni)",
+      "options": ["ValueError", "TypeError", "AttributeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-739bdf",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    def ___(self, viteza):\n        self.viteza = viteza\n\nprint(Nava(12).viteza)",
+      "output": "12",
+      "options": ["__init__", "init", "_init_", "__start__"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-eac50e",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Carte:\n    def ___(self, pagini):\n        self.pagini = pagini\n\nprint(Carte(300).pagini)",
+      "output": "300",
+      "options": ["__init__", "init", "_init_", "__start__"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-fc00bc",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Camera:\n    def ___(self, nume):\n        self.nume = nume\n\nprint(Camera(\"laborator\").nume)",
+      "output": "laborator",
+      "options": ["__init__", "init", "_init_", "__start__"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-line-28c902",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        ___\n\nfulger = Nava(\"Fulger\", 30)\nprint(fulger.nume, fulger.viteza)",
+      "output": "Fulger 30",
+      "options": [
+        "self.viteza = viteza",
+        "viteza = viteza",
+        "viteza = self.viteza",
+        "self = viteza"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-line-bb195a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Elev:\n    def __init__(self, nume, nivel):\n        self.nume = nume\n        ___\n\nprimul = Elev(\"Mia\", 4)\nprint(primul.nume, primul.nivel)",
+      "output": "Mia 4",
+      "options": ["self.nivel = nivel", "nivel = nivel", "nivel = self.nivel", "self = nivel"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-line-bd0070",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Planeta:\n    def __init__(self, nume, luni):\n        self.nume = nume\n        ___\n\nmarte = Planeta(\"Mars\", 2)\nprint(marte.nume, marte.luni)",
+      "output": "Mars 2",
+      "options": ["self.luni = luni", "luni = luni", "luni = self.luni", "self = luni"],
+      "answer": 0
+    },
+    {
+      "id": "in-bad-4c282b",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Comanda:\n    def __init__(self, pret, numar):\n        self.pret = pret\n        self.numar = numar\n        self.total = pret + numar\n\ncomanda = Comanda(9, 4)\nprint(comanda.pret, comanda.numar, comanda.total)",
+      "output": "9 4 36",
+      "options": [
+        "self.total = pret + numar",
+        "self.numar = numar",
+        "comanda = Comanda(9, 4)",
+        "print(comanda.pret, comanda.numar, comanda.total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-bad-c63e8d",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Bilet:\n    def __init__(self, pret, locuri):\n        self.pret = pret\n        self.locuri = locuri\n        self.total = pret + locuri\n\nbilet = Bilet(25, 3)\nprint(bilet.pret, bilet.locuri, bilet.total)",
+      "output": "25 3 75",
+      "options": [
+        "self.total = pret + locuri",
+        "self.locuri = locuri",
+        "bilet = Bilet(25, 3)",
+        "print(bilet.pret, bilet.locuri, bilet.total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-bad-a75c5d",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Carte:\n    def __init__(self, pagini, numar):\n        self.pagini = pagini\n        self.numar = numar\n        self.total = pagini + numar\n\ncarte = Carte(120, 5)\nprint(carte.pagini, carte.numar, carte.total)",
+      "output": "120 5 600",
+      "options": [
+        "self.total = pagini + numar",
+        "self.numar = numar",
+        "self.pagini = pagini",
+        "carte = Carte(120, 5)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-which-5b8945",
+      "text": "Care program afișează asta?",
+      "output": "6",
+      "options": [
+        "class Nava:\n    def __init__(self, echipaj):\n        self.echipaj = echipaj\n\nsperanta = Nava(6)\nprint(speranta.echipaj)",
+        "class Nava:\n    def __init__(echipaj):\n        self.echipaj = echipaj\n\nsperanta = Nava(6)\nprint(speranta.echipaj)",
+        "class Nava:\n    def __init__(self, echipaj):\n        echipaj = echipaj\n\nsperanta = Nava(6)\nprint(speranta.echipaj)",
+        "class Nava:\n    def __init__(self, echipaj):\n        self.echipaj = echipaj\n\nsperanta = Nava()\nprint(speranta.echipaj)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-which-861291",
+      "text": "Care program afișează asta?",
+      "output": "45",
+      "options": [
+        "class Cutie:\n    def __init__(self, marime):\n        self.marime = marime\n\ncutie = Cutie(45)\nprint(cutie.marime)",
+        "class Cutie:\n    def __init__(marime):\n        self.marime = marime\n\ncutie = Cutie(45)\nprint(cutie.marime)",
+        "class Cutie:\n    def __init__(self, marime):\n        marime = marime\n\ncutie = Cutie(45)\nprint(cutie.marime)",
+        "class Cutie:\n    def __init__(self, marime):\n        self.marime = marime\n\ncutie = Cutie()\nprint(cutie.marime)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-which-6b924b",
+      "text": "Care program afișează asta?",
+      "output": "Bip",
+      "options": [
+        "class Robot:\n    def __init__(self, nume):\n        self.nume = nume\n\nprimul = Robot(\"Bip\")\nprint(primul.nume)",
+        "class Robot:\n    def __init__(nume):\n        self.nume = nume\n\nprimul = Robot(\"Bip\")\nprint(primul.nume)",
+        "class Robot:\n    def __init__(self, nume):\n        nume = nume\n\nprimul = Robot(\"Bip\")\nprint(primul.nume)",
+        "class Robot:\n    def __init__(self, nume):\n        self.nume = nume\n\nprimul = Robot()\nprint(primul.nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-input-695799",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "class Ecuson:\n    def __init__(self, nume):\n        self.cod = nume[0] + str(len(nume))\n\necuson = Ecuson(input())\nprint(ecuson.cod)",
+      "output": "o6",
+      "options": ["orbita", "cometa", "luna", "planeta"],
+      "answer": 0
+    },
+    {
+      "id": "in-input-98365b",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "class Ecuson:\n    def __init__(self, nume):\n        self.cod = nume[0] + str(len(nume))\n\necuson = Ecuson(input())\nprint(ecuson.cod)",
+      "output": "s5",
+      "options": ["stele", "stea", "planeta", "luna"],
+      "answer": 0
+    }
+  ]
+}

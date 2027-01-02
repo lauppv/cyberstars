@@ -1,0 +1,284 @@
+{
+  "note": "Made by npm run make:quiz from the templates in kwargs-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "kw-prints-4d6756",
+      "text": "Ce afișează?",
+      "code": "def arata(**detalii):\n    print(detalii)\n\narata(planeta=\"Marte\", luni=2)",
+      "options": ["{'planeta': 'Marte', 'luni': 2}", "['planeta', 'luni']", "['Marte', 2]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "kw-prints-f01f01",
+      "text": "Ce afișează?",
+      "code": "def comanda(**optiuni):\n    print(optiuni)\n\ncomanda(marime=\"mare\", bucati=3)",
+      "options": ["{'marime': 'mare', 'bucati': 3}", "['marime', 'bucati']", "['mare', 3]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "kw-prints-e47283",
+      "text": "Ce afișează?",
+      "code": "def face(**setari):\n    print(setari)\n\nface(sunet=\"pornit\", lumina=\"oprit\")",
+      "options": [
+        "{'sunet': 'pornit', 'lumina': 'oprit'}",
+        "['sunet', 'lumina']",
+        "['pornit', 'oprit']",
+        "2"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-loop-p-0386b6",
+      "text": "Ce afișează?",
+      "code": "def fisa(nume, **detalii):\n    print(nume)\n    for k, v in detalii.items():\n        print(k, v)\n\nfisa(\"Mia\", rol=\"medic\", nivel=4)",
+      "options": [
+        "Mia\nrol medic\nnivel 4",
+        "Mia\nmedic\n4",
+        "Mia\nrol\nnivel",
+        "{'rol': 'medic', 'nivel': 4}\nrol medic\nnivel 4"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-loop-p-56f77a",
+      "text": "Ce afișează?",
+      "code": "def jurnal(eveniment, **etichete):\n    print(eveniment)\n    for k, v in etichete.items():\n        print(k, v)\n\njurnal(\"aterizare\", zi=12, nava=\"Hope\")",
+      "options": [
+        "aterizare\nzi 12\nnava Hope",
+        "aterizare\n12\nHope",
+        "aterizare\nzi\nnava",
+        "{'zi': 12, 'nava': 'Hope'}\nzi 12\nnava Hope"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-loop-p-a75c98",
+      "text": "Ce afișează?",
+      "code": "def comanda(produs, **optiuni):\n    print(produs)\n    for k, v in optiuni.items():\n        print(k, v)\n\ncomanda(\"lampa\", culoare=\"rosu\", marime=\"mare\")",
+      "options": [
+        "lampa\nculoare rosu\nmarime mare",
+        "lampa\nrosu\nmare",
+        "lampa\nculoare\nmarime",
+        "{'culoare': 'rosu', 'marime': 'mare'}\nculoare rosu\nmarime mare"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-holds-57dd8d",
+      "text": "Ce conține `result` la final?",
+      "code": "def ecuson(nume, **detalii):\n    return detalii\n\nrezultat = ecuson(\"Ada\", punte=3)",
+      "options": ["{'punte': 3}", "'Ada'", "('Ada', {'punte': 3})", "['punte']"],
+      "answer": 0
+    },
+    {
+      "id": "kw-holds-db346a",
+      "text": "Ce conține `result` la final?",
+      "code": "def jurnal(eveniment, **etichete):\n    return etichete\n\nrezultat = jurnal(\"andocare\", camera=\"laborator\", zi=5)",
+      "options": [
+        "{'camera': 'laborator', 'zi': 5}",
+        "'andocare'",
+        "('andocare', {'camera': 'laborator', 'zi': 5})",
+        "['camera', 'zi']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-holds-00c174",
+      "text": "Ce conține `result` la final?",
+      "code": "def comanda(produs, **optiuni):\n    return optiuni\n\nrezultat = comanda(\"combustibil\", bucati=8)",
+      "options": ["{'bucati': 8}", "'combustibil'", "('combustibil', {'bucati': 8})", "['bucati']"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-def-45af89",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def ecuson(nume, ___):\n    print(nume, detalii)\n\necuson(\"Alan\", punte=1)",
+      "output": "Alan {'punte': 1}",
+      "options": ["**detalii", "*detalii", "detalii", "punte"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-def-8a7ce3",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def jurnal(eveniment, ___):\n    print(eveniment, etichete)\n\njurnal(\"aterizare\", nava=\"Hope\")",
+      "output": "aterizare {'nava': 'Hope'}",
+      "options": ["**etichete", "*etichete", "etichete", "nava"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-def-c0902c",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def comanda(produs, ___):\n    print(produs, optiuni)\n\ncomanda(\"lampa\", culoare=\"verde\")",
+      "output": "lampa {'culoare': 'verde'}",
+      "options": ["**optiuni", "*optiuni", "optiuni", "culoare"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-call-ea62ea",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def ecuson(nume, **detalii):\n    print(nume, len(detalii))\n\ndate = {\"rol\": \"pilot\", \"punte\": 1}\necuson(\"Grace\", ___)",
+      "output": "Grace 2",
+      "options": ["**date", "*date", "date", "date=date"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-call-b1b336",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def comanda(produs, **optiuni):\n    print(produs, len(optiuni))\n\nsetari = {\"culoare\": \"rosu\", \"marime\": \"mare\", \"bucati\": 2}\ncomanda(\"lampa\", ___)",
+      "output": "lampa 3",
+      "options": ["**setari", "*setari", "setari", "date=setari"],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-call-6b86bf",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def jurnal(eveniment, **etichete):\n    print(eveniment, len(etichete))\n\ndate = {\"zi\": 9, \"nava\": \"Vega\"}\njurnal(\"andocare\", ___)",
+      "output": "andocare 2",
+      "options": ["**date", "*date", "date", "date=date"],
+      "answer": 0
+    },
+    {
+      "id": "kw-bad-c6cc10",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def ecuson(nume, **detalii):\n    print(nume)\n    for k, v in detalii.items():\n        print(k, v)\n\ndate = {\"rol\": \"pilot\", \"punte\": 1}\necuson(\"Alan\", date)",
+      "output": "Alan\nrol pilot\npunte 1",
+      "options": [
+        "ecuson(\"Alan\", date)",
+        "date = {\"rol\": \"pilot\", \"punte\": 1}",
+        "print(k, v)",
+        "print(nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-bad-bf8400",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def fisa(camera, **stoc):\n    print(camera)\n    for k, v in stoc.items():\n        print(k, v)\n\npunctaje = {\"apa\": 40, \"mancare\": 12}\nfisa(\"laborator\", punctaje)",
+      "output": "laborator\napa 40\nmancare 12",
+      "options": [
+        "fisa(\"laborator\", punctaje)",
+        "punctaje = {\"apa\": 40, \"mancare\": 12}",
+        "print(k, v)",
+        "print(camera)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-bad-2d16dd",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def rezerva(nume, **optiuni):\n    print(nume)\n    for k, v in optiuni.items():\n        print(k, v)\n\ndate = {\"locuri\": 2, \"geam\": True}\nrezerva(\"Mia\", date)",
+      "output": "Mia\nlocuri 2\ngeam True",
+      "options": [
+        "rezerva(\"Mia\", date)",
+        "date = {\"locuri\": 2, \"geam\": True}",
+        "print(k, v)",
+        "print(nume)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-error-eb498b",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def ecuson(nume, **detalii):\n    print(detalii[\"punte\"])\n\necuson(\"Ada\", rol=\"pilot\")",
+      "options": ["KeyError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "kw-error-fbbbb9",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def jurnal(eveniment, **etichete):\n    print(eveniment + etichete[\"zi\"])\n\njurnal(\"andocare\", zi=5)",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "kw-error-153ef1",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def comanda(produs, **optiuni):\n    print(culoare)\n\ncomanda(\"lampa\", culoare=\"rosu\")",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "kw-which-e96527",
+      "text": "Care program afișează asta?",
+      "output": "(4, 7) {'nava': 'Hope'}",
+      "options": [
+        "def jurnal(*numere, **etichete):\n    print(numere, etichete)\n\njurnal(4, 7, nava=\"Hope\")",
+        "def jurnal(*numere, **etichete):\n    print(numere, etichete)\n\njurnal(4, 7, \"Hope\")",
+        "def jurnal(*numere, **etichete):\n    print(etichete, numere)\n\njurnal(4, 7, nava=\"Hope\")",
+        "def jurnal(*numere, **etichete):\n    print(numere, list(etichete))\n\njurnal(4, 7, nava=\"Hope\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-which-93ee47",
+      "text": "Care program afișează asta?",
+      "output": "(1, 2, 3) {'marime': 8}",
+      "options": [
+        "def arata(*numere, **detalii):\n    print(numere, detalii)\n\narata(1, 2, 3, marime=8)",
+        "def arata(*numere, **detalii):\n    print(numere, detalii)\n\narata(1, 2, 3, 8)",
+        "def arata(*numere, **detalii):\n    print(detalii, numere)\n\narata(1, 2, 3, marime=8)",
+        "def arata(*numere, **detalii):\n    print(numere, list(detalii))\n\narata(1, 2, 3, marime=8)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-which-bfe4cf",
+      "text": "Care program afișează asta?",
+      "output": "('rosu', 5) {'viteza': 30}",
+      "options": [
+        "def face(*numere, **optiuni):\n    print(numere, optiuni)\n\nface(\"rosu\", 5, viteza=30)",
+        "def face(*numere, **optiuni):\n    print(numere, optiuni)\n\nface(\"rosu\", 5, 30)",
+        "def face(*numere, **optiuni):\n    print(optiuni, numere)\n\nface(\"rosu\", 5, viteza=30)",
+        "def face(*numere, **optiuni):\n    print(numere, list(optiuni))\n\nface(\"rosu\", 5, viteza=30)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-line-e85e67",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def arata(**detalii):\n    ___\n        print(k, v)\n\narata(varsta=36, oras=\"Londra\")",
+      "output": "varsta 36\noras Londra",
+      "options": [
+        "for k, v in detalii.items():",
+        "for k, v in detalii:",
+        "for k in detalii.items():",
+        "for v, k in detalii.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-line-afef46",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def stoc(**optiuni):\n    ___\n        print(k, v)\n\nstoc(combustibil=40, apa=25)",
+      "output": "combustibil 40\napa 25",
+      "options": [
+        "for k, v in optiuni.items():",
+        "for k, v in optiuni:",
+        "for k in optiuni.items():",
+        "for v, k in optiuni.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-gap-line-418fee",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def fisa(**detalii):\n    ___\n        print(k, v)\n\nfisa(rol=\"bucatar\", punte=2)",
+      "output": "rol bucatar\npunte 2",
+      "options": [
+        "for k, v in detalii.items():",
+        "for k, v in detalii:",
+        "for k in detalii.items():",
+        "for v, k in detalii.items():"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kw-input-df2023",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def ecuson(**detalii):\n    print(detalii)\n\necuson(rol=input(), punte=int(input()))",
+      "output": "{'rol': 'pilot', 'punte': 3}",
+      "options": ["pilot\n3", "3\npilot", "pilot\n4", "bucatar\n3"],
+      "answer": 0
+    }
+  ]
+}

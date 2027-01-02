@@ -1,0 +1,302 @@
+{
+  "questions": [
+    {
+      "id": "js-what",
+      "text": "What is JSON?",
+      "options": [
+        "A text format for data",
+        "A kind of Python list",
+        "A program that opens files",
+        "A faster way to print numbers"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-dumps",
+      "text": "What does `json.dumps(data)` give back?",
+      "options": [
+        "A Python dictionary",
+        "A file open for writing",
+        "Nothing, it writes to a file",
+        "A JSON string"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "js-letter-s",
+      "text": "How do `json.dump` and `json.dumps` differ?",
+      "options": [
+        "dump works for one value, dumps for many",
+        "dump writes into an open file, dumps makes a string",
+        "dump makes a string, dumps writes a file",
+        "dumps reads data, dump writes it"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "js-true",
+      "text": "How is `True` written in JSON?",
+      "options": ["True", "\"True\"", "1", "true"],
+      "answer": 3
+    },
+    {
+      "id": "js-none",
+      "text": "The value is None. What does this print?",
+      "code": "import json\n\nprint(json.dumps({\"pet\": None}))",
+      "options": ["{\"pet\": None}", "{\"pet\": null}", "{'pet': None}", "{\"pet\": \"\"}"],
+      "answer": 1
+    },
+    {
+      "id": "js-quotes",
+      "text": "Which one is valid JSON?",
+      "options": ["{'level': 3}", "{\"level\": 3}", "{level: 3}", "{\"level\": True}"],
+      "answer": 1
+    },
+    {
+      "id": "js-tuple",
+      "text": "What happens to a tuple that goes to JSON and back?",
+      "options": [
+        "As a tuple, like before",
+        "As a dictionary",
+        "It comes back as a list",
+        "As None"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "js-keys",
+      "text": "The keys of a dictionary are the numbers 1 and 2. What are they after JSON and back?",
+      "options": ["Still whole numbers", "Numbers with a dot", "Strings", "Positions in a list"],
+      "answer": 2
+    },
+    {
+      "id": "js-remember",
+      "text": "A game must remember its scores between runs. In which order?",
+      "options": [
+        "Load the file, change the data, save the file",
+        "Save the file, change the data, load the file",
+        "Change the data, load the file, save the file",
+        "Load the file, save the file, change the data"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-indent",
+      "text": "What is `indent=2` for in `json.dumps(data, indent=2)`?",
+      "options": [
+        "The text gets shorter",
+        "Numbers keep two decimals",
+        "The text is easier for people to read",
+        "Only two keys are written"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "js-load-line",
+      "text": "The file `f` is open for reading. Which line brings the data back?",
+      "options": [
+        "data = json.load(f)",
+        "data = json.loads(f)",
+        "data = json.dump(f)",
+        "data = f.json()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "js-same",
+      "text": "Does the data change on the way? What does this print?",
+      "code": "import json\n\ndata = {\"level\": 3, \"items\": [\"rope\"]}\nprint(json.loads(json.dumps(data)) == data)",
+      "options": ["False", "None", "null", "True"],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "js-text",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import json\n\n{{v}} = {{d}}\nprint(json.dumps({{v}}))",
+      "values": [
+        { "v": "ship", "d": "{\"fuel\": 40, \"ready\": True}" },
+        { "v": "door", "d": "{\"locked\": False}" },
+        { "v": "team", "d": "{\"captain\": \"Ada\", \"robot\": None}" },
+        { "v": "settings", "d": "{\"sound\": True, \"volume\": 7}" }
+      ],
+      "mistakes": [
+        ["json.dumps({{v}})", "{{v}}"],
+        ["json.dumps({{v}})", "str({{v}}).replace(\"'\", '\"')"],
+        ["json.dumps({{v}})", "json.dumps({{v}}).replace('\"', \"'\")"]
+      ]
+    },
+    {
+      "id": "js-round",
+      "kind": "holds",
+      "text": "What is in `back` at the end?",
+      "code": "import json\n\ntext = json.dumps({{x}})\nback = json.loads(text)",
+      "values": [
+        { "x": "(4, 5)" },
+        { "x": "{1: \"red\", 2: \"blue\"}" },
+        { "x": "{\"point\": (3, 8)}" }
+      ],
+      "variable": "back",
+      "mistakes": [
+        ["json.loads(text)", "{{x}}"],
+        ["json.loads(text)", "text"],
+        ["json.loads(text)", "str({{x}})"]
+      ]
+    },
+    {
+      "id": "js-get",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import json\n\ntext = '{{t}}'\ndata = json.loads(text)\nprint(data[\"{{k}}\"][{{i}}])",
+      "values": [
+        {
+          "t": "{\"ship\": \"Vega\", \"crew\": [\"Ada\", \"Kai\"]}",
+          "k": "crew",
+          "i": 1,
+          "j": 0,
+          "o": "ship"
+        },
+        {
+          "t": "{\"planet\": \"Mars\", \"moons\": [22, 12]}",
+          "k": "moons",
+          "i": 0,
+          "j": 1,
+          "o": "planet"
+        },
+        {
+          "t": "{\"member\": \"Mia\", \"steps\": [300, 450, 120]}",
+          "k": "steps",
+          "i": 2,
+          "j": 1,
+          "o": "member"
+        }
+      ],
+      "mistakes": [
+        ["[{{i}}]", "[{{j}}]"],
+        ["[\"{{k}}\"][{{i}}]", "[\"{{k}}\"]"],
+        ["[\"{{k}}\"][{{i}}]", "[\"{{o}}\"]"]
+      ]
+    },
+    {
+      "id": "js-file",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "import json\n\n{{v}} = {{d}}\nwith open(\"{{v}}.json\", \"w\") as f:\n    json.dump({{v}}, f)\n{{v}}[\"{{k}}\"] = {{x}}\nwith open(\"{{v}}.json\") as f:\n    loaded = json.load(f)\nprint(loaded)",
+      "values": [
+        { "v": "scores", "d": "{\"Ada\": 12}", "k": "Ada", "x": 30 },
+        { "v": "stock", "d": "{\"rice\": 5, \"tea\": 2}", "k": "salt", "x": 1 },
+        { "v": "seats", "d": "{\"lab\": 4, \"gym\": 20}", "k": "gym", "x": 25 }
+      ],
+      "mistakes": [
+        ["print(loaded)", "print({{v}})"],
+        ["print(loaded)", "print(loaded == {{v}})"],
+        ["print(loaded)", "print({\"{{k}}\": {{x}}})"],
+        ["print(loaded)", "print(list(loaded))"]
+      ]
+    },
+    {
+      "id": "js-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import json\n\n{{v}} = {{d}}\nresult = json.___\nprint(result{{p}})",
+      "values": [
+        {
+          "v": "text",
+          "d": "'{\"level\": 3}'",
+          "p": "[\"level\"] + 1",
+          "a": "loads(text)",
+          "b": "load(text)",
+          "c": "dumps(text)",
+          "e": "dump(text)"
+        },
+        {
+          "v": "colors",
+          "d": "[\"red\", \"blue\"]",
+          "p": "",
+          "a": "dumps(colors)",
+          "b": "dump(colors)",
+          "c": "loads(colors)",
+          "e": "load(colors)"
+        },
+        {
+          "v": "text",
+          "d": "'[10, 20, 30]'",
+          "p": "[2]",
+          "a": "loads(text)",
+          "b": "load(text)",
+          "c": "dumps(text)",
+          "e": "list(text)"
+        },
+        {
+          "v": "ship",
+          "d": "{\"ready\": True}",
+          "p": "",
+          "a": "dumps(ship)",
+          "b": "dump(ship)",
+          "c": "loads(ship)",
+          "e": "load(ship)"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{e}}"]
+    },
+    {
+      "id": "js-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import json\n\n{{v}} = {{d}}\nwith open(\"{{v}}.json\", \"w\") as f:\n    ___\nwith open(\"{{v}}.json\") as f:\n    print(json.load(f))",
+      "values": [
+        { "v": "player", "d": "{\"name\": \"Ada\", \"level\": 2}" },
+        { "v": "rooms", "d": "[\"lab\", \"gym\"]" },
+        { "v": "battery", "d": "{\"robot\": 80}" }
+      ],
+      "answer": "json.dump({{v}}, f)",
+      "wrong": ["json.dump(f, {{v}})", "json.dumps({{v}}, f)", "f.write({{v}})"]
+    },
+    {
+      "id": "js-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "import json\n\ntext = '{{t}}'\ndata = json.loads(text)\ndata[\"{{k}}\"] += {{x}}\nprint(len(data))\nprint(json.dumps(data))",
+      "values": [
+        { "t": "{\"name\": \"Kai\", \"level\": 4}", "k": "level", "x": 1 },
+        { "t": "{\"fuel\": 50, \"crew\": 3}", "k": "fuel", "x": 20 },
+        { "t": "{\"tea\": 6, \"rice\": 9}", "k": "rice", "x": 5 }
+      ],
+      "bug": ["] += {{x}}", "] = {{x}}"]
+    },
+    {
+      "id": "js-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{i}}\n\ndata = {{d}}\n{{e}}",
+      "values": [
+        {
+          "i": "import json",
+          "d": "{1: \"red\"}",
+          "e": "back = json.loads(json.dumps(data))\nprint(back[1])"
+        },
+        { "i": "import json", "d": "{\"level\": 3}", "e": "print(json.dumps(data) + 1)" },
+        { "i": "import json", "d": "{\"light\": True}", "e": "print(dumps(data))" }
+      ],
+      "wrong": ["KeyError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "js-lines",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "import json\n\ndata = {{d}}\nprint(json.dumps(data, indent=2))",
+      "values": [
+        { "d": "{\"name\": \"Mia\", \"age\": 12}" },
+        { "d": "{\"volume\": 5, \"light\": False}" }
+      ],
+      "mistakes": [
+        ["json.dumps(data, indent=2)", "json.dumps(data)"],
+        ["json.dumps(data, indent=2)", "data"],
+        ["json.dumps(data, indent=2)", "json.loads(data)"]
+      ]
+    }
+  ]
+}
