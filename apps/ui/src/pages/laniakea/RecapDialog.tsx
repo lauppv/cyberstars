@@ -10,6 +10,7 @@ import {
   type RecapView,
 } from '@cyberstars/shared/laniakea';
 import * as laniakeaService from '../../services/laniakeaService';
+import { constellationName } from './constellations';
 import { statusOf } from './planetStatus';
 import { statusText } from './waitText';
 import { TestDialog, type TestProgress } from './QuizDialog';
@@ -98,8 +99,7 @@ export function RecapDialog({
       note={(_, result) =>
         result.planet && (
           <p
-            className={`m-0 mt-3 text-[13px] font-semibold ${result.grew ? 'lnk-teal' : 'lnk-dim'}`}
-            role="status"
+            className={`m-0 mt-0.5 text-[13px] font-semibold ${result.grew ? 'lnk-teal' : 'lnk-dim'}`}
           >
             {result.grew
               ? result.planet.level >= FOREVER_LEVEL
@@ -134,7 +134,8 @@ export function RecapDialog({
 }
 
 // The planets the recap is about, each with a cell for every question asked
-// about it; the one the question on screen is about stands out.
+// about it; the one the question on screen is about stands out. A chip has
+// little room, so a chapter's recap goes by its constellation's name.
 function Chips({
   view,
   answers,
@@ -153,10 +154,11 @@ function Chips({
           key={slug}
           className={`lnk-chip ${slug === asked ? 'lnk-now' : ''} ${grew(slug) ? 'lnk-grew' : ''}`}
           aria-current={slug === asked ? 'true' : undefined}
+          title={name(slug)}
         >
           <span className="lnk-chip-name">
             {grew(slug) && <ArrowUp size={12} className="lnk-teal shrink-0" aria-hidden="true" />}
-            <span className="truncate">{name(slug)}</span>
+            <span className="truncate">{constellationName(name(slug))}</span>
           </span>
           <span className="lnk-progress" aria-hidden="true">
             {placesOf(view, slug).map((i) => (

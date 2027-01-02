@@ -85,6 +85,16 @@ describe('RecapDialog', () => {
     expect(screen.queryByText('Your ship')).toBeNull();
   });
 
+  it('calls a recap planet by its constellation where there is little room', async () => {
+    service.startRecap.mockResolvedValue(recap());
+    TITLES.set('print', 'Recap: Ticket Booth');
+    open();
+    await screen.findByText('Question 1 of 4');
+    TITLES.set('print', 'Print');
+    expect(chips()[0]).toHaveTextContent(/^Ticket Booth$/);
+    expect(chips()[0]).toHaveAttribute('title', 'Recap: Ticket Booth');
+  });
+
   it('is named after its planet when it is about one', async () => {
     const one = recap({ planets: ['lists'] });
     one.questions = one.questions.filter((q) => q.planet === 'lists');

@@ -308,20 +308,21 @@ export function TestDialog<V extends TestView, R extends TestResult>({
             )}
             {answered && (
               <div className="flex items-center justify-between gap-3">
-                <span
-                  className={`lnk-verdict ${answered.correct ? 'lnk-teal' : ''}`}
-                  style={answered.correct ? undefined : { color: '#ff6b8a' }}
-                  role="status"
-                >
-                  {answered.correct ? <Check size={16} /> : <X size={16} />}
-                  {t(answered.correct ? 'laniakea.quiz.right' : 'laniakea.quiz.wrong')}
-                </span>
-                <button type="button" className="lnk-btn lnk-btn-primary" onClick={next}>
+                <div role="status">
+                  <span
+                    className={`lnk-verdict ${answered.correct ? 'lnk-teal' : ''}`}
+                    style={answered.correct ? undefined : { color: '#ff6b8a' }}
+                  >
+                    {answered.correct ? <Check size={16} /> : <X size={16} />}
+                    {t(answered.correct ? 'laniakea.quiz.right' : 'laniakea.quiz.wrong')}
+                  </span>
+                  {result && note?.(view, result)}
+                </div>
+                <button type="button" className="lnk-btn lnk-btn-primary shrink-0" onClick={next}>
                   {t(over ? 'laniakea.quiz.result' : 'laniakea.quiz.next')}
                 </button>
               </div>
             )}
-            {answered && result && note?.(view, result)}
             {answered && (
               <div className="mt-4">
                 <SendFeedback
