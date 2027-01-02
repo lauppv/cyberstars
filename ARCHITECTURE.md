@@ -266,8 +266,10 @@ A student can block someone from a conversation or a profile, but not someone of
 | Method | Endpoint                          | Auth | Description                                            |
 | ------ | --------------------------------- | ---- | ------------------------------------------------------ |
 | GET    | `/api/laniakea`                   | Yes  | Whether the game is open, and every planet's state     |
-| POST   | `/api/laniakea/:slug/quiz`        | Yes  | Open a 10-question test on a planet, or resume it      |
+| POST   | `/api/laniakea/:slug/quiz`        | Yes  | Open a 6-question test on a planet, or resume it       |
 | POST   | `/api/laniakea/:slug/quiz/answer` | Yes  | Answer the next question and get the right option back |
+| POST   | `/api/laniakea/recap`             | Yes  | Open the recap over the planets ready, or resume it    |
+| POST   | `/api/laniakea/recap/answer`      | Yes  | Answer its next question; the planet may grow          |
 | POST   | `/api/laniakea/seen`              | Yes  | The game opened: reads the recap notification          |
 
 Once an hour the server tells each student in the bell how many of their recaps are open, at most once a day and only when one opened since they last opened the game.
@@ -300,7 +302,7 @@ Defined in [`apps/api/prisma/schema.prisma`](apps/api/prisma/schema.prisma), cam
 - **TutorConversation**, **TutorMessage**, **TutorPrompt**, **UsageWindow**: the tutor's conversations, the students' messages counted for the admin page (a time each, no account) and the usage limits
 - **LaniakeaPlanet**: a student's planet: level, last pass, questions seen and the test going on
 - **LaniakeaPass**: each test that moved a planet, its conquest or a recap, for the activity heatmap and the streak
-- **LaniakeaPlayer**: when a student last opened the game and was last told of open recaps
+- **LaniakeaPlayer**: when a student last opened the game and was last told of open recaps, and the recap test going on
 - **LaniakeaQuestionStat**: how often each Laniakea question was answered, missed and each option picked, without who answered (counted, read by nothing now)
 - **PageVisit**, **VisitSalt**, **VisitTotal**, **GuestVisit**, **VisitStep**: visitor counts
 
