@@ -1814,5 +1814,22 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  },
+  {
+    "slug": "minecraft-from-one-person-to-a-world",
+    "cat": "games",
+    "year": "2009",
+    "title": "Minecraft: de la cuburile unui singur om la o lume de jucători",
+    "excerpt": "A început ca un joc mic și neterminat al unui programator suedez. Apoi s-a vândut în sute de milioane de exemplare.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/markus-persson.webp",
+      "alt": "Markus Persson, cu pălărie și tricou negru, ținând o prezentare în 2011",
+      "credit": "Official GDC",
+      "source": "https://commons.wikimedia.org/wiki/File:Markus_Persson_at_GDC_2011.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "60% 30%"
+    }
   }
 ]
