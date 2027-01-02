@@ -1937,12 +1937,11 @@
     "excerpt": "O vedetă de la Hollywood și un compozitor au găsit cum să ascundă un semnal radio. A inventat ea Wi-Fi? Nu chiar.",
     "readTime": "3 min",
     "photo": {
-      "src": "/almanac/photos/hedy-lamarr.webp",
-      "alt": "Hedy Lamarr cu o pălărie mare neagră, într-o fotografie de studio din 1941",
-      "credit": "autor necunoscut",
-      "source": "https://commons.wikimedia.org/wiki/File:HedyLamarr1941.jpg",
-      "license": "CC BY 2.5",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "src": "/almanac/photos/hedy-lamarr-1940.webp",
+      "alt": "Hedy Lamarr sprijinită pe brațele încrucișate, într-o fotografie de studio din 1940",
+      "credit": "Clarence Bull, MGM",
+      "source": "https://commons.wikimedia.org/wiki/File:Hedy_lamarr_-_1940.jpg",
+      "license": "Domeniu public",
       "focus": "50% 30%"
     }
   },
