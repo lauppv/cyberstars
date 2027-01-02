@@ -1,0 +1,257 @@
+{
+  "questions": [
+    {
+      "id": "el-else",
+      "text": "When does the `else` block of a `try` run?",
+      "options": [
+        "When an error was caught",
+        "Every time",
+        "When the try block had no error",
+        "When no except block fits the error"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "el-finally",
+      "text": "When does the `finally` block run?",
+      "options": [
+        "Only after an error",
+        "Only when all went well",
+        "Every time",
+        "Only when the program ends"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "el-order",
+      "text": "Which order is right?",
+      "options": [
+        "try, else, except, finally",
+        "try, except, else, finally",
+        "try, finally, except, else",
+        "try, except, finally, else"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "el-why-else",
+      "text": "Why put code in `else` and not at the end of `try`?",
+      "options": [
+        "So it runs two times",
+        "So it runs after an error too",
+        "The try block may hold only one line",
+        "So we catch only the error we expect"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "el-cleanup",
+      "text": "What is `finally` good for?",
+      "options": [
+        "Hiding the error from the reader",
+        "Cleanup, like turning something off",
+        "Trying the same code again",
+        "Code that runs only after success"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "el-uncaught",
+      "text": "No `except` fits the error. Does `finally` still run?",
+      "options": [
+        "Yes, and then the program stops",
+        "No, the program stops first",
+        "Yes, and the error is gone",
+        "Only if there is an else block"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-return",
+      "text": "The `try` block returns a value from a function. What about `finally`?",
+      "options": [
+        "It runs before the value goes back",
+        "It is skipped, as the function is over",
+        "It runs at the next call",
+        "It changes the value to None"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "el-with",
+      "text": "Which block does the same kind of cleanup for files, without `finally`?",
+      "options": ["for", "while", "with", "else"],
+      "answer": 2
+    },
+    {
+      "id": "el-both",
+      "text": "Can `else` and the `except` block both run, in one go through the `try`?",
+      "options": [
+        "Yes, and except runs first",
+        "Yes, and else runs first",
+        "Only when there is a finally",
+        "No, only one of them"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "el-simple",
+      "text": "What does this print?",
+      "code": "try:\n    print(\"a\")\nexcept ValueError:\n    print(\"b\")\nfinally:\n    print(\"c\")",
+      "options": ["a\nb\nc", "b\nc", "a", "a\nc"],
+      "answer": 3
+    },
+    {
+      "id": "el-skip",
+      "text": "The error comes on the first line of `try`. What does this print?",
+      "code": "try:\n    int(\"x\")\n    print(\"a\")\nexcept ValueError:\n    print(\"b\")\nfinally:\n    print(\"c\")",
+      "options": ["b\nc", "a\nb\nc", "b", "c"],
+      "answer": 0
+    },
+    {
+      "id": "el-light",
+      "text": "A light must be turned off even if the work fails. Where does `light = False` go?",
+      "options": ["In else", "In finally", "At the end of try", "In except ValueError"],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "el-all",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "try:\n    number = int(\"{{t}}\")\nexcept ValueError:\n    print(\"{{a}}\")\nelse:\n    print(\"{{b}}\")\nfinally:\n    print(\"{{c}}\")",
+      "values": [
+        { "t": "42", "u": "x", "a": "bad", "b": "good", "c": "next" },
+        { "t": "ten", "u": "10", "a": "error", "b": "fine", "c": "done" },
+        { "t": "7", "u": "x", "a": "lost", "b": "saved", "c": "closed" },
+        { "t": "five", "u": "5", "a": "broken", "b": "opened", "c": "end" }
+      ],
+      "mistakes": [
+        ["\"{{t}}\"", "\"{{u}}\""],
+        ["finally:", "if False:"],
+        ["print(\"{{b}}\")", "print(\"{{a}}\")\n    print(\"{{b}}\")"],
+        ["print(\"{{a}}\")", "print(\"{{a}}\")\n    print(\"{{b}}\")"]
+      ]
+    },
+    {
+      "id": "el-return-p",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}(text):\n    try:\n        return int(text) {{o}}\n    except ValueError:\n        return {{z}}\n    finally:\n        print(\"{{c}}\")\n\nprint({{f}}(\"{{t}}\"))",
+      "values": [
+        { "f": "read_number", "o": "* 2", "z": 0, "c": "checked", "t": "7", "u": "x" },
+        { "f": "to_number", "o": "+ 1", "z": -1, "c": "done", "t": "seven", "u": "7" },
+        { "f": "parse", "o": "- 3", "z": 100, "c": "next", "t": "12", "u": "x" }
+      ],
+      "mistakes": [
+        ["    finally:\n        print(\"{{c}}\")\n", ""],
+        ["print({{f}}(\"{{t}}\"))", "print({{f}}(\"{{u}}\"))"],
+        [
+          "    finally:\n        print(\"{{c}}\")\n\nprint({{f}}(\"{{t}}\"))",
+          "\nprint({{f}}(\"{{t}}\"))\nprint(\"{{c}}\")"
+        ]
+      ]
+    },
+    {
+      "id": "el-list",
+      "kind": "holds",
+      "text": "What is in `{{v}}` at the end?",
+      "code": "{{v}} = []\nfor text in [{{x}}]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    else:\n        {{v}}.append(number {{o}})",
+      "values": [
+        { "v": "doubled", "x": "\"4\", \"x\", \"10\"", "o": "* 2" },
+        { "v": "bigger", "x": "\"ten\", \"20\", \"30\"", "o": "+ 5" },
+        { "v": "numbers", "x": "\"8\", \"9\", \"two\"", "o": "- 1" }
+      ],
+      "variable": "{{v}}",
+      "mistakes": [
+        ["number {{o}}", "number"],
+        ["number {{o}}", "text"],
+        ["print(\"bad\")", "{{v}}.append(0)"]
+      ]
+    },
+    {
+      "id": "el-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "numbers = [4, 0, 9]\ntry:\n    n = int(\"{{t}}\")\nexcept {{E}}:\n    print(\"bad\")\nelse:\n    print({{e}})\nfinally:\n    print(\"done\")",
+      "values": [
+        { "t": "0", "E": "ValueError", "e": "12 / n" },
+        { "t": "3", "E": "ValueError", "e": "numbers[n]" },
+        { "t": "5", "E": "ValueError", "e": "n + \"5\"" },
+        { "t": "five", "E": "TypeError", "e": "n" }
+      ],
+      "wrong": ["ZeroDivisionError", "IndexError", "TypeError", "ValueError", "NameError"]
+    },
+    {
+      "id": "el-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "for text in [{{x}}]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\")\n    ___:\n        print(\"{{w}}\")",
+      "values": [
+        { "x": "\"5\", \"x\"", "w": "good", "a": "else", "b": "finally", "c": "elif" },
+        { "x": "\"two\", \"2\"", "w": "next", "a": "finally", "b": "else", "c": "elif" },
+        { "x": "\"x\", \"8\", \"9\"", "w": "saved", "a": "else", "b": "finally", "c": "elif" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "except", "{{c}}"]
+    },
+    {
+      "id": "el-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = \"off\"\ntry:\n    {{v}} = \"on\"\n    number = int(\"{{t}}\")\nexcept ValueError:\n    print(\"error\")\nfinally:\n    ___\nprint({{v}})",
+      "values": [
+        { "v": "lights", "t": "x" },
+        { "v": "engine", "t": "12" },
+        { "v": "door", "t": "ten" }
+      ],
+      "answer": "{{v}} = \"off\"",
+      "wrong": ["{{v}} == \"off\"", "{{v}} = \"on\"", "return \"off\""]
+    },
+    {
+      "id": "el-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{g}} = 0\ntries = 0\nfor text in [{{x}}]:\n    try:\n        number = int(text)\n    except ValueError:\n        print(\"bad\", text)\n    else:\n        {{g}} += {{k}}\n    finally:\n        tries += 1\nprint({{g}}, tries)",
+      "values": [
+        { "g": "good", "k": "1", "x": "\"4\", \"x\", \"10\"" },
+        { "g": "total", "k": "number", "x": "\"20\", \"30\", \"ten\"" },
+        { "g": "count", "k": "1", "x": "\"1\", \"two\", \"3\", \"4\"" }
+      ],
+      "bug": ["{{g}} += {{k}}", "{{g}} = {{k}}"]
+    },
+    {
+      "id": "el-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "try:\n    number = int(\"{{t}}\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"{{b}}\", number)\nfinally:\n    print(\"{{c}}\")",
+      "values": [
+        { "t": "5", "b": "good", "c": "next" },
+        { "t": "18", "b": "age", "c": "checked" },
+        { "t": "30", "b": "price", "c": "goodbye" }
+      ],
+      "mistakes": [
+        ["int(\"{{t}}\")", "int(\"number\")"],
+        ["else:", "except TypeError:"],
+        ["finally:", "if number < 0:"]
+      ]
+    },
+    {
+      "id": "el-pass-on",
+      "kind": "prints",
+      "text": "The inner `try` has no `except`. What does this print?",
+      "code": "try:\n    try:\n        int(\"{{t}}\")\n    finally:\n        print(\"{{a}}\")\n    print(\"{{b}}\")\nexcept ValueError:\n    print(\"{{c}}\")",
+      "values": [
+        { "t": "seven", "u": "7", "a": "cleaned", "b": "after", "c": "caught" },
+        { "t": "40", "u": "x", "a": "closed", "b": "saved", "c": "outside" }
+      ],
+      "mistakes": [
+        ["\"{{t}}\"", "\"{{u}}\""],
+        ["        print(\"{{a}}\")\n", "        pass\n"],
+        ["print(\"{{a}}\")", "print(\"{{a}}\")\n        print(\"{{c}}\")"],
+        ["print(\"{{a}}\")", "print(\"{{a}}\")\n        print(\"{{b}}\")"]
+      ]
+    }
+  ]
+}

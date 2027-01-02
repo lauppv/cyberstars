@@ -1,0 +1,319 @@
+{
+  "questions": [
+    {
+      "id": "ow-make",
+      "text": "Which line starts an error of our own?",
+      "options": [
+        "class DockClosed(raise):",
+        "def DockClosed(Exception):",
+        "raise class DockClosed:",
+        "class DockClosed(Exception):"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ow-what",
+      "text": "What are `ValueError` and `TypeError` in Python?",
+      "options": ["Strings", "Classes", "Functions", "Lists"],
+      "answer": 1
+    },
+    {
+      "id": "ow-why",
+      "text": "Why make an error with its own name?",
+      "options": [
+        "Python runs it faster",
+        "The name says exactly what went wrong",
+        "An error with a name can never stop the program",
+        "It needs no message"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ow-pass",
+      "text": "What does the body of a simple error of our own hold?",
+      "options": [
+        "A list of all the problems",
+        "A try and an except",
+        "A print with the message",
+        "Only pass"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ow-only",
+      "text": "We wrote `except NotEnoughFuel:`. The code stops with a ValueError. Is it caught?",
+      "options": [
+        "No, it catches only NotEnoughFuel",
+        "Yes, it catches every error",
+        "Yes, but without its message",
+        "Only the second time"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-parent",
+      "text": "`NotEnoughFuel` and `DockClosed` inherit from `StationError`. What does `except StationError:` catch?",
+      "options": [
+        "All three of them",
+        "Only StationError itself",
+        "Only the two children",
+        "Every error in Python"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-order",
+      "text": "We have `except` blocks for a parent error and for its child. Which goes first?",
+      "options": [
+        "The parent, the general case",
+        "The one with the shorter name",
+        "The child, the special case",
+        "The order changes nothing"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ow-two-fit",
+      "text": "Two `except` blocks fit the error. Which ones run?",
+      "options": [
+        "Both, from the top",
+        "Only the last one",
+        "Only the first one",
+        "None, that is an error"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ow-name",
+      "text": "What does `type(e).__name__` give?",
+      "options": [
+        "The message of the error",
+        "The name of the class of the error",
+        "The line of the error",
+        "The name of the function"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ow-data",
+      "text": "An error keeps `self.missing = 25`. What can the code that catches it do with `e.missing`?",
+      "options": [
+        "Use it as a number",
+        "Only print it",
+        "Nothing, it is gone by then",
+        "Change the message of the error with it"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ow-super",
+      "text": "An error has its own `__init__`. What does `super().__init__(\"low fuel\")` do there?",
+      "options": [
+        "Prints the message at once",
+        "Raises the same error again, with a new name",
+        "Makes a second error",
+        "Gives the message to Exception"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ow-simple",
+      "text": "What does this print?",
+      "code": "class DockClosed(Exception):\n    pass\n\ntry:\n    raise DockClosed(\"dock 2\")\nexcept DockClosed as e:\n    print(e)",
+      "options": ["DockClosed", "DockClosed: dock 2", "dock 2", "e"],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "ow-loop",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{E}}(Exception):\n    pass\n\ndef {{f}}(n):\n    if n < {{k}}:\n        raise {{E}}(f\"need {{k}}, have {n}\")\n    return \"{{w}}\"\n\nfor n in [{{x}}]:\n    try:\n        print({{f}}(n))\n    except {{E}} as e:\n        print(e)",
+      "values": [
+        { "E": "NotEnoughFuel", "f": "launch", "k": 100, "w": "launched", "x": "40, 150" },
+        { "E": "NotEnoughMoney", "f": "buy", "k": 30, "w": "bought", "x": "50, 12" },
+        { "E": "TooFewPeople", "f": "start", "k": 4, "w": "started", "x": "3, 6" },
+        { "E": "LowBattery", "f": "drive", "k": 20, "w": "moving", "x": "80, 5" }
+      ],
+      "mistakes": [
+        ["n < {{k}}", "n > {{k}}"],
+        ["print(e)", "print(type(e).__name__)"],
+        ["print(e)", "print(\"{{w}}\")"]
+      ]
+    },
+    {
+      "id": "ow-family",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{P}}(Exception):\n    pass\n\nclass {{A}}({{P}}):\n    pass\n\nclass {{B}}({{P}}):\n    pass\n\ntry:\n    raise {{R}}()\nexcept {{A}}:\n    print(\"{{a}}\")\nexcept {{P}}:\n    print(\"{{p}}\")\nprint(\"end\")",
+      "values": [
+        {
+          "P": "StationError",
+          "A": "NotEnoughFuel",
+          "B": "DockClosed",
+          "a": "tanker",
+          "p": "captain",
+          "R": "NotEnoughFuel",
+          "O": "DockClosed"
+        },
+        {
+          "P": "GameError",
+          "A": "NoLives",
+          "B": "BadMove",
+          "a": "lives",
+          "p": "game",
+          "R": "BadMove",
+          "O": "NoLives"
+        },
+        {
+          "P": "ShopError",
+          "A": "SoldOut",
+          "B": "ShopClosed",
+          "a": "sold",
+          "p": "shop",
+          "R": "ShopError",
+          "O": "SoldOut"
+        }
+      ],
+      "mistakes": [
+        ["raise {{R}}()", "raise {{O}}()"],
+        ["raise {{R}}()", "pass"],
+        ["    print(\"{{a}}\")", "    print(\"{{a}}\")\n    print(\"{{p}}\")"],
+        ["    print(\"{{p}}\")", "    print(\"{{a}}\")\n    print(\"{{p}}\")"]
+      ]
+    },
+    {
+      "id": "ow-first",
+      "kind": "prints",
+      "text": "The parent error comes first here. What does this print?",
+      "code": "class {{P}}(Exception):\n    pass\n\nclass {{A}}({{P}}):\n    pass\n\ntry:\n    raise {{A}}(\"{{m}}\")\nexcept {{P}} as e:\n    print(\"{{p}}:\", e)\nexcept {{A}} as e:\n    print(\"{{a}}:\", e)",
+      "values": [
+        { "P": "StationError", "A": "DockClosed", "p": "station", "a": "dock", "m": "closed" },
+        { "P": "GameError", "A": "NoLives", "p": "game", "a": "lives", "m": "empty" },
+        { "P": "ShopError", "A": "SoldOut", "p": "shop", "a": "sold", "m": "late" }
+      ],
+      "mistakes": [
+        ["except {{P}} as e:\n    print(\"{{p}}:\", e)\n", ""],
+        ["print(\"{{p}}:\", e)", "print(\"{{p}}:\", e)\n    print(\"{{a}}:\", e)"],
+        ["print(\"{{p}}:\", e)", "print(e)"]
+      ]
+    },
+    {
+      "id": "ow-keeps",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{E}}(Exception):\n    def __init__(self, {{q}}):\n        super().__init__(\"{{m}}\")\n        self.{{q}} = {{q}}\n\ntry:\n    raise {{E}}({{x}})\nexcept {{E}} as e:\n    result = {{r}}",
+      "values": [
+        {
+          "E": "NotEnoughFuel",
+          "q": "missing",
+          "m": "low",
+          "x": 25,
+          "r": "e.missing + 10",
+          "y": "e.missing"
+        },
+        {
+          "E": "TooSlow",
+          "q": "seconds",
+          "m": "late",
+          "x": 12,
+          "r": "e.seconds * 2",
+          "y": "e.seconds"
+        },
+        {
+          "E": "TooHeavy",
+          "q": "kilos",
+          "m": "heavy",
+          "x": 80,
+          "r": "e.kilos - 50",
+          "y": "e.kilos"
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["result = {{r}}", "result = {{y}}"],
+        ["result = {{r}}", "result = str(e)"],
+        ["result = {{r}}", "result = type(e).__name__"]
+      ]
+    },
+    {
+      "id": "ow-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{E}}(Exception):\n    def __init__(self, {{q}}):\n        super().__init__(\"{{m}}\")\n        {{l}}\n\ntry:\n    raise {{R}}\nexcept {{E}} as e:\n    print(e.{{q}})",
+      "values": [
+        {
+          "E": "NotEnoughFuel",
+          "q": "missing",
+          "m": "low",
+          "l": "self.missing = missing",
+          "R": "NotEnoughFuel()"
+        },
+        { "E": "TooHeavy", "q": "kilos", "m": "heavy", "l": "print(kilos)", "R": "TooHeavy(80)" },
+        {
+          "E": "TooSlow",
+          "q": "seconds",
+          "m": "late",
+          "l": "self.seconds = seconds",
+          "R": "ToSlow(12)"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "ValueError", "IndexError"]
+    },
+    {
+      "id": "ow-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{E}}(___):\n    pass\n\ntry:\n    raise {{E}}(\"{{m}}\")\nexcept {{E}} as e:\n    print(\"refused:\", e)",
+      "values": [
+        { "E": "DockClosed", "m": "closed" },
+        { "E": "NoLives", "m": "empty" },
+        { "E": "TooHeavy", "m": "heavy" }
+      ],
+      "answer": "Exception",
+      "wrong": ["Error", "{{E}}", "str"]
+    },
+    {
+      "id": "ow-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{E}}(Exception):\n    pass\n\ntry:\n    raise {{E}}(\"{{m}}\")\n___\n    print(\"refused:\", e)",
+      "values": [
+        { "E": "LowBattery", "m": "low" },
+        { "E": "SoldOut", "m": "sold" },
+        { "E": "TooFewPeople", "m": "people" }
+      ],
+      "answer": "except {{E}} as e:",
+      "wrong": ["except {{E}}:", "except ValueError as e:", "except e as {{E}}:"]
+    },
+    {
+      "id": "ow-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{E}}(Exception):\n    pass\n\ndef {{f}}({{a}}, {{b}}):\n    if {{a}} < {{b}}:\n        raise {{E}}({{b}} - {{a}})\n    return \"ok\"\n\ntry:\n    print({{f}}({{x}}))\nexcept {{E}} as e:\n    print(\"missing:\", e)",
+      "values": [
+        { "E": "NotEnoughMoney", "f": "pay", "a": "money", "b": "price", "x": "20, 35" },
+        { "E": "NotEnoughFuel", "f": "launch", "a": "fuel", "b": "limit", "x": "60, 100" },
+        { "E": "TooFewPeople", "f": "start", "a": "people", "b": "limit", "x": "3, 8" }
+      ],
+      "bug": ["({{b}} - {{a}})", "({{a}} - {{b}})"]
+    },
+    {
+      "id": "ow-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{P}}(Exception):\n    pass\n\nclass {{A}}({{P}}):\n    pass\n\ntry:\n    raise {{A}}(\"{{m}}\")\nexcept {{P}} as e:\n    print(type(e).__name__, \"-\", e)",
+      "values": [
+        { "P": "StationError", "A": "DockClosed", "m": "dock 2" },
+        { "P": "GameError", "A": "BadMove", "m": "move 7" },
+        { "P": "ShopError", "A": "ShopClosed", "m": "late" }
+      ],
+      "mistakes": [
+        ["raise {{A}}(", "raise {{P}}("],
+        ["class {{A}}({{P}})", "class {{A}}(Exception)"],
+        ["type(e).__name__, \"-\", e", "e, \"-\", type(e).__name__"]
+      ]
+    }
+  ]
+}

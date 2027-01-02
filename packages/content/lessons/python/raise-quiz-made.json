@@ -1,0 +1,272 @@
+{
+  "note": "Made by npm run make:quiz from the templates in raise-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ra-loop-8c8a06",
+      "text": "What does this print?",
+      "code": "def set_speed(speed):\n    if speed < 0:\n        raise ValueError(\"negative\")\n    return speed\n\nfor value in [12, -5, 30]:\n    try:\n        print(set_speed(value))\n    except ValueError as e:\n        print(e)",
+      "options": [
+        "12\nnegative\n30",
+        "negative\n-5\nnegative",
+        "12\nValueError\n30",
+        "12\n-5 negative\n30"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-loop-60e55c",
+      "text": "What does this print?",
+      "code": "def check_age(age):\n    if age > 120:\n        raise ValueError(\"too big\")\n    return age\n\nfor value in [200, 36, 41]:\n    try:\n        print(check_age(value))\n    except ValueError as e:\n        print(e)",
+      "options": [
+        "too big\n36\n41",
+        "200\ntoo big\ntoo big",
+        "ValueError\n36\n41",
+        "200 too big\n36\n41"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-loop-fda21c",
+      "text": "What does this print?",
+      "code": "def load(kilos):\n    if kilos > 50:\n        raise ValueError(\"too heavy\")\n    return kilos\n\nfor value in [20, 70, 45]:\n    try:\n        print(load(value))\n    except ValueError as e:\n        print(e)",
+      "options": [
+        "20\ntoo heavy\n45",
+        "too heavy\n70\ntoo heavy",
+        "20\nValueError\n45",
+        "20\n70 too heavy\n45"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-loop-7c4c96",
+      "text": "What does this print?",
+      "code": "def fly(fuel):\n    if fuel < 10:\n        raise ValueError(\"low\")\n    return fuel\n\nfor value in [80, 15, 4]:\n    try:\n        print(fly(value))\n    except ValueError as e:\n        print(e)",
+      "options": ["80\n15\nlow", "low\nlow\n4", "80\n15\nValueError", "80\n15\n4 low"],
+      "answer": 0
+    },
+    {
+      "id": "ra-stop-8c8a06",
+      "text": "What does this print?",
+      "code": "def set_speed(speed):\n    if speed < 0:\n        raise ValueError(\"negative\")\n    return speed\n\ntry:\n    print(set_speed(12))\n    print(set_speed(-5))\n    print(\"end\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["12\nnegative", "12\nnegative\nend", "12\nend", "negative"],
+      "answer": 0
+    },
+    {
+      "id": "ra-stop-60e55c",
+      "text": "What does this print?",
+      "code": "def check_age(age):\n    if age > 120:\n        raise ValueError(\"too big\")\n    return age\n\ntry:\n    print(check_age(36))\n    print(check_age(200))\n    print(\"end\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["36\ntoo big", "36\ntoo big\nend", "36\nend", "too big"],
+      "answer": 0
+    },
+    {
+      "id": "ra-stop-fda21c",
+      "text": "What does this print?",
+      "code": "def load(kilos):\n    if kilos > 50:\n        raise ValueError(\"too heavy\")\n    return kilos\n\ntry:\n    print(load(20))\n    print(load(70))\n    print(\"end\")\nexcept ValueError as e:\n    print(e)",
+      "options": ["20\ntoo heavy", "20\ntoo heavy\nend", "20\nend", "too heavy"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-e5c0da",
+      "text": "Which error stops this program?",
+      "code": "def share(price, people):\n    if not isinstance(people, int):\n        raise TypeError(\"whole number\")\n    if people < 0:\n        raise ValueError(\"negative\")\n    return price / people\n\nprint(share(60, \"two\"))",
+      "options": ["TypeError", "ValueError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-e320be",
+      "text": "Which error stops this program?",
+      "code": "def share(kilos, people):\n    if not isinstance(people, int):\n        raise TypeError(\"whole number\")\n    if people < 0:\n        raise ValueError(\"negative\")\n    return kilos / people\n\nprint(share(12, -3))",
+      "options": ["ValueError", "TypeError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-2b9655",
+      "text": "Which error stops this program?",
+      "code": "def share(seats, people):\n    if not isinstance(people, int):\n        raise TypeError(\"whole number\")\n    if people < 0:\n        raise ValueError(\"negative\")\n    return seats / people\n\nprint(share(40, 0))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-error-d706b4",
+      "text": "Which error stops this program?",
+      "code": "def share(fuel, people):\n    if not isinstance(people, int):\n        raise TypeError(\"whole number\")\n    if people < 0:\n        raise ValueError(\"negative\")\n    return fuel / people\n\nprint(shrae(90, 3))",
+      "options": ["NameError", "TypeError", "ValueError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-3358c8",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def check_age(age):\n    if age > 120:\n        ___ ValueError(\"too big\")\n    return age\n\ntry:\n    print(check_age(200))\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "output": "refused: too big",
+      "options": ["raise", "return", "except", "try"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-0350b4",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def load(kilos):\n    if kilos > 50:\n        ___ ValueError(\"too heavy\")\n    return kilos\n\ntry:\n    print(load(70))\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "output": "refused: too heavy",
+      "options": ["raise", "return", "except", "try"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-58d823",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def fly(fuel):\n    if fuel < 10:\n        ___ ValueError(\"low\")\n    return fuel\n\ntry:\n    print(fly(4))\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "output": "refused: low",
+      "options": ["raise", "return", "except", "try"],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-line-31226a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def set_speed(speed):\n    if speed < 0:\n        ___\n\ntry:\n    set_speed(-5)\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "output": "refused: negative",
+      "options": [
+        "raise ValueError(\"negative\")",
+        "return ValueError(\"negative\")",
+        "print(ValueError(\"negative\"))",
+        "raise TypeError(\"negative\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-line-363974",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def check_age(age):\n    if age > 120:\n        ___\n\ntry:\n    check_age(200)\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "output": "refused: too big",
+      "options": [
+        "raise ValueError(\"too big\")",
+        "return ValueError(\"too big\")",
+        "print(ValueError(\"too big\"))",
+        "raise TypeError(\"too big\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-gap-line-58311c",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def load(kilos):\n    if kilos > 50:\n        ___\n\ntry:\n    load(70)\n    print(\"ok\")\nexcept ValueError as e:\n    print(\"refused:\", e)",
+      "output": "refused: too heavy",
+      "options": [
+        "raise ValueError(\"too heavy\")",
+        "return ValueError(\"too heavy\")",
+        "print(ValueError(\"too heavy\"))",
+        "raise TypeError(\"too heavy\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bad-160264",
+      "text": "Which line stops this program from printing this?",
+      "code": "def jump(height):\n    if height < 3:\n        raise ValueError(\"too high\")\n    return height\n\nfor value in [1, 9, 2]:\n    try:\n        print(jump(value))\n    except ValueError as e:\n        print(\"refused:\", e)",
+      "output": "1\nrefused: too high\n2",
+      "options": [
+        "if height < 3:",
+        "def jump(height):",
+        "for value in [1, 9, 2]:",
+        "raise ValueError(\"too high\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bad-f47054",
+      "text": "Which line stops this program from printing this?",
+      "code": "def set_level(level):\n    if level > 1:\n        raise ValueError(\"too small\")\n    return level\n\nfor value in [4, 0, 7]:\n    try:\n        print(set_level(value))\n    except ValueError as e:\n        print(\"refused:\", e)",
+      "output": "4\nrefused: too small\n7",
+      "options": [
+        "if level > 1:",
+        "for value in [4, 0, 7]:",
+        "raise ValueError(\"too small\")",
+        "return level"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-bad-488997",
+      "text": "Which line stops this program from printing this?",
+      "code": "def check_seats(seats):\n    if seats < 60:\n        raise ValueError(\"too many\")\n    return seats\n\nfor value in [90, 12, 33]:\n    try:\n        print(check_seats(value))\n    except ValueError as e:\n        print(\"refused:\", e)",
+      "output": "refused: too many\n12\n33",
+      "options": [
+        "if seats < 60:",
+        "def check_seats(seats):",
+        "for value in [90, 12, 33]:",
+        "raise ValueError(\"too many\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-which-81e798",
+      "text": "Which program shows this?",
+      "output": "negative",
+      "options": [
+        "def set_speed(speed):\n    if speed < 0:\n        raise ValueError(\"negative\")\n    return speed\n\ntry:\n    print(set_speed(-5))\nexcept ValueError as e:\n    print(e)",
+        "def set_speed(speed):\n    if speed < 0:\n        return \"ValueError\"\n    return speed\n\ntry:\n    print(set_speed(-5))\nexcept ValueError as e:\n    print(e)",
+        "def set_speed(speed):\n    if speed < 0:\n        raise ValueError(\"negative\")\n    return speed\n\ntry:\n    print(set_speed(-5))\nexcept TypeError as e:\n    print(e)",
+        "def set_speed(speed):\n    if speed > 0:\n        raise ValueError(\"negative\")\n    return speed\n\ntry:\n    print(set_speed(-5))\nexcept ValueError as e:\n    print(e)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-which-11155f",
+      "text": "Which program shows this?",
+      "output": "too heavy",
+      "options": [
+        "def load(kilos):\n    if kilos > 50:\n        raise ValueError(\"too heavy\")\n    return kilos\n\ntry:\n    print(load(70))\nexcept ValueError as e:\n    print(e)",
+        "def load(kilos):\n    if kilos > 50:\n        return \"ValueError\"\n    return kilos\n\ntry:\n    print(load(70))\nexcept ValueError as e:\n    print(e)",
+        "def load(kilos):\n    if kilos > 50:\n        raise ValueError(\"too heavy\")\n    return kilos\n\ntry:\n    print(load(70))\nexcept TypeError as e:\n    print(e)",
+        "def load(kilos):\n    if kilos < 50:\n        raise ValueError(\"too heavy\")\n    return kilos\n\ntry:\n    print(load(70))\nexcept ValueError as e:\n    print(e)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-which-88391b",
+      "text": "Which program shows this?",
+      "output": "low",
+      "options": [
+        "def fly(fuel):\n    if fuel < 10:\n        raise ValueError(\"low\")\n    return fuel\n\ntry:\n    print(fly(4))\nexcept ValueError as e:\n    print(e)",
+        "def fly(fuel):\n    if fuel < 10:\n        return \"ValueError\"\n    return fuel\n\ntry:\n    print(fly(4))\nexcept ValueError as e:\n    print(e)",
+        "def fly(fuel):\n    if fuel < 10:\n        raise ValueError(\"low\")\n    return fuel\n\ntry:\n    print(fly(4))\nexcept TypeError as e:\n    print(e)",
+        "def fly(fuel):\n    if fuel > 10:\n        raise ValueError(\"low\")\n    return fuel\n\ntry:\n    print(fly(4))\nexcept ValueError as e:\n    print(e)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ra-again-7dad9a",
+      "text": "An error is raised again. What does this print?",
+      "code": "try:\n    try:\n        int(\"five\")\n    except ValueError:\n        print(\"noted\")\n        raise\n    print(\"done\")\nexcept ValueError:\n    print(\"outside\")",
+      "options": ["noted\noutside", "noted\ndone", "outside", "noted\ndone\noutside"],
+      "answer": 0
+    },
+    {
+      "id": "ra-again-b8224a",
+      "text": "An error is raised again. What does this print?",
+      "code": "try:\n    try:\n        int(\"ten\")\n    except ValueError:\n        print(\"seen\")\n        raise\n    print(\"later\")\nexcept ValueError:\n    print(\"caught\")",
+      "options": ["seen\ncaught", "seen\nlater", "caught", "seen\nlater\ncaught"],
+      "answer": 0
+    },
+    {
+      "id": "ra-again-a34947",
+      "text": "An error is raised again. What does this print?",
+      "code": "try:\n    try:\n        int(\"two\")\n    except ValueError:\n        print(\"log\")\n        raise\n    print(\"next\")\nexcept ValueError:\n    print(\"help\")",
+      "options": ["log\nhelp", "log\nnext", "help", "log\nnext\nhelp"],
+      "answer": 0
+    },
+    {
+      "id": "ra-input-223ccc",
+      "text": "What did the user type?",
+      "code": "def check(n):\n    if n > 10:\n        raise ValueError(\"too big\")\n    if n % 2 == 1:\n        raise ValueError(\"odd\")\n    return \"ok\"\n\ntry:\n    print(check(int(input())))\nexcept ValueError as e:\n    print(e)",
+      "output": "odd",
+      "options": ["7", "8", "11", "13"],
+      "answer": 0
+    },
+    {
+      "id": "ra-input-dbedd3",
+      "text": "What did the user type?",
+      "code": "def check(n):\n    if n > 20:\n        raise ValueError(\"too big\")\n    if n % 2 == 1:\n        raise ValueError(\"odd\")\n    return \"ok\"\n\ntry:\n    print(check(int(input())))\nexcept ValueError as e:\n    print(e)",
+      "output": "too big",
+      "options": ["25", "19", "20", "7"],
+      "answer": 0
+    }
+  ]
+}
