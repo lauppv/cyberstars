@@ -380,7 +380,8 @@ function Outcome({
   let forever = false;
   if (result.status === 'failed') {
     heading = t('laniakea.quiz.outTitle');
-    body = t('laniakea.quiz.outBody');
+    // The test ended on the last hit the ship could take
+    body = t('laniakea.quiz.outBody', { count: wrong });
   } else if (result.leveledUp && planet.level >= FOREVER_LEVEL) {
     forever = true;
     heading = t('laniakea.quiz.foreverTitle');
