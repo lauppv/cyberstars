@@ -1,0 +1,279 @@
+{
+  "questions": [
+    {
+      "id": "sj-split-gives",
+      "text": "Ce ne dă înapoi `split()`?",
+      "options": [
+        "Un string fără spații în el",
+        "O listă cu bucățile",
+        "Numărul de bucăți găsite",
+        "Prima bucată din string"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sj-no-arg",
+      "text": "Unde taie `split()` când parantezele lui sunt goale?",
+      "options": [
+        "La fiecare caracter",
+        "La virgule",
+        "Nicăieri, string-ul rămâne întreg",
+        "La spații"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "sj-count",
+      "text": "Ce afișează?",
+      "code": "propozitie = \"noi mergem cu totii pe luna\"\nprint(len(propozitie.split()))",
+      "options": ["6", "5", "27", "1"],
+      "answer": 0
+    },
+    {
+      "id": "sj-comma-gone",
+      "text": "`linie.split(\",\")` taie la fiecare virgulă. Ce se întâmplă cu virgulele?",
+      "options": [
+        "Rămân la sfârșitul fiecărei bucăți",
+        "Dispar: split() le aruncă",
+        "Se transformă în spații",
+        "Devin bucăți separate în listă"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sj-join-write",
+      "text": "`planete = [\"Mercur\", \"Venus\", \"Terra\"]`. Care linie afișează `Mercur - Venus - Terra`?",
+      "options": [
+        "print(planete.join(\" - \"))",
+        "print(\" - \".join(planete))",
+        "print(join(planete, \" - \"))",
+        "print(\" - \" + planete)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sj-glue-where",
+      "text": "Unde pune `join()` lipiciul?",
+      "options": [
+        "Între elemente și nicăieri altundeva",
+        "În fața fiecărui element",
+        "După fiecare element",
+        "Doar după ultimul element"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-empty-glue",
+      "text": "Lipiciul e un string gol. Ce afișează?",
+      "code": "planete = [\"Mercur\", \"Venus\"]\nprint(\"\".join(planete))",
+      "options": ["Mercur Venus", "['Mercur', 'Venus']", "Mercur,Venus", "MercurVenus"],
+      "answer": 3
+    },
+    {
+      "id": "sj-join-numbers",
+      "text": "Ce se întâmplă când rulează?",
+      "code": "numere = [1, 2, 3]\nprint(\"-\".join(numere))",
+      "options": [
+        "Afișează 1-2-3",
+        "Afișează 123",
+        "Se oprește cu o eroare, pentru că join() primește doar string-uri",
+        "Afișează [1-2-3]"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "sj-many-spaces",
+      "text": "Între cuvinte sunt două și trei spații. Ce afișează?",
+      "code": "text = \"spre  luna   noua\"\nprint(len(text.split()))",
+      "options": ["6", "5", "4", "3"],
+      "answer": 3
+    },
+    {
+      "id": "sj-index",
+      "text": "Ce afișează?",
+      "code": "linie = \"Mercur,Venus,Terra,Marte\"\nplanete = linie.split(\",\")\nprint(planete[1])",
+      "options": ["Mercur", "e", "Venus", "Venus,"],
+      "answer": 2
+    },
+    {
+      "id": "sj-initials",
+      "text": "Ce litere afișează?",
+      "code": "nume = \"ada lovelace\"\nbucati = nume.split()\nprint(bucati[0][0] + bucati[1][0])",
+      "options": ["AL", "ad", "al", "lo"],
+      "answer": 2
+    },
+    {
+      "id": "sj-reformat",
+      "text": "Ce afișează?",
+      "code": "linie = \"ada,alan,grace\"\nlista_nume = linie.split(\",\")\nprint(\" / \".join(lista_nume))",
+      "options": [
+        "ada / alan / grace",
+        "ada,alan,grace",
+        "ada/alan/grace",
+        "['ada', 'alan', 'grace']"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "sj-split",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}.split())",
+      "values": [
+        { "v": "propozitie", "s": "noi mergem acum" },
+        { "v": "mesaj", "s": "avem combustibil putin" },
+        { "v": "linie", "s": "Tommy Lance Ken" }
+      ],
+      "mistakes": [
+        [".split()", ".split(\",\")"],
+        ["print({{v}}.split())", "print(len({{v}}.split()))"],
+        [".split()", ".upper()"]
+      ]
+    },
+    {
+      "id": "sj-split-sep",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}.split(\"{{sep}}\")\nprint({{w}}[{{i}}])",
+      "values": [
+        {
+          "v": "linie",
+          "s": "Mercur,Venus,Terra,Marte",
+          "sep": ",",
+          "w": "planete",
+          "i": 2,
+          "j": 1
+        },
+        { "v": "text", "s": "10-20-30", "sep": "-", "w": "bucati", "i": 0, "j": 1 },
+        { "v": "rand", "s": "rosu;verde;albastru", "sep": ";", "w": "culori", "i": 1, "j": 2 }
+      ],
+      "mistakes": [
+        ["{{w}}[{{i}}]", "{{v}}[{{i}}]"],
+        ["[{{i}}])", "[{{j}}])"],
+        ["print({{w}}[{{i}}])", "print(len({{w}}))"]
+      ]
+    },
+    {
+      "id": "sj-join",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{items}}]\nprint(\"{{g}}\".join({{v}}))",
+      "values": [
+        { "v": "planete", "items": "\"Mercur\", \"Venus\", \"Terra\"", "g": " - " },
+        { "v": "lista_nume", "items": "\"ada\", \"alan\", \"grace\"", "g": ", " },
+        { "v": "coduri", "items": "\"A1\", \"B2\", \"C3\", \"D4\"", "g": "/" }
+      ],
+      "mistakes": [
+        ["\"{{g}}\".join({{v}})", "{{v}}"],
+        ["\"{{g}}\".join({{v}})", "\"\".join({{v}})"],
+        ["\"{{g}}\".join({{v}})", "\"{{g}}\".join({{v}}) + \"{{g}}\""]
+      ]
+    },
+    {
+      "id": "sj-holds",
+      "kind": "holds",
+      "text": "Ce conține `{{w}}` la final?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}.split(\"{{sep}}\")",
+      "values": [
+        { "v": "linie", "s": "ada,alan,grace", "sep": ",", "w": "lista_nume" },
+        { "v": "text", "s": "7:45:10", "sep": ":", "w": "timpi" },
+        { "v": "rand", "s": "A1-B2", "sep": "-", "w": "coduri" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        [".split(\"{{sep}}\")", ".split()"],
+        [".split(\"{{sep}}\")", ".split(\"{{sep}}\")[0]"],
+        ["{{v}}.split(\"{{sep}}\")", "len({{v}}.split(\"{{sep}}\"))"]
+      ]
+    },
+    {
+      "id": "sj-gap-sep",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}.split(___))",
+      "values": [
+        { "v": "date", "s": "a-b,c-d", "sep": ",", "o1": "-", "o2": ";" },
+        { "v": "ore", "s": "10:30-11:45", "sep": "-", "o1": ":", "o2": "," },
+        { "v": "culori", "s": "rosu, verde, albastru", "sep": ", ", "o1": ",", "o2": ";" },
+        { "v": "perechi", "s": "x=1;y=2", "sep": ";", "o1": "=", "o2": "," }
+      ],
+      "answer": "\"{{sep}}\"",
+      "wrong": ["\"{{o1}}\"", "\"{{o2}}\"", "\" \""]
+    },
+    {
+      "id": "sj-gap-join",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{items}}]\n___\nprint({{w}})",
+      "values": [
+        { "v": "bucati", "items": "\"7\", \"45\", \"10\"", "g": ":", "w": "text" },
+        { "v": "echipaj", "items": "\"Tommy\", \"Lance\"", "g": " si ", "w": "linie" },
+        { "v": "coduri", "items": "\"A1\", \"B2\", \"C3\"", "g": "-", "w": "ecuson" }
+      ],
+      "answer": "{{w}} = \"{{g}}\".join({{v}})",
+      "wrong": [
+        "{{w}} = {{v}}.join(\"{{g}}\")",
+        "{{w}} = \"\".join({{v}})",
+        "{{w}} = {{v}}.split(\"{{g}}\")",
+        "{{w}} = \"{{g}}\" + {{v}}"
+      ]
+    },
+    {
+      "id": "sj-bad-split",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}.split(\",\")\nmari = []\nfor nume in {{w}}:\n    mari.append(nume.upper())\nprint(\" / \".join(mari))",
+      "values": [
+        { "v": "linie", "s": "ada,alan,grace", "w": "lista_nume" },
+        { "v": "rand", "s": "tommy,lance", "w": "echipaj" },
+        { "v": "text", "s": "mia,ken,phil,ida", "w": "piloti" }
+      ],
+      "bug": [".split(\",\")", ".split()"]
+    },
+    {
+      "id": "sj-which-count",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "{{v}} = \"{{s}}\"\nprint(len({{v}}.split(\"{{sep}}\")))",
+      "values": [
+        { "v": "linie", "s": "Mercur,Venus,Terra,Marte", "sep": "," },
+        { "v": "text", "s": "7:45:10", "sep": ":" },
+        { "v": "comanda", "s": "paine;lapte;ceai;sare;orez", "sep": ";" }
+      ],
+      "mistakes": [
+        [".split(\"{{sep}}\")", ".split()"],
+        ["len({{v}}.split(\"{{sep}}\"))", "len({{v}})"],
+        ["len({{v}}.split(\"{{sep}}\"))", "{{v}}.split(\"{{sep}}\")"]
+      ]
+    },
+    {
+      "id": "sj-input-words",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "{{v}} = input()\n{{w}} = {{v}}.split()\nprint(len({{w}}), {{w}}[-1])",
+      "values": [
+        {
+          "v": "propozitie",
+          "w": "cuvinte",
+          "a": "zburam spre Marte",
+          "b": "zburam,spre,Marte",
+          "c": "spre Marte",
+          "d": "zburam spre Marte acum"
+        },
+        {
+          "v": "linie",
+          "w": "lista_nume",
+          "a": "Tommy Lance Ken Mia",
+          "b": "Tommy Lance Mia",
+          "c": "Tommy,Lance,Ken,Mia",
+          "d": "Mia Ken Lance Tommy"
+        },
+        { "v": "text", "w": "bucati", "a": "10 20", "b": "10-20", "c": "20 10", "d": "10 20 30" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

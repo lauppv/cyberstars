@@ -1,0 +1,271 @@
+{
+  "note": "Made by npm run make:quiz from the templates in format-numbers-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "fn-dec-513291",
+      "text": "Ce afișează?",
+      "code": "pret = 3.14159\nprint(f\"{pret:.2f}\")",
+      "options": ["3.14", "3.14159", "3.1", "{pret:.2f}"],
+      "answer": 0
+    },
+    {
+      "id": "fn-dec-ca8c63",
+      "text": "Ce afișează?",
+      "code": "viteza = 7.268\nprint(f\"{viteza:.1f}\")",
+      "options": ["7.3", "7.268", "7.27", "{viteza:.1f}"],
+      "answer": 0
+    },
+    {
+      "id": "fn-dec-767cc3",
+      "text": "Ce afișează?",
+      "code": "combustibil = 12\nprint(f\"{combustibil:.2f}\")",
+      "options": ["12.00", "12", "12.0", "{combustibil:.2f}"],
+      "answer": 0
+    },
+    {
+      "id": "fn-dec-c26049",
+      "text": "Ce afișează?",
+      "code": "masa = 0.5678\nprint(f\"{masa:.3f}\")",
+      "options": ["0.568", "0.5678", "0.57", "{masa:.3f}"],
+      "answer": 0
+    },
+    {
+      "id": "fn-thou-56ea5a",
+      "text": "Ce afișează?",
+      "code": "distanta = 149600000\nprint(f\"{distanta:,}\")",
+      "options": ["149,600,000", "149600000", "149600000.00", "149,600,000.00"],
+      "answer": 0
+    },
+    {
+      "id": "fn-thou-4396b6",
+      "text": "Ce afișează?",
+      "code": "echipaj = 12500\nprint(f\"{echipaj:,}\")",
+      "options": ["12,500", "12500", "12500.00", "12,500.00"],
+      "answer": 0
+    },
+    {
+      "id": "fn-thou-86e81c",
+      "text": "Ce afișează?",
+      "code": "pret = 1999999\nprint(f\"{pret:,}\")",
+      "options": ["1,999,999", "1999999", "1999999.00", "1,999,999.00"],
+      "answer": 0
+    },
+    {
+      "id": "fn-which-zero-56439b",
+      "text": "Care program afișează asta?",
+      "output": "Camera 001\nCamera 002\nCamera 003",
+      "options": [
+        "for n in range(1, 4):\n    print(f\"Camera {n:03}\")",
+        "for n in range(1, 4):\n    print(f\"Camera {n:3}\")",
+        "for n in range(1, 4):\n    print(f\"Camera {n}\")",
+        "for n in range(1, 4):\n    print(f\"Camera {n:.3f}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-which-zero-dd8385",
+      "text": "Care program afișează asta?",
+      "output": "Rezervor 08\nRezervor 09\nRezervor 10",
+      "options": [
+        "for n in range(8, 11):\n    print(f\"Rezervor {n:02}\")",
+        "for n in range(8, 11):\n    print(f\"Rezervor {n:2}\")",
+        "for n in range(8, 11):\n    print(f\"Rezervor {n}\")",
+        "for n in range(8, 11):\n    print(f\"Rezervor {n:.2f}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-which-zero-5f84f5",
+      "text": "Care program afișează asta?",
+      "output": "Poarta 01\nPoarta 02",
+      "options": [
+        "for n in range(1, 3):\n    print(f\"Poarta {n:02}\")",
+        "for n in range(1, 3):\n    print(f\"Poarta {n:2}\")",
+        "for n in range(1, 3):\n    print(f\"Poarta {n}\")",
+        "for n in range(1, 3):\n    print(f\"Poarta {n:.2f}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-gap-spec-1348b0",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "pret = 2.3456789\nprint(f\"Pret: {pret:___}\")",
+      "output": "Pret: 2.35",
+      "options": [".2f", ".1f", ".3f", ","],
+      "answer": 0
+    },
+    {
+      "id": "fn-gap-spec-55907c",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "distanta = 384400000\nprint(f\"Distanta: {distanta:___}\")",
+      "output": "Distanta: 384,400,000",
+      "options": [",", ".2f", ",.2f", "03"],
+      "answer": 0
+    },
+    {
+      "id": "fn-gap-spec-23c7a1",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "combustibil = 1234.5\nprint(f\"Combustibil: {combustibil:___}\")",
+      "output": "Combustibil: 1,234.50",
+      "options": [",.2f", ",", ".2f", ",.1f"],
+      "answer": 0
+    },
+    {
+      "id": "fn-gap-spec-a46b47",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "numar = 7\nprint(f\"Camera: {numar:___}\")",
+      "output": "Camera: 007",
+      "options": ["03", ".3f", "3", ","],
+      "answer": 0
+    },
+    {
+      "id": "fn-bad-decimals-2edfb8",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "rezervoare = [1250.5, 87.25]\ntotal = 0\nfor x in rezervoare:\n    total = total + x\n    print(f\"{x:.1f}\")\nprint(f\"Total: {total:.2f}\")",
+      "output": "1250.50\n87.25\nTotal: 1337.75",
+      "options": [
+        "print(f\"{x:.1f}\")",
+        "total = total + x",
+        "total = 0",
+        "print(f\"Total: {total:.2f}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-bad-decimals-6b0a82",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "preturi = [3.5, 12.75, 0.25]\ntotal = 0\nfor x in preturi:\n    total = total + x\n    print(f\"{x:.1f}\")\nprint(f\"Total: {total:.2f}\")",
+      "output": "3.50\n12.75\n0.25\nTotal: 16.50",
+      "options": [
+        "print(f\"{x:.1f}\")",
+        "total = total + x",
+        "total = 0",
+        "preturi = [3.5, 12.75, 0.25]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-bad-decimals-90db46",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "incarcaturi = [40.125, 9.5]\ntotal = 0\nfor x in incarcaturi:\n    total = total + x\n    print(f\"{x:.1f}\")\nprint(f\"Total: {total:.2f}\")",
+      "output": "40.12\n9.50\nTotal: 49.62",
+      "options": [
+        "print(f\"{x:.1f}\")",
+        "total = total + x",
+        "total = 0",
+        "print(f\"Total: {total:.2f}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-holds-bde87c",
+      "text": "Ce conține `eticheta` la final?",
+      "code": "pret = 2.3456789\neticheta = f\"{pret:.2f}\"",
+      "options": ["'2.35'", "'2.3456789'", "2.3456789", "'2.3'"],
+      "answer": 0
+    },
+    {
+      "id": "fn-holds-240459",
+      "text": "Ce conține `text` la final?",
+      "code": "distanta = 1250000\ntext = f\"{distanta:,}\"",
+      "options": ["'1,250,000'", "'1250000'", "1250000", "'1250000.00'"],
+      "answer": 0
+    },
+    {
+      "id": "fn-holds-7aaeb1",
+      "text": "Ce conține `cod` la final?",
+      "code": "numar = 5\ncod = f\"{numar:03}\"",
+      "options": ["'005'", "'5'", "5", "'5.0'"],
+      "answer": 0
+    },
+    {
+      "id": "fn-input-c8ba74",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "n = int(input())\nprint(f\"Camera {n:03}\")",
+      "output": "Camera 007",
+      "options": ["7", "70", "700", "17"],
+      "answer": 0
+    },
+    {
+      "id": "fn-input-11f89e",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "distanta = int(input())\nprint(f\"Distanta: {distanta:,}\")",
+      "output": "Distanta: 1,250,000",
+      "options": ["1250000", "125000", "12500000", "1250"],
+      "answer": 0
+    },
+    {
+      "id": "fn-input-ef9346",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "n = int(input())\nprint(f\"Loc {n:02}\")",
+      "output": "Loc 05",
+      "options": ["5", "50", "2", "25"],
+      "answer": 0
+    },
+    {
+      "id": "fn-gap-line-3b93d3",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "combustibil = 1250.5\n___",
+      "output": "Combustibil: 1,250.50",
+      "options": [
+        "print(f\"Combustibil: {combustibil:,.2f}\")",
+        "print(f\"Combustibil: {combustibil:.2f}\")",
+        "print(f\"Combustibil: {combustibil:,}\")",
+        "print(f\"Combustibil: {combustibil}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-gap-line-d76cfd",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "cost = 30000\n___",
+      "output": "Cost: 30,000.00",
+      "options": [
+        "print(f\"Cost: {cost:,.2f}\")",
+        "print(f\"Cost: {cost:.2f}\")",
+        "print(f\"Cost: {cost:,}\")",
+        "print(f\"Cost: {cost}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-gap-line-c9197f",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "masa = 87654.321\n___",
+      "output": "Masa: 87,654.32",
+      "options": [
+        "print(f\"Masa: {masa:,.2f}\")",
+        "print(f\"Masa: {masa:.2f}\")",
+        "print(f\"Masa: {masa:,}\")",
+        "print(f\"Masa: {masa}\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-bad-zero-e2ca8e",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "print(\"Ecusoane\")\nfor n in range(7, 10):\n    cod = f\"{n:3}\"\n    print(\"ID-\" + cod)",
+      "output": "Ecusoane\nID-007\nID-008\nID-009",
+      "options": [
+        "cod = f\"{n:3}\"",
+        "print(\"Ecusoane\")",
+        "for n in range(7, 10):",
+        "print(\"ID-\" + cod)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-bad-zero-93b55e",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "print(\"Usi\")\nfor n in range(1, 3):\n    cod = f\"{n:2}\"\n    print(\"D-\" + cod)",
+      "output": "Usi\nD-01\nD-02",
+      "options": [
+        "cod = f\"{n:2}\"",
+        "print(\"Usi\")",
+        "for n in range(1, 3):",
+        "print(\"D-\" + cod)"
+      ],
+      "answer": 0
+    }
+  ]
+}

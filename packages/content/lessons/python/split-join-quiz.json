@@ -1,0 +1,279 @@
+{
+  "questions": [
+    {
+      "id": "sj-split-gives",
+      "text": "What does `split()` give back?",
+      "options": [
+        "A string with no spaces in it",
+        "A list of the pieces",
+        "The number of pieces it found",
+        "The first piece of the string"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sj-no-arg",
+      "text": "Where does `split()` cut when its brackets are empty?",
+      "options": [
+        "At every character",
+        "At the commas",
+        "Nowhere, the string stays whole",
+        "At the spaces"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "sj-count",
+      "text": "What does this print?",
+      "code": "sentence = \"we are going to the moon\"\nprint(len(sentence.split()))",
+      "options": ["6", "5", "24", "1"],
+      "answer": 0
+    },
+    {
+      "id": "sj-comma-gone",
+      "text": "`line.split(\",\")` cuts at each comma. What happens to the commas?",
+      "options": [
+        "They stay at the end of each piece",
+        "They are thrown away",
+        "They turn into spaces",
+        "They become pieces of their own in the list"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sj-join-write",
+      "text": "`planets = [\"Mercury\", \"Venus\", \"Earth\"]`. Which line prints `Mercury - Venus - Earth`?",
+      "options": [
+        "print(planets.join(\" - \"))",
+        "print(\" - \".join(planets))",
+        "print(join(planets, \" - \"))",
+        "print(\" - \" + planets)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sj-glue-where",
+      "text": "Where does `join()` put the glue?",
+      "options": [
+        "Between the items, and nowhere else",
+        "In front of every item",
+        "After every item",
+        "Only after the last item"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sj-empty-glue",
+      "text": "The glue is an empty string. What does this print?",
+      "code": "planets = [\"Mercury\", \"Venus\"]\nprint(\"\".join(planets))",
+      "options": ["Mercury Venus", "['Mercury', 'Venus']", "Mercury,Venus", "MercuryVenus"],
+      "answer": 3
+    },
+    {
+      "id": "sj-join-numbers",
+      "text": "What happens when this runs?",
+      "code": "numbers = [1, 2, 3]\nprint(\"-\".join(numbers))",
+      "options": [
+        "It prints 1-2-3",
+        "It prints 123",
+        "It stops with an error, because join() takes only strings",
+        "It prints [1-2-3]"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "sj-many-spaces",
+      "text": "The words have two and three spaces between them. What does this print?",
+      "code": "text = \"to  the   moon\"\nprint(len(text.split()))",
+      "options": ["6", "5", "4", "3"],
+      "answer": 3
+    },
+    {
+      "id": "sj-index",
+      "text": "What does this print?",
+      "code": "line = \"Mercury,Venus,Earth,Mars\"\nplanets = line.split(\",\")\nprint(planets[1])",
+      "options": ["Mercury", "e", "Venus", "Venus,"],
+      "answer": 2
+    },
+    {
+      "id": "sj-initials",
+      "text": "Which letters does this print?",
+      "code": "name = \"ada lovelace\"\nparts = name.split()\nprint(parts[0][0] + parts[1][0])",
+      "options": ["AL", "ad", "al", "lo"],
+      "answer": 2
+    },
+    {
+      "id": "sj-reformat",
+      "text": "What does this print?",
+      "code": "line = \"ada,alan,grace\"\nnames = line.split(\",\")\nprint(\" / \".join(names))",
+      "options": [
+        "ada / alan / grace",
+        "ada,alan,grace",
+        "ada/alan/grace",
+        "['ada', 'alan', 'grace']"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "sj-split",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}.split())",
+      "values": [
+        { "v": "sentence", "s": "we are going" },
+        { "v": "message", "s": "fuel is low" },
+        { "v": "line", "s": "Tommy Lance Ken" }
+      ],
+      "mistakes": [
+        [".split()", ".split(\",\")"],
+        ["print({{v}}.split())", "print(len({{v}}.split()))"],
+        [".split()", ".upper()"]
+      ]
+    },
+    {
+      "id": "sj-split-sep",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}.split(\"{{sep}}\")\nprint({{w}}[{{i}}])",
+      "values": [
+        {
+          "v": "line",
+          "s": "Mercury,Venus,Earth,Mars",
+          "sep": ",",
+          "w": "planets",
+          "i": 2,
+          "j": 1
+        },
+        { "v": "text", "s": "10-20-30", "sep": "-", "w": "parts", "i": 0, "j": 1 },
+        { "v": "row", "s": "red;green;blue", "sep": ";", "w": "colors", "i": 1, "j": 2 }
+      ],
+      "mistakes": [
+        ["{{w}}[{{i}}]", "{{v}}[{{i}}]"],
+        ["[{{i}}])", "[{{j}}])"],
+        ["print({{w}}[{{i}}])", "print(len({{w}}))"]
+      ]
+    },
+    {
+      "id": "sj-join",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{items}}]\nprint(\"{{g}}\".join({{v}}))",
+      "values": [
+        { "v": "planets", "items": "\"Mercury\", \"Venus\", \"Earth\"", "g": " - " },
+        { "v": "names", "items": "\"ada\", \"alan\", \"grace\"", "g": ", " },
+        { "v": "codes", "items": "\"A1\", \"B2\", \"C3\", \"D4\"", "g": "/" }
+      ],
+      "mistakes": [
+        ["\"{{g}}\".join({{v}})", "{{v}}"],
+        ["\"{{g}}\".join({{v}})", "\"\".join({{v}})"],
+        ["\"{{g}}\".join({{v}})", "\"{{g}}\".join({{v}}) + \"{{g}}\""]
+      ]
+    },
+    {
+      "id": "sj-holds",
+      "kind": "holds",
+      "text": "What is in `{{w}}` at the end?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}.split(\"{{sep}}\")",
+      "values": [
+        { "v": "line", "s": "ada,alan,grace", "sep": ",", "w": "names" },
+        { "v": "text", "s": "7:45:10", "sep": ":", "w": "times" },
+        { "v": "row", "s": "A1-B2", "sep": "-", "w": "codes" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        [".split(\"{{sep}}\")", ".split()"],
+        [".split(\"{{sep}}\")", ".split(\"{{sep}}\")[0]"],
+        ["{{v}}.split(\"{{sep}}\")", "len({{v}}.split(\"{{sep}}\"))"]
+      ]
+    },
+    {
+      "id": "sj-gap-sep",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = \"{{s}}\"\nprint({{v}}.split(___))",
+      "values": [
+        { "v": "data", "s": "a-b,c-d", "sep": ",", "o1": "-", "o2": ";" },
+        { "v": "hours", "s": "10:30-11:45", "sep": "-", "o1": ":", "o2": "," },
+        { "v": "colors", "s": "red, green, blue", "sep": ", ", "o1": ",", "o2": ";" },
+        { "v": "pairs", "s": "x=1;y=2", "sep": ";", "o1": "=", "o2": "," }
+      ],
+      "answer": "\"{{sep}}\"",
+      "wrong": ["\"{{o1}}\"", "\"{{o2}}\"", "\" \""]
+    },
+    {
+      "id": "sj-gap-join",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{items}}]\n___\nprint({{w}})",
+      "values": [
+        { "v": "parts", "items": "\"7\", \"45\", \"10\"", "g": ":", "w": "text" },
+        { "v": "crew", "items": "\"Tommy\", \"Lance\"", "g": " and ", "w": "line" },
+        { "v": "codes", "items": "\"A1\", \"B2\", \"C3\"", "g": "-", "w": "badge" }
+      ],
+      "answer": "{{w}} = \"{{g}}\".join({{v}})",
+      "wrong": [
+        "{{w}} = {{v}}.join(\"{{g}}\")",
+        "{{w}} = \"\".join({{v}})",
+        "{{w}} = {{v}}.split(\"{{g}}\")",
+        "{{w}} = \"{{g}}\" + {{v}}"
+      ]
+    },
+    {
+      "id": "sj-bad-split",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = {{v}}.split(\",\")\nloud = []\nfor name in {{w}}:\n    loud.append(name.upper())\nprint(\" / \".join(loud))",
+      "values": [
+        { "v": "line", "s": "ada,alan,grace", "w": "names" },
+        { "v": "row", "s": "tommy,lance", "w": "crew" },
+        { "v": "text", "s": "mia,ken,phil,ida", "w": "pilots" }
+      ],
+      "bug": [".split(\",\")", ".split()"]
+    },
+    {
+      "id": "sj-which-count",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{v}} = \"{{s}}\"\nprint(len({{v}}.split(\"{{sep}}\")))",
+      "values": [
+        { "v": "line", "s": "Mercury,Venus,Earth,Mars", "sep": "," },
+        { "v": "text", "s": "7:45:10", "sep": ":" },
+        { "v": "order", "s": "bread;milk;tea;salt;rice", "sep": ";" }
+      ],
+      "mistakes": [
+        [".split(\"{{sep}}\")", ".split()"],
+        ["len({{v}}.split(\"{{sep}}\"))", "len({{v}})"],
+        ["len({{v}}.split(\"{{sep}}\"))", "{{v}}.split(\"{{sep}}\")"]
+      ]
+    },
+    {
+      "id": "sj-input-words",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "{{v}} = input()\n{{w}} = {{v}}.split()\nprint(len({{w}}), {{w}}[-1])",
+      "values": [
+        {
+          "v": "sentence",
+          "w": "words",
+          "a": "fly to Mars",
+          "b": "fly,to,Mars",
+          "c": "to Mars",
+          "d": "fly to Mars now"
+        },
+        {
+          "v": "line",
+          "w": "names",
+          "a": "Tommy Lance Ken Mia",
+          "b": "Tommy Lance Mia",
+          "c": "Tommy,Lance,Ken,Mia",
+          "d": "Mia Ken Lance Tommy"
+        },
+        { "v": "text", "w": "parts", "a": "10 20", "b": "10-20", "c": "20 10", "d": "10 20 30" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

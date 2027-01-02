@@ -1,0 +1,238 @@
+{
+  "questions": [
+    {
+      "id": "cc-ord",
+      "text": "Ce ne dă înapoi `ord()`?",
+      "options": [
+        "Codul unui caracter",
+        "Caracterul care are un cod",
+        "Locul unei litere într-un cuvânt",
+        "Câte caractere are un string"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-chr-glue",
+      "text": "Ce afișează?",
+      "code": "print(chr(72) + chr(105))",
+      "options": ["177", "72105", "HI", "Hi"],
+      "answer": 3
+    },
+    {
+      "id": "cc-case",
+      "text": "De ce sunt `\"A\"` și `\"a\"` diferite pentru Python?",
+      "options": [
+        "Doar una dintre ele e caracter",
+        "Literele mari nu sunt ținute ca numere",
+        "Au coduri diferite",
+        "Sunt la fel, Python nu ține cont de litere mari"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cc-next-letter",
+      "text": "Ce afișează?",
+      "code": "litera = \"c\"\nprint(chr(ord(litera) + 1))",
+      "options": ["d", "c1", "100", "b"],
+      "answer": 0
+    },
+    {
+      "id": "cc-from-a",
+      "text": "Cât de departe e \"e\" de \"a\"? Ce afișează?",
+      "code": "print(ord(\"e\") - ord(\"a\"))",
+      "options": ["5", "4", "101", "1"],
+      "answer": 1
+    },
+    {
+      "id": "cc-capitals",
+      "text": "Ce coduri au literele mari de la A la Z?",
+      "options": ["De la 97 la 122", "De la 65 la 90", "De la 0 la 25", "De la 1 la 26"],
+      "answer": 1
+    },
+    {
+      "id": "cc-space",
+      "text": "Are și spațiul un cod?",
+      "options": [
+        "Nu, doar literele au coduri",
+        "Nu, doar literele și cifrele au coduri",
+        "Da, și este 0, fiindcă spațiul e gol",
+        "Da, fiecare caracter are propriul lui cod"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "cc-which-call",
+      "text": "Care apel dă \"B\"?",
+      "options": ["ord(66)", "chr(66)", "chr(\"66\")", "ord(\"B\")"],
+      "answer": 1
+    },
+    {
+      "id": "cc-digit-check",
+      "text": "Ce afișează?",
+      "code": "caracter = \"7\"\ncod = ord(caracter)\nif cod >= ord(\"0\") and cod <= ord(\"9\"):\n    print(\"cifra\")\nelse:\n    print(\"nu e cifra\")",
+      "options": ["nu e cifra", "7", "cifra", "55"],
+      "answer": 2
+    },
+    {
+      "id": "cc-z",
+      "text": "Aceeași linie dă 0 pentru \"a\". Ce afișează pentru \"z\"?",
+      "code": "litera = \"z\"\nprint(ord(litera) - ord(\"a\"))",
+      "options": ["25", "26", "122", "24"],
+      "answer": 0
+    },
+    {
+      "id": "cc-mirror",
+      "text": "În codul în oglindă, `a` devine `z`, iar `b` devine `y`. Ce devine `c`?",
+      "options": ["w", "v", "x", "d"],
+      "answer": 2
+    },
+    {
+      "id": "cc-ord-word",
+      "text": "Ce se întâmplă când rulează?",
+      "code": "print(ord(\"Hi\"))",
+      "options": [
+        "Afișează 72",
+        "Afișează 72 105",
+        "Afișează 177",
+        "Se oprește cu o eroare, pentru că ord() primește un singur caracter"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "cc-ord-p",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "print(ord(\"{{c}}\"))",
+      "values": [
+        { "c": "A", "o": "a" },
+        { "c": "b", "o": "B" },
+        { "c": "C", "o": "c" }
+      ],
+      "mistakes": [
+        ["ord(\"{{c}}\")", "ord(\"{{o}}\")"],
+        ["ord(\"{{c}}\")", "\"{{c}}\""],
+        ["ord(\"{{c}}\")", "ord(\"{{c}}\") + 1"]
+      ]
+    },
+    {
+      "id": "cc-chr-math",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = \"{{c}}\"\nprint(chr(ord({{v}}) + {{n}}))",
+      "values": [
+        { "v": "litera", "c": "m", "n": 1 },
+        { "v": "litera", "c": "a", "n": 3 },
+        { "v": "prima", "c": "H", "n": 1 }
+      ],
+      "mistakes": [
+        ["+ {{n}}", "- {{n}}"],
+        ["chr(ord({{v}}) + {{n}})", "ord({{v}}) + {{n}}"],
+        ["chr(ord({{v}}) + {{n}})", "{{v}} + \"{{n}}\""]
+      ]
+    },
+    {
+      "id": "cc-loop",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "for {{v}} in \"{{s}}\":\n    print({{v}}, ord({{v}}) - ord(\"a\"))",
+      "values": [
+        { "v": "litera", "s": "cab" },
+        { "v": "litera", "s": "bed" },
+        { "v": "ch", "s": "ace" }
+      ],
+      "mistakes": [
+        [" - ord(\"a\")", ""],
+        ["ord({{v}}) - ord(\"a\")", "ord({{v}}) - ord(\"a\") + 1"],
+        ["ord(\"a\")", "ord(\"A\")"]
+      ]
+    },
+    {
+      "id": "cc-holds",
+      "kind": "holds",
+      "text": "Ce conține `{{w}}` la final?",
+      "code": "{{v}} = \"{{s}}\"\n{{w}} = \"\"\nfor ch in {{v}}:\n    {{w}} = {{w}} + chr(ord(ch) + 1)",
+      "values": [
+        { "v": "cuvant", "s": "bcd", "w": "mutat" },
+        { "v": "nume", "s": "IBM", "w": "secret" },
+        { "v": "semnal", "s": "dog", "w": "mutat" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        ["+ 1", "- 1"],
+        ["{{w}} + chr(ord(ch) + 1)", "chr(ord(ch) + 1)"],
+        ["chr(ord(ch) + 1)", "ch"]
+      ]
+    },
+    {
+      "id": "cc-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = ___\nprint(chr({{v}}) + chr({{v}} + 1))",
+      "values": [
+        { "v": "cod", "a": 65, "b": 66, "c": 97, "d": 64 },
+        { "v": "cod", "a": 97, "b": 98, "c": 65, "d": 96 },
+        { "v": "start", "a": 66, "b": 65, "c": 67, "d": 98 },
+        { "v": "start", "a": 89, "b": 90, "c": 88, "d": 121 }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "cc-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = \"{{c}}\"\n___\nprint({{w}})",
+      "values": [
+        { "v": "litera", "c": "k", "w": "urmatoarea" },
+        { "v": "prima", "c": "A", "w": "urmatoarea" },
+        { "v": "ch", "c": "y", "w": "urmatoarea" }
+      ],
+      "answer": "{{w}} = chr(ord({{v}}) + 1)",
+      "wrong": [
+        "{{w}} = ord({{v}}) + 1",
+        "{{w}} = chr({{v}}) + 1",
+        "{{w}} = {{v}} + 1",
+        "{{w}} = chr(ord({{v}}) - 1)"
+      ]
+    },
+    {
+      "id": "cc-bad-digit",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = \"{{s}}\"\nnumar = 0\nfor ch in {{v}}:\n    cod = ord(ch)\n    if cod >= ord(\"0\") and cod <= ord(\"9\"):\n        numar = numar + 1\nprint(\"Cifre:\", numar)",
+      "values": [
+        { "v": "nume", "s": "R2D2C3PO" },
+        { "v": "ecuson", "s": "A10B25" },
+        { "v": "text", "s": "7up 88 x9" }
+      ],
+      "bug": ["cod <= ord(\"9\")", "cod <= 9"]
+    },
+    {
+      "id": "cc-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "for ch in \"{{s}}\":\n    print(ord(ch))",
+      "values": [{ "s": "Hi" }, { "s": "ab" }, { "s": "AZ" }],
+      "mistakes": [
+        ["ord(ch)", "ch"],
+        ["ord(ch)", "chr(ch)"],
+        ["ord(ch)", "ord(ch) - ord(\"a\")"]
+      ]
+    },
+    {
+      "id": "cc-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "{{v}} = input()\nprint(ord({{v}}) - ord(\"a\"))",
+      "values": [
+        { "v": "litera", "a": "c", "b": "b", "c": "d", "d": "2" },
+        { "v": "litera", "a": "a", "b": "b", "c": "0", "d": "z" },
+        { "v": "ch", "a": "z", "b": "y", "c": "25", "d": "x" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

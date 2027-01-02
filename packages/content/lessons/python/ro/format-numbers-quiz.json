@@ -1,0 +1,273 @@
+{
+  "questions": [
+    {
+      "id": "fn-where",
+      "text": "Unde se pune formatul într-un f-string?",
+      "options": [
+        "Înaintea lui f, în afara ghilimelelor",
+        "După acolada de închidere a valorii",
+        "Între acolade, chiar înaintea numelui",
+        "Între acolade, după două puncte"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "fn-two-decimals",
+      "text": "Ce afișează?",
+      "code": "pret = 2.3456789\nprint(f\"{pret:.2f}\")",
+      "options": ["2.34", "2.3", "2.35", "2.3456789"],
+      "answer": 2
+    },
+    {
+      "id": "fn-variable-stays",
+      "text": "Schimbă formatul variabila?",
+      "options": [
+        "Nu, doar felul în care e afișată",
+        "Da, de atunci păstrează doar 2 zecimale",
+        "Da, devine un string",
+        "Doar când numărul e întreg"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-whole",
+      "text": "Ce afișează?",
+      "code": "print(f\"{7:.2f}\")",
+      "options": ["7", "7.0", "7.00", "0.07"],
+      "answer": 2
+    },
+    {
+      "id": "fn-thousands",
+      "text": "Ce afișează?",
+      "code": "distanta = 384400000\nprint(f\"{distanta:,}\")",
+      "options": ["384400000", "3,84,40,00,00", "384.400.000", "384,400,000"],
+      "answer": 3
+    },
+    {
+      "id": "fn-comma-does",
+      "text": "Ce face `:,` cu un număr mare?",
+      "options": [
+        "Pune o virgulă între mii",
+        "Pune o virgulă în locul punctului",
+        "Taie cifrele de după punct",
+        "Desparte numărul într-o listă"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-width-means",
+      "text": "În `{nume:<8}`, ce spune 8?",
+      "options": [
+        "Valoarea e tăiată la 8 caractere",
+        "Valoarea ocupă cel puțin 8 caractere, iar restul se umple cu spații",
+        "Valoarea e afișată de 8 ori",
+        "Valoarea primește 8 zecimale"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "fn-push-right",
+      "text": "Care semn împinge valoarea în dreapta coloanei ei?",
+      "options": ["<", ">", "0", ","],
+      "answer": 1
+    },
+    {
+      "id": "fn-zero-fill",
+      "text": "Ce afișează?",
+      "code": "print(f\"Camera {7:03}\")",
+      "options": ["Camera 007", "Camera 7", "Camera 700", "Camera 0007"],
+      "answer": 0
+    },
+    {
+      "id": "fn-spaces-after",
+      "text": "Ce afișează `f\"{'Mars':<8}|\"` între Mars și `|`?",
+      "options": ["8 spații", "Nimic", "4 zerouri", "4 spații"],
+      "answer": 3
+    },
+    {
+      "id": "fn-comma-decimals",
+      "text": "Ce afișează pentru numărul mare?",
+      "code": "print(f\"{1234567.891:,.2f}\")",
+      "options": ["1234567.89", "1,234,567.89", "1,234,567.891", "1,234,567"],
+      "answer": 1
+    },
+    {
+      "id": "fn-zero-means",
+      "text": "Ce face `0` din `{numar:03}`?",
+      "options": [
+        "Rotunjește numărul la 0 zecimale",
+        "Face numărătoarea să pornească de la 0",
+        "Umple locurile goale din față cu zerouri",
+        "Ascunde numărul când e 0"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "fn-dec",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = {{x}}\nprint(f\"{{{v}}:.{{d}}f}\")",
+      "values": [
+        { "v": "pret", "x": "3.14159", "d": 2, "e": 1 },
+        { "v": "viteza", "x": "7.268", "d": 1, "e": 2 },
+        { "v": "combustibil", "x": "12", "d": 2, "e": 1 },
+        { "v": "masa", "x": "0.5678", "d": 3, "e": 2 }
+      ],
+      "mistakes": [
+        [":.{{d}}f", ""],
+        [":.{{d}}f", ":.{{e}}f"],
+        ["print(f\"", "print(\""]
+      ]
+    },
+    {
+      "id": "fn-thou",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = {{x}}\nprint(f\"{{{v}}:,}\")",
+      "values": [
+        { "v": "distanta", "x": 149600000 },
+        { "v": "echipaj", "x": 12500 },
+        { "v": "pret", "x": 1999999 }
+      ],
+      "mistakes": [
+        [":,", ""],
+        [":,", ":.2f"],
+        [":,", ":,.2f"]
+      ]
+    },
+    {
+      "id": "fn-which-zero",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "for n in range({{a}}, {{b}}):\n    print(f\"{{w}} {n:0{{k}}}\")",
+      "values": [
+        { "w": "Camera", "a": 1, "b": 4, "k": 3 },
+        { "w": "Rezervor", "a": 8, "b": 11, "k": 2 },
+        { "w": "Poarta", "a": 1, "b": 3, "k": 2 }
+      ],
+      "mistakes": [
+        [":0{{k}}", ":{{k}}"],
+        [":0{{k}}", ""],
+        [":0{{k}}", ":.{{k}}f"]
+      ]
+    },
+    {
+      "id": "fn-gap-spec",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = {{x}}\nprint(f\"{{w}}: {{{v}}:___}\")",
+      "values": [
+        {
+          "v": "pret",
+          "w": "Pret",
+          "x": "2.3456789",
+          "a": ".2f",
+          "b": ".1f",
+          "c": ".3f",
+          "d": ","
+        },
+        {
+          "v": "distanta",
+          "w": "Distanta",
+          "x": "384400000",
+          "a": ",",
+          "b": ".2f",
+          "c": ",.2f",
+          "d": "03"
+        },
+        {
+          "v": "combustibil",
+          "w": "Combustibil",
+          "x": "1234.5",
+          "a": ",.2f",
+          "b": ",",
+          "c": ".2f",
+          "d": ",.1f"
+        },
+        { "v": "numar", "w": "Camera", "x": "7", "a": "03", "b": ".3f", "c": "3", "d": "," }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "fn-bad-decimals",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{items}}]\ntotal = 0\nfor x in {{v}}:\n    total = total + x\n    print(f\"{x:.2f}\")\nprint(f\"Total: {total:.2f}\")",
+      "values": [
+        { "v": "rezervoare", "items": "1250.5, 87.25" },
+        { "v": "preturi", "items": "3.5, 12.75, 0.25" },
+        { "v": "incarcaturi", "items": "40.125, 9.5" }
+      ],
+      "bug": ["print(f\"{x:.2f}\")", "print(f\"{x:.1f}\")"]
+    },
+    {
+      "id": "fn-holds",
+      "kind": "holds",
+      "text": "Ce conține `{{w}}` la final?",
+      "code": "{{v}} = {{x}}\n{{w}} = f\"{{{v}}:{{sp}}}\"",
+      "values": [
+        { "v": "pret", "x": "2.3456789", "sp": ".2f", "sp2": ".1f", "w": "eticheta" },
+        { "v": "distanta", "x": "1250000", "sp": ",", "sp2": ".2f", "w": "text" },
+        { "v": "numar", "x": "5", "sp": "03", "sp2": ".1f", "w": "cod" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        [":{{sp}}", ""],
+        ["f\"{{{v}}:{{sp}}}\"", "{{v}}"],
+        [":{{sp}}", ":{{sp2}}"]
+      ]
+    },
+    {
+      "id": "fn-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "{{v}} = int(input())\nprint(f\"{{w}} {{{v}}:{{sp}}}\")",
+      "values": [
+        { "v": "n", "w": "Camera", "sp": "03", "a": "7", "b": "70", "c": "700", "d": "17" },
+        {
+          "v": "distanta",
+          "w": "Distanta:",
+          "sp": ",",
+          "a": "1250000",
+          "b": "125000",
+          "c": "12500000",
+          "d": "1250"
+        },
+        { "v": "n", "w": "Loc", "sp": "02", "a": "5", "b": "50", "c": "2", "d": "25" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "fn-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = {{x}}\n___",
+      "values": [
+        { "v": "combustibil", "w": "Combustibil", "x": "1250.5" },
+        { "v": "cost", "w": "Cost", "x": "30000" },
+        { "v": "masa", "w": "Masa", "x": "87654.321" }
+      ],
+      "answer": "print(f\"{{w}}: {{{v}}:,.2f}\")",
+      "wrong": [
+        "print(f\"{{w}}: {{{v}}:.2f}\")",
+        "print(f\"{{w}}: {{{v}}:,}\")",
+        "print(f\"{{w}}: {{{v}}}\")"
+      ]
+    },
+    {
+      "id": "fn-bad-zero",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "print(\"{{title}}\")\nfor n in range({{a}}, {{b}}):\n    cod = f\"{n:0{{k}}}\"\n    print(\"{{w}}-\" + cod)",
+      "values": [
+        { "title": "Ecusoane", "w": "ID", "a": 7, "b": 10, "k": 3 },
+        { "title": "Usi", "w": "D", "a": 1, "b": 3, "k": 2 }
+      ],
+      "bug": [":0{{k}}", ":{{k}}"]
+    }
+  ]
+}

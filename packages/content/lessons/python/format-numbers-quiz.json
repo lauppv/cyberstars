@@ -1,0 +1,265 @@
+{
+  "questions": [
+    {
+      "id": "fn-where",
+      "text": "Where does a format spec go in an f-string?",
+      "options": [
+        "Before the f, outside the quotes",
+        "After the closing brace of the value",
+        "Inside the braces, before the name",
+        "In the braces, after a colon"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "fn-two-decimals",
+      "text": "What does this print?",
+      "code": "price = 2.3456789\nprint(f\"{price:.2f}\")",
+      "options": ["2.34", "2.3", "2.35", "2.3456789"],
+      "answer": 2
+    },
+    {
+      "id": "fn-variable-stays",
+      "text": "Does a format spec change the variable?",
+      "options": [
+        "No, only how it is printed",
+        "Yes, it keeps 2 decimals from then on",
+        "Yes, it turns into a string",
+        "Only when the number is whole"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-whole",
+      "text": "What does this print?",
+      "code": "print(f\"{7:.2f}\")",
+      "options": ["7", "7.0", "7.00", "0.07"],
+      "answer": 2
+    },
+    {
+      "id": "fn-thousands",
+      "text": "What does this print?",
+      "code": "distance = 384400000\nprint(f\"{distance:,}\")",
+      "options": ["384400000", "3,84,40,00,00", "384.400.000", "384,400,000"],
+      "answer": 3
+    },
+    {
+      "id": "fn-comma-does",
+      "text": "What does `:,` do to a big number?",
+      "options": [
+        "Puts a comma between the thousands",
+        "Puts a comma in place of the dot",
+        "Cuts the digits after the dot",
+        "Splits the number into a list"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "fn-width-means",
+      "text": "In `{name:<8}`, what does the 8 say?",
+      "options": [
+        "The value is cut to 8 characters",
+        "The value takes at least 8 characters, and spaces fill the rest",
+        "The value is printed 8 times",
+        "The value gets 8 decimals"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "fn-push-right",
+      "text": "Which sign pushes a value to the right side of its column?",
+      "options": ["<", ">", "0", ","],
+      "answer": 1
+    },
+    {
+      "id": "fn-zero-fill",
+      "text": "What does this print?",
+      "code": "print(f\"Room {7:03}\")",
+      "options": ["Room 007", "Room 7", "Room 700", "Room 0007"],
+      "answer": 0
+    },
+    {
+      "id": "fn-spaces-after",
+      "text": "What does `f\"{'Mars':<8}|\"` print between Mars and the `|`?",
+      "options": ["8 spaces", "Nothing", "4 zeros", "4 spaces"],
+      "answer": 3
+    },
+    {
+      "id": "fn-comma-decimals",
+      "text": "What does this print for the big number?",
+      "code": "print(f\"{1234567.891:,.2f}\")",
+      "options": ["1234567.89", "1,234,567.89", "1,234,567.891", "1,234,567"],
+      "answer": 1
+    },
+    {
+      "id": "fn-zero-means",
+      "text": "What does the `0` in `{number:03}` do?",
+      "options": [
+        "Rounds the number to 0 decimals",
+        "Makes the count start from 0",
+        "Fills the empty places with zeros",
+        "Hides the number when it is 0"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "fn-dec",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = {{x}}\nprint(f\"{{{v}}:.{{d}}f}\")",
+      "values": [
+        { "v": "price", "x": "3.14159", "d": 2, "e": 1 },
+        { "v": "speed", "x": "7.268", "d": 1, "e": 2 },
+        { "v": "fuel", "x": "12", "d": 2, "e": 1 },
+        { "v": "mass", "x": "0.5678", "d": 3, "e": 2 }
+      ],
+      "mistakes": [
+        [":.{{d}}f", ""],
+        [":.{{d}}f", ":.{{e}}f"],
+        ["print(f\"", "print(\""]
+      ]
+    },
+    {
+      "id": "fn-thou",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = {{x}}\nprint(f\"{{{v}}:,}\")",
+      "values": [
+        { "v": "distance", "x": 149600000 },
+        { "v": "crew", "x": 12500 },
+        { "v": "price", "x": 1999999 }
+      ],
+      "mistakes": [
+        [":,", ""],
+        [":,", ":.2f"],
+        [":,", ":,.2f"]
+      ]
+    },
+    {
+      "id": "fn-which-zero",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "for n in range({{a}}, {{b}}):\n    print(f\"{{w}} {n:0{{k}}}\")",
+      "values": [
+        { "w": "Room", "a": 1, "b": 4, "k": 3 },
+        { "w": "Tank", "a": 8, "b": 11, "k": 2 },
+        { "w": "Gate", "a": 1, "b": 3, "k": 2 }
+      ],
+      "mistakes": [
+        [":0{{k}}", ":{{k}}"],
+        [":0{{k}}", ""],
+        [":0{{k}}", ":.{{k}}f"]
+      ]
+    },
+    {
+      "id": "fn-gap-spec",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = {{x}}\nprint(f\"{{w}}: {{{v}}:___}\")",
+      "values": [
+        {
+          "v": "price",
+          "w": "Price",
+          "x": "2.3456789",
+          "a": ".2f",
+          "b": ".1f",
+          "c": ".3f",
+          "d": ","
+        },
+        {
+          "v": "distance",
+          "w": "Distance",
+          "x": "384400000",
+          "a": ",",
+          "b": ".2f",
+          "c": ",.2f",
+          "d": "03"
+        },
+        { "v": "fuel", "w": "Fuel", "x": "1234.5", "a": ",.2f", "b": ",", "c": ".2f", "d": ",.1f" },
+        { "v": "number", "w": "Room", "x": "7", "a": "03", "b": ".3f", "c": "3", "d": "," }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "fn-bad-decimals",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{items}}]\ntotal = 0\nfor x in {{v}}:\n    total = total + x\n    print(f\"{x:.2f}\")\nprint(f\"Total: {total:.2f}\")",
+      "values": [
+        { "v": "tanks", "items": "1250.5, 87.25" },
+        { "v": "prices", "items": "3.5, 12.75, 0.25" },
+        { "v": "loads", "items": "40.125, 9.5" }
+      ],
+      "bug": ["print(f\"{x:.2f}\")", "print(f\"{x:.1f}\")"]
+    },
+    {
+      "id": "fn-holds",
+      "kind": "holds",
+      "text": "What is in `{{w}}` at the end?",
+      "code": "{{v}} = {{x}}\n{{w}} = f\"{{{v}}:{{sp}}}\"",
+      "values": [
+        { "v": "price", "x": "2.3456789", "sp": ".2f", "sp2": ".1f", "w": "label" },
+        { "v": "distance", "x": "1250000", "sp": ",", "sp2": ".2f", "w": "text" },
+        { "v": "number", "x": "5", "sp": "03", "sp2": ".1f", "w": "code" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        [":{{sp}}", ""],
+        ["f\"{{{v}}:{{sp}}}\"", "{{v}}"],
+        [":{{sp}}", ":{{sp2}}"]
+      ]
+    },
+    {
+      "id": "fn-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "{{v}} = int(input())\nprint(f\"{{w}} {{{v}}:{{sp}}}\")",
+      "values": [
+        { "v": "n", "w": "Room", "sp": "03", "a": "7", "b": "70", "c": "700", "d": "17" },
+        {
+          "v": "distance",
+          "w": "Distance:",
+          "sp": ",",
+          "a": "1250000",
+          "b": "125000",
+          "c": "12500000",
+          "d": "1250"
+        },
+        { "v": "n", "w": "Seat", "sp": "02", "a": "5", "b": "50", "c": "2", "d": "25" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "fn-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = {{x}}\n___",
+      "values": [
+        { "v": "fuel", "w": "Fuel", "x": "1250.5" },
+        { "v": "cost", "w": "Cost", "x": "30000" },
+        { "v": "mass", "w": "Mass", "x": "87654.321" }
+      ],
+      "answer": "print(f\"{{w}}: {{{v}}:,.2f}\")",
+      "wrong": [
+        "print(f\"{{w}}: {{{v}}:.2f}\")",
+        "print(f\"{{w}}: {{{v}}:,}\")",
+        "print(f\"{{w}}: {{{v}}}\")"
+      ]
+    },
+    {
+      "id": "fn-bad-zero",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "print(\"{{title}}\")\nfor n in range({{a}}, {{b}}):\n    code = f\"{n:0{{k}}}\"\n    print(\"{{w}}-\" + code)",
+      "values": [
+        { "title": "Badges", "w": "ID", "a": 7, "b": 10, "k": 3 },
+        { "title": "Doors", "w": "D", "a": 1, "b": 3, "k": 2 }
+      ],
+      "bug": [":0{{k}}", ":{{k}}"]
+    }
+  ]
+}

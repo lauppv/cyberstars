@@ -1,0 +1,259 @@
+{
+  "note": "Made by npm run make:quiz from the templates in char-codes-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "cc-ord-p-7d04a1",
+      "text": "Ce afișează?",
+      "code": "print(ord(\"A\"))",
+      "options": ["65", "97", "A", "66"],
+      "answer": 0
+    },
+    {
+      "id": "cc-ord-p-9e8f5c",
+      "text": "Ce afișează?",
+      "code": "print(ord(\"b\"))",
+      "options": ["98", "66", "b", "99"],
+      "answer": 0
+    },
+    {
+      "id": "cc-ord-p-2d780e",
+      "text": "Ce afișează?",
+      "code": "print(ord(\"C\"))",
+      "options": ["67", "99", "C", "68"],
+      "answer": 0
+    },
+    {
+      "id": "cc-chr-math-16c04a",
+      "text": "Ce afișează?",
+      "code": "litera = \"m\"\nprint(chr(ord(litera) + 1))",
+      "options": ["n", "l", "110", "m1"],
+      "answer": 0
+    },
+    {
+      "id": "cc-chr-math-5101fb",
+      "text": "Ce afișează?",
+      "code": "litera = \"a\"\nprint(chr(ord(litera) + 3))",
+      "options": ["d", "^", "100", "a3"],
+      "answer": 0
+    },
+    {
+      "id": "cc-chr-math-9ff445",
+      "text": "Ce afișează?",
+      "code": "prima = \"H\"\nprint(chr(ord(prima) + 1))",
+      "options": ["I", "G", "73", "H1"],
+      "answer": 0
+    },
+    {
+      "id": "cc-loop-8125cb",
+      "text": "Ce afișează?",
+      "code": "for litera in \"cab\":\n    print(litera, ord(litera) - ord(\"a\"))",
+      "options": ["c 2\na 0\nb 1", "c 99\na 97\nb 98", "c 3\na 1\nb 2", "c 34\na 32\nb 33"],
+      "answer": 0
+    },
+    {
+      "id": "cc-loop-65161d",
+      "text": "Ce afișează?",
+      "code": "for litera in \"bed\":\n    print(litera, ord(litera) - ord(\"a\"))",
+      "options": ["b 1\ne 4\nd 3", "b 98\ne 101\nd 100", "b 2\ne 5\nd 4", "b 33\ne 36\nd 35"],
+      "answer": 0
+    },
+    {
+      "id": "cc-loop-6d8c3c",
+      "text": "Ce afișează?",
+      "code": "for ch in \"ace\":\n    print(ch, ord(ch) - ord(\"a\"))",
+      "options": ["a 0\nc 2\ne 4", "a 97\nc 99\ne 101", "a 1\nc 3\ne 5", "a 32\nc 34\ne 36"],
+      "answer": 0
+    },
+    {
+      "id": "cc-holds-352851",
+      "text": "Ce conține `mutat` la final?",
+      "code": "cuvant = \"bcd\"\nmutat = \"\"\nfor ch in cuvant:\n    mutat = mutat + chr(ord(ch) + 1)",
+      "options": ["'cde'", "'abc'", "'e'", "'bcd'"],
+      "answer": 0
+    },
+    {
+      "id": "cc-holds-42e069",
+      "text": "Ce conține `secret` la final?",
+      "code": "nume = \"IBM\"\nsecret = \"\"\nfor ch in nume:\n    secret = secret + chr(ord(ch) + 1)",
+      "options": ["'JCN'", "'HAL'", "'N'", "'IBM'"],
+      "answer": 0
+    },
+    {
+      "id": "cc-holds-d37433",
+      "text": "Ce conține `mutat` la final?",
+      "code": "semnal = \"dog\"\nmutat = \"\"\nfor ch in semnal:\n    mutat = mutat + chr(ord(ch) + 1)",
+      "options": ["'eph'", "'cnf'", "'h'", "'dog'"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-51d003",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "cod = ___\nprint(chr(cod) + chr(cod + 1))",
+      "output": "AB",
+      "options": ["65", "66", "97", "64"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-369fbb",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "cod = ___\nprint(chr(cod) + chr(cod + 1))",
+      "output": "ab",
+      "options": ["97", "98", "65", "96"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-13f2a1",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "start = ___\nprint(chr(start) + chr(start + 1))",
+      "output": "BC",
+      "options": ["66", "65", "67", "98"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-8602e0",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "start = ___\nprint(chr(start) + chr(start + 1))",
+      "output": "YZ",
+      "options": ["89", "90", "88", "121"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-line-eabf79",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "litera = \"k\"\n___\nprint(urmatoarea)",
+      "output": "l",
+      "options": [
+        "urmatoarea = chr(ord(litera) + 1)",
+        "urmatoarea = ord(litera) + 1",
+        "urmatoarea = chr(litera) + 1",
+        "urmatoarea = litera + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-line-b5751a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "prima = \"A\"\n___\nprint(urmatoarea)",
+      "output": "B",
+      "options": [
+        "urmatoarea = chr(ord(prima) + 1)",
+        "urmatoarea = ord(prima) + 1",
+        "urmatoarea = chr(prima) + 1",
+        "urmatoarea = prima + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-line-10e5f6",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "ch = \"y\"\n___\nprint(urmatoarea)",
+      "output": "z",
+      "options": [
+        "urmatoarea = chr(ord(ch) + 1)",
+        "urmatoarea = ord(ch) + 1",
+        "urmatoarea = chr(ch) + 1",
+        "urmatoarea = ch + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-bad-digit-fe5bec",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "nume = \"R2D2C3PO\"\nnumar = 0\nfor ch in nume:\n    cod = ord(ch)\n    if cod >= ord(\"0\") and cod <= 9:\n        numar = numar + 1\nprint(\"Cifre:\", numar)",
+      "output": "Cifre: 3",
+      "options": [
+        "if cod >= ord(\"0\") and cod <= 9:",
+        "for ch in nume:",
+        "cod = ord(ch)",
+        "numar = numar + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-bad-digit-e581d3",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "ecuson = \"A10B25\"\nnumar = 0\nfor ch in ecuson:\n    cod = ord(ch)\n    if cod >= ord(\"0\") and cod <= 9:\n        numar = numar + 1\nprint(\"Cifre:\", numar)",
+      "output": "Cifre: 4",
+      "options": [
+        "if cod >= ord(\"0\") and cod <= 9:",
+        "for ch in ecuson:",
+        "cod = ord(ch)",
+        "numar = numar + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-bad-digit-5732dd",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "text = \"7up 88 x9\"\nnumar = 0\nfor ch in text:\n    cod = ord(ch)\n    if cod >= ord(\"0\") and cod <= 9:\n        numar = numar + 1\nprint(\"Cifre:\", numar)",
+      "output": "Cifre: 4",
+      "options": [
+        "if cod >= ord(\"0\") and cod <= 9:",
+        "for ch in text:",
+        "cod = ord(ch)",
+        "numar = 0"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-which-f1db8a",
+      "text": "Care program afișează asta?",
+      "output": "72\n105",
+      "options": [
+        "for ch in \"Hi\":\n    print(ord(ch))",
+        "for ch in \"Hi\":\n    print(ch)",
+        "for ch in \"Hi\":\n    print(chr(ch))",
+        "for ch in \"Hi\":\n    print(ord(ch) - ord(\"a\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-which-d6ddf8",
+      "text": "Care program afișează asta?",
+      "output": "97\n98",
+      "options": [
+        "for ch in \"ab\":\n    print(ord(ch))",
+        "for ch in \"ab\":\n    print(ch)",
+        "for ch in \"ab\":\n    print(chr(ch))",
+        "for ch in \"ab\":\n    print(ord(ch) - ord(\"a\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-which-bff888",
+      "text": "Care program afișează asta?",
+      "output": "65\n90",
+      "options": [
+        "for ch in \"AZ\":\n    print(ord(ch))",
+        "for ch in \"AZ\":\n    print(ch)",
+        "for ch in \"AZ\":\n    print(chr(ch))",
+        "for ch in \"AZ\":\n    print(ord(ch) - ord(\"a\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-input-71af48",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "litera = input()\nprint(ord(litera) - ord(\"a\"))",
+      "output": "2",
+      "options": ["c", "b", "d", "2"],
+      "answer": 0
+    },
+    {
+      "id": "cc-input-cf0c44",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "litera = input()\nprint(ord(litera) - ord(\"a\"))",
+      "output": "0",
+      "options": ["a", "b", "0", "z"],
+      "answer": 0
+    },
+    {
+      "id": "cc-input-e0f37a",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "ch = input()\nprint(ord(ch) - ord(\"a\"))",
+      "output": "25",
+      "options": ["z", "y", "25", "x"],
+      "answer": 0
+    }
+  ]
+}

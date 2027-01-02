@@ -1,0 +1,259 @@
+{
+  "note": "Made by npm run make:quiz from the templates in char-codes-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "cc-ord-p-7d04a1",
+      "text": "What does this print?",
+      "code": "print(ord(\"A\"))",
+      "options": ["65", "97", "A", "66"],
+      "answer": 0
+    },
+    {
+      "id": "cc-ord-p-9e8f5c",
+      "text": "What does this print?",
+      "code": "print(ord(\"b\"))",
+      "options": ["98", "66", "b", "99"],
+      "answer": 0
+    },
+    {
+      "id": "cc-ord-p-2d780e",
+      "text": "What does this print?",
+      "code": "print(ord(\"C\"))",
+      "options": ["67", "99", "C", "68"],
+      "answer": 0
+    },
+    {
+      "id": "cc-chr-math-16c04a",
+      "text": "What does this print?",
+      "code": "letter = \"m\"\nprint(chr(ord(letter) + 1))",
+      "options": ["n", "l", "110", "m1"],
+      "answer": 0
+    },
+    {
+      "id": "cc-chr-math-5101fb",
+      "text": "What does this print?",
+      "code": "letter = \"a\"\nprint(chr(ord(letter) + 3))",
+      "options": ["d", "^", "100", "a3"],
+      "answer": 0
+    },
+    {
+      "id": "cc-chr-math-9ff445",
+      "text": "What does this print?",
+      "code": "first = \"H\"\nprint(chr(ord(first) + 1))",
+      "options": ["I", "G", "73", "H1"],
+      "answer": 0
+    },
+    {
+      "id": "cc-loop-8125cb",
+      "text": "What does this print?",
+      "code": "for letter in \"cab\":\n    print(letter, ord(letter) - ord(\"a\"))",
+      "options": ["c 2\na 0\nb 1", "c 99\na 97\nb 98", "c 3\na 1\nb 2", "c 34\na 32\nb 33"],
+      "answer": 0
+    },
+    {
+      "id": "cc-loop-65161d",
+      "text": "What does this print?",
+      "code": "for letter in \"bed\":\n    print(letter, ord(letter) - ord(\"a\"))",
+      "options": ["b 1\ne 4\nd 3", "b 98\ne 101\nd 100", "b 2\ne 5\nd 4", "b 33\ne 36\nd 35"],
+      "answer": 0
+    },
+    {
+      "id": "cc-loop-6d8c3c",
+      "text": "What does this print?",
+      "code": "for ch in \"ace\":\n    print(ch, ord(ch) - ord(\"a\"))",
+      "options": ["a 0\nc 2\ne 4", "a 97\nc 99\ne 101", "a 1\nc 3\ne 5", "a 32\nc 34\ne 36"],
+      "answer": 0
+    },
+    {
+      "id": "cc-holds-352851",
+      "text": "What is in `shifted` at the end?",
+      "code": "word = \"bcd\"\nshifted = \"\"\nfor ch in word:\n    shifted = shifted + chr(ord(ch) + 1)",
+      "options": ["'cde'", "'abc'", "'e'", "'bcd'"],
+      "answer": 0
+    },
+    {
+      "id": "cc-holds-42e069",
+      "text": "What is in `secret` at the end?",
+      "code": "name = \"IBM\"\nsecret = \"\"\nfor ch in name:\n    secret = secret + chr(ord(ch) + 1)",
+      "options": ["'JCN'", "'HAL'", "'N'", "'IBM'"],
+      "answer": 0
+    },
+    {
+      "id": "cc-holds-d37433",
+      "text": "What is in `moved` at the end?",
+      "code": "signal = \"dog\"\nmoved = \"\"\nfor ch in signal:\n    moved = moved + chr(ord(ch) + 1)",
+      "options": ["'eph'", "'cnf'", "'h'", "'dog'"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-51d003",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "code = ___\nprint(chr(code) + chr(code + 1))",
+      "output": "AB",
+      "options": ["65", "66", "97", "64"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-369fbb",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "code = ___\nprint(chr(code) + chr(code + 1))",
+      "output": "ab",
+      "options": ["97", "98", "65", "96"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-13f2a1",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "start = ___\nprint(chr(start) + chr(start + 1))",
+      "output": "BC",
+      "options": ["66", "65", "67", "98"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-8602e0",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "start = ___\nprint(chr(start) + chr(start + 1))",
+      "output": "YZ",
+      "options": ["89", "90", "88", "121"],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-line-eabf79",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "letter = \"k\"\n___\nprint(after)",
+      "output": "l",
+      "options": [
+        "after = chr(ord(letter) + 1)",
+        "after = ord(letter) + 1",
+        "after = chr(letter) + 1",
+        "after = letter + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-line-b5751a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "first = \"A\"\n___\nprint(after)",
+      "output": "B",
+      "options": [
+        "after = chr(ord(first) + 1)",
+        "after = ord(first) + 1",
+        "after = chr(first) + 1",
+        "after = first + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-gap-line-10e5f6",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "ch = \"y\"\n___\nprint(after)",
+      "output": "z",
+      "options": [
+        "after = chr(ord(ch) + 1)",
+        "after = ord(ch) + 1",
+        "after = chr(ch) + 1",
+        "after = ch + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-bad-digit-fe5bec",
+      "text": "Which line stops this program from printing this?",
+      "code": "name = \"R2D2C3PO\"\ncount = 0\nfor ch in name:\n    code = ord(ch)\n    if code >= ord(\"0\") and code <= 9:\n        count = count + 1\nprint(\"Digits:\", count)",
+      "output": "Digits: 3",
+      "options": [
+        "if code >= ord(\"0\") and code <= 9:",
+        "for ch in name:",
+        "code = ord(ch)",
+        "count = count + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-bad-digit-e581d3",
+      "text": "Which line stops this program from printing this?",
+      "code": "badge = \"A10B25\"\ncount = 0\nfor ch in badge:\n    code = ord(ch)\n    if code >= ord(\"0\") and code <= 9:\n        count = count + 1\nprint(\"Digits:\", count)",
+      "output": "Digits: 4",
+      "options": [
+        "if code >= ord(\"0\") and code <= 9:",
+        "for ch in badge:",
+        "code = ord(ch)",
+        "count = count + 1"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-bad-digit-5732dd",
+      "text": "Which line stops this program from printing this?",
+      "code": "text = \"7up 88 x9\"\ncount = 0\nfor ch in text:\n    code = ord(ch)\n    if code >= ord(\"0\") and code <= 9:\n        count = count + 1\nprint(\"Digits:\", count)",
+      "output": "Digits: 4",
+      "options": [
+        "if code >= ord(\"0\") and code <= 9:",
+        "for ch in text:",
+        "code = ord(ch)",
+        "count = 0"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-which-f1db8a",
+      "text": "Which program shows this?",
+      "output": "72\n105",
+      "options": [
+        "for ch in \"Hi\":\n    print(ord(ch))",
+        "for ch in \"Hi\":\n    print(ch)",
+        "for ch in \"Hi\":\n    print(chr(ch))",
+        "for ch in \"Hi\":\n    print(ord(ch) - ord(\"a\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-which-d6ddf8",
+      "text": "Which program shows this?",
+      "output": "97\n98",
+      "options": [
+        "for ch in \"ab\":\n    print(ord(ch))",
+        "for ch in \"ab\":\n    print(ch)",
+        "for ch in \"ab\":\n    print(chr(ch))",
+        "for ch in \"ab\":\n    print(ord(ch) - ord(\"a\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-which-bff888",
+      "text": "Which program shows this?",
+      "output": "65\n90",
+      "options": [
+        "for ch in \"AZ\":\n    print(ord(ch))",
+        "for ch in \"AZ\":\n    print(ch)",
+        "for ch in \"AZ\":\n    print(chr(ch))",
+        "for ch in \"AZ\":\n    print(ord(ch) - ord(\"a\"))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cc-input-71af48",
+      "text": "What did the user type?",
+      "code": "letter = input()\nprint(ord(letter) - ord(\"a\"))",
+      "output": "2",
+      "options": ["c", "b", "d", "2"],
+      "answer": 0
+    },
+    {
+      "id": "cc-input-cf0c44",
+      "text": "What did the user type?",
+      "code": "letter = input()\nprint(ord(letter) - ord(\"a\"))",
+      "output": "0",
+      "options": ["a", "b", "0", "z"],
+      "answer": 0
+    },
+    {
+      "id": "cc-input-e0f37a",
+      "text": "What did the user type?",
+      "code": "ch = input()\nprint(ord(ch) - ord(\"a\"))",
+      "output": "25",
+      "options": ["z", "y", "25", "x"],
+      "answer": 0
+    }
+  ]
+}
