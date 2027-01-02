@@ -1,0 +1,17 @@
+{
+  "slug": "hc-85-the-romanian-home-computer",
+  "cat": "hardware",
+  "year": "1985",
+  "title": "HC-85: un calculator de acasă făcut în România",
+  "excerpt": "Un televizor, un casetofon și o cutie cu taste. Cu ele te puteai juca sau puteai scrie primul program.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/hc-85.webp",
+    "alt": "Un calculator HC-85 negru, cu taste albe, pe un raft, cu o placă de circuite în spate",
+    "credit": "Nicubunu",
+    "source": "https://commons.wikimedia.org/wiki/File:HC_85_-_02.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fullText": "La mijlocul anilor 1980, în România a apărut un mic calculator pentru acasă. Se numea HC-85. Era o cutie cu 40 de taste și un buton care îl repornea.\n\nPovestea lui a început la Politehnica din București. Un profesor, Adrian Petrescu, și colegii lui l-au construit la catedra de calculatoare. Profesorul se născuse în 1937, în orașul Câmpina, și preda la Politehnică cursuri despre calculatoare. El a lucrat și la alte calculatoare mici, cum ar fi unul numit aMIC. Apoi ICE Felix, o fabrică de calculatoare din București, pornită în 1970, a început să îl producă. Fabrica se pricepea deja la calculatoare: făcuse și unele mari, cum ar fi Felix C-256.\n\nHC-85 era compatibil cu ZX Spectrum, un calculator britanic de acasă din 1982. Compatibil înseamnă că putea lucra cu aceleași programe. Asta conta mult, fiindcă pentru Spectrum se făcuseră foarte multe programe și jocuri.\n\nSpectrum era făcut de firma unui inventator britanic, Clive Sinclair. Era foarte popular: s-au vândut peste cinci milioane de bucăți. Mulți își amintesc și azi tastele lui moi, de cauciuc.\n\nÎn interior, HC-85 avea un procesor Z80, adică partea care face calculele.\n\nNu aveai nevoie de un ecran special. Puteai lega calculatorul la televizorul din casă. Jocurile și celelalte programe erau pe casete, așa că legai și un casetofon. Apoi așteptai să se încarce programul de pe bandă.\n\nPe televizor vedeai 32 de litere pe un rând. Pentru desene, ecranul avea puncte mici, 256 pe orizontală și 192 pe verticală. Un mic difuzor din cutie putea scoate multe note diferite.\n\nHC-85 știa BASIC. BASIC este un limbaj de programare simplu, făcut pentru începători. Era mai vechi decât calculatorul: fusese creat în anii 1960. Cu el puteai să îți scrii propriile programe și să vezi pe televizor cum merg.\n\nMulți elevi și studenți au făcut pe HC-85 primii pași în lumea calculatoarelor.\n\nAu urmat și alte modele, cum ar fi HC 91. Calculatoarele HC s-au fabricat până prin 1994. Unii oameni care strâng calculatoare vechi păstrează și azi un HC-85.\n\nAșa că, dacă aveai un televizor, un casetofon și cutia aceea mică, puteai să te joci. Și puteai să scrii și singur un joc."
+}

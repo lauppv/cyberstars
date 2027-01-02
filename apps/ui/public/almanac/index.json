@@ -2025,5 +2025,21 @@
       "license": "Public domain",
       "focus": "50% 25%"
     }
+  },
+  {
+    "slug": "hc-85-the-romanian-home-computer",
+    "cat": "hardware",
+    "year": "1985",
+    "title": "HC-85: a home computer made in Romania",
+    "excerpt": "A TV set, a cassette player and a small box with keys. With these you could play, or write your first program.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/hc-85.webp",
+      "alt": "A black HC-85 computer with white keys on a shelf, with a circuit board behind it",
+      "credit": "Nicubunu",
+      "source": "https://commons.wikimedia.org/wiki/File:HC_85_-_02.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]

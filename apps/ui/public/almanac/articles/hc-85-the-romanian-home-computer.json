@@ -1,0 +1,17 @@
+{
+  "slug": "hc-85-the-romanian-home-computer",
+  "cat": "hardware",
+  "year": "1985",
+  "title": "HC-85: a home computer made in Romania",
+  "excerpt": "A TV set, a cassette player and a small box with keys. With these you could play, or write your first program.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/hc-85.webp",
+    "alt": "A black HC-85 computer with white keys on a shelf, with a circuit board behind it",
+    "credit": "Nicubunu",
+    "source": "https://commons.wikimedia.org/wiki/File:HC_85_-_02.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fullText": "In the middle of the 1980s, Romania got a small computer for the home. It was called HC-85. It was a box with 40 keys and one button to start it again.\n\nIts story began at the Politehnica of Bucharest. A professor, Adrian Petrescu, and his colleagues built it at the computer department. The professor was born in 1937 in the town of Câmpina, and he taught students about computers. He also worked on other small computers, such as one called aMIC. Then ICE Felix, a computer factory in Bucharest that had started in 1970, began to produce it. The factory already knew computers well. It had made big ones, such as the Felix C-256.\n\nThe HC-85 was compatible with the ZX Spectrum, a British home computer from 1982. Compatible means that it could work with the same programs. This mattered, because people had made a huge number of programs and games for the Spectrum.\n\nThe Spectrum itself came from the company of a British inventor, Clive Sinclair. It was very popular: more than five million were sold. Many people still remember its soft rubber keys.\n\nInside the HC-85 there was a Z80 processor, the part that does the calculations.\n\nYou did not need a special screen. You could connect the computer to your TV set. Games and other programs were on cassettes, so you also connected a tape recorder. Then you waited while the computer loaded the program from the tape.\n\nOn the TV you saw 32 letters in a line. For drawings, the screen had small dots, 256 across and 192 down. A small speaker in the box could make many different notes.\n\nThe HC-85 understood BASIC. BASIC is a simple programming language, made for beginners. It was older than this computer: people had created it in the 1960s. With it you could write your own programs, and then see them work on the TV.\n\nMany pupils and students used the HC-85 to take their first steps with computers.\n\nMore models followed, such as the HC 91. The HC computers were made until about 1994. Some people who collect old computers still keep an HC-85.\n\nSo with a TV set, a tape recorder and this small box, you could play a game. And you could also write one yourself."
+}

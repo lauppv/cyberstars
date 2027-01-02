@@ -2025,5 +2025,21 @@
       "license": "Domeniu public",
       "focus": "50% 25%"
     }
+  },
+  {
+    "slug": "hc-85-the-romanian-home-computer",
+    "cat": "hardware",
+    "year": "1985",
+    "title": "HC-85: un calculator de acasă făcut în România",
+    "excerpt": "Un televizor, un casetofon și o cutie cu taste. Cu ele te puteai juca sau puteai scrie primul program.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/hc-85.webp",
+      "alt": "Un calculator HC-85 negru, cu taste albe, pe un raft, cu o placă de circuite în spate",
+      "credit": "Nicubunu",
+      "source": "https://commons.wikimedia.org/wiki/File:HC_85_-_02.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]
