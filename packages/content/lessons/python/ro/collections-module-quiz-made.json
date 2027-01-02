@@ -1,0 +1,271 @@
+{
+  "note": "Made by npm run make:quiz from the templates in collections-module-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "co-count-db69e1",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nculori = [\"rosu\", \"albastru\", \"rosu\", \"verde\", \"rosu\"]\nnumarate = Counter(culori)\nprint(numarate[\"rosu\"], len(numarate))",
+      "options": ["3 3", "1 3", "3 5", "rosu 3"],
+      "answer": 0
+    },
+    {
+      "id": "co-count-26bf01",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\naruncari = [6, 2, 6, 1, 2, 5]\nnumarate = Counter(aruncari)\nprint(numarate[6], len(numarate))",
+      "options": ["2 4", "1 4", "2 6", "4 2"],
+      "answer": 0
+    },
+    {
+      "id": "co-count-9e3f37",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\ncomenzi = [\"ceai\", \"lapte\", \"ceai\", \"ceai\", \"ceai\"]\nnumarate = Counter(comenzi)\nprint(numarate[\"ceai\"], len(numarate))",
+      "options": ["4 2", "1 2", "4 5", "2 4"],
+      "answer": 0
+    },
+    {
+      "id": "co-common-1d3587",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nlitere = Counter(\"banana\")\nprint(litere.most_common(2))",
+      "options": [
+        "[('a', 3), ('n', 2)]",
+        "{'b': 1, 'a': 3, 'n': 2}",
+        "['b', 'a', 'n']",
+        "[('a', 3), ('n', 2), ('b', 1)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-common-1f038e",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nvoturi = Counter([\"supa\", \"salata\", \"supa\", \"tort\", \"supa\", \"salata\"])\nprint(voturi.most_common(1))",
+      "options": [
+        "[('supa', 3)]",
+        "{'supa': 3, 'salata': 2, 'tort': 1}",
+        "['supa', 'salata', 'tort']",
+        "[('supa', 3), ('salata', 2)]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-common-1477e8",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nvizite = Counter([\"laborator\", \"sala\", \"laborator\", \"sala\", \"laborator\"])\nprint(vizite.most_common(2))",
+      "options": [
+        "[('laborator', 3), ('sala', 2)]",
+        "{'laborator': 3, 'sala': 2}",
+        "['laborator', 'sala']",
+        "('laborator', 3)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-get-holds-da6dfa",
+      "text": "Ce conține `result` la final?",
+      "code": "stoc = {\"combustibil\": 40, \"apa\": 25}\nrezultat = stoc.get(\"mancare\", 0)",
+      "options": ["0", "None", "40", "'mancare'"],
+      "answer": 0
+    },
+    {
+      "id": "co-get-holds-685ccc",
+      "text": "Ce conține `result` la final?",
+      "code": "varste = {\"Ada\": 36, \"Alan\": 41}\nrezultat = varste.get(\"Alan\", 0)",
+      "options": ["41", "None", "36", "'Alan'"],
+      "answer": 0
+    },
+    {
+      "id": "co-get-holds-a7fb2d",
+      "text": "Ce conține `result` la final?",
+      "code": "locuri = {\"laborator\": 4, \"sala\": 30}\nrezultat = locuri.get(\"hangar\", -1)",
+      "options": ["-1", "None", "4", "'hangar'"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-2cef76",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import defaultdict\n\ntotaluri = defaultdict(___)\nfor k, v in [(\"orez\", 5), (\"sare\", 1), (\"orez\", 3)]:\n    totaluri[k] += v\nprint(dict(totaluri))",
+      "output": "{'orez': 8, 'sare': 1}",
+      "options": ["int", "list", "0", "dict"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-332b50",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import defaultdict\n\ngrupe = defaultdict(___)\nfor k, v in [(\"rosu\", \"Ada\"), (\"albastru\", \"Kai\"), (\"rosu\", \"Mia\")]:\n    grupe[k].append(v)\nprint(dict(grupe))",
+      "output": "{'rosu': ['Ada', 'Mia'], 'albastru': ['Kai']}",
+      "options": ["list", "int", "[]", "dict"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-6233e3",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import defaultdict\n\npunctaje = defaultdict(___)\nfor k, v in [(\"Ada\", 7), (\"Ada\", 9)]:\n    punctaje[k].append(v)\nprint(dict(punctaje))",
+      "output": "{'Ada': [7, 9]}",
+      "options": ["list", "int", "[]", "str"],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-e98886",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import defaultdict\n\npuncte = defaultdict(___)\nfor k, v in [(\"rosu\", 2), (\"albastru\", 4), (\"albastru\", 4)]:\n    puncte[k] += v\nprint(dict(puncte))",
+      "output": "{'rosu': 2, 'albastru': 8}",
+      "options": ["int", "list", "0", "str"],
+      "answer": 0
+    },
+    {
+      "id": "co-bad-42463c",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "voturi = [\"supa\", \"pizza\", \"supa\"]\nnumarate = {}\nfor cuvant in voturi:\n    numarate[cuvant] = numarate.get(cuvant, 1)\nprint(len(voturi))\nprint(numarate)",
+      "output": "3\n{'supa': 2, 'pizza': 1}",
+      "options": [
+        "numarate[cuvant] = numarate.get(cuvant, 1)",
+        "numarate = {}",
+        "voturi = [\"supa\", \"pizza\", \"supa\"]",
+        "print(len(voturi))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-bad-eb5ad4",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "culori = [\"rosu\", \"rosu\", \"albastru\", \"rosu\"]\nnumarate = {}\nfor cuvant in culori:\n    numarate[cuvant] = numarate.get(cuvant, 1)\nprint(len(culori))\nprint(numarate)",
+      "output": "4\n{'rosu': 3, 'albastru': 1}",
+      "options": [
+        "numarate[cuvant] = numarate.get(cuvant, 1)",
+        "numarate = {}",
+        "print(len(culori))",
+        "print(numarate)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-bad-cd6d90",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "bilete = [\"sala\", \"laborator\", \"sala\", \"sala\"]\nnumarate = {}\nfor cuvant in bilete:\n    numarate[cuvant] = numarate.get(cuvant, 1)\nprint(len(bilete))\nprint(numarate)",
+      "output": "4\n{'sala': 3, 'laborator': 1}",
+      "options": [
+        "numarate[cuvant] = numarate.get(cuvant, 1)",
+        "numarate = {}",
+        "bilete = [\"sala\", \"laborator\", \"sala\", \"sala\"]",
+        "for cuvant in bilete:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-error-cabdd7",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from collections import Counter\n\nstoc = {\"combustibil\": 40}\nstoc[\"apa\"] += 5\nprint(stoc)",
+      "options": ["KeyError", "NameError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "co-error-4ce9df",
+      "text": "Ce eroare oprește acest program?",
+      "code": "import collections\n\nvoturi = Counter([\"supa\", \"tort\"])\nvoturi[\"supa\"] += 1\nprint(voturi)",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "co-error-e8d5ce",
+      "text": "Ce eroare oprește acest program?",
+      "code": "from collections import defaultdict\n\ngrupe = defaultdict(list)\ngrupe[\"rosu\"] += 1\nprint(grupe)",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "co-which-d9a096",
+      "text": "Care program afișează asta?",
+      "output": "{'A': ['Ada', 'Alan'], 'K': ['Kai']}",
+      "options": [
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Kai\", \"Alan\"]\ndupa_litera = defaultdict(list)\nfor cuvant in nume:\n    dupa_litera[cuvant[0]].append(cuvant)\nprint(dict(dupa_litera))",
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Kai\", \"Alan\"]\ndupa_litera = defaultdict(list)\nfor cuvant in nume:\n    dupa_litera[cuvant[-1]].append(cuvant)\nprint(dict(dupa_litera))",
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Kai\", \"Alan\"]\ndupa_litera = defaultdict(list)\nfor cuvant in nume:\n    dupa_litera[cuvant].append(cuvant[0])\nprint(dict(dupa_litera))",
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Kai\", \"Alan\"]\ndupa_litera = defaultdict(list)\nfor cuvant in nume:\n    dupa_litera[cuvant[0]] = cuvant\nprint(dict(dupa_litera))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-which-8c0a22",
+      "text": "Care program afișează asta?",
+      "output": "{3: ['Ada', 'Ken'], 5: ['Grace']}",
+      "options": [
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Grace\", \"Ken\"]\ndupa_lungime = defaultdict(list)\nfor cuvant in nume:\n    dupa_lungime[len(cuvant)].append(cuvant)\nprint(dict(dupa_lungime))",
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Grace\", \"Ken\"]\ndupa_lungime = defaultdict(list)\nfor cuvant in nume:\n    dupa_lungime[cuvant[1]].append(cuvant)\nprint(dict(dupa_lungime))",
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Grace\", \"Ken\"]\ndupa_lungime = defaultdict(list)\nfor cuvant in nume:\n    dupa_lungime[cuvant].append(len(cuvant))\nprint(dict(dupa_lungime))",
+        "from collections import defaultdict\n\nnume = [\"Ada\", \"Grace\", \"Ken\"]\ndupa_lungime = defaultdict(list)\nfor cuvant in nume:\n    dupa_lungime[len(cuvant)] = cuvant\nprint(dict(dupa_lungime))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-which-f28d2f",
+      "text": "Care program afișează asta?",
+      "output": "{4: ['rosu'], 8: ['albastru'], 5: ['verde']}",
+      "options": [
+        "from collections import defaultdict\n\nculori = [\"rosu\", \"albastru\", \"verde\"]\ngrupe = defaultdict(list)\nfor cuvant in culori:\n    grupe[len(cuvant)].append(cuvant)\nprint(dict(grupe))",
+        "from collections import defaultdict\n\nculori = [\"rosu\", \"albastru\", \"verde\"]\ngrupe = defaultdict(list)\nfor cuvant in culori:\n    grupe[cuvant[0]].append(cuvant)\nprint(dict(grupe))",
+        "from collections import defaultdict\n\nculori = [\"rosu\", \"albastru\", \"verde\"]\ngrupe = defaultdict(list)\nfor cuvant in culori:\n    grupe[cuvant].append(len(cuvant))\nprint(dict(grupe))",
+        "from collections import defaultdict\n\nculori = [\"rosu\", \"albastru\", \"verde\"]\ngrupe = defaultdict(list)\nfor cuvant in culori:\n    grupe[len(cuvant)] = cuvant\nprint(dict(grupe))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-line-cd8fae",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import Counter\n\naruncari = [3, 5, 3, 3]\n___\nprint(numarate[3])",
+      "output": "3",
+      "options": [
+        "numarate = Counter(aruncari)",
+        "numarate = Counter()",
+        "numarate = aruncari.count(3)",
+        "numarate = Counter[aruncari]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-line-517781",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import Counter\n\nvoturi = [\"tort\", \"supa\", \"tort\"]\n___\nprint(numarate[\"tort\"])",
+      "output": "2",
+      "options": [
+        "numarate = Counter(voturi)",
+        "numarate = Counter()",
+        "numarate = voturi.count(\"tort\")",
+        "numarate = Counter[voturi]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-gap-line-bad842",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "from collections import Counter\n\nvizite = [\"laborator\", \"hangar\", \"laborator\", \"sala\", \"laborator\", \"laborator\"]\n___\nprint(numarate[\"laborator\"])",
+      "output": "4",
+      "options": [
+        "numarate = Counter(vizite)",
+        "numarate = Counter()",
+        "numarate = vizite.count(\"laborator\")",
+        "numarate = Counter[vizite]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "co-top-276d4d",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nnumarate = Counter(\"radar\")\nprimele = numarate.most_common(1)[0]\nprint(primele[0], primele[1])",
+      "options": ["r 2", "a 2", "2 r", "r"],
+      "answer": 0
+    },
+    {
+      "id": "co-top-59e53e",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nnumarate = Counter(\"mississippi\")\nprimele = numarate.most_common(1)[0]\nprint(primele[0], primele[1])",
+      "options": ["i 4", "s 4", "4 i", "i"],
+      "answer": 0
+    },
+    {
+      "id": "co-top-08ceb1",
+      "text": "Ce afișează?",
+      "code": "from collections import Counter\n\nnumarate = Counter(\"balloon\")\nprimele = numarate.most_common(1)[0]\nprint(primele[0], primele[1])",
+      "options": ["l 2", "o 2", "2 l", "l"],
+      "answer": 0
+    }
+  ]
+}

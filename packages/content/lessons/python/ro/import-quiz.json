@@ -1,0 +1,278 @@
+{
+  "questions": [
+    {
+      "id": "im-what",
+      "text": "Ce e un modul?",
+      "options": [
+        "O listă de numere",
+        "Un fel de buclă",
+        "Un fișier de cod Python cu un nume",
+        "Ecranul pe care afișăm"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "im-dot",
+      "text": "După `import string`, care linie afișează cifrele?",
+      "options": [
+        "print(digits)",
+        "print(string.digits)",
+        "print(digits.string)",
+        "print(string(digits))"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "im-from",
+      "text": "După `from string import digits`, care linie afișează cifrele?",
+      "options": ["print(digits)", "print(string.digits)", "print(digits())", "print(from.digits)"],
+      "answer": 0
+    },
+    {
+      "id": "im-as",
+      "text": "Ce afișează?",
+      "code": "import string as s\nprint(s.digits[:3])",
+      "options": ["123", "0123", "012", "digits"],
+      "answer": 2
+    },
+    {
+      "id": "im-top",
+      "text": "De ce punem importurile la începutul programului?",
+      "options": [
+        "Cititorul vede imediat ce folosește programul",
+        "Python le ignoră pe cele de mai jos",
+        "Programul folosește mai puțină memorie",
+        "Trebuie să fie în ordine alfabetică"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "im-clear",
+      "text": "Ce e mai bun la `import string` decât la `from string import digits`?",
+      "options": [
+        "E mai scurt de folosit",
+        "Vedem mereu de unde vine digits",
+        "Aduce un singur nume din modul",
+        "Nu are nevoie de punct"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "im-own-file",
+      "text": "De ce să nu ne numim propriul fișier `string.py`?",
+      "options": [
+        "Python refuză să salveze un asemenea fișier",
+        "Numele de fișiere nu pot fi cuvinte în engleză",
+        "Fișierul ar fi șters după rulare",
+        "import string ar găsi fișierul nostru"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "im-clash",
+      "text": "Două module au câte o funcție `choice`. Cum le deosebește Python?",
+      "options": [
+        "După numele modulului din față",
+        "După ordinea lor în fișier",
+        "Nu poate: asta e o eroare",
+        "După numărul de litere din nume"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "im-len",
+      "text": "Câte litere mici sunt? Ce afișează?",
+      "code": "from string import ascii_lowercase\nprint(len(ascii_lowercase))",
+      "options": ["24", "10", "52", "26"],
+      "answer": 3
+    },
+    {
+      "id": "im-not-there",
+      "text": "Numele `string` nu a fost adus aici. Ce se întâmplă?",
+      "code": "from string import digits\nprint(string.digits)",
+      "options": ["0123456789", "string.digits", "Nu se afișează nimic", "NameError"],
+      "answer": 3
+    },
+    {
+      "id": "im-in",
+      "text": "Ce afișează?",
+      "code": "from string import digits\nprint(\"7\" in digits)\nprint(\"x\" in digits)",
+      "options": ["False\nTrue", "True\nTrue", "True\nFalse", "7\nx"],
+      "answer": 2
+    },
+    {
+      "id": "im-upper",
+      "text": "Ce se află în `string.ascii_uppercase`?",
+      "options": [
+        "Textul nostru cu litere mari",
+        "Toate literele mari",
+        "Numărul de litere mari",
+        "O funcție care face literele mari"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "im-slice",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "import string\n\nprint(string.{{n}}[{{a}}:{{b}}])",
+      "values": [
+        { "n": "digits", "a": 2, "b": 5, "o": "ascii_lowercase" },
+        { "n": "ascii_lowercase", "a": 0, "b": 4, "o": "ascii_uppercase" },
+        { "n": "ascii_uppercase", "a": 1, "b": 3, "o": "digits" },
+        { "n": "digits", "a": 6, "b": 9, "o": "ascii_uppercase" }
+      ],
+      "mistakes": [
+        ["[{{a}}:{{b}}]", "[{{a}}:{{b}} + 1]"],
+        ["string.{{n}}", "string.{{o}}"],
+        ["[{{a}}:{{b}}]", "[{{a}}]"]
+      ]
+    },
+    {
+      "id": "im-two",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "from string import {{n}}\n\nprint(len({{n}}), \"{{c}}\" in {{n}})",
+      "values": [
+        { "n": "digits", "c": "8", "k": 10 },
+        { "n": "ascii_uppercase", "c": "g", "k": 26 },
+        { "n": "ascii_lowercase", "c": "k", "k": 26 }
+      ],
+      "mistakes": [
+        ["\"{{c}}\" in {{n}}", "\"{{c}}\" not in {{n}}"],
+        ["len({{n}})", "len({{n}}) - 1"],
+        ["len({{n}})", "{{n}}[0]"]
+      ]
+    },
+    {
+      "id": "im-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n\nprint({{e}}[:{{k}}])",
+      "values": [
+        {
+          "e": "s.digits",
+          "k": 4,
+          "a": "import string as s",
+          "b": "import string",
+          "c": "from string import digits",
+          "d": "import s from string"
+        },
+        {
+          "e": "digits",
+          "k": 6,
+          "a": "from string import digits",
+          "b": "import string",
+          "c": "import digits",
+          "d": "import string as digits"
+        },
+        {
+          "e": "string.ascii_lowercase",
+          "k": 3,
+          "a": "import string",
+          "b": "from string import ascii_lowercase",
+          "c": "import string as s",
+          "d": "import ascii_lowercase"
+        },
+        {
+          "e": "unelte.ascii_uppercase",
+          "k": 5,
+          "a": "import string as unelte",
+          "b": "import unelte",
+          "c": "import string",
+          "d": "from unelte import string"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "im-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "import string as {{s}}\n\nprint(___[{{k}}])",
+      "values": [
+        { "s": "s", "k": 7, "n": "digits" },
+        { "s": "unelte", "k": 0, "n": "ascii_uppercase" },
+        { "s": "litere", "k": 2, "n": "ascii_lowercase" }
+      ],
+      "answer": "{{s}}.{{n}}",
+      "wrong": ["{{n}}", "string.{{n}}", "{{n}}.{{s}}"]
+    },
+    {
+      "id": "im-holds",
+      "kind": "holds",
+      "text": "Ce conține `{{r}}` la final?",
+      "code": "import string\n\n{{w}} = \"{{t}}\"\n{{r}} = [c for c in {{w}} if c in string.{{n}}]",
+      "values": [
+        { "w": "ecuson", "t": "A7b2", "r": "gasite", "n": "digits", "o": "ascii_uppercase" },
+        {
+          "w": "placuta",
+          "t": "B9kQ",
+          "r": "litere",
+          "n": "ascii_uppercase",
+          "o": "ascii_lowercase"
+        },
+        { "w": "cheie", "t": "x4Yz", "r": "mici", "n": "ascii_lowercase", "o": "digits" },
+        { "w": "cod", "t": "r2D2", "r": "cifre", "n": "digits", "o": "ascii_lowercase" }
+      ],
+      "variable": "{{r}}",
+      "mistakes": [
+        ["c in string.{{n}}", "c not in string.{{n}}"],
+        ["c in string.{{n}}", "c in string.{{o}}"],
+        [" if c in string.{{n}}", ""]
+      ]
+    },
+    {
+      "id": "im-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "import string\n\n{{w}} = \"{{t}}\"\ngasite = []\nfor c in {{w}}:\n    if c in string.{{n}}:\n        gasite.append(c)\nprint({{w}}, gasite)",
+      "values": [
+        { "w": "camera", "t": "B12", "n": "digits", "o": "ascii_uppercase" },
+        { "w": "nava", "t": "HOpe", "n": "ascii_uppercase", "o": "digits" },
+        { "w": "parola", "t": "moon77", "n": "ascii_lowercase", "o": "ascii_uppercase" }
+      ],
+      "bug": ["string.{{n}}:", "string.{{o}}:"]
+    },
+    {
+      "id": "im-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{i}}\n\nprint({{e}})",
+      "values": [
+        { "i": "import string", "e": "digits" },
+        { "i": "from string import digits", "e": "digits[10]" },
+        { "i": "import string as s", "e": "s.digits + 5" }
+      ],
+      "wrong": ["NameError", "IndexError", "TypeError", "KeyError", "SyntaxError"]
+    },
+    {
+      "id": "im-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "from string import {{n}}\n\nfor c in {{n}}[:{{k}}]:\n    print(c)",
+      "values": [
+        { "n": "ascii_lowercase", "k": 3 },
+        { "n": "digits", "k": 2 },
+        { "n": "ascii_uppercase", "k": 4 }
+      ],
+      "mistakes": [
+        ["from string import {{n}}", "import string"],
+        ["[:{{k}}]:", "[1:{{k}}]:"],
+        ["for c in {{n}}[:{{k}}]:\n    print(c)", "print({{n}}[:{{k}}])"]
+      ]
+    },
+    {
+      "id": "im-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "from string import digits\n\ncuvant = input()\nprint(len([c for c in cuvant if c in digits]), len(cuvant))",
+      "values": [{ "a": "r2d2", "b": "2222", "c": "r2d", "d": "r222" }],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

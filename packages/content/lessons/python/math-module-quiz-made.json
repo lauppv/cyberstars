@@ -1,0 +1,251 @@
+{
+  "note": "Made by npm run make:quiz from the templates in math-module-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ma-round-p-dccc52",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(math.ceil(4.2))",
+      "options": ["5", "4", "4.2", "4.0"],
+      "answer": 0
+    },
+    {
+      "id": "ma-round-p-7635d0",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(math.floor(9.8))",
+      "options": ["9", "10", "9.8", "10.0"],
+      "answer": 0
+    },
+    {
+      "id": "ma-round-p-50308b",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(math.ceil(12.01))",
+      "options": ["13", "12", "12.01", "12.0"],
+      "answer": 0
+    },
+    {
+      "id": "ma-round-p-1e1f26",
+      "text": "What does this print?",
+      "code": "import math\n\nprint(math.floor(2.5))",
+      "options": ["2", "3", "2.5", "3.0"],
+      "answer": 0
+    },
+    {
+      "id": "ma-need-p-98a78b",
+      "text": "What is in `boxes` at the end?",
+      "code": "import math\n\nitems = 25\nper_box = 10\nboxes = math.ceil(items / per_box)",
+      "options": ["3", "2", "5", "15"],
+      "answer": 0
+    },
+    {
+      "id": "ma-need-p-08b6b5",
+      "text": "What is in `full` at the end?",
+      "code": "import math\n\nliters = 70\nper_tank = 20\nfull = math.floor(liters / per_tank)",
+      "options": ["3", "4", "10", "50"],
+      "answer": 0
+    },
+    {
+      "id": "ma-need-p-eb521b",
+      "text": "What is in `needed` at the end?",
+      "code": "import math\n\npages = 9\nsheets = 2\nneeded = math.ceil(pages / sheets)",
+      "options": ["5", "4", "1", "7"],
+      "answer": 0
+    },
+    {
+      "id": "ma-need-p-68cb93",
+      "text": "What is in `buses` at the end?",
+      "code": "import math\n\npeople = 100\nseats = 30\nbuses = math.ceil(people / seats)",
+      "options": ["4", "3", "10", "70"],
+      "answer": 0
+    },
+    {
+      "id": "ma-sqrt-p-8a8575",
+      "text": "What does this print?",
+      "code": "import math\n\narea = 49\nprint(math.sqrt(area))",
+      "options": ["7.0", "24.5", "7", "2401"],
+      "answer": 0
+    },
+    {
+      "id": "ma-sqrt-p-26e2b2",
+      "text": "What does this print?",
+      "code": "import math\n\ntotal = 100\nprint(math.sqrt(total))",
+      "options": ["10.0", "50.0", "10", "10000"],
+      "answer": 0
+    },
+    {
+      "id": "ma-sqrt-p-1b2568",
+      "text": "What does this print?",
+      "code": "import math\n\narea = 16\nprint(math.sqrt(area))",
+      "options": ["4.0", "8.0", "4", "256"],
+      "answer": 0
+    },
+    {
+      "id": "ma-sqrt-p-555b7b",
+      "text": "What does this print?",
+      "code": "import math\n\ntotal = 36\nprint(math.sqrt(total))",
+      "options": ["6.0", "18.0", "6", "1296"],
+      "answer": 0
+    },
+    {
+      "id": "ma-gap-c1fcd7",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import math\n\nprint([___(n) for n in [2.1, 5.9]])",
+      "output": "[3, 6]",
+      "options": ["math.ceil", "math.floor", "round", "ceil"],
+      "answer": 0
+    },
+    {
+      "id": "ma-gap-5fb7fb",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import math\n\nprint([___(n) for n in [3.7, 8.2]])",
+      "output": "[3, 8]",
+      "options": ["math.floor", "math.ceil", "round", "floor"],
+      "answer": 0
+    },
+    {
+      "id": "ma-gap-634952",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import math\n\nprint([___(n) for n in [4, 25]])",
+      "output": "[2.0, 5.0]",
+      "options": ["math.sqrt", "math.ceil", "round", "sqrt"],
+      "answer": 0
+    },
+    {
+      "id": "ma-gap-b806b8",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "import math\n\nprint([___(n) for n in [1.5, 6.4]])",
+      "output": "[2, 7]",
+      "options": ["math.ceil", "math.floor", "math.sqrt", "ceil"],
+      "answer": 0
+    },
+    {
+      "id": "ma-bad-84a8be",
+      "text": "Which line stops this program from printing this?",
+      "code": "import math\n\npeople = 45\nseats = 20\nbuses = math.floor(people / seats)\nprint(people, seats)\nprint(buses)",
+      "output": "45 20\n3",
+      "options": ["buses = math.floor(people / seats)", "seats = 20", "people = 45", "import math"],
+      "answer": 0
+    },
+    {
+      "id": "ma-bad-4f12fa",
+      "text": "Which line stops this program from printing this?",
+      "code": "import math\n\nbottles = 13\nper_box = 6\nboxes = math.floor(bottles / per_box)\nprint(bottles, per_box)\nprint(boxes)",
+      "output": "13 6\n3",
+      "options": [
+        "boxes = math.floor(bottles / per_box)",
+        "per_box = 6",
+        "print(bottles, per_box)",
+        "print(boxes)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-bad-69b6b1",
+      "text": "Which line stops this program from printing this?",
+      "code": "import math\n\nweight = 250\nper_crate = 40\nneeded = math.floor(weight / per_crate)\nprint(weight, per_crate)\nprint(needed)",
+      "output": "250 40\n7",
+      "options": [
+        "needed = math.floor(weight / per_crate)",
+        "per_crate = 40",
+        "weight = 250",
+        "import math"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-error-9988c2",
+      "text": "Which error stops this program?",
+      "code": "import math\n\nside = 9\nprint(sqrt(side))",
+      "options": ["NameError", "TypeError", "ZeroDivisionError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ma-error-9f67a4",
+      "text": "Which error stops this program?",
+      "code": "import math\n\ntotal = \"12.5\"\nprint(math.ceil(total))",
+      "options": ["TypeError", "NameError", "ZeroDivisionError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ma-error-c9e905",
+      "text": "Which error stops this program?",
+      "code": "import math\n\nseats = 0\nprint(math.floor(50 / seats))",
+      "options": ["ZeroDivisionError", "NameError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ma-which-6183e1",
+      "text": "Which program shows this?",
+      "output": "10.0",
+      "options": [
+        "import math\n\nwidth = 6\nheight = 8\nprint(math.hypot(width, height))",
+        "import math\n\nwidth = 6\nheight = 8\nprint(math.sqrt(width + height))",
+        "import math\n\nwidth = 6\nheight = 8\nprint(width + height)",
+        "import math\n\nwidth = 6\nheight = 8\nprint(math.sqrt(width) + math.sqrt(height))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-which-7ef77e",
+      "text": "Which program shows this?",
+      "output": "13.0",
+      "options": [
+        "import math\n\nwidth = 5\nheight = 12\nprint(math.hypot(width, height))",
+        "import math\n\nwidth = 5\nheight = 12\nprint(math.sqrt(width + height))",
+        "import math\n\nwidth = 5\nheight = 12\nprint(width + height)",
+        "import math\n\nwidth = 5\nheight = 12\nprint(math.sqrt(width) + math.sqrt(height))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-which-6b4451",
+      "text": "Which program shows this?",
+      "output": "17.0",
+      "options": [
+        "import math\n\nwidth = 8\nheight = 15\nprint(math.hypot(width, height))",
+        "import math\n\nwidth = 8\nheight = 15\nprint(math.sqrt(width + height))",
+        "import math\n\nwidth = 8\nheight = 15\nprint(width + height)",
+        "import math\n\nwidth = 8\nheight = 15\nprint(math.sqrt(width) + math.sqrt(height))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-gap-line-bb34fd",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import math\n\nprice = 19.2\n___\nprint(result)",
+      "output": "20",
+      "options": [
+        "result = math.ceil(price)",
+        "result = math.floor(price)",
+        "result = ceil(price)",
+        "result = round(price)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-gap-line-6621d9",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import math\n\nprice = 7.9\n___\nprint(result)",
+      "output": "7",
+      "options": [
+        "result = math.floor(price)",
+        "result = math.ceil(price)",
+        "result = floor(price)",
+        "result = round(price)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ma-gap-line-17a836",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "import math\n\nprice = 36\n___\nprint(result)",
+      "output": "6.0",
+      "options": [
+        "result = math.sqrt(price)",
+        "result = math.ceil(price)",
+        "result = sqrt(price)",
+        "result = price / 2"
+      ],
+      "answer": 0
+    }
+  ]
+}
