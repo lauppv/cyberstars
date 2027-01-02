@@ -1,0 +1,18 @@
+{
+  "slug": "apache-the-web-server-made-of-patches",
+  "cat": "oss",
+  "year": "1995",
+  "title": "Apache: serverul web construit din patch-uri",
+  "excerpt": "În 1995, câțiva administratori de site-uri și-au trimis corecturi prin e-mail. Așa a apărut Apache.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/brian-behlendorf-2007.webp",
+    "alt": "Portret alb-negru al lui Brian Behlendorf zâmbind, în 2007",
+    "credit": "Joi",
+    "source": "https://commons.wikimedia.org/wiki/File:BrianBehlendorfJI1.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "focus": "50% 35%"
+  },
+  "fullText": "Când deschizi o pagină web, un alt computer ți-o trimite. Programul care face această treabă se numește server web.\n\nLa începutul lui 1995, cele mai multe site-uri foloseau același server gratuit. Fusese făcut la un centru de cercetare al Universității din Illinois. Autorul lui principal, Rob McCool, plecase, iar lucrul la el aproape se oprise. Dar oamenii care administrau site-uri găseau în continuare greșeli în el. Așa că își scriau singuri corecturile. O astfel de bucată mică de cod, care repară sau schimbă un program, se numește patch.\n\nUnul dintre acești oameni era Brian Behlendorf. El lucra la HotWired, site-ul revistei Wired. A schimbat codul serverului pentru munca lui. Apoi a descoperit că și alții făceau la fel și că patch-urile lor erau împrăștiate.\n\nÎn februarie 1995, opt dintre ei au format o echipă și au numit-o Apache Group. Vorbeau mai ales prin e-mail. Au adunat patch-urile bune și le-au pus peste programul vechi. În aprilie au lansat prima lor versiune publică.\n\nDar un teanc de corecturi nu era de ajuns. Un membru, Robert Thau, a proiectat o structură interioară nouă pentru server. La începutul lui 1996, versiunea 1.0 apăruse deja. În aprilie 1996, Apache a devenit cel mai folosit server web de pe internet.\n\nDe unde vine numele? Oamenii spun două povești.\n\nPrima este o glumă. Serverul era plin de patch-uri, deci era „a patchy server”, adică un server cârpit. Gluma se ține ușor minte și mulți au prezentat-o drept adevăratul motiv. Dar Behlendorf a fost primul care a folosit numele Apache. După spusele lui, numele a venit întâi, iar gluma a fost observată mai târziu.\n\nA doua poveste este despre oameni. Apache Software Foundation spune că numele arată prețuire pentru oamenii și triburile care își spun Apache.\n\nAceastă fundație a apărut în 1999. Membrii grupului au creat-o ca să dea proiectului sprijin juridic și financiar. Cu timpul, ea a devenit o casă și pentru multe alte programe libere.\n\nAșadar, serverul făcut din patch-uri a lăsat în urmă ceva mai mare decât un program. A lăsat un loc în care oamenii își împart munca. Nu e rău pentru câțiva administratori de site-uri care s-au găsit prin e-mail."
+}

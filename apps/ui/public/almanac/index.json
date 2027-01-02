@@ -2419,5 +2419,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 0%"
     }
+  },
+  {
+    "slug": "apache-the-web-server-made-of-patches",
+    "cat": "oss",
+    "year": "1995",
+    "title": "Apache: the web server that was built out of patches",
+    "excerpt": "In 1995, people who ran websites swapped fixes by email. Their work became Apache, a name with two stories.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/brian-behlendorf-2007.webp",
+      "alt": "Black and white portrait of a smiling Brian Behlendorf in 2007",
+      "credit": "Joi",
+      "source": "https://commons.wikimedia.org/wiki/File:BrianBehlendorfJI1.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "focus": "50% 35%"
+    }
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "slug": "apache-the-web-server-made-of-patches",
+  "cat": "oss",
+  "year": "1995",
+  "title": "Apache: the web server that was built out of patches",
+  "excerpt": "In 1995, people who ran websites swapped fixes by email. Their work became Apache, a name with two stories.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/brian-behlendorf-2007.webp",
+    "alt": "Black and white portrait of a smiling Brian Behlendorf in 2007",
+    "credit": "Joi",
+    "source": "https://commons.wikimedia.org/wiki/File:BrianBehlendorfJI1.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "focus": "50% 35%"
+  },
+  "fullText": "When you open a web page, another computer sends it to you. The program that does this job is called a web server.\n\nIn early 1995, most websites used the same free one. It was made at a research centre of the University of Illinois. Its main author, Rob McCool, had left, and work on it had almost stopped. But the people who ran websites still found mistakes in it. So they wrote their own fixes. Such a small piece of code, which repairs or changes a program, is called a patch.\n\nOne of these people was Brian Behlendorf. He worked on HotWired, the website of Wired magazine. He changed the server's code for his own work. Then he found that others were doing the same, and that their patches were scattered.\n\nIn February 1995, eight of them formed a team and called it the Apache Group. They talked mostly by email. They put the good patches together on top of the old program. In April, they released their first public version.\n\nBut a pile of fixes was not enough. One member, Robert Thau, designed a new inside for the server. By early 1996, version 1.0 was out. In April 1996, Apache became the most used web server on the internet.\n\nWhere does the name come from? People tell two stories.\n\nThe first is a joke. The server was full of patches, so it was \"a patchy server\". It is easy to remember, and many people told it as the real reason. But Behlendorf was the first to use the name Apache. By his account, the name came first, and the joke was noticed later.\n\nThe second story is about people. The Apache Software Foundation says that the name shows appreciation for the people and tribes who call themselves Apache.\n\nThat foundation was born in 1999. Members of the group created it to give the project legal and money support. In time, it became a home for many other free programs too.\n\nSo the server made of patches left behind something bigger than one program. It left a place where people share their work. Not bad for a few people who ran websites and found each other by email."
+}

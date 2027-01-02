@@ -2419,5 +2419,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 0%"
     }
+  },
+  {
+    "slug": "apache-the-web-server-made-of-patches",
+    "cat": "oss",
+    "year": "1995",
+    "title": "Apache: serverul web construit din patch-uri",
+    "excerpt": "În 1995, câțiva administratori de site-uri și-au trimis corecturi prin e-mail. Așa a apărut Apache.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/brian-behlendorf-2007.webp",
+      "alt": "Portret alb-negru al lui Brian Behlendorf zâmbind, în 2007",
+      "credit": "Joi",
+      "source": "https://commons.wikimedia.org/wiki/File:BrianBehlendorfJI1.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "focus": "50% 35%"
+    }
   }
 ]
