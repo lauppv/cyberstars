@@ -1219,6 +1219,10 @@
       "level": "Furthest along",
       "empty": "Finish a Python lesson and its planet shows up here.",
       "pick": "Pick a planet to fly to",
+      "grow_one": "Grow {{count}} planet",
+      "grow_other": "Grow {{count}} planets",
+      "growLater_one": "{{count}} more waits for the next test",
+      "growLater_other": "{{count}} more wait for the next test",
       "waiting_one": "{{count}} more planet waits for its lesson",
       "waiting_other": "{{count}} more planets wait for their lessons",
       "fly": "Fly here",
@@ -1260,6 +1264,22 @@
       "practiceTitle": "Practice done",
       "practiceBody": "Well done. Practice doesn't grow the planet: it can grow again in {{wait}}.",
       "practiceForeverBody": "Well done. This planet is already yours for good."
+    },
+    "recap": {
+      "title_one": "{{count}} planet",
+      "title_other": "{{count}} planets",
+      "grew": "{{planet}} grew: step {{level}} of {{total}}",
+      "forever": "{{planet}} is yours for good",
+      "stays": "{{planet}} stays ready to grow",
+      "allGrew_one": "The planet grew",
+      "allGrew_other": "Your planets grew",
+      "someGrew_one": "{{count}} of {{total}} planets grew",
+      "someGrew_other": "{{count}} of {{total}} planets grew",
+      "noneGrew": "No planet grew this time",
+      "staysRow": "{{right}} of {{total}} right: it stays ready to grow",
+      "foreverBody": "You passed every recap, so {{planet}} is yours forever. Achievement unlocked: keeper of {{planet}}.",
+      "why": "A planet grows when both answers about it are right. Nothing is lost: try again whenever you like.",
+      "another": "Another test"
     },
     "achievement": "Achievement: {{planet}} is yours for good",
     "hail": {

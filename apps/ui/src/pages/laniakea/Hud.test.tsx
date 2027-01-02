@@ -39,6 +39,7 @@ describe('ShipBoard', () => {
       now: NOW,
       target: null as string | null,
       onTarget: vi.fn(),
+      onGrow: vi.fn(),
       onClose: vi.fn(),
       ...over,
     };
@@ -90,6 +91,27 @@ describe('ShipBoard', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Print/ }));
     expect(props.onTarget).toHaveBeenCalledWith(null);
     expect(screen.getByRole('button', { name: /^Print/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('opens the recap over the planets ready to grow', () => {
+    const props = board();
+    fireEvent.click(screen.getByRole('button', { name: 'Grow 1 planet' }));
+    expect(props.onGrow).toHaveBeenCalled();
+    expect(screen.queryByText(/for the next test/)).toBeNull();
+  });
+
+  it('has no recap to open while no planet is ready', () => {
+    board({ planets: planets.filter((p) => p.slug !== 'if-else') });
+    expect(screen.queryByRole('button', { name: /^Grow/ })).toBeNull();
+  });
+
+  it('says how many planets wait for the next recap when one cannot take them all', () => {
+    const ready = Array.from({ length: 7 }, (_, i) =>
+      testPlanet({ slug: `p${i}`, level: 1, nextRecapAt: later(-1) }),
+    );
+    board({ planets: ready });
+    expect(screen.getByRole('button', { name: 'Grow 5 planets' })).toBeInTheDocument();
+    expect(screen.getByText('2 more wait for the next test')).toBeInTheDocument();
   });
 
   it('closes', () => {

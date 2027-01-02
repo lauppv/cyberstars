@@ -56,7 +56,7 @@ interface TestResult extends QuizAnswer {
 }
 
 // How far a test is: the answers so far and the question on screen.
-interface TestProgress<V> {
+export interface TestProgress<V> {
   view: V;
   answers: QuizAnswer[];
   shown: number;
@@ -391,9 +391,7 @@ export function QuizDialog({
       answer={(_, index, reply) => laniakeaService.answerQuiz(slug, index, reply)}
       head={(progress) => <Battle {...progress} />}
       about={() => ({ planet: title, path: slug })}
-      outcome={({ answers }, result) => (
-        <Outcome result={result} title={title} now={now} answers={answers} />
-      )}
+      outcome={({ answers }, result) => <Outcome result={result} now={now} answers={answers} />}
       onClose={onClose}
     />
   );
@@ -453,12 +451,10 @@ function Battle({ view, answers, shown }: TestProgress<QuizView>) {
 
 function Outcome({
   result,
-  title,
   now,
   answers,
 }: {
   result: QuizAnswerResult;
-  title: string;
   now: number;
   answers: QuizAnswer[];
 }) {

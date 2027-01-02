@@ -475,6 +475,65 @@ kbd.lnk-kbd {
 .lnk-hull > span.lnk-on {
   background: #8fcbff;
 }
+/* The recap's planets: each a chip with its name and a cell for every question
+   about it; the one the question on screen is about has the bright edge */
+.lnk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.lnk-chip {
+  flex: 1 1 96px;
+  min-width: 0;
+  max-width: 200px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(123, 173, 219, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 12px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.lnk-chip.lnk-now {
+  border-color: rgba(175, 210, 243, 0.8);
+  background: rgba(123, 173, 219, 0.14);
+}
+.lnk-chip.lnk-grew {
+  border-color: rgba(0, 214, 143, 0.55);
+  animation: lnk-grew 0.6s ease-out;
+}
+@keyframes lnk-grew {
+  from {
+    box-shadow: 0 0 0 0 rgba(0, 214, 143, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgba(0, 214, 143, 0);
+  }
+}
+.lnk-chip-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.lnk-recap-rows {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.lnk-recap-rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(123, 173, 219, 0.16);
+}
 .lnk-question {
   font-size: 16px;
   font-weight: 600;
@@ -759,6 +818,7 @@ kbd.lnk-kbd {
     transition: none !important;
   }
   .lnk-battle.lnk-hit,
+  .lnk-chip.lnk-grew,
   .lnk-flash {
     animation: none;
   }
