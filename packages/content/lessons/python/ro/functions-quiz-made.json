@@ -11,7 +11,8 @@
         "Salut, nume!\nSalut, nume!",
         "Salut, Ben!\nSalut, Ida!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-greet-fb4656",
@@ -23,7 +24,8 @@
         "Bun venit la bord, membru!\nBun venit la bord, membru!",
         "Bun venit la bord, Lance!\nBun venit la bord, Cortez!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-greet-2bdcc8",
@@ -35,7 +37,8 @@
         "Bravo, jucator!\nBravo, jucator!",
         "Bravo, Kai!\nBravo, Zoe!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-greet-4a54c2",
@@ -47,7 +50,8 @@
         "Hei, prieten!\nHei, prieten!",
         "Hei, Mia!\nHei, Tommy!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-two-9d1533",
@@ -59,7 +63,8 @@
         "{nume} are {varsta} de ani",
         "Tommy are varsta de ani"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-two-835759",
@@ -71,7 +76,8 @@
         "{nava} are {combustibil} de litri de combustibil",
         "Nova are combustibil de litri de combustibil"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-two-a9a312",
@@ -83,7 +89,8 @@
         "{jucator} a facut {scor} puncte",
         "Zoe a facut scor puncte"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-two-82d3b2",
@@ -95,14 +102,16 @@
         "{hotel} are {stele} stele",
         "Orion are stele stele"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-calls-e39780",
       "text": "Ce afișează?",
       "code": "def bip():\n    print(\"Bip\")\n\nbip()\nbip()\nprint(\"Gata\")",
       "options": ["Bip\nBip\nGata", "Bip\nGata", "Bip\nGata\nBip\nGata\nGata", "Gata\nBip\nBip"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "fn-calls-f39847",
@@ -114,7 +123,8 @@
         "Hai echipa\nMeci terminat\nHai echipa\nMeci terminat\nMeci terminat",
         "Meci terminat\nHai echipa\nHai echipa"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "fn-calls-9b5c8e",
@@ -126,7 +136,8 @@
         "Trezeste-te\nBuna dimineata\nTrezeste-te\nBuna dimineata\nBuna dimineata",
         "Buna dimineata\nTrezeste-te\nTrezeste-te"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "fn-calls-764ec0",
@@ -138,7 +149,8 @@
         "Cioc cioc\nCine e acolo?\nCioc cioc\nCine e acolo?\nCine e acolo?",
         "Cine e acolo?\nCioc cioc\nCioc cioc"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "fn-loop-94f3f8",
@@ -150,7 +162,8 @@
         "Tura 0\nTura 1\nTura 2",
         "Tura {i}\nTura {i}\nTura {i}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-loop-61848c",
@@ -162,14 +175,16 @@
         "Nivelul 0\nNivelul 1\nNivelul 2\nNivelul 3",
         "Nivelul {i}\nNivelul {i}\nNivelul {i}\nNivelul {i}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-loop-c7358a",
       "text": "Ce afișează?",
       "code": "def suna(ori):\n    for i in range(1, ori + 1):\n        print(f\"Suna {i}\")\n\nsuna(2)",
       "options": ["Suna 1\nSuna 2", "Suna 1", "Suna 0\nSuna 1", "Suna {i}\nSuna {i}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-loop-1b3e85",
@@ -181,7 +196,8 @@
         "Valul 0\nValul 1\nValul 2",
         "Valul {i}\nValul {i}\nValul {i}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-status-61a784",
@@ -193,7 +209,8 @@
         "True este offline",
         "nume este online"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "fn-status-61c228",
@@ -205,7 +222,8 @@
         "False este offline",
         "nume este offline"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "fn-status-b3a58f",
@@ -217,7 +235,8 @@
         "True e deschisa",
         "camera e incuiata"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "fn-status-f90f27",
@@ -229,42 +248,48 @@
         "False e deschisa",
         "camera e deschisa"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "fn-math-96397d",
       "text": "Ce afișează?",
       "code": "def triplu(x):\n    print(x * 3)\n\ntriplu(2)\ntriplu(7)",
       "options": ["6\n21", "x * 3\nx * 3", "6\n6", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-math-2af7ca",
       "text": "Ce afișează?",
       "code": "def jumatate(n):\n    print(n / 2)\n\njumatate(9)\njumatate(4)",
       "options": ["4.5\n2.0", "n / 2\nn / 2", "4.5\n4.5", "4.5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-math-4b4b2a",
       "text": "Ce afișează?",
       "code": "def plus_zece(scor):\n    print(scor + 10)\n\nplus_zece(5)\nplus_zece(30)",
       "options": ["15\n40", "scor + 10\nscor + 10", "15\n15", "15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-math-c0e24c",
       "text": "Ce afișează?",
       "code": "def patrat(latura):\n    print(latura ** 2)\n\npatrat(3)\npatrat(5)",
       "options": ["9\n25", "latura ** 2\nlatura ** 2", "9\n9", "9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-math-beac18",
       "text": "Ce afișează?",
       "code": "def pierde_viata(vieti):\n    print(vieti - 1)\n\npierde_viata(3)\npierde_viata(1)",
       "options": ["2\n0", "vieti - 1\nvieti - 1", "2\n2", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-which-call-8e885e",
@@ -276,7 +301,8 @@
         "def saluta(nume):\n    print(\"Salut, {nume}!\")\n\nsaluta(\"Cortez\")",
         "def saluta(nume):\n    print(f\"Salut, nume!\")\n\nsaluta(\"Cortez\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-call-2c233b",
@@ -288,7 +314,8 @@
         "def bun_venit(membru):\n    print(\"Bun venit la bord, {membru}!\")\n\nbun_venit(\"Zoe\")",
         "def bun_venit(membru):\n    print(f\"Bun venit la bord, membru!\")\n\nbun_venit(\"Zoe\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-call-8f331e",
@@ -300,7 +327,8 @@
         "def bravo(jucator):\n    print(\"Bravo, {jucator}!\")\n\nbravo(\"Tommy\")",
         "def bravo(jucator):\n    print(f\"Bravo, jucator!\")\n\nbravo(\"Tommy\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-call-e9f7db",
@@ -312,7 +340,8 @@
         "def hei(prieten):\n    print(\"Hei, {prieten}!\")\n\nhei(\"Nova\")",
         "def hei(prieten):\n    print(f\"Hei, prieten!\")\n\nhei(\"Nova\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-call-be8eee",
@@ -324,7 +353,8 @@
         "def noroc(pilot):\n    print(\"Succes, {pilot}!\")\n\nnoroc(\"Ida\")",
         "def noroc(pilot):\n    print(f\"Succes, pilot!\")\n\nnoroc(\"Ida\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-order-b78990",
@@ -336,7 +366,8 @@
         "def raport(combustibil, nava):\n    print(f\"{nava} are {combustibil} de litri de combustibil\")\n\nraport(\"Nova\", 80)",
         "def raport(nava, combustibil):\n    print(f\"nava are {combustibil} de litri de combustibil\")\n\nraport(\"Nova\", 80)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-order-9c0af2",
@@ -348,7 +379,8 @@
         "def scor_jucator(scor, jucator):\n    print(f\"{jucator} a facut {scor} puncte\")\n\nscor_jucator(\"Zoe\", 15)",
         "def scor_jucator(jucator, scor):\n    print(f\"jucator a facut {scor} puncte\")\n\nscor_jucator(\"Zoe\", 15)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-order-8731e5",
@@ -360,7 +392,8 @@
         "def nota(stele, hotel):\n    print(f\"{hotel} are {stele} stele\")\n\nnota(\"Orion\", 4)",
         "def nota(hotel, stele):\n    print(f\"hotel are {stele} stele\")\n\nnota(\"Orion\", 4)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-which-order-c6f6f7",
@@ -372,7 +405,8 @@
         "def varsta_echipaj(varsta, pilot):\n    print(f\"{pilot} are {varsta} de ani\")\n\nvarsta_echipaj(\"Lance\", 35)",
         "def varsta_echipaj(pilot, varsta):\n    print(f\"pilot are {varsta} de ani\")\n\nvarsta_echipaj(\"Lance\", 35)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-call-02b790",
@@ -380,7 +414,8 @@
       "code": "def saluta(nume):\n    print(f\"Salut, {nume}!\")\n\n___",
       "output": "Salut, Ben!",
       "options": ["saluta(\"Ben\")", "saluta(\"nume\")", "saluta", "def saluta(\"Ben\"):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-call-9ed66e",
@@ -393,7 +428,8 @@
         "bun_venit",
         "def bun_venit(\"Lance\"):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-call-c7a040",
@@ -401,7 +437,8 @@
       "code": "def bravo(jucator):\n    print(f\"Bravo, {jucator}!\")\n\n___",
       "output": "Bravo, Kai!",
       "options": ["bravo(\"Kai\")", "bravo(\"jucator\")", "bravo", "def bravo(\"Kai\"):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-call-f169c1",
@@ -409,7 +446,8 @@
       "code": "def hei(prieten):\n    print(f\"Hei, {prieten}!\")\n\n___",
       "output": "Hei, Mia!",
       "options": ["hei(\"Mia\")", "hei(\"prieten\")", "hei", "def hei(\"Mia\"):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-call-d94c67",
@@ -417,7 +455,8 @@
       "code": "def noroc(pilot):\n    print(f\"Succes, {pilot}!\")\n\n___",
       "output": "Succes, Rex!",
       "options": ["noroc(\"Rex\")", "noroc(\"pilot\")", "noroc", "def noroc(\"Rex\"):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-def-c61c0d",
@@ -425,7 +464,8 @@
       "code": "___\n    print(f\"Salut, {nume}!\")\n\nsaluta(\"Lance\")",
       "output": "Salut, Lance!",
       "options": ["def saluta(nume):", "def saluta(nume)", "saluta(nume):", "def saluta():"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-def-3df7c1",
@@ -438,7 +478,8 @@
         "bun_venit(membru):",
         "def bun_venit():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-def-c7a040",
@@ -446,7 +487,8 @@
       "code": "___\n    print(f\"Bravo, {jucator}!\")\n\nbravo(\"Kai\")",
       "output": "Bravo, Kai!",
       "options": ["def bravo(jucator):", "def bravo(jucator)", "bravo(jucator):", "def bravo():"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-def-cf2ee7",
@@ -454,7 +496,8 @@
       "code": "___\n    print(f\"Hei, {prieten}!\")\n\nhei(\"Rex\")",
       "output": "Hei, Rex!",
       "options": ["def hei(prieten):", "def hei(prieten)", "hei(prieten):", "def hei():"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-def-ccac41",
@@ -462,7 +505,8 @@
       "code": "___\n    print(f\"Succes, {pilot}!\")\n\nnoroc(\"Mia\")",
       "output": "Succes, Mia!",
       "options": ["def noroc(pilot):", "def noroc(pilot)", "noroc(pilot):", "def noroc():"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-arg-5056fa",
@@ -470,7 +514,8 @@
       "code": "def arata_varsta(nume, varsta):\n    print(f\"{nume} are {varsta} de ani\")\n\narata_varsta(\"Tommy\", ___)",
       "output": "Tommy are 42 de ani",
       "options": ["42", "\"Tommy\"", "varsta", "42 + 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-arg-755d6c",
@@ -478,7 +523,8 @@
       "code": "def raport(nava, combustibil):\n    print(f\"{nava} are {combustibil} de litri de combustibil\")\n\nraport(\"Nova\", ___)",
       "output": "Nova are 80 de litri de combustibil",
       "options": ["80", "\"Nova\"", "combustibil", "80 + 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-arg-46e751",
@@ -486,7 +532,8 @@
       "code": "def scor_jucator(jucator, scor):\n    print(f\"{jucator} a facut {scor} puncte\")\n\nscor_jucator(\"Zoe\", ___)",
       "output": "Zoe a facut 15 puncte",
       "options": ["15", "\"Zoe\"", "scor", "15 + 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-arg-e6f6f6",
@@ -494,7 +541,8 @@
       "code": "def nota(hotel, stele):\n    print(f\"{hotel} are {stele} stele\")\n\nnota(\"Orion\", ___)",
       "output": "Orion are 4 stele",
       "options": ["4", "\"Orion\"", "stele", "4 + 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-arg-539b8d",
@@ -502,7 +550,8 @@
       "code": "def varsta_echipaj(pilot, varsta):\n    print(f\"{pilot} are {varsta} de ani\")\n\nvarsta_echipaj(\"Lance\", ___)",
       "output": "Lance are 35 de ani",
       "options": ["35", "\"Lance\"", "varsta", "35 + 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "fn-gap-times-44c69a",
@@ -510,7 +559,8 @@
       "code": "def numara_ture(ture):\n    for i in range(1, ture + 1):\n        print(f\"Tura {i}\")\n\nnumara_ture(___)",
       "output": "Tura 1\nTura 2\nTura 3",
       "options": ["3", "2", "4", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-gap-times-8d1b54",
@@ -518,7 +568,8 @@
       "code": "def arata_niveluri(niveluri):\n    for i in range(1, niveluri + 1):\n        print(f\"Nivelul {i}\")\n\narata_niveluri(___)",
       "output": "Nivelul 1\nNivelul 2\nNivelul 3\nNivelul 4",
       "options": ["4", "3", "5", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-gap-times-609416",
@@ -526,7 +577,8 @@
       "code": "def suna(ori):\n    for i in range(1, ori + 1):\n        print(f\"Suna {i}\")\n\nsuna(___)",
       "output": "Suna 1\nSuna 2",
       "options": ["2", "1", "3", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-gap-times-6f727a",
@@ -534,7 +586,8 @@
       "code": "def lanseaza_valuri(valuri):\n    for i in range(1, valuri + 1):\n        print(f\"Valul {i}\")\n\nlanseaza_valuri(___)",
       "output": "Valul 1\nValul 2\nValul 3\nValul 4\nValul 5",
       "options": ["5", "4", "6", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-gap-times-3e7a3d",
@@ -542,7 +595,8 @@
       "code": "def verifica_usi(usi):\n    for i in range(1, usi + 1):\n        print(f\"Usa {i}\")\n\nverifica_usi(___)",
       "output": "Usa 1\nUsa 2\nUsa 3\nUsa 4\nUsa 5\nUsa 6",
       "options": ["6", "5", "7", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "fn-bad-colon-13494f",

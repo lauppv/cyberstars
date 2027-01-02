@@ -11,7 +11,8 @@
         "Ida Salut\nRex Hei",
         "Hei Ida\nHei Rex"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-word-e3f015",
@@ -23,7 +24,8 @@
         "Kai Hai\nMia Bravo",
         "Bravo Kai\nBravo Mia"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-word-0c2eb1",
@@ -35,28 +37,32 @@
         "pizza medie\nsupa mare",
         "mare pizza\nmare supa"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-num-d2471b",
       "text": "Ce afișează?",
       "code": "def putere(baza, exp=2):\n    return baza ** exp\n\nprint(putere(5))\nprint(putere(5, 3))",
       "options": ["25\n125", "125\n125", "25\n9", "32\n243"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-num-163db6",
       "text": "Ce afișează?",
       "code": "def adauga_taxa(pret, taxa=5):\n    return pret + taxa\n\nprint(adauga_taxa(30))\nprint(adauga_taxa(30, 1))",
       "options": ["35\n31", "31\n31", "35\n6", "31"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-num-7b8820",
       "text": "Ce afișează?",
       "code": "def ori(n, k=10):\n    return n * k\n\nprint(ori(4))\nprint(ori(4, 3))",
       "options": ["40\n12", "12\n12", "40\n30", "12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-keyword-d67f0e",
@@ -68,7 +74,8 @@
         "Nova andocat la A1 (A1)",
         "{nava} andocat la {doc} ({prioritate})"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-keyword-0a86db",
@@ -80,7 +87,8 @@
         "Ida a rezervat camera single (single)",
         "{oaspete} a rezervat camera {camera} ({masa})"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-keyword-28ce09",
@@ -92,7 +100,8 @@
         "Orion lansata de pe P1 (P1)",
         "{racheta} lansata de pe {rampa} ({mod})"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-later-687a5e",
@@ -104,7 +113,8 @@
         "Nivel 1\nNivel 1\nNivel 1",
         "Nivel 3\nNivel 3\nNivel 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dp-later-0b81ed",
@@ -116,7 +126,8 @@
         "Volum 5\nVolum 5\nVolum 5",
         "Volum 9\nVolum 9\nVolum 9"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dp-later-10d049",
@@ -128,7 +139,8 @@
         "Viteza 50\nViteza 50\nViteza 50",
         "Viteza 120\nViteza 120\nViteza 120"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dp-abc-675b55",
@@ -140,7 +152,8 @@
         "3 10 20\n3 10 4\n3 10 8",
         "3 20 10\n3 20 4\n3 8 10"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dp-abc-21d4f6",
@@ -152,7 +165,8 @@
         "7 0 9\n7 0 3\n7 0 1",
         "7 9 0\n7 9 3\n7 1 0"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dp-abc-17d840",
@@ -164,7 +178,8 @@
         "2 5 50\n2 5 8\n2 5 4",
         "2 50 5\n2 50 8\n2 4 5"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dp-abc-752d68",
@@ -176,14 +191,16 @@
         "6 1 100\n6 1 30\n6 1 7",
         "6 100 1\n6 100 30\n6 7 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dp-glue-da4a89",
       "text": "Ce afișează?",
       "code": "def eticheta(text, semn=\"!\"):\n    return text + semn\n\nprint(eticheta(\"Hai\"))\nprint(eticheta(\"Hai\", \"?\"))",
       "options": ["Hai!\nHai?", "!Hai\n?Hai", "Hai!\n?!", "Hai?\nHai?"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-glue-3b75ad",
@@ -195,21 +212,24 @@
         "notite.txt\n.py.txt",
         "notite.py\nnotite.py"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-glue-f61d72",
       "text": "Ce afișează?",
       "code": "def articol(cuvant, final=\"ul\"):\n    return cuvant + final\n\nprint(articol(\"drum\"))\nprint(articol(\"drum\", \"uri\"))",
       "options": ["drumul\ndrumuri", "uldrum\nuridrum", "drumul\nuriul", "drumuri\ndrumuri"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-glue-37e507",
       "text": "Ce afișează?",
       "code": "def cod(sector, zona=\"-A\"):\n    return sector + zona\n\nprint(cod(\"B7\"))\nprint(cod(\"B7\", \"-Z\"))",
       "options": ["B7-A\nB7-Z", "-AB7\n-ZB7", "B7-A\n-Z-A", "B7-Z\nB7-Z"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-which-skip-49f2b6",
@@ -221,7 +241,8 @@
         "def creaza_jucator(nume, viata=100, oras=\"Vice City\"):\n    print(f\"{nume} | HP: {viata} | Oras: {oras}\")\n\ncreaza_jucator(\"Tommy\")",
         "def creaza_jucator(nume, viata=90, oras=\"Vice City\"):\n    print(f\"{nume} | HP: {viata} | Oras: {oras}\")\n\ncreaza_jucator(\"Tommy\", oras=\"Liberty City\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-which-skip-648536",
@@ -233,7 +254,8 @@
         "def creaza_jucator(nume, viata=100, oras=\"Vice City\"):\n    print(f\"{nume} | HP: {viata} | Oras: {oras}\")\n\ncreaza_jucator(\"Lance\")",
         "def creaza_jucator(nume, viata=80, oras=\"Vice City\"):\n    print(f\"{nume} | HP: {viata} | Oras: {oras}\")\n\ncreaza_jucator(\"Lance\", oras=\"San Andreas\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-which-skip-2cf3e9",
@@ -245,7 +267,8 @@
         "def jucator_nou(nume, hp=100, cartier=\"Vice City\"):\n    print(f\"{nume} | HP: {hp} | Cartier: {cartier}\")\n\njucator_nou(\"Cortez\")",
         "def jucator_nou(nume, hp=70, cartier=\"Vice City\"):\n    print(f\"{nume} | HP: {hp} | Cartier: {cartier}\")\n\njucator_nou(\"Cortez\", cartier=\"Ocean Beach\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-which-skip-507f35",
@@ -257,7 +280,8 @@
         "def jucator_nou(nume, hp=100, cartier=\"Vice City\"):\n    print(f\"{nume} | HP: {hp} | Cartier: {cartier}\")\n\njucator_nou(\"Phil\")",
         "def jucator_nou(nume, hp=50, cartier=\"Vice City\"):\n    print(f\"{nume} | HP: {hp} | Cartier: {cartier}\")\n\njucator_nou(\"Phil\", cartier=\"Little Haiti\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-which-twice-887a52",
@@ -269,7 +293,8 @@
         "def aterizeaza(planeta, mesaj=\"Aterizam pe\"):\n    print(planeta, mesaj)\n\naterizeaza(\"Marte\")\naterizeaza(\"Venus\")",
         "def aterizeaza(planeta, mesaj=\"Plecam de pe\"):\n    print(mesaj, planeta)\n\naterizeaza(\"Marte\")\naterizeaza(\"Venus\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-which-twice-ca9c64",
@@ -281,7 +306,8 @@
         "def bun_venit(oaspete, cuvant=\"Bine ai venit\"):\n    print(oaspete, cuvant)\n\nbun_venit(\"Ida\")\nbun_venit(\"Kai\")",
         "def bun_venit(oaspete, cuvant=\"Pa\"):\n    print(cuvant, oaspete)\n\nbun_venit(\"Ida\")\nbun_venit(\"Kai\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-which-twice-9a3eed",
@@ -293,7 +319,8 @@
         "def alarma(zona, nivel=\"Alerta rosie in\"):\n    print(zona, nivel)\n\nalarma(\"Hangarul 1\")\nalarma(\"Hangarul 2\")",
         "def alarma(zona, nivel=\"Liber in\"):\n    print(nivel, zona)\n\nalarma(\"Hangarul 1\")\nalarma(\"Hangarul 2\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-which-twice-b5d384",
@@ -305,7 +332,8 @@
         "def cheama(pilot, grad=\"Capitan\"):\n    print(pilot, grad)\n\ncheama(\"Vega\")\ncheama(\"Orion\")",
         "def cheama(pilot, grad=\"Cadet\"):\n    print(grad, pilot)\n\ncheama(\"Vega\")\ncheama(\"Orion\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-def-feb7e6",
@@ -318,7 +346,8 @@
         "def arata(hp=100, nume):",
         "def arata(nume, hp=80):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-def-f8889b",
@@ -331,7 +360,8 @@
         "def raport(combustibil=50, nava):",
         "def raport(nava, combustibil=20):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-def-ba64c6",
@@ -344,7 +374,8 @@
         "def stoc(bucati=0, produs):",
         "def stoc(produs, bucati=6):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-def-3cb0c4",
@@ -357,7 +388,8 @@
         "def vieti(ramase=3, jucator):",
         "def vieti(jucator, ramase=2):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-call-b260cb",
@@ -370,7 +402,8 @@
         "andocheaza(prioritate=\"urgent\")",
         "andocheaza(\"Nova\", prioritate=\"normal\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-call-dabb27",
@@ -383,7 +416,8 @@
         "comanda(garnitura=\"salata\")",
         "comanda(\"burger\", garnitura=\"cartofi\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-call-26485d",
@@ -396,7 +430,8 @@
         "plimbare(culoare=\"alb\")",
         "plimbare(\"Cheetah\", culoare=\"negru\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-call-41ee8b",
@@ -409,7 +444,8 @@
         "trimite(mod=\"laser\")",
         "trimite(\"SOS\", mod=\"radio\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-use-bd154b",
@@ -422,7 +458,8 @@
         "print(scaleaza(7, 1))",
         "print(scaleaza(2))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-use-f46fd5",
@@ -435,7 +472,8 @@
         "print(amplifica(4, 1))",
         "print(amplifica(10))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-use-4e8a04",
@@ -443,7 +481,8 @@
       "code": "def bilete(persoane, pret=5):\n    return persoane * pret\n\n___\nprint(bilete(6, 8))",
       "output": "30\n48",
       "options": ["print(bilete(6))", "bilete(6)", "print(bilete(6, 1))", "print(bilete(5))"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-gap-use-113fe9",
@@ -451,7 +490,8 @@
       "code": "def arie(latime, inaltime=4):\n    return latime * inaltime\n\n___\nprint(arie(9, 2))",
       "output": "36\n18",
       "options": ["print(arie(9))", "arie(9)", "print(arie(9, 1))", "print(arie(4))"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-val-default-e48ce7",
@@ -459,7 +499,8 @@
       "code": "def jucator_nou(nume, vieti=___):\n    print(nume, vieti)\n\njucator_nou(\"Ida\")\njucator_nou(\"Rex\", 5)",
       "output": "Ida 3\nRex 5",
       "options": ["3", "5", "0", "\"vieti\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-val-default-c93976",
@@ -467,7 +508,8 @@
       "code": "def nava_noua(nava, echipaj=___):\n    print(nava, echipaj)\n\nnava_noua(\"Nova\")\nnava_noua(\"Orion\", 8)",
       "output": "Nova 4\nOrion 8",
       "options": ["4", "8", "0", "\"echipaj\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-val-default-b8bb9d",
@@ -475,7 +517,8 @@
       "code": "def adauga(produs, bucati=___):\n    print(produs, bucati)\n\nadauga(\"mere\")\nadauga(\"pere\", 2)",
       "output": "mere 1\npere 2",
       "options": ["1", "2", "0", "\"bucati\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-val-default-5a7461",
@@ -483,7 +526,8 @@
       "code": "def timer(sarcina, minute=___):\n    print(sarcina, minute)\n\ntimer(\"ceai\")\ntimer(\"paste\", 9)",
       "output": "ceai 5\npaste 9",
       "options": ["5", "9", "0", "\"minute\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "dp-val-kw-12c4a5",
@@ -491,7 +535,8 @@
       "code": "def andocheaza(nava, doc=\"A1\", prioritate=\"normal\"):\n    print(f\"{nava}: {doc}, {prioritate}\")\n\nandocheaza(\"Nova\", ___=\"urgent\")",
       "output": "Nova: A1, urgent",
       "options": ["prioritate", "doc", "nava", "urgent"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-val-kw-b7f4b9",
@@ -499,7 +544,8 @@
       "code": "def rezerva(oaspete, camera=\"single\", masa=\"mic dejun\"):\n    print(f\"{oaspete}: {camera}, {masa}\")\n\nrezerva(\"Ida\", ___=\"cina\")",
       "output": "Ida: single, cina",
       "options": ["masa", "camera", "oaspete", "cina"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-val-kw-08bae6",
@@ -507,7 +553,8 @@
       "code": "def jucator(nume, echipa=\"Sharks\", post=\"atacant\"):\n    print(f\"{nume}: {echipa}, {post}\")\n\njucator(\"Kai\", ___=\"portar\")",
       "output": "Kai: Sharks, portar",
       "options": ["post", "echipa", "nume", "portar"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-val-kw-79ffd5",
@@ -515,7 +562,8 @@
       "code": "def misiune(cod, zona=\"nord\", risc=\"mic\"):\n    print(f\"{cod}: {zona}, {risc}\")\n\nmisiune(\"M7\", ___=\"mare\")",
       "output": "M7: nord, mare",
       "options": ["risc", "zona", "cod", "mare"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-val-arg-35e053",
@@ -523,7 +571,8 @@
       "code": "def putere(baza, exp=2):\n    return baza ** exp\n\nprint(putere(___))",
       "output": "25",
       "options": ["5", "25", "5, 3", "exp=5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-val-arg-f9c695",
@@ -531,7 +580,8 @@
       "code": "def adauga_taxa(pret, taxa=5):\n    return pret + taxa\n\nprint(adauga_taxa(___))",
       "output": "25",
       "options": ["20", "25", "20, 1", "taxa=20"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-val-arg-8fc24f",
@@ -539,7 +589,8 @@
       "code": "def ori(n, k=10):\n    return n * k\n\nprint(ori(___))",
       "output": "40",
       "options": ["4", "40", "4, 2", "k=4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-val-arg-f3b70f",
@@ -547,7 +598,8 @@
       "code": "def jumatate(n, parti=2):\n    return n / parti\n\nprint(jumatate(___))",
       "output": "4.5",
       "options": ["9", "4.5", "9, 3", "parti=9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dp-bad-order-cd8bdc",

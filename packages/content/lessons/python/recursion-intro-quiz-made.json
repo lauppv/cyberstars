@@ -25,28 +25,32 @@
       "text": "What does this print?",
       "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(3))",
       "options": ["6", "3", "0", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-factorial-799f78",
       "text": "What does this print?",
       "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(8))",
       "options": ["40320", "36", "20160", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-sum-list-a78a94",
       "text": "What does this print?",
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([1, 2, 3, 4, 5]))",
       "options": ["15", "16", "1", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-sum-list-3c3a21",
       "text": "What does this print?",
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([4, 7, 9]))",
       "options": ["20", "21", "4", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-power-47cd42",
@@ -125,21 +129,24 @@
       "text": "What does this print?",
       "code": "def add_up(n):\n    if n == 0:\n        return 0\n    return n + add_up(n - 1)\n\nprint(add_up(5))",
       "options": ["15", "16", "5", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-add-up-7dc437",
       "text": "What does this print?",
       "code": "def add_up(n):\n    if n == 0:\n        return 0\n    return n + add_up(n - 1)\n\nprint(add_up(6))",
       "options": ["21", "22", "12", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-add-up-f56b08",
       "text": "What does this print?",
       "code": "def add_up(n):\n    if n == 0:\n        return 0\n    return n + add_up(n - 1)\n\nprint(add_up(10))",
       "options": ["55", "56", "30", "10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-calls-e3797b",
@@ -151,7 +158,8 @@
         "factorial(2)\n2",
         "factorial(2)\nfactorial(1)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-calls-67f157",
@@ -163,7 +171,8 @@
         "factorial(3)\n6",
         "factorial(3)\nfactorial(2)\nfactorial(1)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-calls-1951a8",
@@ -175,7 +184,8 @@
         "factorial(4)\n12",
         "factorial(4)\nfactorial(3)\nfactorial(2)\nfactorial(1)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-which-fact-f59250",
@@ -187,7 +197,8 @@
         "def factorial(n):\n    if n == 1:\n        return 0\n    return n * factorial(n - 1)\n\nfor n in range(1, 4):\n    print(n, factorial(n))",
         "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nfor n in range(2, 4):\n    print(n, factorial(n))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-which-fact-279bed",
@@ -199,7 +210,8 @@
         "def factorial(n):\n    if n == 1:\n        return 0\n    return n * factorial(n - 1)\n\nfor n in range(1, 5):\n    print(n, factorial(n))",
         "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nfor n in range(2, 5):\n    print(n, factorial(n))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-which-fact-e2ada8",
@@ -211,7 +223,8 @@
         "def factorial(n):\n    if n == 1:\n        return 0\n    return n * factorial(n - 1)\n\nfor n in range(1, 6):\n    print(n, factorial(n))",
         "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nfor n in range(2, 6):\n    print(n, factorial(n))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-which-fact-259fba",
@@ -223,7 +236,8 @@
         "def factorial(n):\n    if n == 1:\n        return 0\n    return n * factorial(n - 1)\n\nfor n in range(1, 3):\n    print(n, factorial(n))",
         "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nfor n in range(2, 3):\n    print(n, factorial(n))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-which-countdown-73b32f",
@@ -296,7 +310,8 @@
         "return n + factorial(n - 1)",
         "return n * factorial(n)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-gap-call-6a9989",
@@ -309,7 +324,8 @@
         "return n * (n - 1)",
         "return n + factorial(n - 1)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-gap-call-fcc9b9",
@@ -322,7 +338,8 @@
         "return n * (n - 1)",
         "return n + factorial(n - 1)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-gap-call-e7a1cd",
@@ -335,7 +352,8 @@
         "return n * (n - 1)",
         "return n + factorial(n - 1)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-gap-call-94f80c",
@@ -348,7 +366,8 @@
         "return n + factorial(n - 1)",
         "return n * factorial(n)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ri-gap-base-2c4cf2",
@@ -356,7 +375,8 @@
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        ___\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([1, 2, 3]))",
       "output": "6",
       "options": ["return 0", "return 1", "return numbers[0]", "return numbers"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-gap-base-96cc21",
@@ -364,7 +384,8 @@
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        ___\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([4, 5]))",
       "output": "9",
       "options": ["return 0", "return 1", "return numbers[0]", "return numbers"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-gap-base-402797",
@@ -372,7 +393,8 @@
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        ___\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([10, 20, 30, 40]))",
       "output": "100",
       "options": ["return 0", "return 1", "return numbers[0]", "return numbers"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-gap-base-0eafaa",
@@ -380,7 +402,8 @@
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        ___\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([7, 8, 9]))",
       "output": "24",
       "options": ["return 0", "return 1", "return numbers[0]", "return numbers"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-gap-base-eaf6f6",
@@ -388,7 +411,8 @@
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        ___\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([2, 4, 6, 8]))",
       "output": "20",
       "options": ["return 0", "return 1", "return numbers[0]", "return numbers"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-val-step-98be9b",
@@ -436,7 +460,8 @@
       "code": "def power(base, exp):\n    if exp == 0:\n        return ___\n    return base * power(base, exp - 1)\n\nprint(power(2, 3))",
       "output": "8",
       "options": ["1", "0", "base", "exp"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-val-base-83c025",
@@ -444,7 +469,8 @@
       "code": "def power(base, exp):\n    if exp == 0:\n        return ___\n    return base * power(base, exp - 1)\n\nprint(power(3, 2))",
       "output": "9",
       "options": ["1", "0", "base", "exp"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-val-base-8738ac",
@@ -452,7 +478,8 @@
       "code": "def power(base, exp):\n    if exp == 0:\n        return ___\n    return base * power(base, exp - 1)\n\nprint(power(5, 2))",
       "output": "25",
       "options": ["1", "0", "base", "exp"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-val-base-70f5b6",
@@ -460,7 +487,8 @@
       "code": "def power(base, exp):\n    if exp == 0:\n        return ___\n    return base * power(base, exp - 1)\n\nprint(power(2, 5))",
       "output": "32",
       "options": ["1", "0", "base", "exp"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-val-base-0d05a6",
@@ -468,7 +496,8 @@
       "code": "def power(base, exp):\n    if exp == 0:\n        return ___\n    return base * power(base, exp - 1)\n\nprint(power(10, 2))",
       "output": "100",
       "options": ["1", "0", "base", "exp"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ri-bad-fact-b10aa6",

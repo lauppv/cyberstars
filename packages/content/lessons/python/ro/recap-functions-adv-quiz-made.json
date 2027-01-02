@@ -39,7 +39,8 @@
         "Total: 3\nCel mai mare: 9\nCel mai mic: 2",
         "Total: 15\nCel mai mare: 9\nCel mai mic: 9"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-summary-074a70",
@@ -51,21 +52,24 @@
         "Total: 5\nCel mai mare: 25\nCel mai mic: 0",
         "Total: 42\nCel mai mare: 25\nCel mai mic: 25"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-tuple-d1b7cc",
       "text": "Ce afișează?",
       "code": "def statistici(numere):\n    return max(numere), min(numere)\n\nprint(statistici([3, 8, 5]))",
       "options": ["(8, 3)", "[8, 3]", "8", "(3, 8)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rfa-tuple-8c458c",
       "text": "Ce afișează?",
       "code": "def statistici(numere):\n    return max(numere), min(numere)\n\nprint(statistici([15, 4, 9, 11]))",
       "options": ["(15, 4)", "[15, 4]", "15", "(4, 15)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rfa-scope-3ddd4d",
@@ -101,7 +105,8 @@
         "Voyager andocat la A1\nB7 andocat la Odyssey\nVoyager andocat la C3",
         "A1 andocat la Voyager\nB7 andocat la Odyssey\nC3 andocat la Voyager"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-default-6b0f75",
@@ -113,7 +118,8 @@
         "Falcon andocat la D4\nA2 andocat la Nova\nFalcon andocat la B5",
         "D4 andocat la Falcon\nA2 andocat la Nova\nB5 andocat la Falcon"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-div-1fcf80",
@@ -197,7 +203,8 @@
         "def inmulteste(valoare, ori=2):\n    return valoare + ori\n\nprint(inmulteste(5))\nprint(inmulteste(5, 3))",
         "def inmulteste(valoare, ori=2):\n    return valoare * ori\n\nprint(inmulteste(5, 1))\nprint(inmulteste(5, 3))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-default-781876",
@@ -209,7 +216,8 @@
         "def inmulteste(valoare, ori=10):\n    return valoare + ori\n\nprint(inmulteste(4))\nprint(inmulteste(4, 2))",
         "def inmulteste(valoare, ori=10):\n    return valoare * ori\n\nprint(inmulteste(4, 1))\nprint(inmulteste(4, 2))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-default-c6e205",
@@ -221,7 +229,8 @@
         "def inmulteste(valoare, ori=3):\n    return valoare + ori\n\nprint(inmulteste(7))\nprint(inmulteste(7, 5))",
         "def inmulteste(valoare, ori=3):\n    return valoare * ori\n\nprint(inmulteste(7, 1))\nprint(inmulteste(7, 5))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-default-510d50",
@@ -233,7 +242,8 @@
         "def inmulteste(valoare, ori=2):\n    return valoare + ori\n\nprint(inmulteste(9))\nprint(inmulteste(9, 4))",
         "def inmulteste(valoare, ori=2):\n    return valoare * ori\n\nprint(inmulteste(9, 1))\nprint(inmulteste(9, 4))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-unpack-fbbd77",
@@ -245,7 +255,8 @@
         "def imparte_nume(nume_complet):\n    parti = nume_complet.split(\" \")\n    return parti[1], parti[1]\n\nprimul, ultimul = imparte_nume(\"Tommy Vercetti\")\nprint(ultimul)\nprint(primul)",
         "def imparte_nume(nume_complet):\n    parti = nume_complet.split(\" \")\n    return parti[0], parti[1]\n\nprimul, ultimul = imparte_nume(\"Tommy Vercetti\")\nprint(ultimul)\nprint(\"primul\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-which-unpack-d42fbb",
@@ -257,7 +268,8 @@
         "def imparte_nume(nume_complet):\n    parti = nume_complet.split(\" \")\n    return parti[1], parti[1]\n\nprimul, ultimul = imparte_nume(\"Lance Vance\")\nprint(ultimul)\nprint(primul)",
         "def imparte_nume(nume_complet):\n    parti = nume_complet.split(\" \")\n    return parti[0], parti[1]\n\nprimul, ultimul = imparte_nume(\"Lance Vance\")\nprint(ultimul)\nprint(\"primul\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-which-unpack-f4402d",
@@ -269,7 +281,8 @@
         "def imparte_nume(nume_complet):\n    parti = nume_complet.split(\" \")\n    return parti[1], parti[1]\n\nprimul, ultimul = imparte_nume(\"Ken Rosenberg\")\nprint(ultimul)\nprint(primul)",
         "def imparte_nume(nume_complet):\n    parti = nume_complet.split(\" \")\n    return parti[0], parti[1]\n\nprimul, ultimul = imparte_nume(\"Ken Rosenberg\")\nprint(ultimul)\nprint(\"primul\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-gap-except-344e75",
@@ -314,7 +327,8 @@
         "cel_mai_mare, total, cel_mai_mic = sumeaza([3, 9, 4])",
         "total, cel_mai_mic, cel_mai_mare = sumeaza([3, 9, 4])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-unpack-8da39b",
@@ -327,7 +341,8 @@
         "cel_mai_mare, total, cel_mai_mic = sumeaza([20, 5, 11])",
         "total, cel_mai_mic, cel_mai_mare = sumeaza([20, 5, 11])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-unpack-ac9bff",
@@ -340,7 +355,8 @@
         "cel_mai_mare, total, cel_mai_mic = sumeaza([6, 6, 1])",
         "total, cel_mai_mic, cel_mai_mare = sumeaza([6, 6, 1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-unpack-a47574",
@@ -353,7 +369,8 @@
         "cel_mai_mare, total, cel_mai_mic = sumeaza([8, 2, 15, 5])",
         "total, cel_mai_mic, cel_mai_mare = sumeaza([8, 2, 15, 5])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-return-5a5267",
@@ -366,7 +383,8 @@
         "print(min(numere), max(numere))",
         "return min(numere)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-gap-return-527f13",
@@ -379,7 +397,8 @@
         "print(min(numere), max(numere))",
         "return min(numere)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-gap-return-d46682",
@@ -392,7 +411,8 @@
         "print(min(numere), max(numere))",
         "return min(numere)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-gap-return-672a17",
@@ -405,7 +425,8 @@
         "print(min(numere), max(numere))",
         "return min(numere)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-562812",
@@ -413,7 +434,8 @@
       "code": "def andocheaza(nava, doc=___):\n    print(f\"{nava} andocat la {doc}\")\n\nandocheaza(\"Hermes\")\nandocheaza(\"Apollo\", \"G2\")",
       "output": "Hermes andocat la F3\nApollo andocat la G2",
       "options": ["\"F3\"", "\"G2\"", "\"doc\"", "F3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-5cbf77",
@@ -421,7 +443,8 @@
       "code": "def andocheaza(nava, doc=___):\n    print(f\"{nava} andocat la {doc}\")\n\nandocheaza(\"Pioneer\")\nandocheaza(\"Falcon\", \"D5\")",
       "output": "Pioneer andocat la C2\nFalcon andocat la D5",
       "options": ["\"C2\"", "\"D5\"", "\"doc\"", "C2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-a635a8",
@@ -429,7 +452,8 @@
       "code": "def andocheaza(nava, doc=___):\n    print(f\"{nava} andocat la {doc}\")\n\nandocheaza(\"Nova\")\nandocheaza(\"Atlas\", \"A2\")",
       "output": "Nova andocat la E4\nAtlas andocat la A2",
       "options": ["\"E4\"", "\"A2\"", "\"doc\"", "E4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-46f35d",
@@ -437,7 +461,8 @@
       "code": "def andocheaza(nava, doc=___):\n    print(f\"{nava} andocat la {doc}\")\n\nandocheaza(\"Orion\")\nandocheaza(\"Comet\", \"C9\")",
       "output": "Orion andocat la B1\nComet andocat la C9",
       "options": ["\"B1\"", "\"C9\"", "\"doc\"", "B1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-fallback-e22ffc",
@@ -445,7 +470,8 @@
       "code": "def int_sigur(text, valoare_implicita=0):\n    try:\n        return int(text)\n    except ValueError:\n        return valoare_implicita\n\nprint(int_sigur(\"ups\", ___))",
       "output": "-5",
       "options": ["-5", "0", "valoare_implicita", "\"ups\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-fallback-4c1566",
@@ -453,7 +479,8 @@
       "code": "def int_sigur(text, valoare_implicita=0):\n    try:\n        return int(text)\n    except ValueError:\n        return valoare_implicita\n\nprint(int_sigur(\"?\", ___))",
       "output": "99",
       "options": ["99", "0", "valoare_implicita", "\"?\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-fallback-4020f8",
@@ -461,7 +488,8 @@
       "code": "def int_sigur(text, valoare_implicita=0):\n    try:\n        return int(text)\n    except ValueError:\n        return valoare_implicita\n\nprint(int_sigur(\"sapte\", ___))",
       "output": "7",
       "options": ["7", "0", "valoare_implicita", "\"sapte\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-fallback-8c90be",
@@ -469,7 +497,8 @@
       "code": "def int_sigur(text, valoare_implicita=0):\n    try:\n        return int(text)\n    except ValueError:\n        return valoare_implicita\n\nprint(int_sigur(\"1O\", ___))",
       "output": "10",
       "options": ["10", "0", "valoare_implicita", "\"1O\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-index-4eb339",
@@ -477,7 +506,8 @@
       "code": "def statistici(numere):\n    return sum(numere), max(numere), min(numere)\n\nrezultat = statistici([5, 11, 3])\nprint(rezultat[___])",
       "output": "11",
       "options": ["1", "0", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-index-082fc4",
@@ -485,7 +515,8 @@
       "code": "def statistici(numere):\n    return sum(numere), max(numere), min(numere)\n\nrezultat = statistici([10, 3, 5])\nprint(rezultat[___])",
       "output": "18",
       "options": ["0", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-index-30a688",
@@ -493,7 +524,8 @@
       "code": "def statistici(numere):\n    return sum(numere), max(numere), min(numere)\n\nrezultat = statistici([7, 1, 6])\nprint(rezultat[___])",
       "output": "1",
       "options": ["2", "0", "1", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-index-1be061",
@@ -501,7 +533,8 @@
       "code": "def statistici(numere):\n    return sum(numere), max(numere), min(numere)\n\nrezultat = statistici([20, 30, 10])\nprint(rezultat[___])",
       "output": "30",
       "options": ["1", "0", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-bad-default-224b22",

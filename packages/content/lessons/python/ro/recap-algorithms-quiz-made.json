@@ -59,14 +59,16 @@
         "[1, 4, 3]",
         "[(3, 'Boris')]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "ra-tuples-11b4df",
       "text": "Ce afișează?",
       "code": "victorii = {\"Ida\": 3, \"Ben\": 1}\nclasament = []\nfor nume, contor in victorii.items():\n    clasament.append((contor, nume))\nprint(clasament)",
       "options": ["[(3, 'Ida'), (1, 'Ben')]", "[('Ida', 3), ('Ben', 1)]", "[3, 1]", "[(1, 'Ben')]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "ra-sort-23c140",
@@ -154,21 +156,24 @@
       "text": "Ce afișează?",
       "code": "numere = [1, 4, 3, 2]\nfor i in range(len(numere)):\n    for j in range(len(numere) - 1):\n        if numere[j] < numere[j + 1]:\n            numere[j], numere[j + 1] = numere[j + 1], numere[j]\nprint(numere)",
       "options": ["[4, 3, 2, 1]", "[1, 2, 3, 4]", "[4, 4, 3, 2]", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ra-bubble-desc-d51f7b",
       "text": "Ce afișează?",
       "code": "numere = [5, 3, 8, 1]\nfor i in range(len(numere)):\n    for j in range(len(numere) - 1):\n        if numere[j] < numere[j + 1]:\n            numere[j], numere[j + 1] = numere[j + 1], numere[j]\nprint(numere)",
       "options": ["[8, 5, 3, 1]", "[1, 3, 5, 8]", "[5, 8, 3, 1]", "[8, 8, 8, 1]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ra-bubble-desc-50e3cd",
       "text": "Ce afișează?",
       "code": "numere = [2, 7, 4]\nfor i in range(len(numere)):\n    for j in range(len(numere) - 1):\n        if numere[j] < numere[j + 1]:\n            numere[j], numere[j + 1] = numere[j + 1], numere[j]\nprint(numere)",
       "options": ["[7, 4, 2]", "[2, 4, 7]", "[7, 7, 4]", "7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ra-selection-max-256732",
@@ -377,7 +382,8 @@
       "code": "clasament = [(4, \"Tommy\"), (3, \"Boris\"), (1, \"Rex\")]\nfor i in range(len(clasament)):\n    contor, nume = clasament[i]\n    print(f\"{___}. {nume} - {contor} victorii\")",
       "output": "1. Tommy - 4 victorii\n2. Boris - 3 victorii\n3. Rex - 1 victorii",
       "options": ["i + 1", "i", "contor", "len(clasament)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ra-gap-rank-12c995",
@@ -385,7 +391,8 @@
       "code": "clasament = [(5, \"Ben\"), (2, \"Ida\")]\nfor i in range(len(clasament)):\n    contor, nume = clasament[i]\n    print(f\"{___}. {nume} - {contor} victorii\")",
       "output": "1. Ben - 5 victorii\n2. Ida - 2 victorii",
       "options": ["i + 1", "i", "contor", "len(clasament)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ra-gap-rank-fd6caf",
@@ -393,7 +400,8 @@
       "code": "clasament = [(3, \"Cara\"), (2, \"Lance\"), (1, \"Phil\")]\nfor i in range(len(clasament)):\n    contor, nume = clasament[i]\n    print(f\"{___}. {nume} - {contor} victorii\")",
       "output": "1. Cara - 3 victorii\n2. Lance - 2 victorii\n3. Phil - 1 victorii",
       "options": ["i + 1", "i", "contor", "len(clasament)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ra-gap-rank-4b1ceb",
@@ -401,7 +409,8 @@
       "code": "clasament = [(6, \"Liv\"), (4, \"Zoe\"), (2, \"Max\"), (1, \"Ivy\")]\nfor i in range(len(clasament)):\n    contor, nume = clasament[i]\n    print(f\"{___}. {nume} - {contor} victorii\")",
       "output": "1. Liv - 6 victorii\n2. Zoe - 4 victorii\n3. Max - 2 victorii\n4. Ivy - 1 victorii",
       "options": ["i + 1", "i", "contor", "len(clasament)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ra-gap-rank-f25e6f",
@@ -409,7 +418,8 @@
       "code": "clasament = [(3, \"Mia\"), (2, \"Vic\")]\nfor i in range(len(clasament)):\n    contor, nume = clasament[i]\n    print(f\"{___}. {nume} - {contor} victorii\")",
       "output": "1. Mia - 3 victorii\n2. Vic - 2 victorii",
       "options": ["i + 1", "i", "contor", "len(clasament)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ra-bad-champ-453892",

@@ -11,14 +11,16 @@
         "{'nume': 'Nova', 'viteza': 90, 'echipaj': 4}\n{'nume': 'Nova', 'viteza': 90, 'echipaj': 4}\n{'nume': 'Nova', 'viteza': 90, 'echipaj': 4}",
         "3\n3\n3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-keys-d014d2",
       "text": "Ce afișează?",
       "code": "scoruri = {\"Ida\": 7, \"Rex\": 9}\nfor nume in scoruri:\n    print(nume)",
       "options": ["Ida\nRex", "7\n9", "{'Ida': 7, 'Rex': 9}\n{'Ida': 7, 'Rex': 9}", "2\n2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-values-387901",
@@ -30,7 +32,8 @@
         "{'stanga': 40, 'dreapta': 25}\n{'stanga': 40, 'dreapta': 25}",
         "2\n2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-values-adf3a8",
@@ -42,7 +45,8 @@
         "{'Ida': 12, 'Rex': 30, 'Kai': 9}\n{'Ida': 12, 'Rex': 30, 'Kai': 9}\n{'Ida': 12, 'Rex': 30, 'Kai': 9}",
         "3\n3\n3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-items-64726e",
@@ -54,7 +58,8 @@
         "{produs} costa {pret}\n{produs} costa {pret}",
         "ceai costa {'ceai': 4, 'tort': 6}\ntort costa {'ceai': 4, 'tort': 6}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-items-707da4",
@@ -66,21 +71,24 @@
         "{nume}: {scor}\n{nume}: {scor}\n{nume}: {scor}",
         "Tommy: {'Tommy': 88, 'Lance': 95, 'Phil': 70}\nLance: {'Tommy': 88, 'Lance': 95, 'Phil': 70}\nPhil: {'Tommy': 88, 'Lance': 95, 'Phil': 70}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-total-f7e561",
       "text": "Ce afișează?",
       "code": "scoruri = {\"Ida\": 7, \"Rex\": 5, \"Kai\": 8}\ntotal = 0\nfor s in scoruri.values():\n    total = total + s\nprint(total)",
       "options": ["20", "8", "3", "7\n12\n20"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-total-48d76d",
       "text": "Ce afișează?",
       "code": "preturi = {\"paine\": 3, \"lapte\": 2, \"branza\": 10}\nplata = 0\nfor p in preturi.values():\n    plata = plata + p\nprint(plata)",
       "options": ["15", "10", "3", "3\n5\n15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-count-6f3e2a",
@@ -123,21 +131,24 @@
       "text": "Ce afișează?",
       "code": "scoruri = {\"Ida\": 7, \"Rex\": 8}\ntotal = 0\nfor s in scoruri.values():\n    total = total + s\nprint(total / len(scoruri))",
       "options": ["7.5", "15", "7", "4.0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-average-118325",
       "text": "Ce afișează?",
       "code": "temperaturi = {\"luni\": 20, \"marti\": 25, \"miercuri\": 24}\ntotal = 0\nfor t in temperaturi.values():\n    total = total + t\nprint(total / len(temperaturi))",
       "options": ["23.0", "69", "23", "8.0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-average-712d19",
       "text": "Ce afișează?",
       "code": "note = {\"mate\": 9, \"desen\": 10, \"muzica\": 6, \"sport\": 10}\npuncte = 0\nfor n in note.values():\n    puncte = puncte + n\nprint(puncte / len(note))",
       "options": ["8.75", "35", "8", "2.5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-top-8d0f10",
@@ -170,7 +181,8 @@
         "['Rex']",
         "['Ida']\n['Ida']\n['Ida', 'Kai']\n['Ida', 'Kai', 'Zoe']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "dl-pass-d00c92",
@@ -182,14 +194,16 @@
         "['luni', 'miercuri']",
         "[]\n['marti']\n['marti']\n['marti', 'joi']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "dl-pass-8955ce",
       "text": "Ce afișează?",
       "code": "preturi = {\"ceai\": 4, \"tort\": 9, \"suc\": 5}\nieftine = []\nfor produs in preturi:\n    if preturi[produs] <= 5:\n        ieftine.append(produs)\nprint(ieftine)",
       "options": ["['ceai', 'suc']", "[4, 5]", "['tort']", "['ceai']\n['ceai']\n['ceai', 'suc']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "dl-which-values-5be085",
@@ -201,7 +215,8 @@
         "viata = {\"Tommy\": 100, \"Lance\": 80}\nfor v in viata.values():\n    print(viata)",
         "viata = {\"Tommy\": 100, \"Lance\": 80}\nfor v in viata.values():\nprint(v)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-values-292f90",
@@ -213,7 +228,8 @@
         "preturi = {\"paine\": 3, \"lapte\": 2, \"gem\": 5}\nfor p in preturi.values():\n    print(preturi)",
         "preturi = {\"paine\": 3, \"lapte\": 2, \"gem\": 5}\nfor p in preturi.values():\nprint(p)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-values-c26bc2",
@@ -225,7 +241,8 @@
         "orase = {\"Ida\": \"Roma\", \"Rex\": \"Oslo\"}\nfor oras in orase.values():\n    print(orase)",
         "orase = {\"Ida\": \"Roma\", \"Rex\": \"Oslo\"}\nfor oras in orase.values():\nprint(oras)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-items-104123",
@@ -237,7 +254,8 @@
         "varste = {\"Ida\": 12, \"Rex\": 30}\nfor nume, varsta in varste.items():\n    print(\"{nume}: {varsta}\")",
         "varste = {\"Ida\": 12, \"Rex\": 30}\nfor nume, varsta in varste.items():\nprint(f\"{nume}: {varsta}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-items-a1c357",
@@ -249,7 +267,8 @@
         "stoc = {\"mere\": 5, \"pere\": 2, \"prune\": 9}\nfor fruct, bucati in stoc.items():\n    print(\"{fruct}: {bucati}\")",
         "stoc = {\"mere\": 5, \"pere\": 2, \"prune\": 9}\nfor fruct, bucati in stoc.items():\nprint(f\"{fruct}: {bucati}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-items-f60a7b",
@@ -261,7 +280,8 @@
         "locuri = {\"Lance\": 1, \"Phil\": 2}\nfor nume, loc in locuri.items():\n    print(\"{nume}: {loc}\")",
         "locuri = {\"Lance\": 1, \"Phil\": 2}\nfor nume, loc in locuri.items():\nprint(f\"{nume}: {loc}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-count-1faa32",
@@ -326,7 +346,8 @@
         "for scor, nume in scoruri.items():",
         "for nume, scor in scoruri.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-loop-ff2a4e",
@@ -339,7 +360,8 @@
         "for pret, produs in preturi.items():",
         "for produs, pret in preturi.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-loop-dbd2de",
@@ -352,7 +374,8 @@
         "for varsta, nume in varste.items():",
         "for nume, varsta in varste.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-loop-f3248c",
@@ -365,7 +388,8 @@
         "for litri, rezervor in combustibil.items():",
         "for rezervor, litri in combustibil.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-4a2f14",
@@ -373,7 +397,8 @@
       "code": "viata = {\"Tommy\": 100, \"Lance\": 80, \"Phil\": 45}\nfor nume in viata:\n    ___",
       "output": "100\n80\n45",
       "options": ["print(viata[nume])", "print(nume)", "print(viata)", "print(viata[0])"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-fb73c8",
@@ -381,7 +406,8 @@
       "code": "capitale = {\"Franta\": \"Paris\", \"Italia\": \"Roma\"}\nfor tara in capitale:\n    ___",
       "output": "Paris\nRoma",
       "options": ["print(capitale[tara])", "print(tara)", "print(capitale)", "print(capitale[0])"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-b0a4c6",
@@ -389,7 +415,8 @@
       "code": "preturi = {\"paine\": 3, \"lapte\": 2}\nfor produs in preturi:\n    ___",
       "output": "3\n2",
       "options": ["print(preturi[produs])", "print(produs)", "print(preturi)", "print(preturi[0])"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-4a67c3",
@@ -397,7 +424,8 @@
       "code": "viteze = {\"Nova\": 90, \"Comet\": 75, \"Star\": 60}\nfor nava in viteze:\n    ___",
       "output": "90\n75\n60",
       "options": ["print(viteze[nava])", "print(nava)", "print(viteze)", "print(viteze[0])"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-4a30d0",
@@ -405,7 +433,8 @@
       "code": "viata = {\"Tommy\": 100, \"Lance\": 80}\nfor x in viata.___():\n    print(x)",
       "output": "100\n80",
       "options": ["values", "keys", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-597448",
@@ -413,7 +442,8 @@
       "code": "preturi = {\"ceai\": 4, \"tort\": 6}\nfor x in preturi.___():\n    print(x)",
       "output": "ceai\ntort",
       "options": ["keys", "values", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-2e0b3d",
@@ -421,7 +451,8 @@
       "code": "orase = {\"Ida\": \"Roma\", \"Rex\": \"Oslo\"}\nfor x in orase.___():\n    print(x)",
       "output": "Roma\nOslo",
       "options": ["values", "keys", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-4ce565",
@@ -429,7 +460,8 @@
       "code": "temperaturi = {\"luni\": 21, \"marti\": 30, \"miercuri\": 34}\nfor x in temperaturi.___():\n    print(x)",
       "output": "luni\nmarti\nmiercuri",
       "options": ["keys", "values", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-start-60d86f",
@@ -469,7 +501,8 @@
       "code": "scoruri = {\"Ida\": 6, \"Rex\": 9, \"Kai\": 9}\ntotal = 0\nfor s in scoruri.values():\n    total = total + s\nprint(total / ___)",
       "output": "8.0",
       "options": ["len(scoruri)", "len(scoruri) - 1", "total", "len(total)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-gap-len-f0574f",
@@ -477,7 +510,8 @@
       "code": "temperaturi = {\"luni\": 20, \"marti\": 23, \"miercuri\": 24, \"joi\": 25}\ntotal = 0\nfor t in temperaturi.values():\n    total = total + t\nprint(total / ___)",
       "output": "23.0",
       "options": ["len(temperaturi)", "len(temperaturi) - 1", "total", "len(total)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-gap-len-e09974",
@@ -485,7 +519,8 @@
       "code": "preturi = {\"ceai\": 4, \"tort\": 7}\nplata = 0\nfor p in preturi.values():\n    plata = plata + p\nprint(plata / ___)",
       "output": "5.5",
       "options": ["len(preturi)", "len(preturi) - 1", "plata", "len(plata)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-bad-sum-76954d",

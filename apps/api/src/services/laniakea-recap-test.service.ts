@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import {
   LANIAKEA_COURSE,
+  QUIZ_FORMS,
   QUIZ_IDLE_MS,
   RECAP_PLANETS,
   RECAP_QUESTIONS,
@@ -17,12 +18,14 @@ import {
   afterRecap,
   answerOf,
   askQuestions,
+  askedAs,
   completedLessons,
   dayMs,
   drawQuestions,
   fits,
   formAt,
   onBoard,
+  optionsAt,
   planetView,
   questionOf,
   questionView,
@@ -132,12 +135,14 @@ function recapView(recap: StoredRecap, pools: Map<string, Pool>): RecapView {
 // Opens a recap over the planets ready to grow, or the one already going on,
 // which picks up where it was. `landed` is the planet the student landed on to
 // start it: when it is ready it is in the recap for sure, so a recap going on
-// without it is drawn again, unless a question of it was answered already.
+// without it is drawn again, unless a question of it was answered already. It
+// asks only in the ways of `known`, those the page can show.
 export async function startRecap(
   userId: number,
   lang: 'en' | 'ro',
   landed: string | null,
   now = new Date(),
+  known: readonly string[] = QUIZ_FORMS,
 ): Promise<RecapView> {
   const done = await completedLessons(userId);
   if (!unlocked(done)) throw new AppError(403, 'Laniakea is still locked');
@@ -149,7 +154,14 @@ export async function startRecap(
     const live = liveRecap(row, now);
     const left = ready.some((p) => p.slug === landed) && !live?.recap.planets.includes(landed!);
     if (live && (live.recap.answers.length > 0 || !left)) {
-      return { change: null, result: recapView(live.recap, live.pools) };
+      const recap = askedAs(live.recap, known, (i) => {
+        const { spec, shown } = live.pools.get(live.recap.slugs[i])!;
+        return shownAt(live.recap, i, spec, shown);
+      });
+      return {
+        change: recap === live.recap ? null : { recap: { recap, recapAt: row.recapAt } },
+        result: recapView(recap, live.pools),
+      };
     }
     if (ready.length === 0) throw new AppError(409, 'No planet is ready to grow');
 
@@ -168,6 +180,7 @@ export async function startRecap(
         const q = questionOf(spec, id)!;
         return { q, shown: questionOf(shown, id) ?? q };
       }),
+      known,
     );
     const recap: StoredRecap = {
       key: randomUUID(),
@@ -261,7 +274,10 @@ export async function answerRecap(
         counted: {
           lessonSlug: slug,
           questionId: recap.ids[index],
-          pick: formAt(recap, index, q) === 'choose' ? recap.orders[index][reply as number] : null,
+          pick:
+            formAt(recap, index, q) === 'choose'
+              ? optionsAt(recap, index, q)[reply as number]
+              : null,
           correct: answer.correct,
         },
         grew: moved ? [{ lessonSlug: slug, passedAt: now }] : [],

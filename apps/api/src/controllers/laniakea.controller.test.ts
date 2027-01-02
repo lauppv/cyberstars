@@ -41,9 +41,19 @@ describe('laniakea controller', () => {
     mockService.startQuiz.mockResolvedValue({ slug: 'print' });
     await startQuiz(req({ slug: 'print' }, { lang: 'ro' }), res(), vi.fn());
     await startQuiz(req({ slug: 'print' }, {}), res(), vi.fn());
-    expect(mockService.startQuiz.mock.calls).toEqual([
+    expect(mockService.startQuiz.mock.calls.map((call) => call.slice(0, 3))).toEqual([
       [7, 'print', 'ro'],
       [7, 'print', 'en'],
+    ]);
+  });
+
+  it('asks only in the ways the page names, or those from before it named them', async () => {
+    mockService.startQuiz.mockResolvedValue({ slug: 'print' });
+    await startQuiz(req({ slug: 'print' }, { forms: ['choose', 'order'] }), res(), vi.fn());
+    await startQuiz(req({ slug: 'print' }, {}), res(), vi.fn());
+    expect(mockService.startQuiz.mock.calls.map((call) => call[4])).toEqual([
+      ['choose', 'order'],
+      ['choose', 'type', 'click-line'],
     ]);
   });
 
@@ -70,11 +80,21 @@ describe('laniakea controller', () => {
     const r = res();
     await startRecap(req({}, { lang: 'ro' }), r, vi.fn());
     await startRecap(req({}, { slug: 'lists' }), res(), vi.fn());
-    expect(mockRecapTest.startRecap.mock.calls).toEqual([
+    expect(mockRecapTest.startRecap.mock.calls.map((call) => call.slice(0, 3))).toEqual([
       [7, 'ro', null],
       [7, 'en', 'lists'],
     ]);
     expect(r.json).toHaveBeenCalledWith({ key: 'k1' });
+  });
+
+  it('asks the recap only in the ways the page names too', async () => {
+    mockRecapTest.startRecap.mockResolvedValue({ key: 'k1' });
+    await startRecap(req({}, { forms: ['choose', 'order'] }), res(), vi.fn());
+    await startRecap(req({}, {}), res(), vi.fn());
+    expect(mockRecapTest.startRecap.mock.calls.map((call) => call[4])).toEqual([
+      ['choose', 'order'],
+      ['choose', 'type', 'click-line'],
+    ]);
   });
 
   it('answers a question of the recap the answer names', async () => {

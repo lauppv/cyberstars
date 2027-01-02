@@ -39,7 +39,8 @@
         "{'Tommy': 42, 'Lance': 43, 'Cortez': 60}",
         "{'Tommy': 43, 'Lance': 35}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-set-7cd8ee",
@@ -51,7 +52,8 @@
         "{'Ida': 90, 'Ben': 95, 'Zoe': 88}",
         "{'Ida': 95, 'Ben': 75}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-set-7bb1f2",
@@ -63,7 +65,8 @@
         "{'Nova': 80, 'Orion': 100, 'Vega': 60}",
         "{'Nova': 100, 'Orion': 45}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-set-7c850a",
@@ -75,7 +78,8 @@
         "{'mere': 3, 'paine': 5, 'lapte': 4}",
         "{'mere': 5, 'paine': 2}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-del-aa8b24",
@@ -87,7 +91,8 @@
         "{'Tommy': 42, 'Lance': 0, 'Cortez': 60}",
         "{'Tommy': 42, 'Lance': 35, 'Cortez': 60}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-del-bce62d",
@@ -99,7 +104,8 @@
         "{'Ida': 90, 'Ben': 0, 'Zoe': 88}",
         "{'Ida': 90, 'Ben': 75, 'Zoe': 88}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-del-177f35",
@@ -111,7 +117,8 @@
         "{'suruburi': 120, 'rotite': 0, 'fire': 70}",
         "{'suruburi': 120, 'rotite': 35, 'fire': 70}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-del-2e7db7",
@@ -123,7 +130,8 @@
         "{'laborator': 4, 'punte': 0, 'doc': 7}",
         "{'laborator': 4, 'punte': 1, 'doc': 7}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-check-cf6576",
@@ -135,7 +143,8 @@
         "Nu am gasit\n35",
         "{'Tommy': 42, 'Lance': 35}\nNu am gasit"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-check-8dc036",
@@ -147,7 +156,8 @@
         "90\nFara scor",
         "Fara scor\n{'Ida': 90, 'Ben': 75}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-check-6984f8",
@@ -159,7 +169,8 @@
         "Fara date\n45",
         "{'Nova': 80, 'Orion': 45}\nFara date"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-check-de0bc9",
@@ -171,35 +182,40 @@
         "2\nNu se vinde",
         "Nu se vinde\n{'mere': 3, 'paine': 2}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-grow-ee0ca1",
       "text": "Ce afișează?",
       "code": "combustibil = {\"Nova\": 80, \"Orion\": 45}\ncombustibil[\"Orion\"] = combustibil[\"Orion\"] + 30\nprint(combustibil[\"Orion\"])",
       "options": ["75", "30", "110", "80"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-grow-1a9877",
       "text": "Ce afișează?",
       "code": "viata = {\"Tommy\": 100, \"Lance\": 70}\nviata[\"Lance\"] = viata[\"Lance\"] - 25\nprint(viata[\"Lance\"])",
       "options": ["45", "25", "75", "100"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-grow-042cb4",
       "text": "Ce afișează?",
       "code": "scoruri = {\"Ida\": 90, \"Ben\": 75}\nscoruri[\"Ben\"] = scoruri[\"Ben\"] + 10\nprint(scoruri[\"Ben\"])",
       "options": ["85", "10", "100", "90"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-grow-ec93b7",
       "text": "Ce afișează?",
       "code": "monede = {\"Kai\": 12, \"Mia\": 30}\nmonede[\"Mia\"] = monede[\"Mia\"] + 5\nprint(monede[\"Mia\"])",
       "options": ["35", "5", "17", "12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-list-e3539b",
@@ -287,7 +303,8 @@
         "echipaj = {\"Tommy\": 42, \"Lance\": 35}\nif 35 in echipaj:\n    print(\"L-am gasit pe Lance!\")\nelse:\n    print(\"Lance lipseste\")",
         "echipaj = {\"Tommy\": 42, \"Lance\": 35}\nif \"Lance\" in echipaj\n    print(\"L-am gasit pe Lance!\")\nelse:\n    print(\"Lance lipseste\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-which-in-0a4d58",
@@ -299,7 +316,8 @@
         "scoruri = {\"Ida\": 90, \"Ben\": 75}\nif 90 in scoruri:\n    print(\"Ida are scor\")\nelse:\n    print(\"Ida nu are scor\")",
         "scoruri = {\"Ida\": 90, \"Ben\": 75}\nif \"Ida\" in scoruri\n    print(\"Ida are scor\")\nelse:\n    print(\"Ida nu are scor\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-which-in-72edf3",
@@ -311,7 +329,8 @@
         "combustibil = {\"Nova\": 80, \"Orion\": 45}\nif 45 in combustibil:\n    print(\"Orion e gata\")\nelse:\n    print(\"Orion lipseste\")",
         "combustibil = {\"Nova\": 80, \"Orion\": 45}\nif \"Orion\" in combustibil\n    print(\"Orion e gata\")\nelse:\n    print(\"Orion lipseste\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-which-in-ccd68d",
@@ -323,7 +342,8 @@
         "preturi = {\"mere\": 3, \"paine\": 2}\nif 2 in preturi:\n    print(\"Avem paine\")\nelse:\n    print(\"Azi nu e paine\")",
         "preturi = {\"mere\": 3, \"paine\": 2}\nif \"paine\" in preturi\n    print(\"Avem paine\")\nelse:\n    print(\"Azi nu e paine\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-add-dfcdcf",
@@ -336,7 +356,8 @@
         "varste.append(35)",
         "varste[35] = \"Lance\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-445d24",
@@ -349,7 +370,8 @@
         "scoruri.append(75)",
         "scoruri[75] = \"Ben\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-55bd79",
@@ -362,7 +384,8 @@
         "combustibil.append(60)",
         "combustibil[60] = \"Vega\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-92eed3",
@@ -375,7 +398,8 @@
         "preturi.append(4)",
         "preturi[4] = \"lapte\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-d1bde1",
@@ -388,7 +412,8 @@
         "stoc.append(70)",
         "stoc[70] = \"fire\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-73ebbd",
@@ -396,7 +421,8 @@
       "code": "varste = {\"Phil\": 50, \"Sonny\": 38, \"Ken\": 29}\n___\nprint(varste)",
       "output": "{'Phil': 50, 'Ken': 29}",
       "options": ["del varste[\"Sonny\"]", "del varste[1]", "varste[\"Sonny\"] = 0", "del varste"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-45fad6",
@@ -409,7 +435,8 @@
         "niveluri[\"Kai\"] = 0",
         "del niveluri"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-baf2d8",
@@ -417,7 +444,8 @@
       "code": "vieti = {\"Kai\": 3, \"Mia\": 1, \"Rex\": 5}\n___\nprint(vieti)",
       "output": "{'Kai': 3, 'Rex': 5}",
       "options": ["del vieti[\"Mia\"]", "del vieti[1]", "vieti[\"Mia\"] = 0", "del vieti"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-f4a08a",
@@ -430,7 +458,8 @@
         "preturi[\"paine\"] = 0",
         "del preturi"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-2a0e71",
@@ -443,7 +472,8 @@
         "combustibil[\"Orion\"] = 0",
         "del combustibil"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-key-8b2dcb",
@@ -491,7 +521,8 @@
       "code": "echipaj = {\"Tommy\": 42, \"Lance\": 35}\nif \"Lance\" ___ echipaj:\n    print(\"L-am gasit pe Lance!\")\nelse:\n    print(\"Lance lipseste\")",
       "output": "L-am gasit pe Lance!",
       "options": ["in", "not in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-1dcaf5",
@@ -499,7 +530,8 @@
       "code": "echipaj = {\"nume\": \"Tommy\", \"varsta\": 35}\nif \"rang\" ___ echipaj:\n    print(\"Rang: necunoscut\")\nelse:\n    print(\"Rang: cunoscut\")",
       "output": "Rang: necunoscut",
       "options": ["not in", "in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-0cd7b9",
@@ -507,7 +539,8 @@
       "code": "scoruri = {\"Ida\": 90, \"Ben\": 75}\nif \"Zoe\" ___ scoruri:\n    print(\"Zoe nu are scor\")\nelse:\n    print(\"Zoe are scor\")",
       "output": "Zoe nu are scor",
       "options": ["not in", "in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-a68cf0",
@@ -515,7 +548,8 @@
       "code": "combustibil = {\"Nova\": 80, \"Orion\": 45}\nif \"Nova\" ___ combustibil:\n    print(\"Nova e gata\")\nelse:\n    print(\"Nova lipseste\")",
       "output": "Nova e gata",
       "options": ["in", "not in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-d155fd",
@@ -523,7 +557,8 @@
       "code": "stoc = {\"suruburi\": 120, \"rotite\": 35}\nif \"fire\" ___ stoc:\n    print(\"Comanda fire\")\nelse:\n    print(\"Avem fire\")",
       "output": "Comanda fire",
       "options": ["not in", "in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-bad-brackets-1e91c4",

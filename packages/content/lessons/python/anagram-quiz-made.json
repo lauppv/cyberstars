@@ -25,7 +25,8 @@
         "False\nFalse\nFalse",
         "False\nFalse\nTrue"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324"]
     },
     {
       "id": "an-check-f6beec",
@@ -37,7 +38,8 @@
         "False\nFalse\nFalse",
         "False\nFalse\nTrue"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324"]
     },
     {
       "id": "an-freq-4fe22d",
@@ -159,7 +161,8 @@
         "def is_anagram(word1, word2):\n    return word1.lower() == word2.lower()\n\nfor pair in [(\"silent\", \"listen\"), (\"Vile\", \"Evil\"), (\"silent\", \"Evil\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))",
         "def is_anagram(word1, word2):\n    return sorted(word1.lower()) != sorted(word2.lower())\n\nfor pair in [(\"silent\", \"listen\"), (\"Vile\", \"Evil\"), (\"silent\", \"Evil\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-9da220",
@@ -171,7 +174,8 @@
         "def is_anagram(word1, word2):\n    return word1.lower() == word2.lower()\n\nfor pair in [(\"thing\", \"night\"), (\"Study\", \"Dusty\"), (\"thing\", \"Dusty\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))",
         "def is_anagram(word1, word2):\n    return sorted(word1.lower()) != sorted(word2.lower())\n\nfor pair in [(\"thing\", \"night\"), (\"Study\", \"Dusty\"), (\"thing\", \"Dusty\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-da2fe5",
@@ -183,7 +187,8 @@
         "def is_anagram(word1, word2):\n    return word1.lower() == word2.lower()\n\nfor pair in [(\"rats\", \"star\"), (\"Elbow\", \"Below\"), (\"rats\", \"Below\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))",
         "def is_anagram(word1, word2):\n    return sorted(word1.lower()) != sorted(word2.lower())\n\nfor pair in [(\"rats\", \"star\"), (\"Elbow\", \"Below\"), (\"rats\", \"Below\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-81d695",
@@ -195,7 +200,8 @@
         "def is_anagram(word1, word2):\n    return word1.lower() == word2.lower()\n\nfor pair in [(\"heart\", \"earth\"), (\"Melon\", \"Lemon\"), (\"heart\", \"Lemon\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))",
         "def is_anagram(word1, word2):\n    return sorted(word1.lower()) != sorted(word2.lower())\n\nfor pair in [(\"heart\", \"earth\"), (\"Melon\", \"Lemon\"), (\"heart\", \"Lemon\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-5a2846",
@@ -207,7 +213,8 @@
         "def is_anagram(word1, word2):\n    return word1.lower() == word2.lower()\n\nfor pair in [(\"act\", \"cat\"), (\"Chin\", \"Inch\"), (\"act\", \"Inch\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))",
         "def is_anagram(word1, word2):\n    return sorted(word1.lower()) != sorted(word2.lower())\n\nfor pair in [(\"act\", \"cat\"), (\"Chin\", \"Inch\"), (\"act\", \"Inch\")]:\n    print(pair[0], pair[1], is_anagram(pair[0], pair[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-gap-sorted-6f3250",
@@ -215,7 +222,8 @@
       "code": "def is_anagram(word1, word2):\n    return sorted(word1.lower()) == ___(word2.lower())\n\nprint(is_anagram(\"listen\", \"silent\"))\nprint(is_anagram(\"Evil\", \"Vile\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-4a1bd7",
@@ -223,7 +231,8 @@
       "code": "def is_anagram(word1, word2):\n    return sorted(word1.lower()) == ___(word2.lower())\n\nprint(is_anagram(\"night\", \"thing\"))\nprint(is_anagram(\"Dusty\", \"Study\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-913eec",
@@ -231,7 +240,8 @@
       "code": "def is_anagram(word1, word2):\n    return sorted(word1.lower()) == ___(word2.lower())\n\nprint(is_anagram(\"star\", \"rats\"))\nprint(is_anagram(\"Below\", \"Elbow\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-308dd5",
@@ -239,7 +249,8 @@
       "code": "def is_anagram(word1, word2):\n    return sorted(word1.lower()) == ___(word2.lower())\n\nprint(is_anagram(\"earth\", \"heart\"))\nprint(is_anagram(\"Lemon\", \"Melon\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-286511",
@@ -247,7 +258,8 @@
       "code": "def is_anagram(word1, word2):\n    return sorted(word1.lower()) == ___(word2.lower())\n\nprint(is_anagram(\"arc\", \"car\"))\nprint(is_anagram(\"Inch\", \"Chin\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-freq-2f0349",
@@ -295,7 +307,8 @@
       "code": "def is_anagram(word1, word2):\n    if len(word1) != len(word2):\n        ___\n    return sorted(word1) == sorted(word2)\n\nprint(is_anagram(\"star\", \"stars\"))\nprint(is_anagram(\"night\", \"thing\"))",
       "output": "False\nTrue",
       "options": ["return False", "return True", "print(False)", "return word1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-43b675",
@@ -303,7 +316,8 @@
       "code": "def is_anagram(word1, word2):\n    if len(word1) != len(word2):\n        ___\n    return sorted(word1) == sorted(word2)\n\nprint(is_anagram(\"moon\", \"mono\"))\nprint(is_anagram(\"rocket\", \"rock\"))",
       "output": "True\nFalse",
       "options": ["return False", "return True", "print(False)", "return word1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-230e34",
@@ -311,7 +325,8 @@
       "code": "def is_anagram(word1, word2):\n    if len(word1) != len(word2):\n        ___\n    return sorted(word1) == sorted(word2)\n\nprint(is_anagram(\"earth\", \"hearts\"))\nprint(is_anagram(\"below\", \"elbow\"))",
       "output": "False\nTrue",
       "options": ["return False", "return True", "print(False)", "return word1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-f02495",
@@ -319,7 +334,8 @@
       "code": "def is_anagram(word1, word2):\n    if len(word1) != len(word2):\n        ___\n    return sorted(word1) == sorted(word2)\n\nprint(is_anagram(\"cat\", \"act\"))\nprint(is_anagram(\"comet\", \"come\"))",
       "output": "True\nFalse",
       "options": ["return False", "return True", "print(False)", "return word1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-846ab0",
@@ -327,7 +343,8 @@
       "code": "def is_anagram(word1, word2):\n    if len(word1) != len(word2):\n        ___\n    return sorted(word1) == sorted(word2)\n\nprint(is_anagram(\"lemon\", \"lemons\"))\nprint(is_anagram(\"melon\", \"lemon\"))",
       "output": "False\nTrue",
       "options": ["return False", "return True", "print(False)", "return word1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-bad-lower-c809b0",

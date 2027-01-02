@@ -107,14 +107,16 @@
         "['Cortez', 'Tommy', 'Lance']",
         "['Cortez']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-append-bf0ac5",
       "text": "Ce afișează?",
       "code": "varste = [42, 35]\nvarste.append(60)\nprint(varste)",
       "options": ["[42, 35, 60]", "[42, 35]", "[60, 42, 35]", "[60]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-append-0d578f",
@@ -126,14 +128,16 @@
         "['mancare', 'oxigen', 'apa']",
         "['mancare']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-append-fb7e2b",
       "text": "Ce afișează?",
       "code": "echipaj = [\"Shadow\"]\nechipaj.append(\"Jess\")\nprint(echipaj)",
       "options": ["['Shadow', 'Jess']", "['Shadow']", "['Jess', 'Shadow']", "['Jess']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-277124",
@@ -145,14 +149,16 @@
         "['Tommy', 'Lance', 'Cortez', 'Ken']",
         "['Tommy', 'Lance', 'Cortez']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-66be5d",
       "text": "Ce afișează?",
       "code": "varste = [42, 35, 60]\nvarste[0] = 18\nprint(varste)",
       "options": ["[18, 35, 60]", "[42, 18, 60]", "[42, 35, 60, 18]", "[42, 35, 60]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-1ec82d",
@@ -164,7 +170,8 @@
         "['oxigen', 'apa', 'mancare', 'combustibil', 'gol']",
         "['oxigen', 'apa', 'mancare', 'combustibil']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-4cacad",
@@ -176,7 +183,8 @@
         "['Shadow', 'Jess', 'Quincy', 'Ida']",
         "['Shadow', 'Jess', 'Quincy']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-bad-index-8df106",
@@ -289,7 +297,8 @@
         "nume.add(\"Cortez\")",
         "nume[1] = \"Cortez\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-151c51",
@@ -302,7 +311,8 @@
         "incarcatura.add(\"mancare\")",
         "incarcatura[1] = \"mancare\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-00f3fc",
@@ -310,7 +320,8 @@
       "code": "varste = [42, 35]\n___\nprint(varste)",
       "output": "[42, 35, 60]",
       "options": ["varste.append(60)", "varste = [60]", "varste.add(60)", "varste[1] = 60"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-0d0c22",
@@ -323,7 +334,8 @@
         "echipaj.add(\"Quincy\")",
         "echipaj[1] = \"Quincy\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-bcb128",
@@ -336,28 +348,32 @@
         "preturi.add(12.5)",
         "preturi[1] = 12.5"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-two-appends-42ee2b",
       "text": "Ce afișează?",
       "code": "incarcatura = []\nincarcatura.append(\"oxigen\")\nincarcatura.append(\"apa\")\nprint(incarcatura)",
       "options": ["['oxigen', 'apa']", "['apa', 'oxigen']", "2", "['apa']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "list-two-appends-89dc8d",
       "text": "Ce afișează?",
       "code": "nume = []\nnume.append(\"Tommy\")\nnume.append(\"Lance\")\nprint(nume)",
       "options": ["['Tommy', 'Lance']", "['Lance', 'Tommy']", "2", "['Lance']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "list-two-appends-b026b8",
       "text": "Ce afișează?",
       "code": "varste = []\nvarste.append(42)\nvarste.append(35)\nprint(varste)",
       "options": ["[42, 35]", "[35, 42]", "2", "[35]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "list-bad-append-ccf421",
@@ -406,28 +422,32 @@
       "text": "Ce afișează?",
       "code": "nume = [\"Tommy\", \"Lance\", \"Cortez\"]\nnume.append(\"Ken\")\nprint(len(nume))",
       "options": ["4", "3", "['Tommy', 'Lance', 'Cortez', 'Ken']", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-len-append-bf0ac5",
       "text": "Ce afișează?",
       "code": "varste = [42, 35]\nvarste.append(60)\nprint(len(varste))",
       "options": ["3", "2", "[42, 35, 60]", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-len-append-d3aa57",
       "text": "Ce afișează?",
       "code": "incarcatura = [\"oxigen\", \"apa\", \"mancare\", \"combustibil\"]\nincarcatura.append(\"gheata\")\nprint(len(incarcatura))",
       "options": ["5", "4", "['oxigen', 'apa', 'mancare', 'combustibil', 'gheata']", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-len-append-fb7e2b",
       "text": "Ce afișează?",
       "code": "echipaj = [\"Shadow\"]\nechipaj.append(\"Jess\")\nprint(len(echipaj))",
       "options": ["2", "1", "['Shadow', 'Jess']", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-which-e4b584",

@@ -1,6 +1,7 @@
 import {
   DAY_MS,
   LANIAKEA_COURSE,
+  QUIZ_FORMS,
   QUIZ_IDLE_MS,
   QUIZ_LENGTH,
   QUIZ_RETRY_MS,
@@ -28,8 +29,15 @@ import { loadQuiz, quizPlanets, type PoolQuestion, type QuizSpec } from './lania
 import { PLANET_LIST } from './laniakea-planets.js';
 import {
   assignForms,
+  claimOf,
+  closestOrder,
   formsOf,
   lineOf,
+  orderRight,
+  puzzleOf,
+  showable,
+  shownOrder,
+  shuffle,
   spreadForms,
   typedAnswer,
   typedRight,
@@ -44,15 +52,6 @@ const FIRST_STEPS = PLANET_LIST[0].lessons;
 export function dayMs(): number {
   const override = Number(process.env.LANIAKEA_DAY_MS);
   return !config.isProduction && override > 0 ? override : DAY_MS;
-}
-
-function shuffle<T>(items: T[]): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
 }
 
 type Drawable = Pick<PoolQuestion, 'id' | 'template' | 'text'>;
@@ -196,10 +195,19 @@ export function questionOf(spec: QuizSpec, id: string) {
 }
 
 // How the test asks its question at `index`, `q` as the student reads it: the
-// way it was drawn with, unless the question can no longer be asked so.
+// way it was drawn with, unless the question can no longer be asked so, or
+// what the test kept to show isn't what that way shows.
 export function formAt(quiz: StoredQuiz, index: number, q: PoolQuestion): QuizForm {
   const form = quiz.forms?.[index] ?? 'choose';
-  return formsOf(q).includes(form) ? form : 'choose';
+  return formsOf(q).includes(form) && showable(q, form, quiz.orders[index]) ? form : 'choose';
+}
+
+// The places of the question's options in the order the test shows them: as
+// the file has them when the test kept its lines' places instead and the
+// question can no longer be put in order.
+export function optionsAt(quiz: StoredQuiz, index: number, q: PoolQuestion): number[] {
+  const order = quiz.orders[index];
+  return showable(q, 'choose', order) ? order : q.options.map((_, k) => k);
 }
 
 // The question at `index` in the language the test is read in.
@@ -223,26 +231,65 @@ export function answerOf(
     const correct = typeof reply === 'string' && typedRight(typedAnswer(q)!, reply, rightText);
     return { reply, correct, right: rightText };
   }
+  if (form === 'order') {
+    // The lines' places in the program, as shown and as the reply puts them
+    const puzzle = puzzleOf(q)!;
+    const lines = quiz.orders[index];
+    const placed = showable(q, form, reply) ? reply.map((place) => lines[place]) : [];
+    // Another order may print the same, so a right reply is its own right one
+    if (orderRight(puzzle, placed)) return { reply, correct: true, right: reply };
+    const right = closestOrder(puzzle, placed).map((line) => lines.indexOf(line));
+    return { reply, correct: false, right };
+  }
+  if (form === 'true-false') {
+    // True when the option the question was made with is the right one
+    const right = optionsAt(quiz, index, q)[0] === questionOf(spec, quiz.ids[index])!.answer;
+    return { reply, correct: reply === right, right };
+  }
   const right =
     form === 'click-line'
       ? lineOf(q.code!, rightText)
-      : quiz.orders[index].indexOf(questionOf(spec, quiz.ids[index])!.answer);
+      : optionsAt(quiz, index, q).indexOf(questionOf(spec, quiz.ids[index])!.answer);
   return { reply, correct: reply === right, right };
 }
 
+// A test going on, for a page that can ask only in the ways of `known`: each
+// question still to answer that another page drew in a way this one can't show
+// is asked with its options instead. The same test when there is none. `shownQ`
+// gives the question at a place as the student reads it.
+export function askedAs<Q extends StoredQuiz>(
+  quiz: Q,
+  known: readonly string[],
+  shownQ: (index: number) => PoolQuestion,
+): Q {
+  const unknown = (form: QuizForm, i: number) =>
+    i >= quiz.answers.length && form !== 'choose' && !known.includes(form);
+  if (!quiz.forms?.some(unknown)) return quiz;
+  return {
+    ...quiz,
+    forms: quiz.forms.map((form, i) => (unknown(form, i) ? 'choose' : form)),
+    orders: quiz.orders.map((order, i) =>
+      unknown(quiz.forms![i], i) ? shownOrder(shownQ(i), 'choose') : order,
+    ),
+  };
+}
+
 // A reply that fits the question at `index`: an option's place, a line's
-// place in the code, or a text.
+// place in the code, a text, the shown lines' places in another order, or
+// true or false.
 export function fits(quiz: StoredQuiz, index: number, reply: QuizReply, q: PoolQuestion): boolean {
   const form = formAt(quiz, index, q);
   if (form === 'type') return typeof reply === 'string';
+  if (form === 'order') return showable(q, form, reply);
+  if (form === 'true-false') return typeof reply === 'boolean';
   const count = form === 'click-line' ? q.code!.split('\n').length : q.options.length;
   return typeof reply === 'number' && Number.isInteger(reply) && reply >= 0 && reply < count;
 }
 
 // The test's question at `index`, asked on the planet `slug`, as the student
-// sees it: in the test's language, asked as drawn, its options shuffled as
-// drawn, and with the planet it belongs to when `slug` borrowed it, for a
-// report about it.
+// sees it: in the test's language, asked as drawn, its options or its lines
+// shuffled as drawn, and with the planet it belongs to when `slug` borrowed it,
+// for a report about it.
 export function questionView(
   slug: string,
   quiz: StoredQuiz,
@@ -261,7 +308,20 @@ export function questionView(
   const form = formAt(quiz, index, q);
   if (form === 'type') return { ...base, form, typed: typedAnswer(q)! };
   if (form === 'click-line') return { ...base, form };
-  return { ...base, form, options: quiz.orders[index].map((k) => q.options[k]) };
+  if (form === 'order') {
+    const { lines, output } = puzzleOf(q)!;
+    return {
+      ...base,
+      code: null,
+      output,
+      form,
+      lines: quiz.orders[index].map((k) => lines[k]),
+    };
+  }
+  if (form === 'true-false') {
+    return { ...base, ...claimOf(q, optionsAt(quiz, index, q)[0]), form };
+  }
+  return { ...base, form, options: optionsAt(quiz, index, q).map((k) => q.options[k]) };
 }
 
 // The test as the student sees it: its questions and the answers so far.
@@ -335,19 +395,26 @@ export async function getState(userId: number, now = new Date()): Promise<Laniak
 
 // How a test asks the questions drawn for it, each given in English and as
 // the student reads it: `from`, the places of the drawn questions in the order
-// they are asked, mixing the ways of asking, and for each question asked, the
-// way it is asked and its options' order.
-export function askQuestions(drawn: { q: PoolQuestion; shown: PoolQuestion }[]): {
+// they are asked, mixing the ways of asking, those of `known` alone, and for
+// each question asked, the way it is asked and the order its options or its
+// lines show in.
+export function askQuestions(
+  drawn: { q: PoolQuestion; shown: PoolQuestion }[],
+  known: readonly string[] = QUIZ_FORMS,
+): {
   from: number[];
   forms: QuizForm[];
   orders: number[][];
 } {
-  const forms = assignForms(drawn.map(({ q, shown }) => formsOf(q, shown)));
+  const ways = drawn.map(({ q, shown }) =>
+    formsOf(q, shown).filter((form) => form === 'choose' || known.includes(form)),
+  );
+  const forms = assignForms(ways);
   const from = spreadForms(forms);
   return {
     from,
     forms: from.map((i) => forms[i]),
-    orders: from.map((i) => shuffle(drawn[i].q.options.map((_, k) => k))),
+    orders: from.map((i) => shownOrder(drawn[i].shown, forms[i])),
   };
 }
 
@@ -361,12 +428,14 @@ export function questionsFor(slug: string): QuizSpec {
 
 // Opens a test on a planet, or the one already going on there, which picks up
 // where it was. The planet must be the student's to reach: the game unlocked and
-// its lessons completed.
+// its lessons completed. It asks only in the ways of `known`, those the page can
+// show.
 export async function startQuiz(
   userId: number,
   slug: string,
   lang: 'en' | 'ro',
   now = new Date(),
+  known: readonly string[] = QUIZ_FORMS,
 ): Promise<QuizView> {
   if (!PLANETS.has(slug)) throw new AppError(404, 'Planet not found');
   const done = await completedLessons(userId);
@@ -381,7 +450,11 @@ export async function startQuiz(
     // checked in it
     if (live) {
       const shown = loadQuiz(slug, live.lang ?? lang) ?? spec;
-      return { change: null, result: quizView(slug, mode, live, spec, shown) };
+      const quiz = askedAs(live, known, (i) => shownAt(live, i, spec, shown));
+      return {
+        change: quiz === live ? null : { quiz },
+        result: quizView(slug, mode, quiz, spec, shown),
+      };
     }
     if (row.retryAt && row.retryAt > now) {
       throw new AppError(409, 'This planet opens for another try soon');
@@ -393,6 +466,7 @@ export async function startQuiz(
         const q = questionOf(spec, id)!;
         return { q, shown: questionOf(shown, id) ?? q };
       }),
+      known,
     );
     const quiz: StoredQuiz = {
       ids: asked.from.map((i) => drawn.ids[i]),
@@ -448,7 +522,7 @@ export async function answerQuiz(
     // Counted once, here, since an answer sent again comes back above.
     const counted = {
       questionId: quiz.ids[index],
-      pick: formAt(quiz, index, q) === 'choose' ? quiz.orders[index][reply as number] : null,
+      pick: formAt(quiz, index, q) === 'choose' ? optionsAt(quiz, index, q)[reply as number] : null,
       correct: answer.correct,
     };
 

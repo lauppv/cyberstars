@@ -11,7 +11,8 @@
         "[]\n[82]\n[82, 67]\n[82, 67, 91]\n[82, 67, 91]",
         "[45, 38]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-comp-ab4d32",
@@ -25,7 +26,8 @@
       "text": "What does this print?",
       "code": "scores = [45, 82, 67]\nwith_bonus = []\nfor s in scores:\n    with_bonus.append(s + 5)\nprint(with_bonus)",
       "options": ["[50, 87, 72]", "[5, 5, 5]", "[225, 410, 335]", "[45, 82, 67]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "ft-cap-f16e4a",
@@ -46,14 +48,16 @@
       "text": "What does this print?",
       "code": "players = [\n    {\"name\": \"Tommy\", \"score\": 95},\n    {\"name\": \"Lance\", \"score\": 42},\n    {\"name\": \"Cortez\", \"score\": 88}\n]\nprint([p[\"name\"] for p in players if p[\"score\"] >= 50])",
       "options": ["['Tommy', 'Cortez']", "[95, 88]", "['Lance']", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345"]
     },
     {
       "id": "ft-dicts-f8eba4",
       "text": "What does this print?",
       "code": "players = [\n    {\"name\": \"Phil\", \"score\": 71},\n    {\"name\": \"Sonny\", \"score\": 33},\n    {\"name\": \"Ken\", \"score\": 60}\n]\nprint([p[\"name\"] for p in players if p[\"score\"] >= 60])",
       "options": ["['Phil', 'Ken']", "[71, 60]", "['Sonny']", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345"]
     },
     {
       "id": "ft-avg-a42b61",
@@ -112,7 +116,8 @@
         "scores = [30, 70, 50, 90]\npassed = []\nfor s in scores:\n    if s >= 50:\n    passed.append(s)\nprint(passed)",
         "scores = [30, 70, 50, 90]\npassed = []\nfor s in scores:\n    if s >= 50:\n        passed.append(s)\n    print(passed)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-8a8955",
@@ -124,7 +129,8 @@
         "scores = [8, 3, 6, 9]\npassed = []\nfor s in scores:\n    if s >= 6:\n    passed.append(s)\nprint(passed)",
         "scores = [8, 3, 6, 9]\npassed = []\nfor s in scores:\n    if s >= 6:\n        passed.append(s)\n    print(passed)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-a4bb3b",
@@ -136,7 +142,8 @@
         "scores = [100, 20, 45, 60]\npassed = []\nfor s in scores:\n    if s >= 45:\n    passed.append(s)\nprint(passed)",
         "scores = [100, 20, 45, 60]\npassed = []\nfor s in scores:\n    if s >= 45:\n        passed.append(s)\n    print(passed)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-a65a9e",
@@ -148,7 +155,8 @@
         "scores = [70, 35, 70, 10]\npassed = []\nfor s in scores:\n    if s >= 35:\n    passed.append(s)\nprint(passed)",
         "scores = [70, 35, 70, 10]\npassed = []\nfor s in scores:\n    if s >= 35:\n        passed.append(s)\n    print(passed)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-b099d4",
@@ -160,7 +168,8 @@
         "scores = [1, 5, 2, 4]\npassed = []\nfor s in scores:\n    if s >= 2:\n    passed.append(s)\nprint(passed)",
         "scores = [1, 5, 2, 4]\npassed = []\nfor s in scores:\n    if s >= 2:\n        passed.append(s)\n    print(passed)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-b0ff0a",
@@ -168,7 +177,8 @@
       "code": "scores = [45, 82, 67, 91, 38]\npassed = []\nfor s in scores:\n    if s >= 50:\n        ___\nprint(passed)",
       "output": "[82, 67, 91]",
       "options": ["passed.append(s)", "passed.append(scores)", "passed = [s]", "passed.append(50)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-1974d4",
@@ -176,7 +186,8 @@
       "code": "scores = [12, 60, 75, 30]\npassed = []\nfor s in scores:\n    if s >= 60:\n        ___\nprint(passed)",
       "output": "[60, 75]",
       "options": ["passed.append(s)", "passed.append(scores)", "passed = [s]", "passed.append(60)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-8ff404",
@@ -184,7 +195,8 @@
       "code": "scores = [90, 15, 70, 40]\npassed = []\nfor s in scores:\n    if s >= 40:\n        ___\nprint(passed)",
       "output": "[90, 70, 40]",
       "options": ["passed.append(s)", "passed.append(scores)", "passed = [s]", "passed.append(40)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-c0d49a",
@@ -192,7 +204,8 @@
       "code": "scores = [5, 9, 7, 3, 10]\npassed = []\nfor s in scores:\n    if s >= 7:\n        ___\nprint(passed)",
       "output": "[9, 7, 10]",
       "options": ["passed.append(s)", "passed.append(scores)", "passed = [s]", "passed.append(7)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-cdd673",
@@ -200,7 +213,8 @@
       "code": "scores = [55, 49, 80]\npassed = []\nfor s in scores:\n    if s >= 50:\n        ___\nprint(passed)",
       "output": "[55, 80]",
       "options": ["passed.append(s)", "passed.append(scores)", "passed = [s]", "passed.append(50)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-cond-3738c5",

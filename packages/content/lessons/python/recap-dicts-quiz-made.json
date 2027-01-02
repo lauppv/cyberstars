@@ -112,7 +112,8 @@
         "{'Lance': 10, 'Mira': 75}",
         "{'Lance': 70}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324", "02134", "02314", "03124", "03214"]
     },
     {
       "id": "rd-update-5aa5fa",
@@ -124,7 +125,8 @@
         "{'Phil': 5, 'Sonny': 90}",
         "{'Phil': 50}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324", "02134", "02314", "03124", "03214"]
     },
     {
       "id": "rd-update-2f256b",
@@ -136,7 +138,8 @@
         "{'Ben': 2, 'Cara': 64}",
         "{'Ben': 90}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324", "02134", "02314", "03124", "03214"]
     },
     {
       "id": "rd-update-57ff11",
@@ -148,35 +151,40 @@
         "{'Zoe': 9, 'Rex': 58}",
         "{'Zoe': 80}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324", "02134", "02314", "03124", "03214"]
     },
     {
       "id": "rd-first-low-f12dbb",
       "text": "What does this print?",
       "code": "def first_low(scores):\n    for name, score in scores.items():\n        if score < 50:\n            return name\n    return \"Nobody\"\n\nprint(first_low({\"Tommy\": 95, \"Lance\": 42, \"Phil\": 37}))",
       "options": ["Lance", "Lance\nPhil\nNobody", "Nobody", "Tommy"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-first-low-332ffe",
       "text": "What does this print?",
       "code": "def first_low(scores):\n    for name, score in scores.items():\n        if score < 50:\n            return name\n    return \"Nobody\"\n\nprint(first_low({\"Mira\": 76, \"Cortez\": 88, \"Sonny\": 30}))",
       "options": ["Sonny", "Sonny\nNobody", "Nobody", "Mira"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-first-low-016dca",
       "text": "What does this print?",
       "code": "def first_low(scores):\n    for name, score in scores.items():\n        if score < 60:\n            return name\n    return \"Nobody\"\n\nprint(first_low({\"Ida\": 64, \"Ben\": 58, \"Cara\": 71}))",
       "options": ["Ben", "Ben\nNobody", "Nobody", "Ida"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-first-low-57e9b1",
       "text": "What does this print?",
       "code": "def first_low(scores):\n    for name, score in scores.items():\n        if score < 50:\n            return name\n    return \"Nobody\"\n\nprint(first_low({\"Kai\": 49, \"Zoe\": 90, \"Rex\": 20}))",
       "options": ["Kai", "Kai\nRex\nNobody", "Zoe", "49"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-which-ship-ef357e",
@@ -188,7 +196,8 @@
         "ship = {\"name\": \"Falcon\", \"fuel\": 100}\nship[\"fuel\"] = ship[\"fuel\"] - 35\nprint(\"name\")\nprint(ship[\"fuel\"])",
         "ship = {\"name\": \"Falcon\", \"fuel\": 100}\nship[\"used\"] = ship[\"fuel\"] - 35\nprint(ship[\"name\"])\nprint(ship[\"fuel\"])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "rd-which-ship-bc7b51",
@@ -200,7 +209,8 @@
         "ship = {\"name\": \"Atlas\", \"fuel\": 80}\nship[\"fuel\"] = ship[\"fuel\"] - 25\nprint(\"name\")\nprint(ship[\"fuel\"])",
         "ship = {\"name\": \"Atlas\", \"fuel\": 80}\nship[\"used\"] = ship[\"fuel\"] - 25\nprint(ship[\"name\"])\nprint(ship[\"fuel\"])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "rd-which-ship-a71995",
@@ -212,7 +222,8 @@
         "ship = {\"name\": \"Nova\", \"fuel\": 60}\nship[\"fuel\"] = ship[\"fuel\"] - 15\nprint(\"name\")\nprint(ship[\"fuel\"])",
         "ship = {\"name\": \"Nova\", \"fuel\": 60}\nship[\"used\"] = ship[\"fuel\"] - 15\nprint(ship[\"name\"])\nprint(ship[\"fuel\"])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "rd-which-ship-a37b6e",
@@ -224,7 +235,8 @@
         "ship = {\"name\": \"Orion\", \"fuel\": 90}\nship[\"fuel\"] = ship[\"fuel\"] - 40\nprint(\"name\")\nprint(ship[\"fuel\"])",
         "ship = {\"name\": \"Orion\", \"fuel\": 90}\nship[\"used\"] = ship[\"fuel\"] - 40\nprint(ship[\"name\"])\nprint(ship[\"fuel\"])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "rd-which-ship-5db8b6",
@@ -236,7 +248,8 @@
         "ship = {\"name\": \"Vega\", \"fuel\": 75}\nship[\"fuel\"] = ship[\"fuel\"] - 30\nprint(\"name\")\nprint(ship[\"fuel\"])",
         "ship = {\"name\": \"Vega\", \"fuel\": 75}\nship[\"used\"] = ship[\"fuel\"] - 30\nprint(ship[\"name\"])\nprint(ship[\"fuel\"])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "rd-which-items-b21dfc",
@@ -248,7 +261,8 @@
         "stock = {\"fuel\": 30, \"food\": 12}\nfor item, count in stock.items():\n    print(item, count)",
         "stock = {\"fuel\": 12, \"food\": 30}\nfor item, count in stock.items():\n    print(f\"{item}: {count}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-which-items-71fd42",
@@ -260,7 +274,8 @@
         "stock = {\"water\": 8, \"air\": 5}\nfor item, count in stock.items():\n    print(item, count)",
         "stock = {\"water\": 5, \"air\": 8}\nfor item, count in stock.items():\n    print(f\"{item}: {count}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-which-items-b7b753",
@@ -272,7 +287,8 @@
         "stock = {\"medkits\": 4, \"tools\": 9}\nfor item, count in stock.items():\n    print(item, count)",
         "stock = {\"medkits\": 9, \"tools\": 4}\nfor item, count in stock.items():\n    print(f\"{item}: {count}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-which-items-8aa6c8",
@@ -284,7 +300,8 @@
         "stock = {\"maps\": 2, \"radios\": 6}\nfor item, count in stock.items():\n    print(item, count)",
         "stock = {\"maps\": 6, \"radios\": 2}\nfor item, count in stock.items():\n    print(f\"{item}: {count}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-which-items-f10ccb",
@@ -296,7 +313,8 @@
         "stock = {\"shields\": 3, \"lasers\": 7}\nfor item, count in stock.items():\n    print(item, count)",
         "stock = {\"shields\": 7, \"lasers\": 3}\nfor item, count in stock.items():\n    print(f\"{item}: {count}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-gap-return-4f90d0",
@@ -304,7 +322,8 @@
       "code": "def total_fuel(tanks):\n    total = 0\n    for amount in tanks.values():\n        total = total + amount\n    ___\n\nprint(total_fuel({\"left\": 40, \"right\": 30}))",
       "output": "70",
       "options": ["return total", "print(total)", "return amount", "return tanks"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-gap-return-1c1329",
@@ -312,7 +331,8 @@
       "code": "def total_fuel(tanks):\n    total = 0\n    for amount in tanks.values():\n        total = total + amount\n    ___\n\nprint(total_fuel({\"left\": 25, \"right\": 25}))",
       "output": "50",
       "options": ["return total", "print(total)", "return amount", "return tanks"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-gap-return-d8acbf",
@@ -320,7 +340,8 @@
       "code": "def total_fuel(tanks):\n    total = 0\n    for amount in tanks.values():\n        total = total + amount\n    ___\n\nprint(total_fuel({\"left\": 60, \"right\": 15}))",
       "output": "75",
       "options": ["return total", "print(total)", "return amount", "return tanks"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-gap-return-bd0d0f",
@@ -328,7 +349,8 @@
       "code": "def total_fuel(tanks):\n    total = 0\n    for amount in tanks.values():\n        total = total + amount\n    ___\n\nprint(total_fuel({\"left\": 12, \"right\": 48}))",
       "output": "60",
       "options": ["return total", "print(total)", "return amount", "return tanks"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-gap-return-92bf52",
@@ -336,7 +358,8 @@
       "code": "def total_fuel(tanks):\n    total = 0\n    for amount in tanks.values():\n        total = total + amount\n    ___\n\nprint(total_fuel({\"left\": 33, \"right\": 7}))",
       "output": "40",
       "options": ["return total", "print(total)", "return amount", "return tanks"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rd-gap-append-741784",
@@ -349,7 +372,8 @@
         "passing = name",
         "passing.append(scores)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rd-gap-append-63a381",
@@ -362,7 +386,8 @@
         "passing = name",
         "passing.append(scores)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rd-gap-append-1c2502",
@@ -375,7 +400,8 @@
         "passing = name",
         "passing.append(scores)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rd-gap-append-8e92d9",
@@ -388,7 +414,8 @@
         "passing = name",
         "passing.append(scores)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rd-gap-append-cdce60",
@@ -401,7 +428,8 @@
         "passing = name",
         "passing.append(scores)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rd-gap-method-0761c8",
@@ -409,7 +437,8 @@
       "code": "crew = {\"Tommy\": 95, \"Lance\": 42, \"Mira\": 76}\nfor x in crew.___():\n    print(x)",
       "output": "95\n42\n76",
       "options": ["values", "keys", "items", "append"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-gap-method-56837a",
@@ -417,7 +446,8 @@
       "code": "crew = {\"Cortez\": 88, \"Phil\": 37, \"Sonny\": 50}\nfor x in crew.___():\n    print(x)",
       "output": "Cortez\nPhil\nSonny",
       "options": ["keys", "values", "items", "append"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-gap-method-9eea2f",
@@ -425,7 +455,8 @@
       "code": "crew = {\"Ida\": 51, \"Ben\": 64, \"Cara\": 20}\nfor x in crew.___():\n    print(x)",
       "output": "51\n64\n20",
       "options": ["values", "keys", "items", "append"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-gap-method-2d9a6e",
@@ -433,7 +464,8 @@
       "code": "crew = {\"Kai\": 70, \"Zoe\": 90, \"Rex\": 85}\nfor x in crew.___():\n    print(x)",
       "output": "Kai\nZoe\nRex",
       "options": ["keys", "values", "items", "append"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-gap-method-827061",
@@ -441,7 +473,8 @@
       "code": "crew = {\"Mia\": 49, \"Nova\": 66, \"Ken\": 99}\nfor x in crew.___():\n    print(x)",
       "output": "49\n66\n99",
       "options": ["values", "keys", "items", "append"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rd-gap-key-f0d9cd",

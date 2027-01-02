@@ -97,84 +97,96 @@
       "text": "Ce afișează?",
       "code": "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)",
       "options": ["10", "1\n3\n6\n10", "15", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-sum-d92992",
       "text": "Ce afișează?",
       "code": "energie = 0\nfor i in range(2, 6):\n    energie = energie + i\nprint(energie)",
       "options": ["14", "2\n5\n9\n14", "20", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-sum-ba01b4",
       "text": "Ce afișează?",
       "code": "puncte = 0\nfor i in range(3, 7):\n    puncte = puncte + i\nprint(puncte)",
       "options": ["18", "3\n7\n12\n18", "25", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-sum-24b403",
       "text": "Ce afișează?",
       "code": "scor = 0\nfor i in range(0, 5):\n    scor = scor + i\nprint(scor)",
       "options": ["10", "0\n1\n3\n6\n10", "15", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-sum-32b56d",
       "text": "Ce afișează?",
       "code": "combustibil = 0\nfor i in range(10, 13):\n    combustibil = combustibil + i\nprint(combustibil)",
       "options": ["33", "10\n21\n33", "46", "12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-count-75078e",
       "text": "Ce afișează?",
       "code": "contor = 0\nfor i in range(1, 5):\n    contor = contor + 1\nprint(contor)",
       "options": ["4", "5", "10", "1\n2\n3\n4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-count-821337",
       "text": "Ce afișează?",
       "code": "ture = 0\nfor i in range(3, 9):\n    ture = ture + 1\nprint(ture)",
       "options": ["6", "7", "33", "1\n2\n3\n4\n5\n6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-count-22d6d2",
       "text": "Ce afișează?",
       "code": "contor = 0\nfor i in range(10, 14):\n    contor = contor + 1\nprint(contor)",
       "options": ["4", "5", "46", "1\n2\n3\n4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-even-3725fc",
       "text": "Ce afișează?",
       "code": "for i in range(1, 8):\n    if i % 2 == 1:\n        print(i)",
       "options": ["1\n3\n5\n7", "2\n4\n6", "1\n2\n3\n4\n5\n6\n7", "3\n5\n7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-even-9b33ae",
       "text": "Ce afișează?",
       "code": "for i in range(2, 9):\n    if i % 2 == 0:\n        print(i)",
       "options": ["2\n4\n6\n8", "3\n5\n7", "2\n3\n4\n5\n6\n7\n8", "4\n6\n8"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-even-9a8829",
       "text": "Ce afișează?",
       "code": "for i in range(1, 6):\n    if i % 2 == 0:\n        print(i)",
       "options": ["2\n4", "1\n3\n5", "2\n4\n6", "1\n2\n3\n4\n5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-even-1829f8",
       "text": "Ce afișează?",
       "code": "for i in range(3, 10):\n    if i % 2 == 1:\n        print(i)",
       "options": ["3\n5\n7\n9", "4\n6\n8", "3\n4\n5\n6\n7\n8\n9", "5\n7\n9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-fstring-786a03",
@@ -306,7 +318,8 @@
         "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)",
         "for i in range(1, 6):\n    total = 0\n    total = total + i\nprint(total)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-which-sum-6b4db9",
@@ -318,7 +331,8 @@
         "puncte = 0\nfor i in range(2, 4):\n    puncte = puncte + i\nprint(puncte)",
         "for i in range(2, 5):\n    puncte = 0\n    puncte = puncte + i\nprint(puncte)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-which-sum-e5120f",
@@ -330,7 +344,8 @@
         "energie = 0\nfor i in range(1, 3):\n    energie = energie + i\nprint(energie)",
         "for i in range(1, 4):\n    energie = 0\n    energie = energie + i\nprint(energie)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-gap-stop-1e5a45",
@@ -410,7 +425,8 @@
       "code": "for i in range(1, 8):\n    if i % 2 == ___:\n        print(i)",
       "output": "1\n3\n5\n7",
       "options": ["1", "0", "2", "i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-gap-even-f5a56a",
@@ -418,7 +434,8 @@
       "code": "for i in range(2, 9):\n    if i % 2 == ___:\n        print(i)",
       "output": "2\n4\n6\n8",
       "options": ["0", "1", "2", "i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-gap-even-74ead0",
@@ -426,7 +443,8 @@
       "code": "for i in range(4, 10):\n    if i % 2 == ___:\n        print(i)",
       "output": "5\n7\n9",
       "options": ["1", "0", "2", "i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-gap-add-b62b9d",
@@ -434,7 +452,8 @@
       "code": "total = 0\nfor i in range(1, 5):\n    ___\nprint(total)",
       "output": "10",
       "options": ["total = total + i", "total = i", "total = total + 1", "total + i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-gap-add-ee9a93",
@@ -442,7 +461,8 @@
       "code": "energie = 0\nfor i in range(2, 6):\n    ___\nprint(energie)",
       "output": "14",
       "options": ["energie = energie + i", "energie = i", "energie = energie + 1", "energie + i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-gap-add-1d27e2",
@@ -450,7 +470,8 @@
       "code": "scor = 0\nfor i in range(3, 6):\n    ___\nprint(scor)",
       "output": "12",
       "options": ["scor = scor + i", "scor = i", "scor = scor + 1", "scor + i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-gap-add-1b00f3",
@@ -463,7 +484,8 @@
         "combustibil = combustibil + 1",
         "combustibil + i"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "for-gap-print-ac680a",
@@ -526,7 +548,8 @@
       "code": "for i in range(1, 9):\n    ___\n        print(i)",
       "output": "2\n4\n6\n8",
       "options": ["if i % 2 == 0:", "if i % 2 == 1:", "if i == 2:", "if i > 1:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-gap-if-bcdb88",
@@ -534,7 +557,8 @@
       "code": "for i in range(2, 10):\n    ___\n        print(i)",
       "output": "3\n5\n7\n9",
       "options": ["if i % 2 == 1:", "if i % 2 == 0:", "if i == 2:", "if i > 2:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "for-bad-colon-da42bf",

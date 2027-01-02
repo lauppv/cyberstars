@@ -375,7 +375,8 @@
       "code": "price = 10\ndiscount = 5\nfee = 2\ntotal = price - discount + fee\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 7 EUR",
       "options": ["total", "price", "discount", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-201e33",
@@ -383,7 +384,8 @@
       "code": "price = 10\ndiscount = 3\nfee = 2\ntotal = price - discount + fee\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 9 EUR",
       "options": ["total", "price", "discount", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-c61c6c",
@@ -391,7 +393,8 @@
       "code": "price = 10\ndiscount = 4\nfee = 2\ntotal = price - discount + fee\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 8 EUR",
       "options": ["total", "price", "discount", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-fb9466",
@@ -399,7 +402,8 @@
       "code": "price = 10\ndiscount = 10\nfee = 2\ntotal = price - discount + fee\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 2 EUR",
       "options": ["total", "price", "discount", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-d897fb",
@@ -407,7 +411,8 @@
       "code": "price = 10\ndiscount = 0\nfee = 2\ntotal = price - discount + fee\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 12 EUR",
       "options": ["total", "price", "discount", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-bool-4a3d51",
@@ -415,7 +420,8 @@
       "code": "price = 10\nis_3d = ___\ntotal = price - 5\nif is_3d == True:\n    total = total + 2\nprint(f\"Total: {total} EUR\")",
       "output": "Total: 7 EUR",
       "options": ["True", "False", "\"True\"", "true"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345", "102345"]
     },
     {
       "id": "rc-gap-bool-201e33",
@@ -423,7 +429,8 @@
       "code": "price = 10\nis_3d = ___\ntotal = price - 3\nif is_3d == True:\n    total = total + 2\nprint(f\"Total: {total} EUR\")",
       "output": "Total: 9 EUR",
       "options": ["True", "False", "\"True\"", "true"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345", "102345"]
     },
     {
       "id": "rc-gap-bool-d897fb",
@@ -431,7 +438,8 @@
       "code": "price = 10\nis_3d = ___\ntotal = price - 0\nif is_3d == True:\n    total = total + 2\nprint(f\"Total: {total} EUR\")",
       "output": "Total: 12 EUR",
       "options": ["True", "False", "\"True\"", "true"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345", "102345"]
     },
     {
       "id": "rc-gap-total-be35fa",

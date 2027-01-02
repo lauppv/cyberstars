@@ -299,6 +299,53 @@ describe('startRecap', () => {
   });
 });
 
+describe('a recap whose questions can be put in order', () => {
+  // Every question is about a program of two lines, right only as written
+  beforeEach(() => {
+    mockQuiz.loadQuiz.mockImplementation((slug: string) => ({
+      questions: spec('Question', slug).questions.map((q) => ({
+        ...q,
+        kind: 'which-program',
+        output: '1',
+        options: ['a = 1\nprint(a)', 'print(2)', 'print(3)', 'print(4)'],
+        orders: ['01'],
+      })),
+    }));
+    row.planets = [planet(A, 1000)];
+  });
+
+  it('asks so, shows the lines and takes them in the right order', async () => {
+    const view = await service.startRecap(4, 'en', null, NOW);
+    const at = view.questions.findIndex((q) => q.form === 'order');
+    expect(view.questions[at]).toMatchObject({ lines: ['print(a)', 'a = 1'], output: '1' });
+    const recap = row.recap!;
+
+    for (let i = 0; i < 2; i++) {
+      const reply = i === at ? [1, 0] : right(recap, i);
+      const result = await service.answerRecap(4, recap.key, i, reply, NOW);
+      expect(result).toMatchObject({ correct: true, grew: i === 1 });
+      if (i === at) expect(last()!.counted).toMatchObject({ pick: null });
+    }
+  });
+
+  it('asks with the options on a page that names no other way, one going on too', async () => {
+    await service.startRecap(4, 'en', null, NOW);
+    expect(row.recap!.forms).toContain('order');
+    const { key } = row.recap!;
+
+    const view = await service.startRecap(4, 'en', null, later(1000), ['choose']);
+
+    expect(view.key).toBe(key);
+    expect(view.questions.map((q) => q.form)).toEqual(['choose', 'choose']);
+    expect(row.recap!.forms).toEqual(['choose', 'choose']);
+    expect(row.recapAt).toEqual(NOW);
+
+    row.recap = null;
+    const fresh = await service.startRecap(4, 'en', null, NOW, ['choose']);
+    expect(fresh.questions.map((q) => q.form)).toEqual(['choose', 'choose']);
+  });
+});
+
 describe('answerRecap', () => {
   // A recap over A and B, and the places of each planet's questions in it
   async function open() {

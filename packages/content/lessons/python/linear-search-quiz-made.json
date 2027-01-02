@@ -67,7 +67,8 @@
         "65 at index 0",
         "2 at index 95"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ls-first-above-6f9b7e",
@@ -79,14 +80,16 @@
         "10 at index 0",
         "1 at index 30"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ls-first-above-8b19b2",
       "text": "What does this print?",
       "code": "scores = [7, 4, 9, 12, 3]\nfor i in range(len(scores)):\n    if scores[i] > 8:\n        print(f\"{scores[i]} at index {i}\")\n        break",
       "options": ["9 at index 2", "9 at index 2\n12 at index 3", "7 at index 0", "2 at index 9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ls-find-all-d53244",

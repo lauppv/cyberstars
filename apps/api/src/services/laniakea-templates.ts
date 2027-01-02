@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import { QUIZ_OPTIONS } from '@cyberstars/shared/laniakea';
 import { QUIZ_ID, type QuizQuestionSpec } from './laniakea-quiz.js';
+import { GAP, ORDER_LINES, puzzleLines } from './laniakea-forms.js';
 
 // Question templates (CYB-92): a question written once with blanks, which makes
 // one question per set of values. They sit in the quiz file's `templates`, and
@@ -44,6 +45,16 @@ import { QUIZ_ID, type QuizQuestionSpec } from './laniakea-quiz.js';
 // prints nothing) or repeats another option is passed over, so a template may
 // list more than three; it needs three that stand for every set of values.
 //
+// A question about a whole program and what it prints (prints, which-program,
+// missing-line, missing-value) can also be asked by putting the program's lines
+// in order, when the program is short: make:quiz runs its lines in every order
+// and the made question keeps, as `orders`, the ones that print the same, each
+// by its lines' places in the program ("0213"). A student's order is right
+// when it is one of them, so two lines that can swap never count as a mistake.
+// The question gets no `orders`, and is never asked that way, when a random
+// order would be right more often than a guess among its options, or when an
+// order of its lines never ends.
+//
 // The Romanian file has each template's twin with the same id, kind and number
 // of value sets, paired by position: numbers stay, words are translated, and its
 // code stays ASCII. The made questions' ids come from the English values, so a
@@ -85,16 +96,25 @@ export interface QuizTemplate {
 // What running one program gave: what it printed, or the error that stopped it.
 export type ProgramRun = { ok: true; out: string } | { ok: false; error: string };
 
-// One question a template makes: the programs to run, and the question once
-// their runs are in, in the same order. `build` throws, naming the template and
-// its values, when the runs don't make a question.
+// What running a program's lines in every order gave: each order that ran, by
+// its lines' places, with what it printed, and how many orders read
+// differently; or why nobody can say.
+export type PuzzleRun =
+  | { ok: true; orders: [string, string][]; tried: number }
+  | { ok: false; error: string };
+
+// One question a template makes: the programs to run, the lines to run in
+// every order when its program is short enough to be put in order, and the
+// question once the runs are in, the programs' in the same order. `build`
+// throws, naming the template and its values, when the runs don't make a
+// question.
 export interface QuestionPlan {
   id: string;
   programs: string[];
-  build(runs: ProgramRun[]): QuizQuestionSpec;
+  puzzle: string[] | null;
+  build(runs: ProgramRun[], puzzle?: PuzzleRun | null): QuizQuestionSpec;
 }
 
-const GAP = '___';
 const WRONG = QUIZ_OPTIONS - 1;
 const BLANK = /\{\{(\w+)\}\}/g;
 const NOT_ASCII = /[^\x20-\x7e\n]/;
@@ -261,6 +281,19 @@ function shown(out: string): string {
     .replace(/\n+$/, '');
 }
 
+// The orders of a program's lines that print `out`, the program's own first,
+// or null when they don't make a question: the program as written isn't one of
+// them, or a random order is right more often than a guess among the options.
+function rightOrders(run: PuzzleRun | null | undefined, out: string): string[] | null {
+  if (!run?.ok) return null;
+  const right = run.orders
+    .filter(([, printed]) => shown(printed) === out)
+    .map(([order]) => order)
+    .sort();
+  if (right.length === 0 || [...right[0]].some((place, i) => Number(place) !== i)) return null;
+  return right.length * QUIZ_OPTIONS <= run.tried ? right : null;
+}
+
 // The id of the question a set of values makes: the template's, then a hash of
 // the kind and the values, so it changes only when they do.
 export function madeId(t: QuizTemplate, values: Record<string, string>): string {
@@ -316,19 +349,40 @@ export function planTemplate(
       wrong: string[],
     ): QuizQuestionSpec => ({ id: ids[k], text, ...q, options: [right, ...wrong], answer: 0 });
 
+    // The question with the orders of its program's lines that print `out`,
+    // when it can be asked by putting them in order
+    const ordered = (
+      q: QuizQuestionSpec,
+      out: string,
+      run: PuzzleRun | null | undefined,
+    ): QuizQuestionSpec => {
+      const orders = rightOrders(run, out);
+      return orders ? { ...q, orders } : q;
+    };
+    // The lines of a whole program, when few enough to run in every order
+    const puzzleOf = (program: string): string[] | null => {
+      const lines = puzzleLines(program);
+      return lines.length <= ORDER_LINES ? lines : null;
+    };
+
     let plan: Omit<QuestionPlan, 'id'>;
     if (t.kind === 'prints' || t.kind === 'which-program') {
       const mistaken = t.mistakes.map((m) => f(swapped(t.code, m)));
       plan = {
         programs: [code, ...mistaken],
-        build: ([run, ...runs]) => {
+        puzzle: puzzleOf(code),
+        build: ([run, ...runs], puzzle) => {
           const out = printed(run);
           if (t.kind === 'prints') {
             const wrong = runs.map((r) => (r.ok && shown(r.out) !== '' ? shown(r.out) : null));
-            return question({ code, output: null }, out, pick(out, wrong));
+            return ordered(question({ code, output: null }, out, pick(out, wrong)), out, puzzle);
           }
           const wrong = mistaken.map((p, i) => (gives(runs[i], out) ? null : p));
-          return question({ code: null, output: out }, code, pick(code, wrong));
+          return ordered(
+            question({ code: null, output: out }, code, pick(code, wrong)),
+            out,
+            puzzle,
+          );
         },
       };
     } else if (t.kind === 'wrong-line') {
@@ -338,6 +392,7 @@ export function planTemplate(
       const at = codeLines.findIndex((line, i) => line !== lines[i]);
       plan = {
         programs: [code, broken],
+        puzzle: null,
         build: ([run, brokenRun]) => {
           const out = printed(run);
           if (at < 0) throw new Error(`${where}: the bug changes nothing`);
@@ -382,6 +437,7 @@ export function planTemplate(
       const held = (out: string) => out.split('\n').pop()!;
       plan = {
         programs: [code, ...mistaken].map((p) => showing(p, variable)),
+        puzzle: null,
         build: ([run, ...runs]) => {
           const value = held(printed(run));
           const wrong = runs.map((r) => (r.ok && shown(r.out) !== '' ? held(shown(r.out)) : null));
@@ -391,6 +447,7 @@ export function planTemplate(
     } else if (t.kind === 'which-error') {
       plan = {
         programs: [code],
+        puzzle: null,
         build: ([run]) => {
           // A timeout stops it too, but with no error of Python's to name
           if (run.ok || !/Error$/.test(run.error)) {
@@ -408,10 +465,15 @@ export function planTemplate(
         t.kind === 'which-input' ? typing(code, option) : code.replace(GAP, () => option);
       plan = {
         programs: [answer, ...wrong].map(withOption),
-        build: ([run, ...runs]) => {
+        puzzle: t.kind === 'which-input' ? null : puzzleOf(withOption(answer)),
+        build: ([run, ...runs], puzzle) => {
           const out = printed(run);
           const options = wrong.map((w, i) => (gives(runs[i], out) ? null : w));
-          return question({ code, output: out }, answer, pick(answer, options));
+          return ordered(
+            question({ code, output: out }, answer, pick(answer, options)),
+            out,
+            puzzle,
+          );
         },
       };
     }

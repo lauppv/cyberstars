@@ -9,6 +9,7 @@ vi.mock('../../services/laniakeaService', () => service);
 const support = vi.hoisted(() => ({ createTicket: vi.fn() }));
 vi.mock('../../services/supportService', () => support);
 
+import { ApiClientError } from '../../services/apiClient';
 import { QuizDialog } from './QuizDialog';
 
 const NOW = Date.parse('2026-10-24T12:00:00Z');
@@ -489,5 +490,153 @@ describe('QuizDialog line questions', () => {
     fireEvent.keyDown(card, { key: '1' });
     fireEvent.keyDown(card, { key: 'a' });
     expect(service.answerQuiz).not.toHaveBeenCalled();
+  });
+
+  // A test whose first question is a program's lines to put in order, shown
+  // shuffled: c, a, b
+  const puzzle = () =>
+    quiz({
+      questions: [
+        {
+          form: 'order',
+          text: 'What does this print?',
+          code: null,
+          output: '5',
+          lines: ['print(a)', 'a = 2', 'a = a + 3'],
+        },
+        ...quiz().questions.slice(1),
+      ],
+    });
+  const order = () =>
+    screen.getAllByRole('button', { name: /^Line \d/ }).map((b) => b.getAttribute('aria-label'));
+
+  it('puts lines in order by picking a line and then the place it takes', async () => {
+    service.startQuiz.mockResolvedValue(puzzle());
+    service.answerQuiz.mockResolvedValue(reply({ reply: [1, 2, 0], right: [1, 2, 0] }));
+    open();
+    expect(
+      await screen.findByText('Put the lines in order so that the program prints this.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('What does this print?')).toBeNull();
+    const first = screen.getByRole('button', { name: 'Line 1: print(a)' });
+    fireEvent.click(first);
+    expect(first).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(first);
+    expect(first).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(first);
+    fireEvent.click(screen.getByRole('button', { name: 'Line 3: a = a + 3' }));
+    expect(order()).toEqual(['Line 1: a = 2', 'Line 2: a = a + 3', 'Line 3: print(a)']);
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(service.answerQuiz).toHaveBeenCalledWith('print', 0, [1, 2, 0]);
+    expect(await screen.findByText('Right')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Line 1: a = 2' })).toHaveClass('lnk-right');
+    expect(screen.queryByText('The right order')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Move/ })).toBeNull();
+  });
+
+  it('moves a line with its arrows and with the arrow keys, keeping the focus', async () => {
+    service.startQuiz.mockResolvedValue(puzzle());
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Move line 1 down' }));
+    expect(order()).toEqual(['Line 1: a = 2', 'Line 2: print(a)', 'Line 3: a = a + 3']);
+    expect(screen.getByRole('button', { name: 'Move line 2 down' })).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Move line 2 down' }));
+    // At the end its arrow is off, so the line has the focus
+    const line = screen.getByRole('button', { name: 'Line 3: print(a)' });
+    expect(line).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Move line 3 down' })).toBeDisabled();
+    fireEvent.keyDown(line, { key: 'ArrowDown' });
+    fireEvent.keyDown(line, { key: 'ArrowUp' });
+    expect(order()).toEqual(['Line 1: a = 2', 'Line 2: print(a)', 'Line 3: a = a + 3']);
+    expect(screen.getByRole('button', { name: 'Line 2: print(a)' })).toHaveFocus();
+  });
+
+  it('marks each line of a wrong order, shows the right one and reports both', async () => {
+    service.startQuiz.mockResolvedValue(puzzle());
+    service.answerQuiz.mockResolvedValue(
+      reply({ reply: [0, 1, 2], correct: false, right: [1, 2, 0] }),
+    );
+    support.createTicket.mockResolvedValue({ ticketId: 4 });
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Check' }));
+    const label = await screen.findByText('The right order');
+    expect(label.nextElementSibling!.textContent).toBe('a = 2\na = a + 3\nprint(a)');
+    for (const name of order()) {
+      expect(screen.getByRole('button', { name: name! })).toHaveClass('lnk-wrong');
+    }
+    fireEvent.click(screen.getByRole('button', { name: /Something off/ }));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Odd' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(support.createTicket).toHaveBeenCalled());
+    expect(support.createTicket.mock.calls[0][0].message).toBe(
+      'Odd\n\nPut the lines in order so that the program prints the output.\nOutput:\n5\nPut in this order:\nprint(a)\na = 2\na = a + 3\nRight:\na = 2\na = a + 3\nprint(a)',
+    );
+  });
+
+  const MISFIT = new ApiClientError(400, "This answer doesn't fit the question");
+
+  it('asks the question again when another tab had it asked another way', async () => {
+    service.startQuiz.mockResolvedValueOnce(puzzle()).mockResolvedValueOnce(quiz());
+    service.answerQuiz.mockRejectedValueOnce(MISFIT).mockResolvedValueOnce(reply());
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Check' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'This test was opened in another tab, so the question is now asked another way.',
+    );
+    const option = screen.getByRole('button', { name: /b1/ });
+    await waitFor(() => expect(option).toBeEnabled());
+    fireEvent.click(option);
+    expect(await screen.findByText('Right')).toBeInTheDocument();
+    expect(service.answerQuiz).toHaveBeenLastCalledWith('print', 0, 1);
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('keeps the lines as put when the question is still asked the same way', async () => {
+    service.startQuiz.mockResolvedValue(puzzle());
+    service.answerQuiz.mockRejectedValue(MISFIT);
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: 'Move line 1 down' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent("doesn't fit the question");
+    expect(order()).toEqual(['Line 1: a = 2', 'Line 2: print(a)', 'Line 3: a = a + 3']);
+  });
+
+  it('asks whether a program prints what is under it, true or false', async () => {
+    service.startQuiz.mockResolvedValue(
+      quiz({
+        questions: [
+          {
+            form: 'true-false',
+            text: 'What does this print?',
+            code: 'print(2 + 3)',
+            output: '23',
+          },
+          ...quiz().questions.slice(1),
+        ],
+      }),
+    );
+    service.answerQuiz.mockResolvedValue(reply({ reply: true, correct: false, right: false }));
+    support.createTicket.mockResolvedValue({ ticketId: 4 });
+    open();
+    expect(
+      await screen.findByText('True or false: the program prints exactly what you see under it.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('print(2 + 3)')).toBeInTheDocument();
+    expect(screen.getByText('23')).toBeInTheDocument();
+    // The label would say as a fact what the question asks
+    expect(screen.queryByText('It prints')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'True' }));
+    expect(service.answerQuiz).toHaveBeenCalledWith('print', 0, true);
+    expect(await screen.findByText('Wrong')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'True' })).toHaveClass('lnk-wrong');
+    expect(screen.getByRole('button', { name: 'False' })).toHaveClass('lnk-right');
+
+    fireEvent.click(screen.getByRole('button', { name: /Something off/ }));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Odd' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() => expect(support.createTicket).toHaveBeenCalled());
+    expect(support.createTicket.mock.calls[0][0].message).toBe(
+      'Odd\n\nTrue or false: the program prints exactly the output.\nprint(2 + 3)\nOutput:\n23\nSaid: true\nRight: false',
+    );
   });
 });

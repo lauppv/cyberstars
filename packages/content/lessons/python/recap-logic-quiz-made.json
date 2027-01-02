@@ -273,49 +273,56 @@
       "text": "What does this print?",
       "code": "total = 0\nfor level in range(30, 80, 10):\n    if level < 50:\n        continue\n    total = total + level\nprint(total)",
       "options": ["180", "0", "130", "50\n110\n180"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-731795",
       "text": "What does this print?",
       "code": "total = 0\nfor level in range(40, 101, 10):\n    if level < 50:\n        continue\n    total = total + level\nprint(total)",
       "options": ["450", "0", "400", "50\n110\n180\n260\n350\n450"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-75eaab",
       "text": "What does this print?",
       "code": "total = 0\nfor level in range(20, 61, 10):\n    if level < 50:\n        continue\n    total = total + level\nprint(total)",
       "options": ["110", "0", "60", "50\n110"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-795e59",
       "text": "What does this print?",
       "code": "total = 0\nfor level in range(50, 91, 10):\n    if level < 50:\n        continue\n    total = total + level\nprint(total)",
       "options": ["350", "300", "50\n110\n180\n260\n350", "90"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014235"]
     },
     {
       "id": "rl-sum-d06f59",
       "text": "What does this print?",
       "code": "total = 0\nfor level in range(10, 71, 10):\n    if level < 50:\n        continue\n    total = total + level\nprint(total)",
       "options": ["180", "0", "130", "50\n110\n180"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-8125ac",
       "text": "What does this print?",
       "code": "total = 0\nfor level in range(30, 111, 10):\n    if level < 50:\n        continue\n    total = total + level\nprint(total)",
       "options": ["560", "0", "510", "50\n110\n180\n260\n350\n450\n560"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-554345",
       "text": "What does this print?",
       "code": "total = 0\nfor level in range(20, 91, 10):\n    if level < 50:\n        continue\n    total = total + level\nprint(total)",
       "options": ["350", "0", "300", "50\n110\n180\n260\n350"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-which-reading-25853e",
@@ -443,7 +450,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 3:\n        print(f\"Signal in sector {sector}\")\n        ___\n    print(f\"Sector {sector} clear\")",
       "output": "Sector 1 clear\nSector 2 clear\nSignal in sector 3",
       "options": ["break", "continue", "sector = 10", "print(f\"Sector {sector} clear\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-bc03f3",
@@ -451,7 +459,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 5:\n        print(f\"Signal in sector {sector}\")\n        ___\n    print(f\"Sector {sector} clear\")",
       "output": "Sector 1 clear\nSector 2 clear\nSector 3 clear\nSector 4 clear\nSignal in sector 5",
       "options": ["break", "continue", "sector = 10", "print(f\"Sector {sector} clear\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-3dd7ee",
@@ -459,7 +468,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 2:\n        print(f\"Signal in sector {sector}\")\n        ___\n    print(f\"Sector {sector} clear\")",
       "output": "Sector 1 clear\nSignal in sector 2",
       "options": ["break", "continue", "sector = 10", "print(f\"Sector {sector} clear\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-127bb5",
@@ -467,7 +477,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 7:\n        print(f\"Signal in sector {sector}\")\n        ___\n    print(f\"Sector {sector} clear\")",
       "output": "Sector 1 clear\nSector 2 clear\nSector 3 clear\nSector 4 clear\nSector 5 clear\nSector 6 clear\nSignal in sector 7",
       "options": ["break", "continue", "sector = 10", "print(f\"Sector {sector} clear\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-2e77dc",
@@ -475,7 +486,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 4:\n        print(f\"Signal in sector {sector}\")\n        ___\n    print(f\"Sector {sector} clear\")",
       "output": "Sector 1 clear\nSector 2 clear\nSector 3 clear\nSignal in sector 4",
       "options": ["break", "continue", "sector = 10", "print(f\"Sector {sector} clear\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-flag-385ddf",

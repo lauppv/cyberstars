@@ -63,7 +63,8 @@
         "Intrebarea 1: {'text': 'Ce face print()?'}\nIntrebarea 2: {'text': 'Ce incepe un comentariu?'}",
         "Intrebarea 2: Ce face print()?\nIntrebarea 2: Ce incepe un comentariu?"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pq-numbers-ee958a",
@@ -75,7 +76,8 @@
         "Intrebarea 1: {'text': 'Ce returneaza len()?'}\nIntrebarea 2: {'text': 'Ce cuvant-cheie defineste o functie?'}\nIntrebarea 3: {'text': 'Ce da inapoi input()?'}",
         "Intrebarea 3: Ce returneaza len()?\nIntrebarea 3: Ce cuvant-cheie defineste o functie?\nIntrebarea 3: Ce da inapoi input()?"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pq-feedback-0c8b30",

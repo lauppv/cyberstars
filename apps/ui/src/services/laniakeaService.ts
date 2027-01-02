@@ -1,11 +1,12 @@
 import { api } from './apiClient';
-import type {
-  LaniakeaState,
-  QuizAnswerResult,
-  QuizReply,
-  QuizView,
-  RecapAnswerResult,
-  RecapView,
+import {
+  QUIZ_FORMS,
+  type LaniakeaState,
+  type QuizAnswerResult,
+  type QuizReply,
+  type QuizView,
+  type RecapAnswerResult,
+  type RecapView,
 } from '@cyberstars/shared/laniakea';
 
 export function getLaniakea() {
@@ -14,10 +15,11 @@ export function getLaniakea() {
 
 // Opens a test on the planet, or picks up the one going on there.
 export function startQuiz(slug: string, lang: 'en' | 'ro') {
-  return api.post<QuizView>(`/api/laniakea/${slug}/quiz`, { lang });
+  return api.post<QuizView>(`/api/laniakea/${slug}/quiz`, { lang, forms: QUIZ_FORMS });
 }
 
-// `reply` is the option's or the code line's place as shown, or the text typed.
+// `reply` is the option's or the code line's place as shown, the text typed, the
+// shown lines' places in the order they were put, or true or false.
 export function answerQuiz(slug: string, index: number, reply: QuizReply) {
   return api.post<QuizAnswerResult>(`/api/laniakea/${slug}/quiz/answer`, { index, reply });
 }
@@ -26,7 +28,11 @@ export function answerQuiz(slug: string, index: number, reply: QuizReply) {
 // on. `landed` is the planet the student landed on to start it, which is then
 // in it for sure; null when it starts from the board.
 export function startRecap(lang: 'en' | 'ro', landed: string | null) {
-  return api.post<RecapView>('/api/laniakea/recap', landed ? { lang, slug: landed } : { lang });
+  return api.post<RecapView>('/api/laniakea/recap', {
+    lang,
+    forms: QUIZ_FORMS,
+    ...(landed && { slug: landed }),
+  });
 }
 
 // `key` names the recap the answer is for.

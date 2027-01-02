@@ -6,35 +6,40 @@
       "text": "Ce afișează?",
       "code": "text = \"Tommy\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\nprint(rezultat)",
       "options": ["ymmoT", "Tommy", "T\noT\nmoT\nmmoT\nymmoT", "ymmoTTommy"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-dd036d",
       "text": "Ce afișează?",
       "code": "text = \"Orbita\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\nprint(rezultat)",
       "options": ["atibrO", "Orbita", "O\nrO\nbrO\nibrO\ntibrO\natibrO", "atibrOOrbita"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-steps-ae26a3",
       "text": "Ce afișează?",
       "code": "text = \"Marte\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
       "options": ["M\naM\nraM\ntraM\netraM", "M\nMa\nMar\nMart\nMarte", "etraM", "M\na\nr\nt\ne"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-steps-c8faaa",
       "text": "Ce afișează?",
       "code": "text = \"Juno\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
       "options": ["J\nuJ\nnuJ\nonuJ", "J\nJu\nJun\nJuno", "onuJ", "J\nu\nn\no"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-steps-01dff3",
       "text": "Ce afișează?",
       "code": "text = \"Vice\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
       "options": ["V\niV\nciV\neciV", "V\nVi\nVic\nVice", "eciV", "V\ni\nc\ne"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-slice-b06d4c",
@@ -62,21 +67,24 @@
       "text": "Ce afișează?",
       "code": "nume = \"Tommy\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, -1, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "options": ["ymmoT", "ymmo", "T", "Tommy"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-index-dd036d",
       "text": "Ce afișează?",
       "code": "nume = \"Orbita\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, -1, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "options": ["atibrO", "atibr", "O", "Orbita"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-index-e4ee51",
       "text": "Ce afișează?",
       "code": "nume = \"Lance\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, -1, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "options": ["ecnaL", "ecna", "L", "Lance"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-words-a26ec1",
@@ -88,14 +96,16 @@
         "ytiC eciV ecalp imI",
         "CityViceplaceImi"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-words-c42b28",
       "text": "Ce afișează?",
       "code": "propozitie = \"nava este gata\"\ncuvinte = propozitie.split(\" \")\nprint(\" \".join(cuvinte[::-1]))",
       "options": ["gata este nava", "nava este gata", "atag etse avan", "gataestenava"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-words-ad41fc",
@@ -107,7 +117,8 @@
         "enilno iinuisim lulortnoc",
         "onlinemisiuniicontrolul"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-acc-56c6a3",
@@ -119,7 +130,8 @@
         "text = \"Pioneer\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
         "text = \"Pioneer\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-a5a7cd",
@@ -131,7 +143,8 @@
         "text = \"Apollo\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
         "text = \"Apollo\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-8274d3",
@@ -143,7 +156,8 @@
         "text = \"Kent\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
         "text = \"Kent\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-c47e21",
@@ -155,7 +169,8 @@
         "text = \"Victor\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
         "text = \"Victor\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-fdb89b",
@@ -167,7 +182,8 @@
         "text = \"planeta\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter + rezultat\n    print(rezultat)",
         "text = \"planeta\"\nrezultat = \"\"\nfor caracter in text:\n    rezultat = caracter\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-words-b52133",
@@ -179,7 +195,8 @@
         "propozitie = \"zburam noaptea tarziu\"\ncuvinte = propozitie.split(\" \")\nprint(propozitie[::-1])",
         "propozitie = \"zburam noaptea tarziu\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-fc5ed7",
@@ -191,7 +208,8 @@
         "propozitie = \"echipajul este treaz\"\ncuvinte = propozitie.split(\" \")\nprint(propozitie[::-1])",
         "propozitie = \"echipajul este treaz\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-1ce446",
@@ -203,7 +221,8 @@
         "propozitie = \"semnal de pe Marte\"\ncuvinte = propozitie.split(\" \")\nprint(propozitie[::-1])",
         "propozitie = \"semnal de pe Marte\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-5c7954",
@@ -215,7 +234,8 @@
         "propozitie = \"stelele sunt stralucitoare\"\ncuvinte = propozitie.split(\" \")\nprint(propozitie[::-1])",
         "propozitie = \"stelele sunt stralucitoare\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-8192f6",
@@ -227,7 +247,8 @@
         "propozitie = \"andocheaza nava acum\"\ncuvinte = propozitie.split(\" \")\nprint(propozitie[::-1])",
         "propozitie = \"andocheaza nava acum\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-gap-acc-6d10c6",
@@ -240,7 +261,8 @@
         "rezultat = caracter",
         "rezultat = text + rezultat"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-f8ce4f",
@@ -253,7 +275,8 @@
         "rezultat = caracter",
         "rezultat = text + rezultat"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-2a0837",
@@ -266,7 +289,8 @@
         "rezultat = caracter",
         "rezultat = text + rezultat"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-a1cf97",
@@ -279,7 +303,8 @@
         "rezultat = caracter",
         "rezultat = text + rezultat"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-4ec4c8",
@@ -292,7 +317,8 @@
         "rezultat = caracter",
         "rezultat = text + rezultat"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-join-506cf5",
@@ -340,7 +366,8 @@
       "code": "nume = \"Tommy\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, ___, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "output": "ymmoT",
       "options": ["-1", "0", "1", "len(nume)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-e12585",
@@ -348,7 +375,8 @@
       "code": "nume = \"Comet\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, ___, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "output": "temoC",
       "options": ["-1", "0", "1", "len(nume)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-b7eb2d",
@@ -356,7 +384,8 @@
       "code": "nume = \"Lance\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, ___, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "output": "ecnaL",
       "options": ["-1", "0", "1", "len(nume)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-c57a18",
@@ -364,7 +393,8 @@
       "code": "nume = \"Nova\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, ___, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "output": "avoN",
       "options": ["-1", "0", "1", "len(nume)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-c9bf78",
@@ -372,7 +402,8 @@
       "code": "nume = \"Phil\"\nrezultat = \"\"\nfor i in range(len(nume) - 1, ___, -1):\n    rezultat += nume[i]\nprint(rezultat)",
       "output": "lihP",
       "options": ["-1", "0", "1", "len(nume)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-step-944a70",

@@ -39,7 +39,8 @@
         "Total: 3\nLargest: 9\nSmallest: 2",
         "Total: 15\nLargest: 9\nSmallest: 9"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-summary-074a70",
@@ -51,21 +52,24 @@
         "Total: 5\nLargest: 25\nSmallest: 0",
         "Total: 42\nLargest: 25\nSmallest: 25"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-tuple-d1b7cc",
       "text": "What does this print?",
       "code": "def stats(numbers):\n    return max(numbers), min(numbers)\n\nprint(stats([3, 8, 5]))",
       "options": ["(8, 3)", "[8, 3]", "8", "(3, 8)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rfa-tuple-8c458c",
       "text": "What does this print?",
       "code": "def stats(numbers):\n    return max(numbers), min(numbers)\n\nprint(stats([15, 4, 9, 11]))",
       "options": ["(15, 4)", "[15, 4]", "15", "(4, 15)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rfa-scope-3ddd4d",
@@ -101,7 +105,8 @@
         "Voyager docked at A1\nB7 docked at Odyssey\nVoyager docked at C3",
         "A1 docked at Voyager\nB7 docked at Odyssey\nC3 docked at Voyager"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-default-6b0f75",
@@ -113,7 +118,8 @@
         "Falcon docked at D4\nA2 docked at Nova\nFalcon docked at B5",
         "D4 docked at Falcon\nA2 docked at Nova\nB5 docked at Falcon"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-div-1fcf80",
@@ -182,7 +188,8 @@
         "def scale(value, times=2):\n    return value + times\n\nprint(scale(5))\nprint(scale(5, 3))",
         "def scale(value, times=2):\n    return value * times\n\nprint(scale(5, 1))\nprint(scale(5, 3))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-default-781876",
@@ -194,7 +201,8 @@
         "def scale(value, times=10):\n    return value + times\n\nprint(scale(4))\nprint(scale(4, 2))",
         "def scale(value, times=10):\n    return value * times\n\nprint(scale(4, 1))\nprint(scale(4, 2))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-default-c6e205",
@@ -206,7 +214,8 @@
         "def scale(value, times=3):\n    return value + times\n\nprint(scale(7))\nprint(scale(7, 5))",
         "def scale(value, times=3):\n    return value * times\n\nprint(scale(7, 1))\nprint(scale(7, 5))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-default-510d50",
@@ -218,7 +227,8 @@
         "def scale(value, times=2):\n    return value + times\n\nprint(scale(9))\nprint(scale(9, 4))",
         "def scale(value, times=2):\n    return value * times\n\nprint(scale(9, 1))\nprint(scale(9, 4))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-which-unpack-fbbd77",
@@ -230,7 +240,8 @@
         "def split_name(full_name):\n    parts = full_name.split(\" \")\n    return parts[1], parts[1]\n\nfirst, last = split_name(\"Tommy Vercetti\")\nprint(last)\nprint(first)",
         "def split_name(full_name):\n    parts = full_name.split(\" \")\n    return parts[0], parts[1]\n\nfirst, last = split_name(\"Tommy Vercetti\")\nprint(last)\nprint(\"first\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-which-unpack-d42fbb",
@@ -242,7 +253,8 @@
         "def split_name(full_name):\n    parts = full_name.split(\" \")\n    return parts[1], parts[1]\n\nfirst, last = split_name(\"Lance Vance\")\nprint(last)\nprint(first)",
         "def split_name(full_name):\n    parts = full_name.split(\" \")\n    return parts[0], parts[1]\n\nfirst, last = split_name(\"Lance Vance\")\nprint(last)\nprint(\"first\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-which-unpack-f4402d",
@@ -254,7 +266,8 @@
         "def split_name(full_name):\n    parts = full_name.split(\" \")\n    return parts[1], parts[1]\n\nfirst, last = split_name(\"Ken Rosenberg\")\nprint(last)\nprint(first)",
         "def split_name(full_name):\n    parts = full_name.split(\" \")\n    return parts[0], parts[1]\n\nfirst, last = split_name(\"Ken Rosenberg\")\nprint(last)\nprint(\"first\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rfa-gap-except-344e75",
@@ -299,7 +312,8 @@
         "largest, total, smallest = summarize([3, 9, 4])",
         "total, smallest, largest = summarize([3, 9, 4])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-unpack-8da39b",
@@ -312,7 +326,8 @@
         "largest, total, smallest = summarize([20, 5, 11])",
         "total, smallest, largest = summarize([20, 5, 11])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-unpack-ac9bff",
@@ -325,7 +340,8 @@
         "largest, total, smallest = summarize([6, 6, 1])",
         "total, smallest, largest = summarize([6, 6, 1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-unpack-a47574",
@@ -338,7 +354,8 @@
         "largest, total, smallest = summarize([8, 2, 15, 5])",
         "total, smallest, largest = summarize([8, 2, 15, 5])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rfa-gap-return-5a5267",
@@ -351,7 +368,8 @@
         "print(min(numbers), max(numbers))",
         "return min(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-gap-return-527f13",
@@ -364,7 +382,8 @@
         "print(min(numbers), max(numbers))",
         "return min(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-gap-return-d46682",
@@ -377,7 +396,8 @@
         "print(min(numbers), max(numbers))",
         "return min(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-gap-return-672a17",
@@ -390,7 +410,8 @@
         "print(min(numbers), max(numbers))",
         "return min(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-562812",
@@ -398,7 +419,8 @@
       "code": "def dock(ship, bay=___):\n    print(f\"{ship} docked at {bay}\")\n\ndock(\"Hermes\")\ndock(\"Apollo\", \"G2\")",
       "output": "Hermes docked at F3\nApollo docked at G2",
       "options": ["\"F3\"", "\"G2\"", "\"bay\"", "F3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-5cbf77",
@@ -406,7 +428,8 @@
       "code": "def dock(ship, bay=___):\n    print(f\"{ship} docked at {bay}\")\n\ndock(\"Pioneer\")\ndock(\"Falcon\", \"D5\")",
       "output": "Pioneer docked at C2\nFalcon docked at D5",
       "options": ["\"C2\"", "\"D5\"", "\"bay\"", "C2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-a635a8",
@@ -414,7 +437,8 @@
       "code": "def dock(ship, bay=___):\n    print(f\"{ship} docked at {bay}\")\n\ndock(\"Nova\")\ndock(\"Atlas\", \"A2\")",
       "output": "Nova docked at E4\nAtlas docked at A2",
       "options": ["\"E4\"", "\"A2\"", "\"bay\"", "E4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-default-46f35d",
@@ -422,7 +446,8 @@
       "code": "def dock(ship, bay=___):\n    print(f\"{ship} docked at {bay}\")\n\ndock(\"Orion\")\ndock(\"Comet\", \"C9\")",
       "output": "Orion docked at B1\nComet docked at C9",
       "options": ["\"B1\"", "\"C9\"", "\"bay\"", "B1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-fallback-e22ffc",
@@ -430,7 +455,8 @@
       "code": "def safe_int(text, fallback=0):\n    try:\n        return int(text)\n    except ValueError:\n        return fallback\n\nprint(safe_int(\"oops\", ___))",
       "output": "-5",
       "options": ["-5", "0", "fallback", "\"oops\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-fallback-4c1566",
@@ -438,7 +464,8 @@
       "code": "def safe_int(text, fallback=0):\n    try:\n        return int(text)\n    except ValueError:\n        return fallback\n\nprint(safe_int(\"?\", ___))",
       "output": "99",
       "options": ["99", "0", "fallback", "\"?\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-fallback-4020f8",
@@ -446,7 +473,8 @@
       "code": "def safe_int(text, fallback=0):\n    try:\n        return int(text)\n    except ValueError:\n        return fallback\n\nprint(safe_int(\"seven\", ___))",
       "output": "7",
       "options": ["7", "0", "fallback", "\"seven\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-fallback-8c90be",
@@ -454,7 +482,8 @@
       "code": "def safe_int(text, fallback=0):\n    try:\n        return int(text)\n    except ValueError:\n        return fallback\n\nprint(safe_int(\"1O\", ___))",
       "output": "10",
       "options": ["10", "0", "fallback", "\"1O\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325"]
     },
     {
       "id": "rfa-val-index-4eb339",
@@ -462,7 +491,8 @@
       "code": "def stats(numbers):\n    return sum(numbers), max(numbers), min(numbers)\n\nresult = stats([5, 11, 3])\nprint(result[___])",
       "output": "11",
       "options": ["1", "0", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-index-082fc4",
@@ -470,7 +500,8 @@
       "code": "def stats(numbers):\n    return sum(numbers), max(numbers), min(numbers)\n\nresult = stats([10, 3, 5])\nprint(result[___])",
       "output": "18",
       "options": ["0", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-index-30a688",
@@ -478,7 +509,8 @@
       "code": "def stats(numbers):\n    return sum(numbers), max(numbers), min(numbers)\n\nresult = stats([7, 1, 6])\nprint(result[___])",
       "output": "1",
       "options": ["2", "0", "1", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-val-index-1be061",
@@ -486,7 +518,8 @@
       "code": "def stats(numbers):\n    return sum(numbers), max(numbers), min(numbers)\n\nresult = stats([20, 30, 10])\nprint(result[___])",
       "output": "30",
       "options": ["1", "0", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rfa-bad-default-224b22",

@@ -20,14 +20,16 @@
       "text": "Ce afișează?",
       "code": "jucator = (\"Tommy\", 100, \"Vice City\")\nnume, viata, oras = jucator\nprint(viata)",
       "options": ["100", "Tommy", "('Tommy', 100, 'Vice City')", "Vice City"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-unpack-f7a09b",
       "text": "Ce afișează?",
       "code": "lansare = (2002, 10, 29)\nan, luna, zi = lansare\nprint(luna)",
       "options": ["10", "2002", "(2002, 10, 29)", "29"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-loop-9cf816",
@@ -39,7 +41,8 @@
         "3\n3\n3",
         "Shrek\nShrek\nShrek"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-loop-47077f",
@@ -51,28 +54,32 @@
         "4\n4\n4\n4",
         "Lu\nLu\nLu\nLu"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-sum-565c0e",
       "text": "Ce afișează?",
       "code": "preturi = (4, 6, 5)\nplata = 0\nfor p in preturi:\n    plata = plata + p\nprint(plata)",
       "options": ["15", "5", "3", "4\n10\n15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-sum-73a5d7",
       "text": "Ce afișează?",
       "code": "scoruri = (7, 3, 9, 1)\ntotal = 0\nfor s in scoruri:\n    total = total + s\nprint(total)",
       "options": ["20", "1", "4", "7\n10\n19\n20"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-sum-a9c32e",
       "text": "Ce afișează?",
       "code": "pasi = (1200, 800)\nparcurs = 0\nfor p in pasi:\n    parcurs = parcurs + p\nprint(parcurs)",
       "options": ["2000", "800", "2", "1200\n2000"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-chart-77caff",
@@ -84,7 +91,8 @@
         "{nume}: {planete} planete\n{nume}: {planete} planete\n{nume}: {planete} planete",
         "Vega: 5 planete"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-chart-2e26d1",
@@ -96,7 +104,8 @@
         "{nume} are {varsta} de ani\n{nume} are {varsta} de ani",
         "Lance are 30 de ani"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-chart-6d30e2",
@@ -108,7 +117,8 @@
         "{model} - {viteza} km/h\n{model} - {viteza} km/h\n{model} - {viteza} km/h",
         "Stinger - 210 km/h"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-total-871538",
@@ -120,7 +130,8 @@
         "Total planete: 3",
         "Total planete: 8\nTotal planete: 11\nTotal planete: 16"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "tp-total-f1b987",
@@ -132,14 +143,16 @@
         "De plata: 3",
         "De plata: 3\nDe plata: 5\nDe plata: 15"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "tp-total-6f434b",
       "text": "Ce afișează?",
       "code": "alergari = [(\"luni\", 5), (\"miercuri\", 7)]\ndistanta = 0\nfor alergare in alergari:\n    zi, km = alergare\n    distanta = distanta + km\nprint(f\"Km: {distanta}\")",
       "options": ["Km: 12", "Km: 7", "Km: 2", "Km: 5\nKm: 12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "tp-nested-0e3adb",
@@ -172,7 +185,8 @@
         "jucator = (\"Tommy\", 100, \"Vice City\")\nnume, viata, oras = jucator\nprint(nume)\nprint(oras)",
         "jucator = (\"Tommy\", 100, \"Vice City\")\nnume, viata, oras = jucator\nprint(jucator)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-unpack-662765",
@@ -184,7 +198,8 @@
         "zi_de_nastere = (1951, 7, 15)\nan, luna, zi = zi_de_nastere\nprint(an)\nprint(zi)",
         "zi_de_nastere = (1951, 7, 15)\nan, luna, zi = zi_de_nastere\nprint(zi_de_nastere)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-unpack-7c6a4c",
@@ -196,7 +211,8 @@
         "stea = (\"Vega\", 25, 5)\nnume, distanta, planete = stea\nprint(nume)\nprint(planete)",
         "stea = (\"Vega\", 25, 5)\nnume, distanta, planete = stea\nprint(stea)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-unpack-246851",
@@ -208,7 +224,8 @@
         "masina = (\"Infernus\", \"alba\", 240)\nmodel, culoare, viteza = masina\nprint(model)\nprint(viteza)",
         "masina = (\"Infernus\", \"alba\", 240)\nmodel, culoare, viteza = masina\nprint(masina)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-c1dc0f",
@@ -220,7 +237,8 @@
         "sisteme = [(\"Sol\", 8), (\"Alpha\", 3), (\"Vega\", 5)]\nfor sistem in sisteme:\n    nume, planete = sistem\n    print(sistem)",
         "sisteme = [(\"Sol\", 8), (\"Alpha\", 3), (\"Vega\", 5)]\nfor sistem in sisteme:\n    nume, planete = sistem\nprint(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-1fc428",
@@ -232,7 +250,8 @@
         "echipaj = [(\"Tommy\", 35), (\"Lance\", 30)]\nfor membru in echipaj:\n    nume, varsta = membru\n    print(membru)",
         "echipaj = [(\"Tommy\", 35), (\"Lance\", 30)]\nfor membru in echipaj:\n    nume, varsta = membru\nprint(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-bde51b",
@@ -244,7 +263,8 @@
         "masini = [(\"Cheetah\", 230), (\"Sabre\", 180), (\"Stinger\", 210)]\nfor masina in masini:\n    model, viteza = masina\n    print(masina)",
         "masini = [(\"Cheetah\", 230), (\"Sabre\", 180), (\"Stinger\", 210)]\nfor masina in masini:\n    model, viteza = masina\nprint(model)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-d9d103",
@@ -256,7 +276,8 @@
         "animale = [(\"Rex\", 4), (\"Polly\", 2)]\nfor animal in animale:\n    nume, picioare = animal\n    print(animal)",
         "animale = [(\"Rex\", 4), (\"Polly\", 2)]\nfor animal in animale:\n    nume, picioare = animal\nprint(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-12db72",
@@ -264,7 +285,8 @@
       "code": "punct = (3, 8)\n___\nprint(x)\nprint(y)",
       "output": "3\n8",
       "options": ["x, y = punct", "y, x = punct", "x = punct", "punct = x, y"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-92a3fb",
@@ -277,7 +299,8 @@
         "nume = jucator",
         "jucator = nume, viata"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-dcecf5",
@@ -290,7 +313,8 @@
         "plecare = drum",
         "drum = plecare, sosire"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-1eee62",
@@ -303,7 +327,8 @@
         "nume = scor",
         "scor = nume, puncte"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-add-5cf08e",
@@ -311,7 +336,8 @@
       "code": "preturi = (4, 6, 5)\nplata = 0\nfor p in preturi:\n    ___\nprint(plata)",
       "output": "15",
       "options": ["plata = plata + p", "plata = p", "plata = plata + 1", "p = plata + p"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-add-e29ecc",
@@ -319,7 +345,8 @@
       "code": "scoruri = (7, 3, 9, 1)\ntotal = 0\nfor s in scoruri:\n    ___\nprint(total)",
       "output": "20",
       "options": ["total = total + s", "total = s", "total = total + 1", "s = total + s"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-add-0865d4",
@@ -327,7 +354,8 @@
       "code": "ture = (12, 15)\ntimp = 0\nfor tura in ture:\n    ___\nprint(timp)",
       "output": "27",
       "options": ["timp = timp + tura", "timp = tura", "timp = timp + 1", "tura = timp + tura"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-add-36aa49",
@@ -340,7 +368,8 @@
         "greutate = greutate + 1",
         "l = greutate + l"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-loop-24ebd6",
@@ -353,7 +382,8 @@
         "nume = sistem",
         "sistem = nume, planete"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-loop-ce5ddf",
@@ -366,7 +396,8 @@
         "nume = membru",
         "membru = nume, varsta"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-loop-dbf9a2",
@@ -379,7 +410,8 @@
         "model = masina",
         "masina = model, viteza"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-loop-e6255c",
@@ -392,7 +424,8 @@
         "nume = animal",
         "animal = nume, picioare"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-index-60d916",
@@ -432,7 +465,8 @@
       "code": "eroi = (\"Shrek\", \"Fiona\", \"Donkey\")\nfor i in range(___):\n    print(eroi[i])",
       "output": "Shrek\nFiona\nDonkey",
       "options": ["len(eroi)", "len(eroi) - 1", "len(eroi) + 1", "eroi"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-gap-range-8ec0cc",
@@ -440,7 +474,8 @@
       "code": "niveluri = (5, 10, 15, 20)\nfor i in range(___):\n    print(niveluri[i])",
       "output": "5\n10\n15\n20",
       "options": ["len(niveluri)", "len(niveluri) - 1", "len(niveluri) + 1", "niveluri"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-gap-range-3bfeb5",
@@ -448,7 +483,8 @@
       "code": "echipaj = (\"Tommy\", \"Lance\")\nfor i in range(___):\n    print(echipaj[i])",
       "output": "Tommy\nLance",
       "options": ["len(echipaj)", "len(echipaj) - 1", "len(echipaj) + 1", "echipaj"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-gap-range-b7fa6c",
@@ -456,7 +492,8 @@
       "code": "zile = (\"Lu\", \"Ma\", \"Mi\", \"Jo\", \"Vi\")\nfor i in range(___):\n    print(zile[i])",
       "output": "Lu\nMa\nMi\nJo\nVi",
       "options": ["len(zile)", "len(zile) - 1", "len(zile) + 1", "zile"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-bad-unpack-700dc0",

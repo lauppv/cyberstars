@@ -6,14 +6,16 @@
       "text": "Ce afișează?",
       "code": "cuvant = \"capac\"\nif cuvant == cuvant[::-1]:\n    print(\"Palindrom!\")\nelse:\n    print(\"Nu e palindrom\")",
       "options": ["Palindrom!", "Nu e palindrom", "Palindrom! capac", "capac"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "pd-slice-112aa5",
       "text": "Ce afișează?",
       "code": "cuvant = \"orbita\"\nif cuvant == cuvant[::-1]:\n    print(\"Palindrom!\")\nelse:\n    print(\"Nu e palindrom\")",
       "options": ["Nu e palindrom", "Palindrom!", "Nu e palindrom orbita", "atibro"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "pd-func-d57cd0",
@@ -61,7 +63,8 @@
         "r a\na c\nc h",
         "0 6\n1 5\n2 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-pairs-06f61b",
@@ -73,7 +76,8 @@
         "p l\nl a\na n",
         "0 6\n1 5\n2 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-pairs-b32d07",
@@ -85,7 +89,8 @@
         "r o\no t\nt i",
         "0 6\n1 5\n2 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-clean-17690e",
@@ -123,7 +128,8 @@
         "Semnale valide: 1",
         "Semnale valide: 1\nSemnale valide: 1\nSemnale valide: 2\nSemnale valide: 2\nSemnale valide: 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-count-2b722c",
@@ -135,7 +141,8 @@
         "Semnale valide: 1\nSemnale valide: 1\nSemnale valide: 2",
         "Semnale valide: 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-count-884474",
@@ -147,7 +154,8 @@
         "Semnale valide: 1\nSemnale valide: 2\nSemnale valide: 2\nSemnale valide: 3",
         "Semnale valide: 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-checks-b32d07",
@@ -236,7 +244,8 @@
       "code": "def este_palindrom(cuvant):\n    for i in range(len(cuvant) // 2):\n        if cuvant[i] != cuvant[len(cuvant) - 1 - i]:\n            return False\n    ___\n\nprint(este_palindrom(\"capac\"), este_palindrom(\"orbita\"))",
       "output": "True False",
       "options": ["return True", "return False", "return cuvant", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-051269",
@@ -244,7 +253,8 @@
       "code": "def este_palindrom(cuvant):\n    for i in range(len(cuvant) // 2):\n        if cuvant[i] != cuvant[len(cuvant) - 1 - i]:\n            return False\n    ___\n\nprint(este_palindrom(\"radar\"), este_palindrom(\"racheta\"))",
       "output": "True False",
       "options": ["return True", "return False", "return cuvant", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-f13757",
@@ -252,7 +262,8 @@
       "code": "def este_palindrom(cuvant):\n    for i in range(len(cuvant) // 2):\n        if cuvant[i] != cuvant[len(cuvant) - 1 - i]:\n            return False\n    ___\n\nprint(este_palindrom(\"cojoc\"), este_palindrom(\"luna\"))",
       "output": "True False",
       "options": ["return True", "return False", "return cuvant", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-72a0e4",
@@ -260,7 +271,8 @@
       "code": "def este_palindrom(cuvant):\n    for i in range(len(cuvant) // 2):\n        if cuvant[i] != cuvant[len(cuvant) - 1 - i]:\n            return False\n    ___\n\nprint(este_palindrom(\"sas\"), este_palindrom(\"start\"))",
       "output": "True False",
       "options": ["return True", "return False", "return cuvant", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-fd6aae",
@@ -268,7 +280,8 @@
       "code": "def este_palindrom(cuvant):\n    for i in range(len(cuvant) // 2):\n        if cuvant[i] != cuvant[len(cuvant) - 1 - i]:\n            return False\n    ___\n\nprint(este_palindrom(\"rotor\"), este_palindrom(\"rigla\"))",
       "output": "True False",
       "options": ["return True", "return False", "return cuvant", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-half-c9b89b",
@@ -276,7 +289,8 @@
       "code": "cuvant = \"racheta\"\nfor i in range(___):\n    print(cuvant[i] + cuvant[len(cuvant) - 1 - i])",
       "output": "ra\nat\nce",
       "options": ["len(cuvant) // 2", "len(cuvant)", "len(cuvant) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-2a1ec3",
@@ -284,7 +298,8 @@
       "code": "cuvant = \"rotitor\"\nfor i in range(___):\n    print(cuvant[i] + cuvant[len(cuvant) - 1 - i])",
       "output": "rr\noo\ntt",
       "options": ["len(cuvant) // 2", "len(cuvant)", "len(cuvant) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-ba9c39",
@@ -292,7 +307,8 @@
       "code": "cuvant = \"planeta\"\nfor i in range(___):\n    print(cuvant[i] + cuvant[len(cuvant) - 1 - i])",
       "output": "pa\nlt\nae",
       "options": ["len(cuvant) // 2", "len(cuvant)", "len(cuvant) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-3b4b2a",
@@ -300,7 +316,8 @@
       "code": "cuvant = \"orbite\"\nfor i in range(___):\n    print(cuvant[i] + cuvant[len(cuvant) - 1 - i])",
       "output": "oe\nrt\nbi",
       "options": ["len(cuvant) // 2", "len(cuvant)", "len(cuvant) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-f3172a",
@@ -308,7 +325,8 @@
       "code": "cuvant = \"radar\"\nfor i in range(___):\n    print(cuvant[i] + cuvant[len(cuvant) - 1 - i])",
       "output": "rr\naa",
       "options": ["len(cuvant) // 2", "len(cuvant)", "len(cuvant) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-mirror-121eaa",
@@ -356,7 +374,8 @@
       "code": "text = \"Ele fac cafele\"\ncuratat = \"\"\nfor caracter in text:\n    if caracter.___():\n        curatat += caracter.lower()\nprint(curatat, curatat == curatat[::-1])",
       "output": "elefaccafele True",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-905938",
@@ -364,7 +383,8 @@
       "code": "text = \"Rara bara 42\"\ncuratat = \"\"\nfor caracter in text:\n    if caracter.___():\n        curatat += caracter.lower()\nprint(curatat, curatat == curatat[::-1])",
       "output": "rarabara False",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-bd75a8",
@@ -372,7 +392,8 @@
       "code": "text = \"E la cale 9\"\ncuratat = \"\"\nfor caracter in text:\n    if caracter.___():\n        curatat += caracter.lower()\nprint(curatat, curatat == curatat[::-1])",
       "output": "elacale True",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-0d2c5d",
@@ -380,7 +401,8 @@
       "code": "text = \"Ele fac cafele 5\"\ncuratat = \"\"\nfor caracter in text:\n    if caracter.___():\n        curatat += caracter.lower()\nprint(curatat, curatat == curatat[::-1])",
       "output": "elefaccafele True",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-f160da",
@@ -388,7 +410,8 @@
       "code": "text = \"Rara bara\"\ncuratat = \"\"\nfor caracter in text:\n    if caracter.___():\n        curatat += caracter.lower()\nprint(curatat, curatat == curatat[::-1])",
       "output": "rarabara False",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-bad-neq-f84b6b",

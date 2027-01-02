@@ -35,7 +35,8 @@
         "Toti au trecut: 70",
         "Toti au trecut: True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "pf-all-passed-9dde27",
@@ -47,7 +48,8 @@
         "Toti au trecut: True\nToti au trecut: True\nToti au trecut: True",
         "Toti au trecut: 90"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-password-ddf2eb",
@@ -219,7 +221,8 @@
         "echipaj = [\"Tommy\", \"Lance\", \"Cortez\"]\ngasit = False\nfor n in echipaj:\n    if n != \"Ken\":\n        gasit = True\nprint(f\"Ken gasit: {gasit}\")",
         "echipaj = [\"Tommy\", \"Lance\", \"Cortez\"]\ngasit = False\nfor n in echipaj:\n    if n == \"Ken\":\n        gasit = True\nprint(f\"Ken gasit: {n}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-which-search-43c167",
@@ -231,7 +234,8 @@
         "nave = [\"Pioneer\", \"Voyager\"]\ngasit = False\nfor n in nave:\n    if n != \"Juno\":\n        gasit = True\nprint(f\"Juno gasit: {gasit}\")",
         "nave = [\"Pioneer\", \"Voyager\"]\ngasit = False\nfor n in nave:\n    if n == \"Juno\":\n        gasit = True\nprint(f\"Juno gasit: {n}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-which-search-d17bc5",
@@ -243,7 +247,8 @@
         "echipaj = [\"Phil\", \"Mercedes\", \"Victor\"]\ngasit = False\nfor n in echipaj:\n    if n != \"Kent\":\n        gasit = True\nprint(f\"Kent gasit: {gasit}\")",
         "echipaj = [\"Phil\", \"Mercedes\", \"Victor\"]\ngasit = False\nfor n in echipaj:\n    if n == \"Kent\":\n        gasit = True\nprint(f\"Kent gasit: {n}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-which-break-5999af",
@@ -343,7 +348,8 @@
       "code": "parola = \"Orbit\"\n___\nfor caracter in parola:\n    if caracter.isdigit():\n        are_cifra = True\nprint(f\"Are cifra: {are_cifra}\")",
       "output": "Are cifra: False",
       "options": ["are_cifra = False", "are_cifra = True", "are_cifra = 0", "are_cifra = []"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-gap-start-a10c1a",
@@ -351,7 +357,8 @@
       "code": "parola = \"lance\"\n___\nfor caracter in parola:\n    if caracter.isdigit():\n        are_cifra = True\nprint(f\"Are cifra: {are_cifra}\")",
       "output": "Are cifra: False",
       "options": ["are_cifra = False", "are_cifra = True", "are_cifra = 0", "are_cifra = []"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-gap-start-83b8b6",
@@ -359,7 +366,8 @@
       "code": "parola = \"VICE\"\n___\nfor caracter in parola:\n    if caracter.isdigit():\n        are_cifra = True\nprint(f\"Are cifra: {are_cifra}\")",
       "output": "Are cifra: False",
       "options": ["are_cifra = False", "are_cifra = True", "are_cifra = 0", "are_cifra = []"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-start-cf88c6",
@@ -391,7 +399,8 @@
       "code": "citiri = [40, 90, 75]\nprea_cald = False\nfor r in citiri:\n    if r ___ 90:\n        prea_cald = True\nprint(f\"Prea cald: {prea_cald}\")",
       "output": "Prea cald: False",
       "options": [">", ">=", "<", "!="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-cond-a72a64",
@@ -399,7 +408,8 @@
       "code": "citiri = [30, 50, 50, 10]\nprea_cald = False\nfor r in citiri:\n    if r ___ 50:\n        prea_cald = True\nprint(f\"Prea cald: {prea_cald}\")",
       "output": "Prea cald: False",
       "options": [">", ">=", "<", "!="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-cond-4293a2",
@@ -407,7 +417,8 @@
       "code": "citiri = [100, 64, 99]\nprea_cald = False\nfor r in citiri:\n    if r ___ 100:\n        prea_cald = True\nprint(f\"Prea cald: {prea_cald}\")",
       "output": "Prea cald: False",
       "options": [">", ">=", "<", "!="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-method-342694",
