@@ -1086,6 +1086,20 @@ describe('answerQuiz in other ways', () => {
     expect(counted.map((c) => c.pick)).toEqual([null, null, null]);
   });
 
+  it('names the planet a borrowed question is from, whatever way it is asked', async () => {
+    puzzle('en');
+    row.quiz!.forms![0] = 'true-false';
+    const borrow = (id: string) => `split-join/${id}`;
+    EN_KINDS.questions.forEach((q) => (q.id = borrow(q.id)));
+    row.quiz!.ids = row.quiz!.ids.map(borrow);
+
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+
+    const forms = view.questions.map((q) => q.form);
+    expect(forms.slice(0, 5)).toEqual(['true-false', 'type', 'click-line', 'order', 'choose']);
+    for (const q of view.questions) expect(q.owner).toBe('split-join');
+  });
+
   it('refuses anything but true or false for it', async () => {
     for (const reply of [0, 1, 'true', [0, 1, 2, 3]]) {
       claim(0);

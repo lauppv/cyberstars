@@ -317,7 +317,7 @@ function quizView(
       if (form === 'order') {
         const { lines, output } = puzzleOf(q)!;
         return {
-          text: q.text,
+          ...base,
           code: null,
           output,
           form,
@@ -325,7 +325,7 @@ function quizView(
         };
       }
       if (form === 'true-false') {
-        return { text: q.text, ...claimOf(q, optionsAt(quiz, i, q)[0]), form };
+        return { ...base, ...claimOf(q, optionsAt(quiz, i, q)[0]), form };
       }
       return { ...base, form, options: optionsAt(quiz, i, q).map((k) => q.options[k]) };
     }),
