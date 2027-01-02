@@ -80,8 +80,8 @@ describe('parseQuiz', () => {
   it.each([
     [null, 'no questions list'],
     [{ questions: 'q1' }, 'no questions list'],
-    [{ templates: [] }, '0 questions, a test needs 10'],
-    [{ questions: pool(9) }, '9 questions, a test needs 10'],
+    [{ templates: [] }, '0 questions, a test needs 6'],
+    [{ questions: pool(5) }, '5 questions, a test needs 6'],
     [{ questions: [question(1, { id: 'Q 1' }), ...pool(10)] }, 'question 1 has a bad id'],
     [{ questions: [...pool(10), question(3)] }, 'question 11 repeats the id q3'],
     [{ questions: [question(1, { options: ['a', 'b'] }), ...pool(10)] }, 'q1 needs 4 options'],

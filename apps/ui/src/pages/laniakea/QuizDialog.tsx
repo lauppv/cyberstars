@@ -3,9 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Award, Check, Rocket, Shield, X } from 'lucide-react';
 import {
   FOREVER_LEVEL,
-  QUIZ_LENGTH,
-  QUIZ_OUT,
-  QUIZ_PASS,
+  quizOut,
+  quizPass,
   type QuizAnswer,
   type QuizAnswerResult,
   type QuizQuestion,
@@ -48,8 +47,10 @@ function asShown(question: QuizQuestion, answer: QuizAnswer): string {
 // A test on a planet, told as a fight: one question at a time, the right
 // answer shown as soon as one is picked. A right answer breaks one of the
 // planet's shields and a wrong one hits the ship; it is over after the last
-// question or the fifth hit. Leaving it halfway keeps it on the server, so it
-// opens again where it was.
+// question or the last hit the ship can take. How many right answers pass it
+// and how many hits end it come from the test's own length, so a test drawn
+// when tests were longer goes on by the rule it began under. Leaving it halfway
+// keeps it on the server, so it opens again where it was.
 export function QuizDialog({
   slug,
   title,
@@ -101,6 +102,9 @@ export function QuizDialog({
   const wrong = answers.filter((a) => !a.correct).length;
   const right = answers.length - wrong;
   const over = result !== null && result.status !== 'active';
+  const length = view?.questions.length ?? 0;
+  const pass = quizPass(length);
+  const out = quizOut(length);
 
   const reply = (given: QuizReply) => {
     if (!view || answered || pending) return;
@@ -217,7 +221,7 @@ export function QuizDialog({
                     <Shield size={12} /> {t('laniakea.quiz.shields')}
                   </span>
                   <span className="inline-flex items-center gap-1 lnk-teal">
-                    <Check size={13} /> {right}/{QUIZ_PASS}
+                    <Check size={13} /> {right}/{pass}
                   </span>
                 </div>
                 <div className="lnk-progress" aria-hidden="true">
@@ -243,18 +247,18 @@ export function QuizDialog({
                     <Rocket size={12} /> {t('laniakea.quiz.ship')}
                   </span>
                   <span className="inline-flex items-center gap-1" style={{ color: '#ff6b8a' }}>
-                    <X size={13} /> {wrong}/{QUIZ_OUT}
+                    <X size={13} /> {wrong}/{out}
                   </span>
                 </div>
                 <div className="lnk-progress lnk-hull" aria-hidden="true">
-                  {Array.from({ length: QUIZ_OUT }, (_, i) => (
-                    <span key={i} className={i < QUIZ_OUT - wrong ? 'lnk-on' : 'lnk-wrong'} />
+                  {Array.from({ length: out }, (_, i) => (
+                    <span key={i} className={i < out - wrong ? 'lnk-on' : 'lnk-wrong'} />
                   ))}
                 </div>
               </div>
             </div>
             <div className="text-[12px] lnk-dim mb-2">
-              {t('laniakea.quiz.question', { n: shown + 1, total: QUIZ_LENGTH })}
+              {t('laniakea.quiz.question', { n: shown + 1, total: length })}
             </div>
             <p className="lnk-question">{withCode(question.text)}</p>
             {question.form === 'click-line' && question.code ? (
@@ -382,7 +386,8 @@ function Outcome({
   let forever = false;
   if (result.status === 'failed') {
     heading = t('laniakea.quiz.outTitle');
-    body = t('laniakea.quiz.outBody');
+    // The test ended on the last hit the ship could take
+    body = t('laniakea.quiz.outBody', { count: wrong });
   } else if (result.leveledUp && planet.level >= FOREVER_LEVEL) {
     forever = true;
     heading = t('laniakea.quiz.foreverTitle');
@@ -405,7 +410,13 @@ function Outcome({
       {forever && <Award size={36} className="lnk-gold mb-2" />}
       <h3 className={`m-0 text-[20px] font-bold ${forever ? 'lnk-gold' : ''}`}>{heading}</h3>
       <p className="mt-2 mb-0 text-[14px] leading-relaxed lnk-dim">{body}</p>
-      <p className="mt-3 mb-0 text-[12px] lnk-dim">{t('laniakea.quiz.score', { right, wrong })}</p>
+      <p className="mt-3 mb-0 text-[12px] lnk-dim">
+        {/* Each count is said on its own, since a language may count them apart */}
+        {t('laniakea.quiz.score', {
+          right: t('laniakea.quiz.scoreRight', { count: right }),
+          wrong: t('laniakea.quiz.scoreWrong', { count: wrong }),
+        })}
+      </p>
     </div>
   );
 }

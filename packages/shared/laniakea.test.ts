@@ -2,20 +2,35 @@ import { describe, it, expect } from 'vitest';
 import {
   DAY_MS,
   FOREVER_LEVEL,
+  QUIZ_LENGTH,
   QUIZ_OUT,
+  QUIZ_PASS,
   RECAP_DAYS,
   borrowedId,
   nextRecapAt,
   planetChapters,
   planetLessons,
   questionOwner,
+  quizOut,
+  quizPass,
   quizSources,
   rankOf,
 } from './laniakea.js';
 
 describe('the rules', () => {
-  it('ends a test once it can no longer be passed', () => {
-    expect(QUIZ_OUT).toBe(5);
+  it('asks six questions: four right pass the test, three wrong end it', () => {
+    expect([QUIZ_LENGTH, QUIZ_PASS, QUIZ_OUT]).toEqual([6, 4, 3]);
+  });
+
+  it("takes a test's rule from its own length: three fifths pass it, rounded up", () => {
+    expect([quizPass(6), quizOut(6)]).toEqual([4, 3]);
+    expect([quizPass(10), quizOut(10)]).toEqual([6, 5]);
+    // Whatever the length, a test that isn't out by its last question has passed
+    for (let length = 1; length <= 40; length++) {
+      expect(length - (quizOut(length) - 1)).toBe(quizPass(length));
+      expect(quizPass(length)).toBeGreaterThanOrEqual((length * 3) / 5);
+      expect(quizPass(length) - 1).toBeLessThan((length * 3) / 5);
+    }
   });
 
   it('keeps a planet for good after seven recaps, 127 days at the least', () => {
