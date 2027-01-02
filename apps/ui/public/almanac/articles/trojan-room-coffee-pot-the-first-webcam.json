@@ -1,0 +1,17 @@
+{
+  "slug": "trojan-room-coffee-pot-the-first-webcam",
+  "cat": "internet",
+  "year": "1991",
+  "title": "The coffee pot that became the first webcam star",
+  "excerpt": "Some researchers were tired of climbing the stairs for an empty coffee pot. So they pointed a camera at it.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/cambridge-computer-laboratory.webp",
+    "alt": "The Cambridge Computer Laboratory's new building, where the laboratory moved in 2001 (photo from 2006)",
+    "credit": "Christian Richardt",
+    "source": "https://commons.wikimedia.org/wiki/File:University_of_Cambridge_Computer_Laboratory.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "fullText": "There was one coffee machine for the whole group. It lived in a corridor at the Computer Laboratory of the University of Cambridge, in England. The corridor was just outside a room called the Trojan Room.\n\nSome of these people worked in other parts of the building. They had to climb several flights of stairs to get a cup. Often they arrived and found the pot empty. The people from the Trojan Room had been faster.\n\nIn 1991, some of the researchers did something about it. They pointed a camera at the coffee machine and ran its wires to a computer in the Trojan Room.\n\nThen two of them wrote two programs. Paul Jardetzky's program took pictures of the pot. It was the server: the program that has something and gives it to others. Quentin Stafford-Fraser's program ran on the other people's computers. It was the client: the program that asks for something and shows it. They called the system XCoffee.\n\nThe picture was tiny, with only shades of grey. It changed about three times a minute. Now people could check the pot before they climbed the stairs. Stafford-Fraser later joked that grey pictures were fine, \"because so was the coffee\". The whole system took about a day to build. In 1992, a magazine called Comm Week already wrote about it.\n\nWas it a webcam? Not yet. Only the people on the laboratory's network could see the pot. The Web was very young then, and web pages could show only text.\n\nThat changed in 1993. A new browser called Mosaic could show pictures inside a web page. In November, Daniel Gordon and Martyn Johnson put the coffee pot on the Web. Now people all over the world could look at it. This is why it is often called the first webcam.\n\nAnd they did look, more than two million times. There was not much to see: a pot that was full, or empty.\n\nIn 2001 the laboratory moved to a new building, and the old camera had to stop. The news even reached the front pages of The Times in London and The Washington Post. On August 22, the camera was switched off. Its last picture shows fingers on the switch.\n\nThen the coffee machine was sold on eBay for 3,350 pounds. The buyer was Spiegel Online, a German news site. Later the machine moved to a computer museum in Paderborn, also in Germany.\n\nIt all started with people who did not want to climb the stairs for nothing."
+}

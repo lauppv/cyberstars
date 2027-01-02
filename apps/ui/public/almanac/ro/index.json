@@ -1552,5 +1552,21 @@
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
+  },
+  {
+    "slug": "trojan-room-coffee-pot-the-first-webcam",
+    "cat": "internet",
+    "year": "1991",
+    "title": "Cafetiera care a devenit prima vedetă de pe webcam",
+    "excerpt": "Câțiva cercetători se săturaseră să urce scările degeaba după cafea. Așa că au pus o cameră în fața cafetierei.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/cambridge-computer-laboratory.webp",
+      "alt": "Clădirea nouă a Laboratorului de Calculatoare din Cambridge, unde laboratorul s-a mutat în 2001 (foto din 2006)",
+      "credit": "Christian Richardt",
+      "source": "https://commons.wikimedia.org/wiki/File:University_of_Cambridge_Computer_Laboratory.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
   }
 ]

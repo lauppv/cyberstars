@@ -1552,5 +1552,21 @@
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
+  },
+  {
+    "slug": "trojan-room-coffee-pot-the-first-webcam",
+    "cat": "internet",
+    "year": "1991",
+    "title": "The coffee pot that became the first webcam star",
+    "excerpt": "Some researchers were tired of climbing the stairs for an empty coffee pot. So they pointed a camera at it.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/cambridge-computer-laboratory.webp",
+      "alt": "The Cambridge Computer Laboratory's new building, where the laboratory moved in 2001 (photo from 2006)",
+      "credit": "Christian Richardt",
+      "source": "https://commons.wikimedia.org/wiki/File:University_of_Cambridge_Computer_Laboratory.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
   }
 ]
