@@ -1798,5 +1798,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 35%"
     }
+  },
+  {
+    "slug": "wi-fi-where-it-comes-from-and-what-the-name-means",
+    "cat": "internet",
+    "year": "1999",
+    "title": "Wi-Fi: un nume care nu prescurtează nimic",
+    "excerpt": "Wi-Fi a pornit de la o problemă din magazine și o regulă radio. Numele l-a ales o firmă de branding.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/apple-ibook-g3-blue.webp",
+      "alt": "Un laptop Apple iBook albastru cu alb, închis, un model timpuriu, cu alimentatorul său rotund",
+      "credit": "Felix Winkelnkemper",
+      "source": "https://commons.wikimedia.org/wiki/File:Apple_iBook_G3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 ]

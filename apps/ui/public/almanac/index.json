@@ -1798,5 +1798,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 35%"
     }
+  },
+  {
+    "slug": "wi-fi-where-it-comes-from-and-what-the-name-means",
+    "cat": "internet",
+    "year": "1999",
+    "title": "Wi-Fi: a name that does not stand for anything",
+    "excerpt": "Wi-Fi grew from a problem in shops and a radio rule. A branding company picked its name.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/apple-ibook-g3-blue.webp",
+      "alt": "A closed blue and white Apple iBook, an early model, with its round power adapter",
+      "credit": "Felix Winkelnkemper",
+      "source": "https://commons.wikimedia.org/wiki/File:Apple_iBook_G3.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 ]

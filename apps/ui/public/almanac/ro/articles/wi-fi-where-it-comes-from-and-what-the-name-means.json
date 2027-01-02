@@ -1,0 +1,17 @@
+{
+  "slug": "wi-fi-where-it-comes-from-and-what-the-name-means",
+  "cat": "internet",
+  "year": "1999",
+  "title": "Wi-Fi: un nume care nu prescurtează nimic",
+  "excerpt": "Wi-Fi a pornit de la o problemă din magazine și o regulă radio. Numele l-a ales o firmă de branding.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/apple-ibook-g3-blue.webp",
+    "alt": "Un laptop Apple iBook albastru cu alb, închis, un model timpuriu, cu alimentatorul său rotund",
+    "credit": "Felix Winkelnkemper",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_iBook_G3.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "O parte din povestea Wi-Fi începe cu un aparat foarte obișnuit: casa de marcat.\n\nLa mijlocul anilor 1980, o firmă americană numită NCR făcea case de marcat și calculatoare pentru magazine. Casele de marcat erau legate prin cabluri de un calculator din birou. Când un magazin își schimba aranjamentul, cablurile deveneau o problemă.\n\nApoi, în 1985, agenția americană care se ocupă de radio, FCC, a dat o regulă nouă. Anumite frecvențe radio puteau fi folosite acum fără licență. NCR a văzut o șansă: case de marcat care comunică prin radio. Sarcina a ajuns la inginerii firmei din Olanda. Sistemul lor s-a numit WaveLAN.\n\nDar dacă fiecare producător face alt sistem radio, aparatele nu se înțeleg între ele. Era nevoie de un set comun de reguli, numit standard. La el a lucrat un grup din IEEE, o organizație a inginerilor. Primul președinte al grupului a fost Vic Hayes, de la NCR din Olanda. Mai târziu, i s-a spus „părintele Wi-Fi”. Standardul, cu numărul 802.11, a fost aprobat în 1997. Prima versiune transmitea cel mult 2 megabiți pe secundă. În 1999 a apărut una mai rapidă, 802.11b, cu până la 11.\n\n„802.11” nu e un nume care vinde. În 1999, mai multe companii au format o alianță. Rolul ei era să verifice că produsele de la mărci diferite merg împreună. Astăzi se numește Wi-Fi Alliance. Membrii au plătit o firmă de branding, Interbrand, ca să găsească un nume mai bun. Dintr-o listă de 10 nume propuse de ea, au ales „Wi-Fi”.\n\nȘi ce înseamnă numele? Nimic. Doar sună ca „hi-fi”, de la „high fidelity”, un termen pentru aparatura audio bună. Totuși, unii membri ai grupului voiau o explicație. Așa că au adăugat un slogan: „The Standard for Wireless Fidelity”, adică „standardul pentru fidelitate fără fir”. Mulți cred și azi că asta înseamnă Wi-Fi. Phil Belanger, unul dintre fondatori, a spus mai târziu că numele nu e prescurtarea a nimic.\n\nÎn 1999, Apple a oferit rețea fără fir pentru noul său laptop, iBook. Asta a ajutat Wi-Fi să ajungă în case. Azi îl folosim fără să ne gândim și rostim un nume ales ca să sune bine."
+}

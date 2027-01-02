@@ -1,0 +1,17 @@
+{
+  "slug": "wi-fi-where-it-comes-from-and-what-the-name-means",
+  "cat": "internet",
+  "year": "1999",
+  "title": "Wi-Fi: a name that does not stand for anything",
+  "excerpt": "Wi-Fi grew from a problem in shops and a radio rule. A branding company picked its name.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/apple-ibook-g3-blue.webp",
+    "alt": "A closed blue and white Apple iBook, an early model, with its round power adapter",
+    "credit": "Felix Winkelnkemper",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_iBook_G3.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "fullText": "Part of the story of Wi-Fi starts with a very ordinary machine: the cash register.\n\nIn the middle of the 1980s, an American company called NCR made cash registers and computers for shops. The registers were connected to an office computer with cables. When a shop changed its floor plan, the cables became a problem.\n\nThen, in 1985, the US agency that controls radio, the FCC, made a new rule. Some radio frequencies could now be used without a licence. NCR saw a chance: cash registers that talk by radio. Engineers of the company in the Netherlands got the job. Their system was called WaveLAN.\n\nBut if every maker builds a different radio system, the devices do not understand each other. A shared set of rules was needed, called a standard. A group at the IEEE, an organisation of engineers, worked on it. Its first chair was Vic Hayes, from NCR in the Netherlands. Later, people called him the \"father of Wi-Fi\". The standard, number 802.11, was approved in 1997. The first version moved at most 2 megabits of data per second. A faster one, 802.11b, came in 1999, with up to 11.\n\n\"802.11\" is not a name that sells. In 1999, several companies formed an alliance. Its job was to check that products from different brands work together. Today it is called the Wi-Fi Alliance. The members paid a branding company, Interbrand, to find a better name. From its list of 10 names, they chose \"Wi-Fi\".\n\nSo what does it stand for? Nothing. It just sounds like \"hi-fi\", short for \"high fidelity\", a term for good sound equipment. Some members of the group still wanted an explanation. So they added a line: \"The Standard for Wireless Fidelity\". Many people still think that this is what Wi-Fi means. Phil Belanger, one of the founding members, later said that the name does not stand for anything.\n\nIn 1999, Apple offered wireless networking with its new laptop, the iBook. That helped to bring Wi-Fi into homes. Today we use it without thinking, and we say a name that was chosen to sound nice."
+}
