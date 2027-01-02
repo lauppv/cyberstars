@@ -1,0 +1,17 @@
+{
+  "slug": "mars-climate-orbiter-two-units",
+  "cat": "space",
+  "year": "1999",
+  "title": "Mars Climate Orbiter: două unități, o sondă pierdută",
+  "excerpt": "În 1999, un program a dat numerele în livre, iar altul le-a citit ca newtoni. O sondă s-a pierdut lângă Marte.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/mars-climate-orbiter-tests.webp",
+    "alt": "Tehnicieni în costume albe lucrează la Mars Climate Orbiter înainte de lansare, în 1998",
+    "credit": "NASA",
+    "source": "https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg",
+    "license": "Domeniu public",
+    "focus": "50% 40%"
+  },
+  "fullText": "Kilometri sau mile? Kilograme sau livre? În bucătărie, o asemenea încurcătură poate strica un tort. În 1999, a pierdut o sondă spațială.\n\nNASA a lansat Mars Climate Orbiter pe 11 decembrie 1998. Trebuia să fie primul satelit meteo la o altă planetă. Trebuia și să transmită mai departe mesajele unei a doua sonde, Mars Polar Lander.\n\nDrumul a durat mai bine de nouă luni. Pe 23 septembrie 1999, sonda și-a pornit motorul principal. Trebuia să încetinească și să intre pe orbită în jurul lui Marte. Semnalul a dispărut când a trecut în spatele planetei. Echipa l-a tot căutat, dar nu s-a mai întors niciodată. Misiunea costase 125 de milioane de dolari.\n\nSonda ajunsese mult prea aproape. A coborât la vreo 60 de kilometri de sol, mult mai jos decât era planul. Acolo, până și aerul subțire al lui Marte a fost prea mult pentru ea.\n\nDe ce? Pe drum, sonda își dădea mici impulsuri cu niște motoare-rachetă mici. Navigatorii de pe Pământ trebuiau să știe cât de puternic a fost fiecare impuls.\n\nNumărul îl trimitea un program de la Lockheed Martin, firma din Denver care construise sonda. Folosea o unitate englezească, bazată pe livră. Programul de la Jet Propulsion Laboratory, un centru NASA, îl citea ca pe o unitate metrică, bazată pe newton.\n\nNu e același lucru. O livră-forță înseamnă cam 4,45 newtoni. Așa că fiecare impuls părea de peste patru ori mai mic decât era. O greșeală mică nu conta mult. În luni de zbor, greșelile s-au adunat.\n\nRegula era clară: numerele trebuiau să fie metrice. Nimeni nu a verificat dacă sunt.\n\nAu existat și semne. Unii navigatori au văzut că traiectoria nu arată bine. Dar nu au folosit formularul oficial pentru îngrijorări, iar problema nu a fost rezolvată la timp.\n\nDupă pierdere, un șef de la NASA a spus un lucru important. Problema adevărată nu era greșeala. Era că verificările nu o prinseseră. Oamenii vor greși mereu. Un sistem bun le găsește greșelile.\n\nDacă scrii cod, iată un obicei mic din povestea asta. Pune unitatea în nume: distance_km, nu doar distance. Următorul om care îți citește codul îți va mulțumi."
+}

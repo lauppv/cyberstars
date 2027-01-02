@@ -2231,5 +2231,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "60% 35%"
     }
+  },
+  {
+    "slug": "mars-climate-orbiter-two-units",
+    "cat": "space",
+    "year": "1999",
+    "title": "Mars Climate Orbiter: two units, one lost spacecraft",
+    "excerpt": "In 1999, one program gave numbers in pounds and another read them as newtons. A spacecraft was lost at Mars.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/mars-climate-orbiter-tests.webp",
+      "alt": "Technicians in white suits work on the Mars Climate Orbiter before its launch, in 1998",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg",
+      "license": "Public domain",
+      "focus": "50% 40%"
+    }
   }
 ]

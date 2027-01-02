@@ -2231,5 +2231,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "60% 35%"
     }
+  },
+  {
+    "slug": "mars-climate-orbiter-two-units",
+    "cat": "space",
+    "year": "1999",
+    "title": "Mars Climate Orbiter: două unități, o sondă pierdută",
+    "excerpt": "În 1999, un program a dat numerele în livre, iar altul le-a citit ca newtoni. O sondă s-a pierdut lângă Marte.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/mars-climate-orbiter-tests.webp",
+      "alt": "Tehnicieni în costume albe lucrează la Mars Climate Orbiter înainte de lansare, în 1998",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 40%"
+    }
   }
 ]

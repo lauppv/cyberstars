@@ -1,0 +1,17 @@
+{
+  "slug": "mars-climate-orbiter-two-units",
+  "cat": "space",
+  "year": "1999",
+  "title": "Mars Climate Orbiter: two units, one lost spacecraft",
+  "excerpt": "In 1999, one program gave numbers in pounds and another read them as newtons. A spacecraft was lost at Mars.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/mars-climate-orbiter-tests.webp",
+    "alt": "Technicians in white suits work on the Mars Climate Orbiter before its launch, in 1998",
+    "credit": "NASA",
+    "source": "https://commons.wikimedia.org/wiki/File:Mars_Climate_Orbiter_during_tests.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%"
+  },
+  "fullText": "Kilometers or miles? Kilograms or pounds? In a kitchen, a mix-up like that can ruin a cake. In 1999, it lost a spacecraft.\n\nNASA launched the Mars Climate Orbiter on December 11, 1998. It was going to be the first weather satellite at another planet. It was also going to pass on messages from a second spacecraft, the Mars Polar Lander.\n\nThe trip took more than nine months. On September 23, 1999, the orbiter fired its main engine to slow down and go into orbit around Mars. Its signal disappeared as it went behind the planet. The team listened for it, but it never came back. The mission had cost 125 million dollars.\n\nThe spacecraft had come far too close. It ended up only about 60 kilometers above the surface, much lower than planned. There, even the thin air of Mars was too much for it.\n\nWhy? During the trip, the spacecraft made many little pushes with small rocket engines, called thrusters. The navigators on Earth had to know how strong each push was.\n\nA program from Lockheed Martin, the company in Denver that built the spacecraft, sent that number. It used an English unit, based on the pound. The program at NASA's Jet Propulsion Laboratory read it as a metric unit, based on the newton.\n\nThese are not the same. One pound of force is about 4.45 newtons. So every push looked more than four times smaller than it really was. One small error did not matter much. Over months of flying, the errors added up.\n\nThe rules were clear: the numbers had to be metric. Nobody checked that they were.\n\nThere were warnings, too. Some navigators saw that the path did not look right. But they did not use the official form for their concerns, and the problem was not solved in time.\n\nAfter the loss, a NASA leader said something important. The real problem was not the error. It was that the checks did not catch it. People will always make mistakes. A good system finds them.\n\nIf you write code, here is a small habit from this story. Put the unit in the name: distance_km, not just distance. The next person who reads your code will thank you."
+}
