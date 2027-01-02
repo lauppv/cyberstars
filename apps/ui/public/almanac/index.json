@@ -1632,5 +1632,21 @@
       "license": "CC BY-SA 2.0 fr",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
     }
+  },
+  {
+    "slug": "et-the-game-buried-in-the-desert",
+    "cat": "games",
+    "year": "1982",
+    "title": "E.T. for Atari: five weeks, a flop and a legend in the desert",
+    "excerpt": "A game made in five weeks, a rubbish dump in New Mexico and a legend about millions of copies. What is true?",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/et-atari-dig.webp",
+      "alt": "Two workers with shovels dig through old rubbish at the Alamogordo dump while people watch",
+      "credit": "Taylorhatmaker",
+      "source": "https://commons.wikimedia.org/wiki/File:Atari_E.T._Dig-_Alamogordo,_New_Mexico_(14039327125)_edit.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 ]
