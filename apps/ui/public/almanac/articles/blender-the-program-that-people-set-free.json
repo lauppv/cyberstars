@@ -1,0 +1,18 @@
+{
+  "slug": "blender-the-program-that-people-set-free",
+  "cat": "oss",
+  "year": "2002",
+  "title": "Blender: how people paid 100,000 euros to free a program",
+  "excerpt": "In 2002, a 3D program was stuck in a company that had closed. Its users paid 100,000 euros to set it free.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/ton-roosendaal-2008.webp",
+    "alt": "Ton Roosendaal, who created Blender, at a conference in Amsterdam in 2008",
+    "credit": "Kennisland",
+    "source": "https://commons.wikimedia.org/wiki/File:Ton_Roosendaal_-_Economies_of_the_Commons_2008_-_2008-04-11.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "40% 35%"
+  },
+  "fullText": "In March 2025, a film about a black cat won an Oscar. It is called Flow, and it comes from Latvia. It was made with Blender, a free program for 3D animation. But more than twenty years earlier, Blender almost disappeared.\n\nThe story begins in the Netherlands. In the late 1980s, Ton Roosendaal started an animation studio called NeoGeo. The studio needed its own tools, and Roosendaal worked on its software. One of those tools became Blender.\n\nIn 1998, he started a new company for Blender. It was called Not a Number, or NaN for short. People could get the program for free. The company tried to earn money around it, but the business did not work well enough.\n\nIn March 2002, the owners decided to close the company that made Blender. They asked a court to declare it bankrupt. This means that a company cannot pay its debts. All work on Blender stopped.\n\nThere was also a bigger problem. The investors, the people who had put money into the company, controlled the code. Roosendaal could not simply take it with him.\n\nSo he started the Blender Foundation, an organisation that does not work for profit. In July 2002, the investors agreed to a deal. If the foundation paid them 100,000 euros, Blender could become open source. Open source means that other people may read and change the code.\n\nWhere could a new foundation find so much money? It asked the people who cared about Blender. The campaign was called Free Blender. Users and fans sent money, and the foundation reached its goal.\n\nOn 13 October 2002, Blender came out under the GPL. This licence lets anyone use, study, change and share a program. The code could now stay open for everyone.\n\nBlender did not die. People in many countries kept working on it, together with the foundation. It grew from a studio's own tool into a program that can make whole films.\n\nThe people who sent money in 2002 did not buy Blender for themselves. They paid to open it to everyone. Years later, that included a director from Latvia with a story about a cat."
+}

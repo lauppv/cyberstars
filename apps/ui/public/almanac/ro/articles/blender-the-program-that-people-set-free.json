@@ -1,0 +1,18 @@
+{
+  "slug": "blender-the-program-that-people-set-free",
+  "cat": "oss",
+  "year": "2002",
+  "title": "Blender: cum au plătit oamenii 100.000 de euro ca să elibereze un program",
+  "excerpt": "În 2002, un program 3D rămăsese blocat într-o firmă închisă. Utilizatorii au plătit 100.000 de euro ca să îl elibereze.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/ton-roosendaal-2008.webp",
+    "alt": "Ton Roosendaal, creatorul Blender, la o conferință din Amsterdam în 2008",
+    "credit": "Kennisland",
+    "source": "https://commons.wikimedia.org/wiki/File:Ton_Roosendaal_-_Economies_of_the_Commons_2008_-_2008-04-11.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "40% 35%"
+  },
+  "fullText": "În martie 2025, un film despre o pisică neagră a câștigat un Oscar. Se numește Flow și vine din Letonia. A fost făcut cu Blender, un program gratuit de animație 3D. Dar, cu peste douăzeci de ani înainte, Blender aproape a dispărut.\n\nPovestea începe în Olanda. La sfârșitul anilor '80, Ton Roosendaal a deschis un studio de animație numit NeoGeo. Studioul avea nevoie de unelte proprii, iar Roosendaal lucra la programele lui. Una dintre acele unelte a devenit Blender.\n\nÎn 1998, a deschis o firmă nouă pentru Blender. Se numea Not a Number, pe scurt NaN. Oamenii puteau lua programul gratuit. Firma încerca să câștige bani în jurul lui, dar afacerea nu a mers destul de bine.\n\nÎn martie 2002, proprietarii au hotărât să închidă firma care făcea Blender. Au cerut unui tribunal să o declare în faliment. Asta înseamnă că o firmă nu își mai poate plăti datoriile. Toată munca la Blender s-a oprit.\n\nMai era o problemă, și mai mare. Investitorii, adică oamenii care puseseră bani în firmă, aveau drepturile asupra codului. Roosendaal nu putea pur și simplu să îl ia cu el.\n\nAșa că a înființat Blender Foundation, o organizație care nu urmărește profitul. În iulie 2002, investitorii au acceptat o înțelegere. Dacă fundația le plătea 100.000 de euro, Blender putea deveni open source. Open source înseamnă că și alți oameni pot să citească și să modifice codul.\n\nDe unde putea o fundație nouă să ia atâția bani? I-a cerut oamenilor cărora le păsa de Blender. Campania s-a numit Free Blender. Utilizatorii și fanii au trimis bani, iar fundația și-a atins ținta.\n\nPe 13 octombrie 2002, Blender a apărut sub licența GPL. Această licență lasă pe oricine să folosească, să studieze, să modifice și să dea mai departe un program. Codul putea de acum să rămână deschis pentru toți.\n\nBlender nu a murit. Oameni din multe țări au lucrat mai departe la el, împreună cu fundația. Din unealta unui studio a ajuns un program cu care se pot face filme întregi.\n\nOamenii care au trimis bani în 2002 nu au cumpărat Blender doar pentru ei. Au plătit ca să fie deschis tuturor. Peste ani, de el s-a folosit și un regizor din Letonia, cu o poveste despre o pisică."
+}

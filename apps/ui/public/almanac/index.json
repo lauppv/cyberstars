@@ -2247,5 +2247,22 @@
       "license": "Public domain",
       "focus": "50% 40%"
     }
+  },
+  {
+    "slug": "blender-the-program-that-people-set-free",
+    "cat": "oss",
+    "year": "2002",
+    "title": "Blender: how people paid 100,000 euros to free a program",
+    "excerpt": "In 2002, a 3D program was stuck in a company that had closed. Its users paid 100,000 euros to set it free.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/ton-roosendaal-2008.webp",
+      "alt": "Ton Roosendaal, who created Blender, at a conference in Amsterdam in 2008",
+      "credit": "Kennisland",
+      "source": "https://commons.wikimedia.org/wiki/File:Ton_Roosendaal_-_Economies_of_the_Commons_2008_-_2008-04-11.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "40% 35%"
+    }
   }
 ]

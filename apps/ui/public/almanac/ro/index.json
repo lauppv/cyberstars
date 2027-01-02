@@ -2247,5 +2247,22 @@
       "license": "Domeniu public",
       "focus": "50% 40%"
     }
+  },
+  {
+    "slug": "blender-the-program-that-people-set-free",
+    "cat": "oss",
+    "year": "2002",
+    "title": "Blender: cum au plătit oamenii 100.000 de euro ca să elibereze un program",
+    "excerpt": "În 2002, un program 3D rămăsese blocat într-o firmă închisă. Utilizatorii au plătit 100.000 de euro ca să îl elibereze.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/ton-roosendaal-2008.webp",
+      "alt": "Ton Roosendaal, creatorul Blender, la o conferință din Amsterdam în 2008",
+      "credit": "Kennisland",
+      "source": "https://commons.wikimedia.org/wiki/File:Ton_Roosendaal_-_Economies_of_the_Commons_2008_-_2008-04-11.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "40% 35%"
+    }
   }
 ]
