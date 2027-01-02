@@ -2280,5 +2280,22 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "sqlite-the-small-database-inside-almost-everything",
+    "cat": "oss",
+    "year": "2000",
+    "title": "SQLite: the small database hiding in your phone",
+    "excerpt": "An error box on a navy project annoyed a programmer. So he wrote a small database that needs no server.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/richard-hipp-2009.webp",
+      "alt": "Richard Hipp, the creator of SQLite, standing above a city in 2009",
+      "credit": "D. Richard Hipp",
+      "source": "https://commons.wikimedia.org/wiki/File:D._Richard_Hipp,_2009%E5%B9%B4.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "42% 25%"
+    }
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "slug": "sqlite-the-small-database-inside-almost-everything",
+  "cat": "oss",
+  "year": "2000",
+  "title": "SQLite: the small database hiding in your phone",
+  "excerpt": "An error box on a navy project annoyed a programmer. So he wrote a small database that needs no server.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/richard-hipp-2009.webp",
+    "alt": "Richard Hipp, the creator of SQLite, standing above a city in 2009",
+    "credit": "D. Richard Hipp",
+    "source": "https://commons.wikimedia.org/wiki/File:D._Richard_Hipp,_2009%E5%B9%B4.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "42% 25%"
+  },
+  "fullText": "Richard Hipp had a small problem with a big database. In the year 2000, he was working on software for destroyers. These are warships, and his job was for the United States Navy.\n\nA database is an organised store of information that a computer can search. His program took its data from a database server. That is a separate program that must be running, so that other programs can ask it for data.\n\nSometimes the server did not work. Then Hipp's program showed a box on the screen, which said that it could not connect to the database. The problem was not in his program. Still, he later said, he was the one who got the call for help.\n\nSo he asked a simple question. Why do I need a server at all? He wanted a program that reads the data straight from the disk. He did not find one, so he decided to write it himself.\n\nThe result was SQLite. The first version came out in August 2000. It is not a server. It is a small library, a piece of code that becomes part of another program. It understands SQL, a language for asking a database questions. A whole database lives in one ordinary file, which you can copy like any other file. You can even move it to a different kind of computer, and it still works.\n\nHipp also did something unusual. He put the code in the public domain. This means that anyone can use it for any purpose, without paying and without asking.\n\nAnd people used it. Phones with Android have it inside, and so do iPhones. The Firefox browser uses it too. The Python language comes with it, ready to use. Its developers say that it is probably the most used database engine in the world.\n\nEven the Library of Congress in the United States noticed it. The library names SQLite files among the formats that it recommends for keeping sets of data.\n\nThe developers say that they plan to support SQLite until the year 2050. That is a long promise for software. By then, the program that began with an annoying error box will be fifty years old."
+}

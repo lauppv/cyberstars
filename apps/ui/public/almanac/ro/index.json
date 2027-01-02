@@ -2280,5 +2280,22 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
+  },
+  {
+    "slug": "sqlite-the-small-database-inside-almost-everything",
+    "cat": "oss",
+    "year": "2000",
+    "title": "SQLite: mica bază de date ascunsă în telefonul tău",
+    "excerpt": "Un mesaj de eroare dintr-un proiect pentru marină l-a enervat pe un programator. Așa a apărut o bază de date fără server.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/richard-hipp-2009.webp",
+      "alt": "Richard Hipp, creatorul SQLite, deasupra unui oraș, în 2009",
+      "credit": "D. Richard Hipp",
+      "source": "https://commons.wikimedia.org/wiki/File:D._Richard_Hipp,_2009%E5%B9%B4.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "42% 25%"
+    }
   }
 ]

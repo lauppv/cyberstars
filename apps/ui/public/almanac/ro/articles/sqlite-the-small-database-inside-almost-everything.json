@@ -1,0 +1,18 @@
+{
+  "slug": "sqlite-the-small-database-inside-almost-everything",
+  "cat": "oss",
+  "year": "2000",
+  "title": "SQLite: mica bază de date ascunsă în telefonul tău",
+  "excerpt": "Un mesaj de eroare dintr-un proiect pentru marină l-a enervat pe un programator. Așa a apărut o bază de date fără server.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/richard-hipp-2009.webp",
+    "alt": "Richard Hipp, creatorul SQLite, deasupra unui oraș, în 2009",
+    "credit": "D. Richard Hipp",
+    "source": "https://commons.wikimedia.org/wiki/File:D._Richard_Hipp,_2009%E5%B9%B4.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "42% 25%"
+  },
+  "fullText": "Richard Hipp avea o mică problemă cu o bază de date mare. În anul 2000, lucra la programe pentru distrugătoare. Acestea sunt nave de război, iar el lucra pentru marina americană.\n\nO bază de date este un loc în care informațiile sunt ținute ordonat și în care un calculator poate căuta. Programul lui își lua datele de la un server de baze de date. Acesta este un program separat, care trebuie să fie pornit ca alte programe să îi poată cere date.\n\nUneori serverul nu mergea. Atunci programul lui Hipp arăta pe ecran o fereastră care spunea că nu se poate conecta la baza de date. Problema nu era în programul lui. Totuși, povestea el mai târziu, pe el îl sunau să ajute.\n\nAșa că și-a pus o întrebare simplă. La ce îmi trebuie un server? Voia un program care să citească datele direct de pe disc. Nu a găsit unul, așa că a hotărât să îl scrie singur.\n\nRezultatul a fost SQLite. Prima versiune a apărut în august 2000. Nu este un server. Este o bibliotecă mică, adică o bucată de cod care devine parte din alt program. Înțelege SQL, un limbaj prin care îi pui întrebări unei baze de date. O bază de date întreagă stă într-un singur fișier obișnuit, pe care îl poți copia ca pe orice fișier. Îl poți muta chiar și pe alt fel de calculator, și tot merge.\n\nHipp a mai făcut un lucru neobișnuit. A pus codul în domeniul public. Asta înseamnă că oricine îl poate folosi în orice scop, fără să plătească și fără să ceară voie.\n\nȘi oamenii l-au folosit. Telefoanele cu Android îl au în ele, la fel și iPhone-urile. Îl folosește și browserul Firefox. Limbajul Python vine cu el, gata de folosit. Autorii spun că este probabil cel mai folosit motor de baze de date din lume.\n\nL-a observat până și Biblioteca Congresului din Statele Unite. Ea trece fișierele SQLite printre formatele pe care le recomandă pentru păstrarea seturilor de date.\n\nAutorii spun că vor să susțină SQLite până în anul 2050. E o promisiune lungă pentru un program. Atunci, programul care a pornit de la un mesaj de eroare enervant va împlini cincizeci de ani."
+}
