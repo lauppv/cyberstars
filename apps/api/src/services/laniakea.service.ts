@@ -71,19 +71,23 @@ const sourceOf = (q: Drawable) => questionOwner('', q.id).planet;
 // spread over the `round` the questions belong to: a template or a text with
 // more questions in it than the round has tests takes its share of each one.
 // The questions whose template and text have the most in the round tend to
-// come first, so the round's last tests aren't left with several of one. A
-// borrowed pool's test also takes an even share from each planet the round
+// come first, so the round's last tests aren't left with several of one. Not in
+// a pool borrowed from several planets: few get to the last tests of its long
+// round, and its first ones would hold hardly a question written by hand.
+// A borrowed pool's test also takes an even share from each planet the round
 // still has questions of, so it spreads over them. When the limits can't fill
 // the test, that share gives way, then the text one, then the template one.
 function fillTest(from: Drawable[], taken: Drawable[], n: number, round: Drawable[]): Drawable[] {
   const tests = Math.max(1, Math.ceil(round.length / n));
   const inTemplate = counter(round, (q) => q.template);
   const withText = counter(round, (q) => q.text);
-  const share = Math.ceil(n / new Set(round.map(sourceOf)).size);
+  const planets = new Set(round.map(sourceOf)).size;
+  const share = Math.ceil(n / planets);
+  const weight = (q: Drawable) => (planets > 1 ? 1 : inTemplate(q) * withText(q));
   // A random order, each question weighted by how much its template and its
   // text hold (Efraimidis and Spirakis' weighted sampling)
   const order = from
-    .map((q) => ({ q, key: Math.random() ** (1 / (inTemplate(q) * withText(q))) }))
+    .map((q) => ({ q, key: Math.random() ** (1 / weight(q)) }))
     .sort((a, b) => b.key - a.key)
     .map(({ q }) => q);
 

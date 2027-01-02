@@ -258,6 +258,26 @@ describe('drawQuestions', () => {
     }
   });
 
+  it('asks the questions written by hand as often as a borrowed pool holds them', () => {
+    // Twelve planets, each with 30 questions by hand and 70 from one template
+    // that ask with the text every planet uses
+    const course = Array.from({ length: 12 }, (_, p) => [
+      ...from(`p${p}`, 30),
+      ...Array.from({ length: 70 }, (_, i) => ({
+        id: `p${p}/made-${i}`,
+        template: `p${p}/made-${i % 10}`,
+        text: 'What does this print?',
+      })),
+    ]).flat();
+    const drawn = Array.from(
+      { length: 300 },
+      () => service.drawQuestions(course, [], 6).ids,
+    ).flat();
+    const byHand = drawn.filter((id) => !id.includes('/made-')).length;
+    // The pool's share is 30%
+    expect(byHand / drawn.length).toBeGreaterThan(0.25);
+  });
+
   it('keeps a small planet in the tests of a pool shared with big ones', () => {
     // A round's first tests: 2 each of 100, 100 and 12
     const chapter = [...from('big', 100), ...from('large', 100), ...from('small', 12)];
