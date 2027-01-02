@@ -5,8 +5,26 @@ import path from 'path';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'laniakea-quiz-'));
 vi.mock('./paths.js', () => ({ contentDir: () => dir }));
+// A small course: three chapters, the first and the last closed by a recap
+// with no questions of its own, then two projects
+const COURSE = [
+  'print',
+  'for',
+  'while',
+  'break',
+  'recap-loops',
+  'lists',
+  'recap-lists',
+  'dicts',
+  'recap-dicts',
+  'project-game',
+  'project-bank',
+];
+vi.mock('./laniakea-planets.js', () => ({
+  PLANET_LIST: COURSE.map((slug) => ({ slug, lessons: [slug] })),
+}));
 
-const { hasQuiz, loadQuiz, pairProblems, parseQuiz, quizFiles, quizSlugs } =
+const { hasQuiz, loadQuiz, pairProblems, parseQuiz, quizFiles, quizPlanets, quizSlugs } =
   await import('./laniakea-quiz.js');
 
 function question(i: number, over: Record<string, unknown> = {}) {
@@ -76,8 +94,8 @@ describe('parseQuiz', () => {
   it.each([
     [null, 'no questions list'],
     [{ questions: 'q1' }, 'no questions list'],
-    [{ templates: [] }, '0 questions, a test needs 10'],
-    [{ questions: pool(9) }, '9 questions, a test needs 10'],
+    [{ templates: [] }, '0 questions, a test needs 6'],
+    [{ questions: pool(5) }, '5 questions, a test needs 6'],
     [{ questions: [question(1, { id: 'Q 1' }), ...pool(10)] }, 'question 1 has a bad id'],
     [{ questions: [...pool(10), question(3)] }, 'question 11 repeats the id q3'],
     [{ questions: [question(1, { options: ['a', 'b'] }), ...pool(10)] }, 'q1 needs 4 options'],
@@ -168,6 +186,110 @@ describe('loading a lesson', () => {
     expect(quizFiles('for', 'ro')).toEqual({
       quiz: path.join(dir, 'ro', 'for-quiz.json'),
       made: path.join(dir, 'ro', 'for-quiz-made.json'),
+    });
+  });
+  describe('a planet with no questions of its own', () => {
+    const write = (name: string, content: unknown) =>
+      fs.writeFileSync(path.join(dir, name), JSON.stringify(content));
+
+    beforeAll(() => {
+      const made = pool().map((q) => ({ ...q, id: `br-loop-${q.id}` }));
+      write('break-quiz.json', { templates: [{ id: 'br-loop', kind: 'prints' }] });
+      write('break-quiz-made.json', { questions: made });
+      write('recap-lists-quiz.json', { questions: pool() });
+      write('project-game-quiz.json', { questions: pool() });
+    });
+
+    it("gives a recap the questions of its chapter's planets, each named by its planet", () => {
+      const spec = loadQuiz('recap-loops', 'en')!;
+      expect(spec.questions).toHaveLength(30);
+      expect(spec.questions.map((q) => q.id)).toEqual([
+        ...pool().map((q) => `print/${q.id}`),
+        ...pool().map((q) => `for/made-${q.id}`),
+        ...pool().map((q) => `break/br-loop-${q.id}`),
+      ]);
+      expect(new Set(spec.questions.map((q) => q.id)).size).toBe(30);
+    });
+
+    it('keeps a borrowed question as its planet has it, its template named by the planet too', () => {
+      const own = loadQuiz('break', 'en')!.questions[2];
+      const borrowed = loadQuiz('recap-loops', 'en')!.questions[22];
+      expect(borrowed).toEqual({ ...own, id: 'break/br-loop-q3', template: 'break/br-loop' });
+      expect(borrowed.kind).toBe('prints');
+      expect(loadQuiz('recap-loops', 'en')!.questions[0].template).toBe('print/q1');
+    });
+
+    it('reads each borrowed question in the page language, English where its planet has no translation', () => {
+      const en = loadQuiz('recap-loops', 'en')!;
+      const ro = loadQuiz('recap-loops', 'ro')!;
+      expect(ro.questions[0].text).toBe('Intrebarea 1?');
+      expect(ro.questions[10].text).toBe('Question 1?');
+      expect(pairProblems(en, ro)).toEqual([]);
+    });
+
+    it('gives a project the questions of every planet before it', () => {
+      const from = loadQuiz('project-bank', 'en')!.questions.map((q) => q.id.split('/')[0]);
+      expect([...new Set(from)]).toEqual([
+        'print',
+        'for',
+        'break',
+        'lists',
+        'recap-lists',
+        'project-game',
+      ]);
+      expect(from).toHaveLength(60);
+    });
+
+    it('leaves a recap or a project with a quiz file its own pool', () => {
+      expect(loadQuiz('recap-lists', 'en')!.questions.map((q) => q.id)).toEqual(
+        pool().map((q) => q.id),
+      );
+      expect(loadQuiz('project-game', 'ro')!.questions).toHaveLength(10);
+    });
+
+    it('has nothing for a planet whose sources have no questions, nor for a lesson', () => {
+      expect(loadQuiz('recap-dicts', 'en')).toBeNull();
+      expect(loadQuiz('recap-dicts', 'ro')).toBeNull();
+      expect(loadQuiz('dicts', 'en')).toBeNull();
+      expect(loadQuiz('recap-nothing', 'en')).toBeNull();
+    });
+
+    it('lists the planets a test can be opened on, in their order', () => {
+      expect(quizPlanets()).toEqual([
+        'print',
+        'for',
+        'break',
+        'recap-loops',
+        'lists',
+        'recap-lists',
+        'project-game',
+        'project-bank',
+      ]);
+      expect(quizSlugs()).not.toContain('recap-loops');
+      expect(hasQuiz('recap-loops')).toBe(false);
+    });
+
+    it('reads a pool once, and again when its files change', () => {
+      const first = loadQuiz('lists', 'en')!;
+      expect(loadQuiz('lists', 'en')).toBe(first);
+      const borrowed = loadQuiz('project-bank', 'en')!.questions.find((q) => q.id === 'lists/q1');
+      expect(loadQuiz('project-bank', 'en')!.questions).toContain(borrowed);
+
+      write('lists-quiz.json', { questions: pool(11) });
+      expect(loadQuiz('lists', 'en')!.questions).toHaveLength(11);
+      expect(loadQuiz('project-bank', 'en')!.questions).toHaveLength(61);
+      write('lists-quiz-made.json', { questions: [question(12)] });
+      expect(loadQuiz('lists', 'en')!.questions).toHaveLength(12);
+      expect(loadQuiz('project-bank', 'en')!.questions.at(-21)!.id).toBe('lists/q12');
+    });
+
+    it('gives a planet its questions as soon as one of its sources has some', () => {
+      expect(quizPlanets()).not.toContain('recap-dicts');
+      write('dicts-quiz.json', { questions: pool() });
+      expect(loadQuiz('recap-dicts', 'en')!.questions.map((q) => q.id)).toEqual(
+        pool().map((q) => `dicts/${q.id}`),
+      );
+      expect(quizPlanets()).toContain('recap-dicts');
     });
   });
 });

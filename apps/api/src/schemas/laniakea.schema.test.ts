@@ -23,10 +23,17 @@ describe('answerQuizSchema', () => {
     expect(answerQuizSchema.safeParse({ index: 9, choice: 3 }).success).toBe(true);
   });
 
+  it("leaves a question's place to the test, whatever its length", () => {
+    for (const index of [5, 9, 40]) {
+      expect(answerQuizSchema.safeParse({ index, reply: 0 }).success).toBe(true);
+    }
+  });
+
   it('refuses an answer without a reply, or one out of bounds', () => {
     for (const body of [
       { index: 0 },
-      { index: 10, reply: 0 },
+      { index: -1, reply: 0 },
+      { index: 1.5, reply: 0 },
       { index: 0, reply: -1 },
       { index: 0, reply: 1.5 },
       { index: 0, reply: 201 },

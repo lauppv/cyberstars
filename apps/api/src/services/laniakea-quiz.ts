@@ -1,7 +1,14 @@
 import fs from 'fs';
 import path from 'path';
-import { LANIAKEA_COURSE, QUIZ_LENGTH, QUIZ_OPTIONS } from '@cyberstars/shared/laniakea';
+import {
+  LANIAKEA_COURSE,
+  QUIZ_LENGTH,
+  QUIZ_OPTIONS,
+  borrowedId,
+  quizSources,
+} from '@cyberstars/shared/laniakea';
 import { contentDir } from './paths.js';
+import { PLANET_LIST } from './laniakea-planets.js';
 
 // A lesson's questions for Laniakea live next to it as <slug>-quiz.json, with
 // ro/<slug>-quiz.json in Romanian. They stay on the server like solutions (the
@@ -23,6 +30,10 @@ import { contentDir } from './paths.js';
 // make:quiz` runs them with Python and writes what they make to
 // <slug>-quiz-made.json beside the quiz file, in the same shape. A lesson's pool
 // is both files' questions, so a lesson may have only templates.
+//
+// A recap or a project planet with no quiz file borrows its pool from other
+// planets (quizSources): their questions as they are, each named by its planet
+// and its id there, `strings/q3`.
 export interface QuizQuestionSpec {
   id: string;
   text: string;
@@ -176,25 +187,92 @@ function readJson(file: string): unknown {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
 }
 
-// The lesson's questions in the page's language, the English ones when it has
-// no Romanian, or null when the lesson has none.
+// A lesson's pool as its files hold it, kept while they stay as they were: a
+// planet that borrows reads the pool of every planet it borrows from for each
+// answer. `lent` is the pool as another planet asks it.
+interface Kept {
+  stamp: string;
+  spec: QuizSpec;
+  lent?: PoolQuestion[];
+}
+
+const kept = new Map<string, Kept>();
+
+// What tells a file from its earlier self, or '' when it isn't there.
+function stampOf(file: string): string {
+  const stat = fs.statSync(file, { throwIfNoEntry: false });
+  return stat ? `${stat.mtimeMs}:${stat.size}` : '';
+}
+
+// The pool of the lesson's own files in one language, or null when it has no
+// quiz file in it.
+function ownPool(slug: string, lang: 'en' | 'ro'): Kept | null {
+  const files = quizFiles(slug, lang);
+  const quiz = stampOf(files.quiz);
+  if (!quiz) return null;
+  const stamp = `${quiz} ${stampOf(files.made)}`;
+  const hit = kept.get(files.quiz);
+  if (hit?.stamp === stamp) return hit;
+  const fresh = { stamp, spec: parseQuiz(readJson(files.quiz), readJson(files.made)) };
+  kept.set(files.quiz, fresh);
+  return fresh;
+}
+
+// The lesson's own pool in the page's language, the English one when it has
+// no Romanian.
+function ownQuiz(slug: string, lang: 'en' | 'ro'): Kept | null {
+  return (lang === 'ro' ? ownPool(slug, 'ro') : null) ?? ownPool(slug, 'en');
+}
+
+// A planet's questions as a planet that borrows them asks them: each, and its
+// template, named by the planet too, since ids repeat from lesson to lesson.
+function lent(planet: string, pool: Kept): PoolQuestion[] {
+  pool.lent ??= pool.spec.questions.map((q) => ({
+    ...q,
+    id: borrowedId(planet, q.id),
+    template: borrowedId(planet, q.template),
+  }));
+  return pool.lent;
+}
+
+const PLANET_ORDER = PLANET_LIST.map((p) => p.slug);
+
+// The planets whose questions a planet with none of its own asks.
+function sourcesOf(slug: string): string[] {
+  return quizSources(PLANET_ORDER, slug)?.planets ?? [];
+}
+
+// A planet's questions in the page's language, the English ones where there
+// is no Romanian: its lesson's own, else the ones it borrows, or null when it
+// has neither.
 export function loadQuiz(slug: string, lang: 'en' | 'ro'): QuizSpec | null {
-  for (const files of lang === 'ro'
-    ? [quizFiles(slug, 'ro'), quizFiles(slug, 'en')]
-    : [quizFiles(slug, 'en')]) {
-    if (fs.existsSync(files.quiz)) return parseQuiz(readJson(files.quiz), readJson(files.made));
-  }
-  return null;
+  const own = ownQuiz(slug, lang);
+  if (own) return own.spec;
+  const questions = sourcesOf(slug).flatMap((planet) => {
+    const pool = ownQuiz(planet, lang);
+    return pool ? lent(planet, pool) : [];
+  });
+  return questions.length > 0 ? { questions } : null;
 }
 
 export function hasQuiz(slug: string): boolean {
   return fs.existsSync(quizPath(slug, 'en'));
 }
 
-// The slugs of the lessons that have questions, read from the course's folder.
+// The slugs of the lessons that have questions of their own, read from the
+// course's folder.
 export function quizSlugs(): string[] {
   return fs
     .readdirSync(contentDir(LANIAKEA_COURSE))
     .filter((f) => f.endsWith(QUIZ_SUFFIX))
     .map((f) => f.slice(0, -QUIZ_SUFFIX.length));
+}
+
+// The planets a test can be opened on: those with questions of their own and
+// those that borrow from at least one of them.
+export function quizPlanets(): string[] {
+  const own = new Set(quizSlugs());
+  return PLANET_ORDER.filter(
+    (slug) => own.has(slug) || sourcesOf(slug).some((planet) => own.has(planet)),
+  );
 }
