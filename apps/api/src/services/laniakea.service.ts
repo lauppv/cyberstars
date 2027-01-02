@@ -8,6 +8,7 @@ import {
   QUIZ_RETRY_MS,
   QUIZ_SAME_TEXT,
   nextRecapAt,
+  questionOwner,
   type LaniakeaPlanet,
   type LaniakeaState,
   type QuizAnswer,
@@ -61,17 +62,24 @@ function counter(questions: Drawable[], key: (q: Drawable) => string) {
   return (q: Drawable) => counts.get(key(q)) ?? 0;
 }
 
+// The planet a question of a borrowed pool comes from. A planet's own
+// questions all come from one.
+const sourceOf = (q: Drawable) => questionOwner('', q.id).planet;
+
 // Fills a test of `n` with questions of `from` after those `taken`: no two
 // from one template and at most QUIZ_SAME_TEXT with the same text. The limits are
 // spread over the `round` the questions belong to: a template or a text with
 // more questions in it than the round has tests takes its share of each one.
 // The questions whose template and text have the most in the round tend to
-// come first, so the round's last tests aren't left with several of one. When
-// the limits can't fill the test, the text one gives way, then the template one.
+// come first, so the round's last tests aren't left with several of one. A
+// borrowed pool's test also takes an even share from each planet the round
+// still has questions of, so it spreads over them. When the limits can't fill
+// the test, that share gives way, then the text one, then the template one.
 function fillTest(from: Drawable[], taken: Drawable[], n: number, round: Drawable[]): Drawable[] {
   const tests = Math.max(1, Math.ceil(round.length / n));
   const inTemplate = counter(round, (q) => q.template);
   const withText = counter(round, (q) => q.text);
+  const share = Math.ceil(n / new Set(round.map(sourceOf)).size);
   // A random order, each question weighted by how much its template and its
   // text hold (Efraimidis and Spirakis' weighted sampling)
   const order = from
@@ -82,17 +90,25 @@ function fillTest(from: Drawable[], taken: Drawable[], n: number, round: Drawabl
   const test: Drawable[] = [];
   const templates = new Map<string, number>();
   const texts = new Map<string, number>();
+  const sources = new Map<string, number>();
   const add = (q: Drawable) => {
     test.push(q);
     templates.set(q.template, (templates.get(q.template) ?? 0) + 1);
     texts.set(q.text, (texts.get(q.text) ?? 0) + 1);
+    sources.set(sourceOf(q), (sources.get(sourceOf(q)) ?? 0) + 1);
   };
   taken.forEach(add);
   const templateFull = (q: Drawable) =>
     (templates.get(q.template) ?? 0) >= Math.ceil(inTemplate(q) / tests);
   const textFull = (q: Drawable) =>
     (texts.get(q.text) ?? 0) >= Math.max(QUIZ_SAME_TEXT, Math.ceil(withText(q) / tests));
-  for (const limits of [[templateFull, textFull], [templateFull], []]) {
+  const sourceFull = (q: Drawable) => (sources.get(sourceOf(q)) ?? 0) >= share;
+  for (const limits of [
+    [templateFull, textFull, sourceFull],
+    [templateFull, textFull],
+    [templateFull],
+    [],
+  ]) {
     for (const q of order) {
       if (test.length >= n) break;
       if (!test.includes(q) && !limits.some((full) => full(q))) add(q);

@@ -217,6 +217,82 @@ describe('drawQuestions', () => {
     expect(twice).toBeLessThan(25);
   });
 
+  // A pool borrowed from other planets: each question named by its planet
+  const from = (planet: string, count: number, text?: string) =>
+    hand(
+      Array.from({ length: count }, (_, i) => `${planet}/q${i}`),
+      text,
+    );
+  const planetsOf = (ids: string[]) => ids.map((id) => id.split('/')[0]);
+  const perPlanet = (ids: string[]) => {
+    const counts: Record<string, number> = {};
+    for (const planet of planetsOf(ids)) counts[planet] = (counts[planet] ?? 0) + 1;
+    return counts;
+  };
+
+  it("spreads a borrowed pool's test evenly over its planets", () => {
+    const chapter = [...from('lists', 20), ...from('tuples', 20), ...from('sets', 20)];
+    const six = ['a', 'b', 'c', 'd', 'e', 'f'].flatMap((planet) => from(planet, 20));
+    for (let i = 0; i < 100; i++) {
+      expect(perPlanet(service.drawQuestions(chapter, [], 6).ids)).toEqual({
+        lists: 2,
+        tuples: 2,
+        sets: 2,
+      });
+      expect(new Set(planetsOf(service.drawQuestions(six, [], 6).ids)).size).toBe(6);
+      expect(new Set(planetsOf(service.drawQuestions(chapter, [], 2).ids)).size).toBe(2);
+    }
+  });
+
+  it('takes no two questions from one planet when the pool has more planets than a test asks', () => {
+    const course = Array.from({ length: 30 }, (_, i) => from(`p${i}`, 10)).flat();
+    for (let i = 0; i < 100; i++) {
+      expect(new Set(planetsOf(service.drawQuestions(course, [], 6).ids)).size).toBe(6);
+    }
+  });
+
+  it('keeps a small planet in the tests of a pool shared with big ones', () => {
+    // A round's first tests: 2 each of 100, 100 and 12
+    const chapter = [...from('big', 100), ...from('large', 100), ...from('small', 12)];
+    let seen: string[] = [];
+    for (let test = 0; test < 6; test++) {
+      const drawn = service.drawQuestions(chapter, seen, 6);
+      expect(perPlanet(drawn.ids).small).toBe(2);
+      seen = [...seen, ...drawn.ids];
+    }
+    // The small planet's are all asked: the others fill the test
+    expect(perPlanet(service.drawQuestions(chapter, seen, 6).ids)).toEqual({ big: 3, large: 3 });
+  });
+
+  it('lets the even share give way before the text rule', () => {
+    // One planet has a single question left: the other gives five, and still no
+    // more of one text than a test takes
+    const pool = [...from('lists', 1), ...from('tuples', 5)];
+    const same = hand(
+      Array.from({ length: 8 }, (_, i) => `tuples/s${i}`),
+      'What does this print?',
+    );
+    for (let i = 0; i < 100; i++) {
+      const ids = service.drawQuestions([...pool, ...same], [], 6).ids;
+      expect(ids).toHaveLength(6);
+      expect(ids).toContain('lists/q0');
+      expect(ids.filter((id) => id.startsWith('tuples/s')).length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('asks every question of a borrowed pool once in a round, whatever its planets hold', () => {
+    const chapter = [...from('lists', 30), ...from('tuples', 12), ...from('sets', 18)];
+    let seen: string[] = [];
+    for (let test = 0; test < 10; test++) {
+      const drawn = service.drawQuestions(chapter, seen, 6);
+      expect(drawn.ids).toHaveLength(6);
+      expect(drawn.seen).toEqual(seen);
+      seen = [...seen, ...drawn.ids];
+    }
+    expect(new Set(seen).size).toBe(60);
+    expect(service.drawQuestions(chapter, seen, 6).seen).toEqual([]);
+  });
+
   it('starts a new round under the template rule too', () => {
     const pool = [...hand(letters(9)), ...made('t', 3)];
     const seen = pool.map((q) => q.id).filter((id) => id !== 'h0' && id !== 'h1');
