@@ -1,5 +1,10 @@
 import { Prisma } from '@prisma/client';
-import { QUIZ_OPTIONS, type QuizForm, type QuizReply } from '@cyberstars/shared/laniakea';
+import {
+  QUIZ_OPTIONS,
+  questionOwner,
+  type QuizForm,
+  type QuizReply,
+} from '@cyberstars/shared/laniakea';
 import { prisma } from '../config/db.js';
 
 // The test going on, as kept on the planet: its questions by id, each one's
@@ -28,9 +33,9 @@ export interface PlanetRow {
 
 export type PlanetChange = Partial<Omit<PlanetRow, 'lessonSlug'>>;
 
-// One new answer to a question of the planet, counted without who gave it:
-// `pick` is the option's place in the question's file, null when the question
-// wasn't asked with its options.
+// One new answer to a question of the planet's pool, by its id there, counted
+// without who gave it: `pick` is the option's place in the question's file,
+// null when the question wasn't asked with its options.
 export interface CountedAnswer {
   questionId: string;
   pick: number | null;
@@ -117,13 +122,16 @@ export function withPlanet<T>(
 }
 
 // Adds the answer to its question's counts, the question's row made by its
-// first answer. Postgres counts the array from 1.
+// first answer. A question the planet borrowed counts for the planet that owns
+// it, so a question has one row wherever it was asked. Postgres counts the
+// array from 1.
 async function countAnswer(
   tx: Prisma.TransactionClient,
   courseKey: string,
-  lessonSlug: string,
-  { questionId, pick, correct }: CountedAnswer,
+  askedOn: string,
+  { questionId: asked, pick, correct }: CountedAnswer,
 ): Promise<void> {
+  const { planet: lessonSlug, id: questionId } = questionOwner(askedOn, asked);
   const picks = Array.from({ length: QUIZ_OPTIONS }, (_, k) => (k === pick ? 1 : 0));
   if (pick === null) {
     await tx.$executeRaw`
