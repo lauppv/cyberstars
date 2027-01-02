@@ -7,6 +7,9 @@
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 @import '@fontsource-variable/jetbrains-mono/wght-italic.css';
 @import 'tailwindcss';
+/* Here and not in its component, which the prerendered landing page draws in
+   Node, where a CSS import fails */
+@import './pages/books/BookCover.css';
 
 /* The whole look lives in these tokens. Components reach for them rather than
    for raw colours, so a change of palette is a change made here */

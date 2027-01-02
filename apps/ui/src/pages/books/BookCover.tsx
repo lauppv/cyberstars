@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import type { Book } from '@cyberstars/shared/books';
 import { courseMeta, courseTitle } from '../../constants/courses';
 import { CourseMark } from '../../components/ui/CourseMark';
-import './BookCover.css';
 
 // A book's cover, drawn from its book.json in its course's colour: the course's
 // mark, the title and the authors. The small one, on the Books page, names the
