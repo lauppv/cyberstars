@@ -6,11 +6,14 @@ import {
   QUIZ_OUT,
   QUIZ_PASS,
   RECAP_DAYS,
+  borrowedId,
   nextRecapAt,
   planetChapters,
   planetLessons,
+  questionOwner,
   quizOut,
   quizPass,
+  quizSources,
   rankOf,
 } from './laniakea.js';
 
@@ -87,6 +90,67 @@ describe('planetChapters', () => {
       { slug: 'recap-if', planets: ['print', 'recap-if'] },
     ]);
     expect(planetChapters(['print', 'if'])).toEqual([]);
+  });
+});
+
+describe('quizSources', () => {
+  const course = [
+    'print',
+    'if',
+    'recap-if',
+    'for',
+    'while',
+    'recap-loops',
+    'project-a',
+    'project-b',
+  ];
+
+  it("gives a recap its chapter's other planets", () => {
+    expect(quizSources(course, 'recap-loops')).toEqual({
+      from: 'chapter',
+      planets: ['for', 'while'],
+    });
+    expect(quizSources(course, 'recap-if')).toEqual({ from: 'chapter', planets: ['print', 'if'] });
+  });
+
+  it('gives a project every planet before it', () => {
+    expect(quizSources(course, 'project-a')).toEqual({
+      from: 'before',
+      planets: ['print', 'if', 'recap-if', 'for', 'while', 'recap-loops'],
+    });
+    expect(quizSources(course, 'project-b')?.planets).toHaveLength(7);
+  });
+
+  it('gives none to a planet that teaches a lesson, nor to a slug that is no planet', () => {
+    expect(quizSources(course, 'while')).toBeNull();
+    expect(quizSources(course, 'recap-variables')).toBeNull();
+    expect(quizSources(course, 'project-c')).toBeNull();
+  });
+
+  it('gives a recap alone in its chapter, or a project that comes first, nothing to ask', () => {
+    expect(quizSources(['recap-if', 'print'], 'recap-if')).toEqual({
+      from: 'chapter',
+      planets: [],
+    });
+    expect(quizSources(['project-a', 'print'], 'project-a')).toEqual({
+      from: 'before',
+      planets: [],
+    });
+  });
+});
+
+describe('a borrowed question', () => {
+  it('is named by the planet that owns it and its id there', () => {
+    expect(borrowedId('strings', 'q3')).toBe('strings/q3');
+    expect(questionOwner('recap-strings', 'strings/q3')).toEqual({ planet: 'strings', id: 'q3' });
+    expect(questionOwner('recap-strings', borrowedId('split-join', 'sj-parts-0c7d7'))).toEqual({
+      planet: 'split-join',
+      id: 'sj-parts-0c7d7',
+    });
+  });
+
+  it("belongs to the planet it is asked on when the pool is the planet's own", () => {
+    expect(questionOwner('strings', 'q3')).toEqual({ planet: 'strings', id: 'q3' });
   });
 });
 

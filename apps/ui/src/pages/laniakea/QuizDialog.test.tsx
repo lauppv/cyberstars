@@ -63,6 +63,29 @@ describe('QuizDialog', () => {
     expect(screen.getAllByText('print')[0].tagName).toBe('CODE');
   });
 
+  it('says where the questions of a planet with none of its own come from', async () => {
+    service.startQuiz.mockResolvedValue(quiz({ from: 'chapter' }));
+    open();
+    expect(
+      await screen.findByText('Questions from every planet of this constellation'),
+    ).toBeInTheDocument();
+  });
+
+  it('says a project asks every planet before it', async () => {
+    service.startQuiz.mockResolvedValue(quiz({ from: 'before' }));
+    open();
+    expect(
+      await screen.findByText('Questions from every planet before this one'),
+    ).toBeInTheDocument();
+  });
+
+  it("says nothing of a planet's own questions", async () => {
+    service.startQuiz.mockResolvedValue(quiz());
+    open();
+    await screen.findByText('Question 1 of 6');
+    expect(screen.queryByText(/Questions from every planet/)).not.toBeInTheDocument();
+  });
+
   it('shows the right answer at once, then moves on', async () => {
     service.startQuiz.mockResolvedValue(quiz());
     service.answerQuiz.mockResolvedValue(reply({ reply: 0, correct: false, right: 1 }));
@@ -313,6 +336,25 @@ describe('QuizDialog feedback', () => {
         message:
           'B looks wrong\n\nQuestion 1: what does `print` do?\nprint("5")\nA. a1 (picked)\nB. b1 (right)\nC. c1\nD. d1',
       }),
+    );
+  });
+
+  it('names the planet a borrowed question belongs to', async () => {
+    const view = quiz({ from: 'chapter' });
+    view.questions[0].owner = 'split-join';
+    service.startQuiz.mockResolvedValue(view);
+    service.answerQuiz.mockResolvedValue(reply());
+    support.createTicket.mockResolvedValue({ ticketId: 4 });
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: /b1/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Something off/ }));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Typo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+
+    await waitFor(() =>
+      expect(support.createTicket).toHaveBeenCalledWith(
+        expect.objectContaining({ subject: 'Laniakea question: Print (split-join)' }),
+      ),
     );
   });
 

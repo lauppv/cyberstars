@@ -3,7 +3,7 @@ import { createAuthenticatedAgent, userIdFor } from './helpers.js';
 import { prisma } from '../../src/config/db.js';
 import { lessons } from '@cyberstars/content/curriculum';
 import { DAY_MS, LANIAKEA_COURSE, planetLessons } from '@cyberstars/shared/laniakea';
-import { hasQuiz, loadQuiz } from '../../src/services/laniakea-quiz.js';
+import { loadQuiz, quizPlanets } from '../../src/services/laniakea-quiz.js';
 import { tellOpenRecaps } from '../../src/services/laniakea-recaps.service.js';
 import type { StoredQuiz } from '../../src/repositories/laniakea.repository.js';
 
@@ -30,8 +30,10 @@ const PLANETS = planetLessons(
     .map((l) => l.slug),
 );
 
-// The first planet that has no questions yet, or none once every planet has them
-const BARE = PLANETS.find((p) => !hasQuiz(p.slug))?.slug;
+// The first planet that has no questions yet, its own or borrowed, or none once
+// every planet has them
+const withQuiz = new Set(quizPlanets());
+const BARE = PLANETS.find((p) => !withQuiz.has(p.slug))?.slug;
 
 async function student(done = FIRST_STEPS) {
   const s = await createAuthenticatedAgent();

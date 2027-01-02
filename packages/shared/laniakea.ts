@@ -41,6 +41,43 @@ export function planetChapters(planets: string[]): { slug: string; planets: stri
   return chapters;
 }
 
+// A recap lesson teaches nothing new and a project uses what came before it.
+// So a planet of either that has no questions of its own asks other planets':
+// a recap those of its chapter's other planets, a project those of every planet
+// before it. Any other planet asks only its own, so it has no sources.
+const PROJECT_PREFIX = 'project-';
+
+export type QuizSource = 'chapter' | 'before';
+
+export function quizSources(
+  planets: string[],
+  slug: string,
+): { from: QuizSource; planets: string[] } | null {
+  const at = planets.indexOf(slug);
+  if (at < 0) return null;
+  if (slug.startsWith(RECAP_PREFIX)) {
+    const chapter = planetChapters(planets).find((c) => c.slug === slug)!;
+    return { from: 'chapter', planets: chapter.planets.filter((p) => p !== slug) };
+  }
+  if (slug.startsWith(PROJECT_PREFIX)) return { from: 'before', planets: planets.slice(0, at) };
+  return null;
+}
+
+// In a pool borrowed from other planets a question is named by the planet that
+// owns it and its id there, so it keeps one name for good wherever it is
+// asked, and ids that repeat from lesson to lesson (q1) stay apart.
+const OWNER_MARK = '/';
+
+export function borrowedId(planet: string, id: string): string {
+  return planet + OWNER_MARK + id;
+}
+
+// The planet a question asked on `planet` belongs to, and its id there.
+export function questionOwner(planet: string, id: string): { planet: string; id: string } {
+  const at = id.indexOf(OWNER_MARK);
+  return at < 0 ? { planet, id } : { planet: id.slice(0, at), id: id.slice(at + 1) };
+}
+
 // The ranks a student climbs by conquering planets, each with the number of
 // planets that brings it. A planet is never lost, so neither is a rank.
 const RANKS = [
@@ -163,6 +200,8 @@ interface QuizQuestionBase {
   // What a program prints, shown under the code: the output the student has to
   // get with a line, a value or a whole program.
   output: string | null;
+  // The planet the question belongs to, when the planet tested borrowed it.
+  owner?: string;
 }
 
 // A question as the test asks it: with its options, in the order shown, which
@@ -187,6 +226,8 @@ export interface QuizAnswer {
 export interface QuizView {
   slug: string;
   mode: QuizMode;
+  // Where the questions come from, when the planet has none of its own.
+  from?: QuizSource;
   questions: QuizQuestion[];
   // The questions answered so far, in order: a test opened again picks up where
   // it was.

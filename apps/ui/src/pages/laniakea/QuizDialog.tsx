@@ -170,6 +170,9 @@ export function QuizDialog({
           <div className="min-w-0">
             <div className="lnk-label">{mode}</div>
             <h2 className="m-0 text-[17px] font-semibold truncate">{title}</h2>
+            {view?.from && (
+              <div className="text-[11px] lnk-dim">{t(`laniakea.quiz.from.${view.from}`)}</div>
+            )}
           </div>
           <button
             type="button"
@@ -337,7 +340,10 @@ export function QuizDialog({
                   key={shown}
                   look="laniakea"
                   prompt={t('feedback.question')}
-                  subject={t('feedback.questionSubject', { planet: title, path: slug })}
+                  subject={t('feedback.questionSubject', {
+                    planet: title,
+                    path: question.owner ?? slug,
+                  })}
                   context={asShown(question, answered)}
                 />
               </div>
