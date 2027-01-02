@@ -1584,5 +1584,22 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "mosaic-the-browser-that-brought-pictures-to-the-web",
+    "cat": "internet",
+    "year": "1993",
+    "title": "Mosaic: the browser that brought pictures to the Web",
+    "excerpt": "In 1993, a free program from a university in Illinois put pictures next to words. Many people met the Web with it.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/marc-andreessen-mosaic.webp",
+      "alt": "Marc Andreessen, one of the two makers of the first Mosaic, smiling in a white T-shirt (photo from 2008)",
+      "credit": "Joi",
+      "source": "https://commons.wikimedia.org/wiki/File:Marc_Andreessen_(1).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 30%"
+    }
   }
 ]

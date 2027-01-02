@@ -1584,5 +1584,22 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "mosaic-the-browser-that-brought-pictures-to-the-web",
+    "cat": "internet",
+    "year": "1993",
+    "title": "Mosaic: browserul care a adus pozele pe Web",
+    "excerpt": "În 1993, un program gratuit de la o universitate din Illinois a pus pozele lângă text. Așa au descoperit mulți Web-ul.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/marc-andreessen-mosaic.webp",
+      "alt": "Marc Andreessen, unul dintre cei doi autori ai primului Mosaic, zâmbind, într-un tricou alb (foto din 2008)",
+      "credit": "Joi",
+      "source": "https://commons.wikimedia.org/wiki/File:Marc_Andreessen_(1).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 30%"
+    }
   }
 ]

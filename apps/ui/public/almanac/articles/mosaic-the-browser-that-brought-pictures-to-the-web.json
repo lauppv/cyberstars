@@ -1,0 +1,18 @@
+{
+  "slug": "mosaic-the-browser-that-brought-pictures-to-the-web",
+  "cat": "internet",
+  "year": "1993",
+  "title": "Mosaic: the browser that brought pictures to the Web",
+  "excerpt": "In 1993, a free program from a university in Illinois put pictures next to words. Many people met the Web with it.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/marc-andreessen-mosaic.webp",
+    "alt": "Marc Andreessen, one of the two makers of the first Mosaic, smiling in a white T-shirt (photo from 2008)",
+    "credit": "Joi",
+    "source": "https://commons.wikimedia.org/wiki/File:Marc_Andreessen_(1).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 30%"
+  },
+  "fullText": "In the early 1990s, a web page was mostly text. There could be a picture, but you did not see it on the page. You had to click on a link. Then the picture opened in another window.\n\nThe Web itself was still new. Tim Berners-Lee invented it at CERN, a physics laboratory in Geneva. In 1990 he also wrote a browser, a program for reading web pages. Other browsers followed. One of them was ViolaWWW, made for computers with Unix.\n\nAt the University of Illinois, a student named Marc Andreessen worked at the NCSA, a centre with very powerful computers. There he and a programmer, Eric Bina, built a new browser. They called it Mosaic. The first version came out in January 1993. It worked only on computers with Unix.\n\nMosaic showed pictures inside the page, next to the words. You did not need another window any more. Mosaic was also easy to install and to use. It was not the first browser with windows and a mouse. But it was the first one that became really popular.\n\nAndreessen also listened. He read the online groups where people talked about the Web. There he looked for problems to fix and for new ideas. So the program got better quickly. Late in 1993 came versions for Windows and Macintosh computers. For personal use, Mosaic was free. People could download it at home. In December 1993, the program was even in the business pages of The New York Times.\n\nAndreessen left the centre and started a company with a businessman, Jim Clark. Their browser, Netscape Navigator, came out in 1994. Soon people moved from Mosaic to Netscape. Even Microsoft's first Internet Explorer used technology from a company that sold its own Mosaic.\n\nOne small thing from those days is still with us. In February 1993, Andreessen suggested a new tag for pictures, called img. A tag is a short instruction in the code of a page. He sent the idea to an email list about the Web. Not everyone there was happy with it. He did not wait for them to agree. He and Bina put the tag into Mosaic. Web pages still use img today."
+}
