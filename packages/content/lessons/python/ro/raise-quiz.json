@@ -99,7 +99,7 @@
       "id": "ra-line",
       "text": "Ce afișează?",
       "code": "try:\n    raise ValueError(\"prea mare\")\n    print(\"dupa\")\nexcept ValueError as e:\n    print(e)",
-      "options": ["after", "prea mare", "prea mare\nafter", "ValueError"],
+      "options": ["dupa", "prea mare", "prea mare\ndupa", "ValueError"],
       "answer": 1
     },
     {
