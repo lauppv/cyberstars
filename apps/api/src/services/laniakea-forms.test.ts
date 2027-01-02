@@ -5,6 +5,7 @@ import {
   claimOf,
   formsOf,
   lineOf,
+  closestOrder,
   orderRight,
   puzzleLines,
   puzzleOf,
@@ -181,6 +182,19 @@ describe('orderRight', () => {
     )!;
     expect(orderRight(twice, [1, 0, 2, 3])).toBe(true);
     expect(orderRight(twice, [0, 2, 1, 3])).toBe(false);
+  });
+});
+
+describe('closestOrder', () => {
+  const puzzle = puzzleOf(sum())!;
+
+  it('gives the order with the most lines where they were put', () => {
+    expect(closestOrder(puzzle, [1, 0, 3, 2])).toEqual([1, 0, 2, 3]);
+    expect(closestOrder(puzzle, [0, 1, 3, 2])).toEqual([0, 1, 2, 3]);
+  });
+
+  it('gives the program as written when no other has more', () => {
+    expect(closestOrder(puzzle, [3, 2, 1, 0])).toEqual([0, 1, 2, 3]);
   });
 });
 

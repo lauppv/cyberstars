@@ -31,6 +31,7 @@ import { PLANET_LIST } from './laniakea-planets.js';
 import {
   assignForms,
   claimOf,
+  closestOrder,
   formsOf,
   lineOf,
   orderRight,
@@ -229,15 +230,11 @@ function answerOf(
     // The lines' places in the program, as shown and as the reply puts them
     const puzzle = puzzleOf(q)!;
     const lines = quiz.orders[index];
-    const correct =
-      showable(q, form, reply) &&
-      orderRight(
-        puzzle,
-        reply.map((place) => lines[place]),
-      );
+    const placed = showable(q, form, reply) ? reply.map((place) => lines[place]) : [];
     // Another order may print the same, so a right reply is its own right one
-    const asWritten = puzzle.lines.map((_, line) => lines.indexOf(line));
-    return { reply, correct, right: correct ? reply : asWritten };
+    if (orderRight(puzzle, placed)) return { reply, correct: true, right: reply };
+    const right = closestOrder(puzzle, placed).map((line) => lines.indexOf(line));
+    return { reply, correct: false, right };
   }
   if (form === 'true-false') {
     // True when the option the question was made with is the right one

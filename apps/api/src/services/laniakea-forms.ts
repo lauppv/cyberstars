@@ -112,6 +112,18 @@ export function orderRight(puzzle: Puzzle, placed: number[]): boolean {
   return puzzle.orders.some((order) => read(order) === given);
 }
 
+// The right order to show under the wrong order `placed`: of those that print
+// the same, the one with the most lines where `placed` has them, so a line that
+// stands well isn't marked as misplaced. The program as written when no other
+// has more.
+export function closestOrder(puzzle: Puzzle, placed: number[]): number[] {
+  const { lines, orders } = puzzle;
+  const inPlace = (order: number[]) =>
+    order.filter((line, at) => lines[line] === lines[placed[at]]).length;
+  const written = lines.map((_, line) => line);
+  return orders.reduce((best, o) => (inPlace(o) > inPlace(best) ? o : best), written);
+}
+
 // A question that can be turned into true or false: it is about what a program
 // prints, so each of its options makes a program with an output.
 function claimable(q: PoolQuestion): boolean {

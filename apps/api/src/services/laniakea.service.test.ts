@@ -995,14 +995,23 @@ describe('answerQuiz in other ways', () => {
 
   it('shows the program as written after a wrong order, and keeps the reply', async () => {
     puzzle('en');
-    expect(await service.answerQuiz(4, 'print', 3, [0, 1, 2, 3], NOW)).toMatchObject({
+    expect(await service.answerQuiz(4, 'print', 3, [1, 3, 0, 2], NOW)).toMatchObject({
       correct: false,
-      reply: [0, 1, 2, 3],
+      reply: [1, 3, 0, 2],
       right: [1, 3, 2, 0],
     });
-    expect(row.quiz!.answers[3]).toEqual([0, 1, 2, 3]);
+    expect(row.quiz!.answers[3]).toEqual([1, 3, 0, 2]);
     const view = await service.startQuiz(4, 'print', 'en', NOW);
-    expect(view.answers[3]).toEqual({ reply: [0, 1, 2, 3], correct: false, right: [1, 3, 2, 0] });
+    expect(view.answers[3]).toEqual({ reply: [1, 3, 0, 2], correct: false, right: [1, 3, 2, 0] });
+  });
+
+  it('shows, of the orders that print the same, the one closest to a wrong order', async () => {
+    puzzle('en');
+    // b, a, print, total: only the last two are misplaced, since b may come first
+    expect(await service.answerQuiz(4, 'print', 3, [3, 1, 0, 2], NOW)).toMatchObject({
+      correct: false,
+      right: [3, 1, 2, 0],
+    });
   });
 
   it("refuses an order that isn't the shown lines' places, or no order at all", async () => {
