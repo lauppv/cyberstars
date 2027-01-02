@@ -94,11 +94,11 @@ function body(file) {
   return typeof file === 'string' ? file : Buffer.from(file.base64, 'base64');
 }
 
-async function serve(context, files, answers, practiceApi) {
+async function serve(context, files, answers, practiceApi, hold) {
   // A page closed while a request was still being answered (the next case,
   // a stuck page) must not take the run down with it
   await context.route('**/*', (route) =>
-    answer(route, files, answers, practiceApi).catch(() => {}),
+    answer(route, files, answers, practiceApi, hold).catch(() => {}),
   );
 }
 
@@ -126,7 +126,7 @@ function fixedAnswer(answers, method, href) {
 
 // Every request of the page: a file of the site, a fixed answer, or nothing
 // (async, so a throw comes back as a rejection the route catches)
-async function answer(route, files, answers, practiceApi) {
+async function answer(route, files, answers, practiceApi, hold) {
   const request = route.request();
   let url;
   try {
@@ -145,7 +145,7 @@ async function answer(route, files, answers, practiceApi) {
   const fixed = fixedAnswer(answers, request.method(), caseAddress(url.href, practiceApi));
   if (fixed) {
     // Held a while, so the page shows what it shows while it waits
-    if (fixed.delay > 0) await new Promise((done) => setTimeout(done, fixed.delay));
+    if (fixed.delay > 0) await hold(request, fixed.delay);
     return route.fulfill({
       status: fixed.status ?? 200,
       contentType: fixed.type ?? 'application/json',
@@ -713,7 +713,7 @@ async function act(page, step, nav, stepMs, clocked) {
   if ('wait' in step) {
     // A page with a fixed clock gets that time, its timers firing in order
     if (clocked) await page.clock.runFor(step.wait);
-    else await page.waitForTimeout(step.wait);
+    else await letPass(page, nav, step.wait);
     await settle(page, nav, stepMs);
     return { ok: true };
   }
@@ -866,6 +866,26 @@ async function quiet(page, nav, until) {
   }
 }
 
+// Lets a wait step's time pass, and the held answers due in it come. An answer
+// is held for time waited, not for time on the machine's clock: a slow machine
+// can take longer than that over the checks before the wait, which are to see
+// the page without it. What the page does with an answer takes no waited time
+async function letPass(page, nav, ms) {
+  const end = nav.waited + ms;
+  while (nav.waited < end) {
+    const from = Date.now();
+    await page.waitForTimeout(Math.min(20, end - nav.waited));
+    nav.waited = Math.min(end, nav.waited + Date.now() - from);
+    const due = [...nav.held].filter(([, answer]) => answer.at <= nav.waited);
+    for (const [request, answer] of due) {
+      nav.held.delete(request);
+      nav.inflight.add(request);
+      answer.come();
+    }
+    if (due.length > 0) await quiet(page, nav, Date.now() + QUIET_MS);
+  }
+}
+
 // Waits until the page has nothing left to load: a navigation the action
 // started (it shows up as a request first) and every file or fetch answer its
 // scripts asked for, then a moment for what they do with them. All of it is
@@ -911,6 +931,12 @@ async function runCase(browser, files, testCase, limits) {
   // `inflight` holds the requests not answered yet, `asked` counts all so far,
   // `loads` the pages loaded, `framed` those given their first frame
   const nav = { pending: false, inflight: new Set(), asked: 0, clocked, loads: 0, framed: 0 };
+  // The time the wait steps let pass so far, and the requests whose fixed
+  // answer is held until enough of it has: the other steps don't wait for them
+  nav.waited = 0;
+  nav.held = new Map();
+  const hold = (request, delay) =>
+    new Promise((come) => nav.held.set(request, { at: nav.waited + delay, come }));
   let crashed = false;
   let onCrash;
   const crash = new Promise((_, reject) => {
@@ -948,7 +974,7 @@ async function runCase(browser, files, testCase, limits) {
     },
   });
   try {
-    await serve(context, files, answers, limits.practiceApi);
+    await serve(context, files, answers, limits.practiceApi, hold);
     // A fixed date and time the page sees, standing still until a wait moves it
     if (clocked) {
       // Written without a zone, as the page's own time (UTC)
@@ -1000,7 +1026,10 @@ async function runCase(browser, files, testCase, limits) {
       nav.asked += 1;
       if (request.isNavigationRequest() && request.frame() === page.mainFrame()) nav.pending = true;
     });
-    const done = (request) => nav.inflight.delete(request);
+    const done = (request) => {
+      nav.held.delete(request);
+      nav.inflight.delete(request);
+    };
     page.on('requestfinished', done);
     page.on('requestfailed', done);
     page.on('load', () => {
