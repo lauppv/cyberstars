@@ -1520,5 +1520,21 @@
       "license": "Public domain",
       "focus": "50% 12%"
     }
+  },
+  {
+    "slug": "pong-the-tennis-game-that-stopped-because-it-was-full-of-coins",
+    "cat": "games",
+    "year": "1972",
+    "title": "Pong: the game that stopped because it was full of coins",
+    "excerpt": "Atari's first big hit began as a practice task. One day the machine stopped: it had too many coins inside.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/pong-prototype.webp",
+      "alt": "The first Pong machine, the one that was tried in the bar, in a museum display case in 2016",
+      "credit": "Frmorrison",
+      "source": "https://commons.wikimedia.org/wiki/File:Pong_prototype.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 ]

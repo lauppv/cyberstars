@@ -1520,5 +1520,21 @@
       "license": "Domeniu public",
       "focus": "50% 12%"
     }
+  },
+  {
+    "slug": "pong-the-tennis-game-that-stopped-because-it-was-full-of-coins",
+    "cat": "games",
+    "year": "1972",
+    "title": "Pong: jocul care s-a oprit pentru că era plin de monede",
+    "excerpt": "Primul mare succes Atari a început ca un exercițiu. Într-o zi, aparatul s-a blocat: avea prea multe monede.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/pong-prototype.webp",
+      "alt": "Primul aparat Pong, cel încercat în bar, într-o vitrină de muzeu, în 2016",
+      "credit": "Frmorrison",
+      "source": "https://commons.wikimedia.org/wiki/File:Pong_prototype.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
   }
 ]
