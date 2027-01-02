@@ -2075,5 +2075,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "rsa-the-lock-you-can-give-to-everybody",
+    "cat": "security",
+    "year": "1977",
+    "title": "RSA: a lock whose key you can show to everybody",
+    "excerpt": "Three people at MIT built it in 1977. In Britain, a young man had found it earlier, but it stayed secret.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/rsa-cryptographers-2008.webp",
+      "alt": "A talk in 2008: a host, then Diffie, Hellman, Rivest and Shamir on a stage",
+      "credit": "Dan Spisak",
+      "source": "https://commons.wikimedia.org/wiki/File:Cryptographers-2008.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 75%"
+    }
   }
 ]

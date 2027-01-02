@@ -1,0 +1,18 @@
+{
+  "slug": "rsa-the-lock-you-can-give-to-everybody",
+  "cat": "security",
+  "year": "1977",
+  "title": "RSA: a lock whose key you can show to everybody",
+  "excerpt": "Three people at MIT built it in 1977. In Britain, a young man had found it earlier, but it stayed secret.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/rsa-cryptographers-2008.webp",
+    "alt": "A talk in 2008: a host, then Diffie, Hellman, Rivest and Shamir on a stage",
+    "credit": "Dan Spisak",
+    "source": "https://commons.wikimedia.org/wiki/File:Cryptographers-2008.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "50% 75%"
+  },
+  "fullText": "You want to send a secret message to a friend. You put it in a box and lock it. Your friend needs the key to open the box. But how do you give your friend the key? Somebody could copy it on the way.\n\nFor a long time, secret codes had this problem. Both people needed the same key. A trusted person had to carry it, or the two had to meet first.\n\nIn 1976, Whitfield Diffie and Martin Hellman described a new idea. Use two keys. The public key locks a message, and everybody may see it. The private key opens it, and only you have it. It was a great idea, but they did not show a practical way to build it.\n\nThree people at MIT, a famous American university, tried: Ron Rivest, Adi Shamir and Leonard Adleman. Rivest and Shamir invented methods. Adleman was the mathematician, and he broke them.\n\nIn April 1977, they had a Passover dinner at a student's house. Late that night, Rivest had a new idea. This one was good. The method got the first letters of their family names: RSA.\n\nHow does it work? A prime number can be divided only by 1 and by itself, like 5 or 13. Take two very big primes and multiply them. This is easy for a computer. Now give somebody only the result and ask for the two primes. This is very, very hard. The result is part of the public key. The two primes stay secret.\n\nIn August 1977, the magazine Scientific American told its readers about RSA. There was a secret message and a prize of 100 dollars. Rivest thought that breaking it could take 40 quadrillion years. He was wrong. In April 1994, about 600 volunteers had the answer: \"The magic words are squeamish ossifrage.\"\n\nThe story has a second part. In Britain, a government office called GCHQ worked on secret codes. There, around 1970, James Ellis had the idea of public keys, but he could not find the mathematics. In 1973, a young mathematician, Clifford Cocks, heard about the problem. In one evening, he found a method much like RSA. He did not write it down that night. He kept it in his head.\n\nThe world could not know, because the work was secret. Only in December 1997 could Cocks talk about it in public. James Ellis had died a month before."
+}

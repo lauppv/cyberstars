@@ -1,0 +1,18 @@
+{
+  "slug": "rsa-the-lock-you-can-give-to-everybody",
+  "cat": "security",
+  "year": "1977",
+  "title": "RSA: lacătul a cărui cheie o poți arăta oricui",
+  "excerpt": "Trei oameni de la MIT l-au construit în 1977. Un tânăr britanic îl găsise mai devreme, dar a rămas secret.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/rsa-cryptographers-2008.webp",
+    "alt": "O discuție din 2008: un moderator, apoi Diffie, Hellman, Rivest și Shamir pe o scenă",
+    "credit": "Dan Spisak",
+    "source": "https://commons.wikimedia.org/wiki/File:Cryptographers-2008.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "50% 75%"
+  },
+  "fullText": "Vrei să trimiți un mesaj secret unui prieten. Îl pui într-o cutie și o încui. Prietenul are nevoie de cheie ca s-o deschidă. Dar cum îi dai cheia? Cineva o poate copia pe drum.\n\nMultă vreme, codurile secrete au avut problema asta. Amândoi aveau nevoie de aceeași cheie. O ducea un om de încredere sau cei doi trebuiau să se întâlnească înainte.\n\nÎn 1976, Whitfield Diffie și Martin Hellman au descris o idee nouă. Folosești două chei. Cheia publică încuie mesajul și o poate vedea oricine. Cheia privată îl deschide și o ai numai tu. Ideea era grozavă, dar ei nu au arătat o cale practică de a o construi.\n\nTrei oameni de la MIT, o universitate americană celebră, au încercat: Ron Rivest, Adi Shamir și Leonard Adleman. Rivest și Shamir inventau metode. Adleman era matematicianul și le spărgea.\n\nÎn aprilie 1977 au fost la o cină de Paște evreiesc, acasă la un student. Noaptea târziu, lui Rivest i-a venit o idee nouă. Asta era bună. Metoda a primit primele litere ale numelor lor de familie: RSA.\n\nCum funcționează? Un număr prim se împarte exact doar la 1 și la el însuși, ca 5 sau 13. Ia două numere prime foarte mari și înmulțește-le. Pentru un computer e ușor. Acum dă cuiva numai rezultatul și cere-i cele două numere prime. E foarte, foarte greu. Rezultatul face parte din cheia publică. Numerele prime rămân secrete.\n\nÎn august 1977, revista Scientific American le-a povestit cititorilor despre RSA. Era acolo un mesaj secret și un premiu de 100 de dolari. Rivest credea că spargerea lui putea dura 40 de milioane de miliarde de ani. S-a înșelat. În aprilie 1994, vreo 600 de voluntari aveau răspunsul: „The magic words are squeamish ossifrage”. Adică: cuvintele magice sunt „squeamish ossifrage”, două cuvinte englezești ciudate.\n\nPovestea are și o a doua parte. În Marea Britanie, o agenție a guvernului, GCHQ, se ocupa de coduri secrete. Acolo, pe la 1970, James Ellis a avut ideea cheilor publice, dar nu a găsit matematica potrivită. În 1973, un matematician tânăr, Clifford Cocks, a auzit de problemă. Într-o singură seară a găsit o metodă foarte asemănătoare cu RSA. Nu a notat-o în noaptea aceea. A ținut-o minte.\n\nLumea nu putea să afle, pentru că munca era secretă. Abia în decembrie 1997 a putut Cocks să vorbească public despre ea. James Ellis murise cu o lună înainte."
+}

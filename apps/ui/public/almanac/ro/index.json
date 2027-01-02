@@ -2075,5 +2075,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "rsa-the-lock-you-can-give-to-everybody",
+    "cat": "security",
+    "year": "1977",
+    "title": "RSA: lacătul a cărui cheie o poți arăta oricui",
+    "excerpt": "Trei oameni de la MIT l-au construit în 1977. Un tânăr britanic îl găsise mai devreme, dar a rămas secret.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/rsa-cryptographers-2008.webp",
+      "alt": "O discuție din 2008: un moderator, apoi Diffie, Hellman, Rivest și Shamir pe o scenă",
+      "credit": "Dan Spisak",
+      "source": "https://commons.wikimedia.org/wiki/File:Cryptographers-2008.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "focus": "50% 75%"
+    }
   }
 ]
