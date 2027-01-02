@@ -23,7 +23,7 @@ import * as progressRepo from '../repositories/progress.repository.js';
 import * as laniakeaRepo from '../repositories/laniakea.repository.js';
 import type { PlanetRow, StoredQuiz } from '../repositories/laniakea.repository.js';
 import { config } from '../config/index.js';
-import { loadQuiz, quizSlugs, type PoolQuestion, type QuizSpec } from './laniakea-quiz.js';
+import { loadQuiz, quizPlanets, type PoolQuestion, type QuizSpec } from './laniakea-quiz.js';
 import { PLANET_LIST } from './laniakea-planets.js';
 import {
   assignForms,
@@ -273,7 +273,7 @@ export async function getState(userId: number, now = new Date()): Promise<Laniak
     completedLessons(userId),
     laniakeaRepo.listPlanets(userId, LANIAKEA_COURSE),
   ]);
-  const quizzes = new Set(quizSlugs());
+  const quizzes = new Set(quizPlanets());
   const bySlug = new Map(rows.map((r) => [r.lessonSlug, r]));
   const day = dayMs();
   return {
@@ -289,8 +289,8 @@ export async function getState(userId: number, now = new Date()): Promise<Laniak
   };
 }
 
-// The lesson's questions, the English ones holding the ids and right answers
-// every language shares.
+// The planet's questions, its lesson's own or the ones it borrows, the English
+// ones holding the ids and right answers every language shares.
 function questionsFor(slug: string): QuizSpec {
   const spec = PLANETS.has(slug) ? loadQuiz(slug, 'en') : null;
   if (!spec) throw new AppError(404, 'This planet has no questions yet');

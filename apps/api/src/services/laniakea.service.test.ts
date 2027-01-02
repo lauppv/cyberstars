@@ -3,7 +3,7 @@ import type { CountedAnswer, PlanetRow, StoredQuiz } from '../repositories/lania
 
 const mockProgress = { getByCourse: vi.fn() };
 const mockRepo = { listPlanets: vi.fn(), withPlanet: vi.fn() };
-const mockQuiz = { loadQuiz: vi.fn(), quizSlugs: vi.fn() };
+const mockQuiz = { loadQuiz: vi.fn(), quizPlanets: vi.fn() };
 
 vi.mock('../repositories/progress.repository.js', () => mockProgress);
 vi.mock('../repositories/laniakea.repository.js', () => mockRepo);
@@ -79,7 +79,7 @@ beforeEach(() => {
   passes = [];
   mockProgress.getByCourse.mockResolvedValue(done(...FIRST_STEPS));
   mockQuiz.loadQuiz.mockImplementation((_slug: string, lang: string) => (lang === 'ro' ? RO : EN));
-  mockQuiz.quizSlugs.mockReturnValue(['print', 'if-else']);
+  mockQuiz.quizPlanets.mockReturnValue(['print', 'if-else']);
   mockRepo.listPlanets.mockResolvedValue([]);
   mockRepo.withPlanet.mockImplementation(
     async (

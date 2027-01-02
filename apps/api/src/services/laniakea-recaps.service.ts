@@ -4,7 +4,7 @@ import type { PlayerRow, RecapPlanet } from '../repositories/laniakea.repository
 import * as progressRepo from '../repositories/progress.repository.js';
 import * as notificationsService from './notifications.service.js';
 import { dayMs, onBoard } from './laniakea.service.js';
-import { quizSlugs } from './laniakea-quiz.js';
+import { quizPlanets } from './laniakea-quiz.js';
 import { today } from './visits.service.js';
 
 // Laniakea's recaps on the sidebar (CYB-98). A student whose recaps opened after
@@ -62,7 +62,7 @@ export async function tellOpenRecaps(now = new Date()): Promise<number> {
   );
   if (maybe.length === 0) return 0;
   const done = groupBy(await progressRepo.getCompletedOf(maybe, LANIAKEA_COURSE), (r) => r.userId);
-  const quizzes = new Set(quizSlugs());
+  const quizzes = new Set(quizPlanets());
   let told = 0;
   for (const userId of maybe) {
     // One student failing must not keep the notification from the rest.
