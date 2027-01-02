@@ -7,8 +7,11 @@ const REPLY_LINES = 200;
 const REPLY_ORDER = 20;
 const REPLY_LENGTH = 500;
 
+// `forms` names the ways of asking the page can show. Any short names do, so a
+// page newer than the server still opens a test.
 export const startQuizSchema = z.object({
   lang: z.enum(['en', 'ro']).optional(),
+  forms: z.array(z.string().max(30)).max(30).optional(),
 });
 
 // `index` is the question's place in the test, `reply` the option's or the

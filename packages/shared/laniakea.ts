@@ -81,8 +81,10 @@ export const QUIZ_SAME_TEXT = 3;
 // The ways a question can be asked: picking one of its four options, typing
 // the answer, clicking the line of the code the question asks for, putting a
 // program's lines in order, or saying whether a program prints what is shown.
-// A test mixes them, as far as its questions allow.
-export type QuizForm = 'choose' | 'type' | 'click-line' | 'order' | 'true-false';
+// A test mixes them, as far as its questions allow. The page names these when
+// it opens a test, so a page from before a way existed is never asked that way.
+export const QUIZ_FORMS = ['choose', 'type', 'click-line', 'order', 'true-false'] as const;
+export type QuizForm = (typeof QUIZ_FORMS)[number];
 
 // What a typed answer is: what the code prints, the value a variable holds at
 // the end, or the name of the error that stops the code.

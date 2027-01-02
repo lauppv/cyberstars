@@ -895,6 +895,14 @@ describe('answerQuiz in other ways', () => {
     }
   });
 
+  it('asks a new test only in the ways the page knows', async () => {
+    for (let i = 0; i < 20; i++) {
+      row = planet();
+      const view = await service.startQuiz(4, 'print', 'en', NOW, ['type', 'soon']);
+      for (const q of view.questions) expect(['choose', 'type']).toContain(q.form);
+    }
+  });
+
   it('asks at most one question of a drawn test as true or false', async () => {
     let asks = 0;
     for (let i = 0; i < 40; i++) {

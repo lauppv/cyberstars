@@ -3,6 +3,7 @@ import {
   DAY_MS,
   FOREVER_LEVEL,
   LANIAKEA_COURSE,
+  QUIZ_FORMS,
   QUIZ_IDLE_MS,
   QUIZ_LENGTH,
   QUIZ_OUT,
@@ -349,12 +350,14 @@ function questionsFor(slug: string): QuizSpec {
 
 // Opens a test on a planet, or the one already going on there, which picks up
 // where it was. The planet must be the student's to reach: the game unlocked and
-// its lessons completed.
+// its lessons completed. A new test asks only in the ways of `known`, those the
+// page can show.
 export async function startQuiz(
   userId: number,
   slug: string,
   lang: 'en' | 'ro',
   now = new Date(),
+  known: readonly string[] = QUIZ_FORMS,
 ): Promise<QuizView> {
   if (!PLANETS.has(slug)) throw new AppError(404, 'Planet not found');
   const done = await completedLessons(userId);
@@ -379,7 +382,8 @@ export async function startQuiz(
     const drawn = drawQuestions(spec.questions, row.seen, QUIZ_LENGTH);
     const ways = drawn.ids.map((id) => {
       const q = questionOf(spec, id)!;
-      return formsOf(q, questionOf(shown, id) ?? q);
+      const forms = formsOf(q, questionOf(shown, id) ?? q);
+      return forms.filter((form) => form === 'choose' || known.includes(form));
     });
     const forms = assignForms(ways);
     const order = spreadForms(forms);
