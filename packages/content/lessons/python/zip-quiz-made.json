@@ -1,0 +1,283 @@
+{
+  "note": "Made by npm run make:quiz from the templates in zip-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "zp-pairs-a81759",
+      "text": "What does this print?",
+      "code": "pilots = [\"Tommy\", \"Lance\"]\nships = [\"Apollo\", \"Vega\"]\nfor a, b in zip(pilots, ships):\n    print(a, b)",
+      "options": [
+        "Tommy Apollo\nLance Vega",
+        "Apollo Tommy\nVega Lance",
+        "Tommy\nLance",
+        "Tommy Vega"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-pairs-4e4d8d",
+      "text": "What does this print?",
+      "code": "colors = [\"red\", \"green\", \"blue\"]\nseats = [4, 2, 6]\nfor a, b in zip(colors, seats):\n    print(a, b)",
+      "options": [
+        "red 4\ngreen 2\nblue 6",
+        "4 red\n2 green\n6 blue",
+        "red\ngreen\nblue",
+        "red 2\ngreen 6"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-pairs-2eb8be",
+      "text": "What does this print?",
+      "code": "crew = [\"Ada\", \"Alan\", \"Grace\"]\nscores = [7, 9]\nfor a, b in zip(crew, scores):\n    print(a, b)",
+      "options": ["Ada 7\nAlan 9", "7 Ada\n9 Alan", "Ada\nAlan", "Ada 9"],
+      "answer": 0
+    },
+    {
+      "id": "zp-pairs-537b05",
+      "text": "What does this print?",
+      "code": "levels = [1, 2]\ntools = [\"drill\", \"rope\", \"lamp\"]\nfor a, b in zip(levels, tools):\n    print(a, b)",
+      "options": ["1 drill\n2 rope", "drill 1\nrope 2", "1\n2", "1 rope\n2 lamp"],
+      "answer": 0
+    },
+    {
+      "id": "zp-dict-holds-ad4a17",
+      "text": "What is in `stock` at the end?",
+      "code": "items = [\"fuel\", \"water\"]\ncounts = [40, 25]\nstock = dict(zip(items, counts))",
+      "options": [
+        "{'fuel': 40, 'water': 25}",
+        "{40: 'fuel', 25: 'water'}",
+        "{'fuel': 'fuel', 'water': 'water'}",
+        "{'fuel': 25}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-dict-holds-787eb0",
+      "text": "What is in `badges` at the end?",
+      "code": "codes = [\"a1\", \"b2\"]\nrooms = [\"lab\", \"gym\"]\nbadges = dict(zip(codes, rooms))",
+      "options": [
+        "{'a1': 'lab', 'b2': 'gym'}",
+        "{'lab': 'a1', 'gym': 'b2'}",
+        "{'a1': 'a1', 'b2': 'b2'}",
+        "{'a1': 'gym'}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-dict-holds-9e8beb",
+      "text": "What is in `scores` at the end?",
+      "code": "crew = [\"Ada\", \"Alan\", \"Grace\"]\npoints = [7, 9]\nscores = dict(zip(crew, points))",
+      "options": [
+        "{'Ada': 7, 'Alan': 9}",
+        "{7: 'Ada', 9: 'Alan'}",
+        "{'Ada': 'Ada', 'Alan': 'Alan', 'Grace': 'Grace'}",
+        "{'Ada': 9}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-next-a9db1b",
+      "text": "What does this print?",
+      "code": "heights = [100, 140, 130, 190]\nfor before, after in zip(heights, heights[1:]):\n    print(after - before)",
+      "options": ["40\n-10\n60", "-40\n10\n-60", "0\n0\n0\n0", "30\n50"],
+      "answer": 0
+    },
+    {
+      "id": "zp-next-e975b9",
+      "text": "What does this print?",
+      "code": "temps = [20, 25, 22]\nfor before, after in zip(temps, temps[1:]):\n    print(after - before)",
+      "options": ["5\n-3", "-5\n3", "0\n0\n0", "2"],
+      "answer": 0
+    },
+    {
+      "id": "zp-next-2d8200",
+      "text": "What does this print?",
+      "code": "speeds = [5, 9, 14, 10]\nfor before, after in zip(speeds, speeds[1:]):\n    print(after - before)",
+      "options": ["4\n5\n-4", "-4\n-5\n4", "0\n0\n0\n0", "9\n1"],
+      "answer": 0
+    },
+    {
+      "id": "zp-gap-137bb4",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "levels = [1, 2, 3]\nfor a, b in zip(levels, levels[___]):\n    print(a, b)",
+      "output": "1 2\n2 3",
+      "options": ["1:", "2:", ":1", ":-1"],
+      "answer": 0
+    },
+    {
+      "id": "zp-gap-63eeb6",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "colors = [\"red\", \"green\", \"blue\", \"red\"]\nfor a, b in zip(colors, colors[___]):\n    print(a, b)",
+      "output": "red green\ngreen blue\nblue red",
+      "options": ["1:", "2:", ":1", ":-1"],
+      "answer": 0
+    },
+    {
+      "id": "zp-gap-d51288",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "crew = [\"Ada\", \"Alan\", \"Grace\"]\nfor a, b in zip(crew, crew[___]):\n    print(a, b)",
+      "output": "Ada Alan\nAlan Grace",
+      "options": ["1:", "2:", ":1", ":-1"],
+      "answer": 0
+    },
+    {
+      "id": "zp-gap-666f1b",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "temps = [20, 25, 22, 30]\nfor a, b in zip(temps, temps[___]):\n    print(a, b)",
+      "output": "20 25\n25 22\n22 30",
+      "options": ["1:", "2:", ":1", ":-1"],
+      "answer": 0
+    },
+    {
+      "id": "zp-bad-total-613b14",
+      "text": "Which line stops this program from printing this?",
+      "code": "prices = [3, 5, 2]\ncounts = [2, 1, 4]\ntotal = 0\nfor a, b in zip(prices, prices):\n    total += a * b\nprint(\"Total:\", total)",
+      "output": "Total: 19",
+      "options": [
+        "for a, b in zip(prices, prices):",
+        "total = 0",
+        "counts = [2, 1, 4]",
+        "prices = [3, 5, 2]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-bad-total-e6694d",
+      "text": "Which line stops this program from printing this?",
+      "code": "weights = [10, 20]\nseats = [3, 7]\ntotal = 0\nfor a, b in zip(weights, weights):\n    total += a * b\nprint(\"Sum:\", total)",
+      "output": "Sum: 170",
+      "options": [
+        "for a, b in zip(weights, weights):",
+        "total = 0",
+        "seats = [3, 7]",
+        "weights = [10, 20]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-bad-total-e4c178",
+      "text": "Which line stops this program from printing this?",
+      "code": "hours = [8, 6, 4]\nrates = [5, 10, 20]\ntotal = 0\nfor a, b in zip(hours, hours):\n    total += a * b\nprint(\"Pay:\", total)",
+      "output": "Pay: 180",
+      "options": [
+        "for a, b in zip(hours, hours):",
+        "total = 0",
+        "rates = [5, 10, 20]",
+        "hours = [8, 6, 4]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-error-f7d0fc",
+      "text": "Which error stops this program?",
+      "code": "items = [\"fuel\", \"water\"]\ncounts = [40, 25]\nstock = dict(zip(items, counts))\nfor k, v in zip(items, counts):\n    print(stock[\"food\"])",
+      "options": ["KeyError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "zp-error-1e5c14",
+      "text": "Which error stops this program?",
+      "code": "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\nscores = dict(zip(crew, ages))\nfor k, v in zip(crew, ages):\n    print(k + v)",
+      "options": ["TypeError", "KeyError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "zp-error-049aef",
+      "text": "Which error stops this program?",
+      "code": "codes = [\"a1\", \"b2\"]\nrooms = [\"lab\", \"gym\"]\nbadges = dict(zip(codes, rooms))\nfor k, v in zip(codes, rooms):\n    print(k, room)",
+      "options": ["NameError", "KeyError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "zp-which-c5b3d0",
+      "text": "Which program shows this?",
+      "output": "Ada 36\nAlan 41",
+      "options": [
+        "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\nfor a, b in zip(crew, ages):\n    print(a, b)",
+        "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\nfor a, b in zip(ages, crew):\n    print(a, b)",
+        "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\nfor a, b in enumerate(crew):\n    print(a, b)",
+        "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\nfor a, b in zip(crew, ages):\n    print(a)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-which-f7db7a",
+      "text": "Which program shows this?",
+      "output": "Mars 2\nEarth 1",
+      "options": [
+        "planets = [\"Mars\", \"Earth\"]\nmoons = [2, 1]\nfor a, b in zip(planets, moons):\n    print(a, b)",
+        "planets = [\"Mars\", \"Earth\"]\nmoons = [2, 1]\nfor a, b in zip(moons, planets):\n    print(a, b)",
+        "planets = [\"Mars\", \"Earth\"]\nmoons = [2, 1]\nfor a, b in enumerate(planets):\n    print(a, b)",
+        "planets = [\"Mars\", \"Earth\"]\nmoons = [2, 1]\nfor a, b in zip(planets, moons):\n    print(a)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-which-a40751",
+      "text": "Which program shows this?",
+      "output": "fuel 40\nwater 25\nfood 10",
+      "options": [
+        "items = [\"fuel\", \"water\", \"food\"]\ncounts = [40, 25, 10]\nfor a, b in zip(items, counts):\n    print(a, b)",
+        "items = [\"fuel\", \"water\", \"food\"]\ncounts = [40, 25, 10]\nfor a, b in zip(counts, items):\n    print(a, b)",
+        "items = [\"fuel\", \"water\", \"food\"]\ncounts = [40, 25, 10]\nfor a, b in enumerate(items):\n    print(a, b)",
+        "items = [\"fuel\", \"water\", \"food\"]\ncounts = [40, 25, 10]\nfor a, b in zip(items, counts):\n    print(a)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-gap-line-3bbb41",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "crew = [\"Ada\", \"Alan\"]\nages = [36, 41]\n___\n    print(n, a, b)",
+      "output": "1 Ada 36\n2 Alan 41",
+      "options": [
+        "for n, (a, b) in enumerate(zip(crew, ages), start=1):",
+        "for n, a, b in enumerate(zip(crew, ages), start=1):",
+        "for n, (a, b) in enumerate(zip(crew, ages)):",
+        "for n, (a, b) in zip(crew, ages):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-gap-line-012c5b",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "pilots = [\"Tommy\", \"Lance\"]\nships = [\"Apollo\", \"Vega\"]\n___\n    print(n, a, b)",
+      "output": "1 Tommy Apollo\n2 Lance Vega",
+      "options": [
+        "for n, (a, b) in enumerate(zip(pilots, ships), start=1):",
+        "for n, a, b in enumerate(zip(pilots, ships), start=1):",
+        "for n, (a, b) in enumerate(zip(pilots, ships)):",
+        "for n, (a, b) in zip(pilots, ships):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-gap-line-664121",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "colors = [\"red\", \"blue\"]\nseats = [4, 6]\n___\n    print(n, a, b)",
+      "output": "1 red 4\n2 blue 6",
+      "options": [
+        "for n, (a, b) in enumerate(zip(colors, seats), start=1):",
+        "for n, a, b in enumerate(zip(colors, seats), start=1):",
+        "for n, (a, b) in enumerate(zip(colors, seats)):",
+        "for n, (a, b) in zip(colors, seats):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "zp-input-4c2c6b",
+      "text": "What did the user type?",
+      "code": "word = input()\nfor a, b in zip(word, word[1:]):\n    if a == b:\n        print(a)",
+      "output": "o",
+      "options": ["moon", "mono", "mall", "meet"],
+      "answer": 0
+    },
+    {
+      "id": "zp-input-af5341",
+      "text": "What did the user type?",
+      "code": "word = input()\nfor a, b in zip(word, word[1:]):\n    if a == b:\n        print(a)",
+      "output": "t",
+      "options": ["letter", "later", "sleep", "hello"],
+      "answer": 0
+    }
+  ]
+}
