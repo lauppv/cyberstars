@@ -85,7 +85,7 @@
     },
     {
       "id": "co-one-line",
-      "text": "Care linie adaugă 1 la numărul lui `cuvant`, chiar și prima oară?",
+      "text": "`numarate` e un dicționar obișnuit. Care linie adaugă 1 la numărul lui `cuvant`, chiar și prima oară?",
       "options": [
         "numarate[cuvant] = numarate[cuvant] + 1",
         "numarate[cuvant] = numarate.get(cuvant, 1)",

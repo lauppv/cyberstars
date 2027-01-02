@@ -80,7 +80,7 @@
     },
     {
       "id": "co-one-line",
-      "text": "Which line adds 1 to the count of `word`, even the first time?",
+      "text": "`counts` is a normal dictionary. Which line adds 1 to the count of `word`, even the first time?",
       "options": [
         "counts[word] = counts[word] + 1",
         "counts[word] = counts.get(word, 1)",
