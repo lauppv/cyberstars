@@ -9,6 +9,7 @@ import {
   QUIZ_SAME_TEXT,
   nextRecapAt,
   questionOwner,
+  quizSources,
   type LaniakeaPlanet,
   type LaniakeaState,
   type QuizAnswer,
@@ -36,6 +37,7 @@ import {
 } from './laniakea-forms.js';
 
 const PLANETS = new Map(PLANET_LIST.map((p) => [p.slug, p.lessons]));
+const PLANET_ORDER = PLANET_LIST.map((p) => p.slug);
 const FIRST_STEPS = PLANET_LIST[0].lessons;
 
 // A shorter day lets a recap be tried out on dev without waiting for it; prod
@@ -241,12 +243,24 @@ function quizView(
   spec: QuizSpec,
   shown: QuizSpec,
 ): QuizView {
+  // A test of borrowed questions says where they come from, and each one the
+  // planet it belongs to, for a report about it
+  const owners = quiz.ids.map((id) => questionOwner(slug, id).planet);
+  const from = owners.some((owner) => owner !== slug)
+    ? quizSources(PLANET_ORDER, slug)?.from
+    : undefined;
   return {
     slug,
     mode,
+    ...(from && { from }),
     questions: quiz.ids.map((_, i): QuizQuestion => {
       const q = shownAt(quiz, i, spec, shown);
-      const base = { text: q.text, code: q.code, output: q.output };
+      const base = {
+        text: q.text,
+        code: q.code,
+        output: q.output,
+        ...(owners[i] !== slug && { owner: owners[i] }),
+      };
       const form = formAt(quiz, i, q);
       if (form === 'type') return { ...base, form, typed: typedAnswer(q)! };
       if (form === 'click-line') return { ...base, form };

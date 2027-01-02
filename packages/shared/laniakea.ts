@@ -187,6 +187,8 @@ interface QuizQuestionBase {
   // What a program prints, shown under the code: the output the student has to
   // get with a line, a value or a whole program.
   output: string | null;
+  // The planet the question belongs to, when the planet tested borrowed it.
+  owner?: string;
 }
 
 // A question as the test asks it: with its options, in the order shown, which
@@ -211,6 +213,8 @@ export interface QuizAnswer {
 export interface QuizView {
   slug: string;
   mode: QuizMode;
+  // Where the questions come from, when the planet has none of its own.
+  from?: QuizSource;
   questions: QuizQuestion[];
   // The questions answered so far, in order: a test opened again picks up where
   // it was.

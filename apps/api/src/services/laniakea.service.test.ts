@@ -721,6 +721,85 @@ function kinds(word: string) {
   return base;
 }
 
+describe('a planet that borrows its questions', () => {
+  // The pool of a recap planet: twelve questions of each of two planets of
+  // its chapter, named by their planet
+  function borrowed(word: string) {
+    return {
+      questions: ['slicing-steps', 'split-join'].flatMap((owner) =>
+        spec(word).questions.map((q) => ({
+          ...q,
+          id: `${owner}/${q.id}`,
+          template: `${owner}/${q.template}`,
+          text: `${owner}: ${q.text}`,
+        })),
+      ),
+    };
+  }
+  const POOLS = { en: borrowed('Question'), ro: borrowed('Intrebarea') };
+
+  beforeEach(() => {
+    mockProgress.getByCourse.mockResolvedValue(
+      done(...FIRST_STEPS, 'recap-strings', 'project-bank-account'),
+    );
+    mockQuiz.loadQuiz.mockImplementation((slug: string, lang: 'en' | 'ro') =>
+      slug === 'print' ? (lang === 'ro' ? RO : EN) : POOLS[lang],
+    );
+    row = planet({ lessonSlug: 'recap-strings' });
+  });
+
+  it("says a recap asks its chapter's planets, and which planet each question is from", async () => {
+    const view = await service.startQuiz(4, 'recap-strings', 'ro', NOW);
+
+    expect(view.from).toBe('chapter');
+    const { ids } = row.quiz!;
+    expect(ids.every((id) => /^(slicing-steps|split-join)\/q\d+$/.test(id))).toBe(true);
+    view.questions.forEach((q, i) => {
+      const [owner, id] = ids[i].split('/');
+      expect(q.owner).toBe(owner);
+      expect(q.text).toBe(`${owner}: Intrebarea ${id.slice(1)}?`);
+    });
+    const fromFirst = ids.filter((id) => id.startsWith('slicing-steps/')).length;
+    expect(fromFirst).toBe(ids.length / 2);
+  });
+
+  it('says a project asks every planet before it', async () => {
+    const view = await service.startQuiz(4, 'project-bank-account', 'en', NOW);
+    expect(view.from).toBe('before');
+  });
+
+  it("says nothing of a planet's own questions", async () => {
+    row = planet();
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view).not.toHaveProperty('from');
+    expect(view.questions.every((q) => !('owner' in q))).toBe(true);
+  });
+
+  it('checks an answer, counts it by its borrowed name and remembers it as seen', async () => {
+    await service.startQuiz(4, 'recap-strings', 'en', NOW);
+    const { ids, orders } = row.quiz!;
+    const right = orders[0].indexOf(0);
+
+    const hit = await service.answerQuiz(4, 'recap-strings', 0, right, NOW);
+
+    expect(hit).toMatchObject({ correct: true, right, status: 'active' });
+    expect(counted).toEqual([{ questionId: ids[0], pick: 0, correct: true }]);
+    expect(row.seen).toEqual([ids[0]]);
+  });
+
+  it('picks the test up where it was, with the same questions', async () => {
+    const first = await service.startQuiz(4, 'recap-strings', 'en', NOW);
+    const again = await service.startQuiz(
+      4,
+      'recap-strings',
+      'en',
+      new Date(NOW.getTime() + 60_000),
+    );
+    expect(again).toEqual(first);
+    expect(written).toBeNull();
+  });
+});
+
 describe('answerQuiz in other ways', () => {
   const EN_KINDS = kinds('Question');
   const RO_KINDS = kinds('Intrebarea');

@@ -1229,6 +1229,10 @@
       "conquer": "Conquest",
       "recap": "Recap",
       "practice": "Practice",
+      "from": {
+        "chapter": "Questions from every planet of this constellation",
+        "before": "Questions from every planet before this one"
+      },
       "shields": "Planet's shields",
       "ship": "Your ship",
       "question": "Question {{n}} of {{total}}",

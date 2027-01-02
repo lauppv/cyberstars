@@ -1278,6 +1278,10 @@
       "conquer": "Cucerire",
       "recap": "Recapitulare",
       "practice": "Exercițiu",
+      "from": {
+        "chapter": "Întrebări de pe toate planetele acestei constelații",
+        "before": "Întrebări de pe toate planetele dinaintea acesteia"
+      },
       "shields": "Scuturile planetei",
       "ship": "Nava ta",
       "question": "Întrebarea {{n}} din {{total}}",
