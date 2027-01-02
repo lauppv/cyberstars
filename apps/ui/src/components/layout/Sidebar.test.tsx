@@ -116,7 +116,7 @@ describe('Sidebar', () => {
     );
     expect(groups).toEqual([
       ['Dashboard', 'Courses', 'Algorithms', 'Projects', 'Progress'],
-      ['Almanac', 'Books', 'Laniakea', 'Leaderboard'],
+      ['Almanac', 'Books', 'LaniakeaBeta', 'Leaderboard'],
       ['Messages', 'Connections'],
       ['Tutor'],
     ]);
@@ -136,11 +136,15 @@ describe('Sidebar', () => {
     renderSidebar();
     const row = screen.getByRole('link', { name: /Laniakea/ });
     expect(row).toHaveAttribute('href', '/laniakea');
+    expect(within(row).getByText('Beta')).toHaveAttribute(
+      'title',
+      expect.stringMatching(/^Still being built/),
+    );
     expect(row).toHaveTextContent('2 lessons to go');
-    // Under the name, and no tag at the end of the row
+    // Under the name, with the Beta tag at the end of the row
     const note = within(row).getByText('2 lessons to go');
     expect(note.previousElementSibling).toHaveTextContent(/^Laniakea$/);
-    expect(within(row).queryByText('Beta')).toBeNull();
+    expect(row.lastElementChild).toHaveTextContent(/^Beta$/);
   });
 
   it('drops the note once the game is open', () => {
@@ -154,14 +158,14 @@ describe('Sidebar', () => {
       isLoading: false,
     };
     renderSidebar();
-    expect(screen.getByRole('link', { name: /Laniakea/ })).toHaveTextContent(/^Laniakea$/);
+    expect(screen.getByRole('link', { name: /Laniakea/ })).toHaveTextContent(/^LaniakeaBeta$/);
   });
 
   it('says nothing about lessons left before progress has loaded', () => {
     h.auth = { user: USER };
     h.progress = { progressMap: {}, isLoading: true };
     renderSidebar();
-    expect(screen.getByRole('link', { name: /Laniakea/ })).toHaveTextContent(/^Laniakea$/);
+    expect(screen.getByRole('link', { name: /Laniakea/ })).toHaveTextContent(/^LaniakeaBeta$/);
   });
 
   it('keeps Laniakea from guests', () => {

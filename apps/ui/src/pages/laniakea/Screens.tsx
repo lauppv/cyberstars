@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Lock, Monitor, Play, Rocket } from 'lucide-react';
 import { rankOf, type LaniakeaPlanet, type LaniakeaState } from '@cyberstars/shared/laniakea';
 import { isOwned, statusOf } from './planetStatus';
+import { BetaBadge } from '../../components/ui/BetaBadge';
 
 export function LoadingScreen({ failed, onRetry }: { failed: boolean; onRetry: () => void }) {
   const { t } = useTranslation();
@@ -36,6 +37,9 @@ export function LockedScreen({ state }: { state: LaniakeaState }) {
   return (
     <div className="lnk-screen">
       <Lock size={34} className="mb-4 opacity-70" />
+      <div className="mb-3">
+        <BetaBadge hint={t('laniakea.betaHint')} />
+      </div>
       <h1>{t('laniakea.locked.title', { count: state.unlockAt })}</h1>
       <p>{t('laniakea.locked.body', { lessons: state.unlockAt })}</p>
       <div className="lnk-meter" aria-hidden="true">
@@ -110,6 +114,9 @@ export function IntroScreen({
         </div>
       )}
       <Rocket size={34} className="lnk-rocket mb-4 opacity-80" />
+      <div className="mb-3">
+        <BetaBadge hint={t('laniakea.betaHint')} />
+      </div>
       {owned === 0 ? (
         <>
           <h1>{t('laniakea.intro.title', { rank })}</h1>

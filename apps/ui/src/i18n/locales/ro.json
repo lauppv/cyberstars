@@ -1347,7 +1347,8 @@
       "covers_one": "Lecția 1",
       "covers_few": "Lecțiile 1–{{count}}",
       "covers_other": "Lecțiile 1–{{count}}"
-    }
+    },
+    "betaHint": "Încă în lucru: urmează întrebări pentru fiecare lecție și mai multe cursuri"
   },
   "code": {
     "run": "▶ Rulează",
