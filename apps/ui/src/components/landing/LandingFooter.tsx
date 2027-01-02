@@ -9,12 +9,13 @@ const footLink =
 
 // Sections of this page, each by its id and the heading it opens on
 // The site's public sections, real links so a search engine follows them from
-// the home page to every course, challenge, project and article
+// the home page to every course, challenge, project, article and book
 const PAGES = [
   ['/courses', 'nav.courses'],
   ['/algorithms', 'nav.algorithms'],
   ['/projects', 'nav.projects'],
   ['/almanac', 'nav.almanac'],
+  ['/books', 'nav.books'],
 ] as const;
 
 const SECTIONS = [

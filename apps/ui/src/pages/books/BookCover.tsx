@@ -20,7 +20,9 @@ export function BookCover({
     <div className={`book-cover book-cover-${size}`} style={{ ['--book-colour' as string]: color }}>
       <span className="book-cover-course">
         <CourseMark courseKey={book.course} size={size === 'large' ? 40 : 28} />
-        {size === 'small' && courseTitle(book.course, t)}
+        {size === 'small' && (
+          <span className="book-cover-course-name">{courseTitle(book.course, t)}</span>
+        )}
       </span>
       {size === 'large' ? (
         <h1 className="book-cover-title">{book.title}</h1>

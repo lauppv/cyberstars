@@ -480,6 +480,16 @@
         "title": "Proiecte",
         "text": "Construiești programe adevărate, pas cu pas: un clasament de fotbal, un joc de aventură în text și altele, în Python, C, Java și Linux. Testele îți spun când merge totul.",
         "picture": "Proiectul Clasamentul ligii în Python, ușor: cei șapte pași ai lui, primii trei bifați."
+      },
+      "books": {
+        "title": "Cărți de programare",
+        "text": "Le citești direct pe site: Think Python, Pro Git, Eloquent JavaScript și altele, aproape toate și în română.",
+        "picture": "Trei coperți de cărți: Think Python de Allen B. Downey, Pro Git de Scott Chacon și Ben Straub și Eloquent JavaScript de Marijn Haverbeke."
+      },
+      "laniakea": {
+        "title": "Laniakea",
+        "text": "Un joc în spațiu în care lecțiile sunt planete, deocamdată cele de Python. Termini lecția, zbori până acolo și treci un test scurt ca să cucerești planeta. Ai nevoie de cont.",
+        "picture": "Vederea de pe navă în Laniakea: o planetă în față, cu stelele în spatele ei."
       }
     },
     "free": {
@@ -523,7 +533,7 @@
       },
       "romanian": {
         "q": "E și în română?",
-        "a": "Da, site-ul, lecțiile și proiectele. Schimbi din EN și RO, sus."
+        "a": "Da, site-ul, lecțiile, proiectele și aproape toate cărțile. Schimbi din EN și RO, sus."
       }
     },
     "cta": {
@@ -1391,7 +1401,7 @@
       "covers_few": "Lecțiile 1–{{count}}",
       "covers_other": "Lecțiile 1–{{count}}"
     },
-    "betaHint": "Încă în lucru: urmează întrebări pentru fiecare lecție și mai multe cursuri"
+    "betaHint": "Încă în lucru: urmează planete din mai multe cursuri"
   },
   "code": {
     "run": "▶ Rulează",

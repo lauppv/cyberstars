@@ -448,6 +448,16 @@
         "title": "Projects",
         "text": "Build real programs step by step: a league table, a text adventure and more, in Python, C, Java and Linux. Tests tell you when it all works.",
         "picture": "The League Table project in Python, easy: its seven steps, the first three ticked off."
+      },
+      "books": {
+        "title": "Programming books",
+        "text": "Read them right on the site: Think Python, Pro Git, Eloquent JavaScript and more, almost all of them in Romanian too.",
+        "picture": "Three book covers: Think Python by Allen B. Downey, Pro Git by Scott Chacon and Ben Straub, and Eloquent JavaScript by Marijn Haverbeke."
+      },
+      "laniakea": {
+        "title": "Laniakea",
+        "text": "A space game where lessons are planets, for now those of Python. Finish a lesson, fly to its planet and pass a short test to conquer it. You need an account.",
+        "picture": "The view from the ship in Laniakea: a planet ahead, with the stars behind it."
       }
     },
     "free": {
@@ -491,7 +501,7 @@
       },
       "romanian": {
         "q": "Is it in Romanian?",
-        "a": "Yes, the site, the lessons and the projects. Switch with EN and RO at the top."
+        "a": "Yes, the site, the lessons, the projects and almost all the books. Switch with EN and RO at the top."
       }
     },
     "cta": {
@@ -1330,7 +1340,7 @@
       "covers_one": "Lesson 1",
       "covers_other": "Lessons 1–{{count}}"
     },
-    "betaHint": "Still being built: questions for every lesson and more courses are on the way"
+    "betaHint": "Still being built: planets from more courses are on the way"
   },
   "code": {
     "run": "▶ Run",

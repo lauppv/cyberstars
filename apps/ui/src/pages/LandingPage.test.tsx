@@ -147,6 +147,7 @@ describe('LandingPage', () => {
       ['Algorithms', '/algorithms'],
       ['Projects', '/projects'],
       ['Almanac', '/almanac'],
+      ['Books', '/books'],
     ]) {
       expect(foot.getByRole('link', { name })).toHaveAttribute('href', href);
     }
