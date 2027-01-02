@@ -2173,5 +2173,13 @@
       "source": "https://commons.wikimedia.org/wiki/File:The_Sounds_of_Earth_-_GPN-2000-001976.jpg",
       "license": "Public domain"
     }
+  },
+  {
+    "slug": "iloveyou-the-love-letter-that-broke-computers",
+    "cat": "security",
+    "year": "2000",
+    "title": "ILOVEYOU: the love letter that broke computers",
+    "excerpt": "In May 2000, an email said \"I love you\". Many people opened the file that came with it. It was not a letter.",
+    "readTime": "3 min"
   }
 ]
