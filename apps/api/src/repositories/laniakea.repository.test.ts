@@ -5,6 +5,7 @@ const tx = {
   $queryRaw: vi.fn(),
   $executeRaw: vi.fn(),
   laniakeaPlanet: { createMany: vi.fn(), update: vi.fn() },
+  laniakeaPlayer: { createMany: vi.fn(), update: vi.fn() },
   laniakeaPass: { create: vi.fn() },
 };
 
@@ -161,6 +162,91 @@ describe('withPlanet', () => {
     }));
 
     expect(tx.laniakeaPass.create).toHaveBeenCalledTimes(1);
+    expect(tx.laniakeaPass.create).toHaveBeenCalledWith({
+      data: { userId: 4, courseKey: 'python', lessonSlug: 'print', passedAt: NOW },
+    });
+  });
+});
+
+describe('withRecap', () => {
+  const RECAP = {
+    key: 'k1',
+    ids: ['q1', 'q2'],
+    slugs: ['print', 'print'],
+    orders: [
+      [0, 1, 2, 3],
+      [3, 2, 1, 0],
+    ],
+    answers: [],
+    planets: ['print'],
+    grown: [],
+  };
+  const planet = { lesson_slug: 'print', level: 2, passed_at: NOW, retry_at: null, seen: null };
+
+  function stored(player: { recap: unknown; recap_at: Date | null }, planets = [planet]) {
+    tx.$queryRaw.mockResolvedValueOnce([player]).mockResolvedValueOnce(planets);
+  }
+  const sqlOf = (call: number) => (tx.$queryRaw.mock.calls[call][0] as string[]).join('?');
+
+  it("makes the student's row if it is new, then locks it and the planets before deciding", async () => {
+    stored({ recap: RECAP, recap_at: NOW });
+    const decide = vi.fn(() => ({ change: null, result: 'kept' }));
+
+    expect(await repo.withRecap(4, 'python', decide)).toBe('kept');
+
+    expect(tx.laniakeaPlayer.createMany).toHaveBeenCalledWith({
+      data: [{ userId: 4 }],
+      skipDuplicates: true,
+    });
+    expect(sqlOf(0)).toMatch(/laniakea_players[^]*FOR UPDATE/);
+    expect(sqlOf(1)).toMatch(/laniakea_planets[^]*FOR UPDATE/);
+    expect(decide).toHaveBeenCalledWith({
+      recap: RECAP,
+      recapAt: NOW,
+      planets: [{ lessonSlug: 'print', level: 2, passedAt: NOW, retryAt: null, seen: [] }],
+    });
+    expect(tx.laniakeaPlayer.update).not.toHaveBeenCalled();
+    expect(tx.laniakeaPlanet.update).not.toHaveBeenCalled();
+  });
+
+  it('writes the test, a finished one as no test at all', async () => {
+    stored({ recap: null, recap_at: null });
+    await repo.withRecap(4, 'python', () => ({
+      change: { recap: { recap: RECAP, recapAt: NOW } },
+      result: null,
+    }));
+    stored({ recap: RECAP, recap_at: NOW });
+    await repo.withRecap(4, 'python', () => ({
+      change: { recap: { recap: null, recapAt: null } },
+      result: null,
+    }));
+
+    expect(tx.laniakeaPlayer.update.mock.calls.map(([call]) => call)).toEqual([
+      { where: { userId: 4 }, data: { recap: RECAP, recapAt: NOW } },
+      { where: { userId: 4 }, data: { recap: Prisma.DbNull, recapAt: null } },
+    ]);
+  });
+
+  it('writes each planet that changed, counts the answer and keeps the planets that grew', async () => {
+    stored({ recap: RECAP, recap_at: NOW });
+
+    await repo.withRecap(4, 'python', () => ({
+      change: {
+        planets: [{ lessonSlug: 'print', level: 3, passedAt: NOW, seen: ['q1', 'q2'] }],
+        counted: { lessonSlug: 'print', questionId: 'q2', pick: null, correct: true },
+        grew: [{ lessonSlug: 'print', passedAt: NOW }],
+      },
+      result: null,
+    }));
+
+    expect(tx.laniakeaPlayer.update).not.toHaveBeenCalled();
+    expect(tx.laniakeaPlanet.update).toHaveBeenCalledWith({
+      where: {
+        userId_courseKey_lessonSlug: { userId: 4, courseKey: 'python', lessonSlug: 'print' },
+      },
+      data: { level: 3, passedAt: NOW, seen: ['q1', 'q2'] },
+    });
+    expect(tx.$executeRaw.mock.calls[0].slice(1, 4)).toEqual(['python', 'print', 'q2']);
     expect(tx.laniakeaPass.create).toHaveBeenCalledWith({
       data: { userId: 4, courseKey: 'python', lessonSlug: 'print', passedAt: NOW },
     });

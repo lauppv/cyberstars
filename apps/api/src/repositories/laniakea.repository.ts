@@ -144,6 +144,106 @@ async function countAnswer(
       picks[${at}::int] = laniakea_question_stats.picks[${at}::int] + 1`;
 }
 
+// The recap going on, as kept on the student: a test like a planet's, each
+// question with the planet it is about, since it mixes the planets ready to
+// grow. `key` names it, so an answer meant for an earlier recap is told apart;
+// `planets` are the planets it is about, in the order they were picked, and
+// `grown` those of them that grew in it so far.
+export interface StoredRecap extends StoredQuiz {
+  key: string;
+  slugs: string[];
+  planets: string[];
+  grown: string[];
+}
+
+export interface RecapRow {
+  recap: StoredRecap | null;
+  recapAt: Date | null;
+  // Every planet the student has a row for.
+  planets: RecapPlanetRow[];
+}
+
+export type RecapPlanetRow = Pick<
+  PlanetRow,
+  'lessonSlug' | 'level' | 'passedAt' | 'retryAt' | 'seen'
+>;
+
+// What a step of the recap changes: the test itself (left as it is when not
+// given), planets by slug, the answer to count for its planet's question and
+// the planets that grew at `passedAt`.
+export interface RecapChange {
+  recap?: { recap: StoredRecap | null; recapAt: Date | null };
+  planets?: (Pick<PlanetRow, 'lessonSlug'> & Partial<Omit<RecapPlanetRow, 'lessonSlug'>>)[];
+  counted?: CountedAnswer & { lessonSlug: string };
+  grew?: { lessonSlug: string; passedAt: Date }[];
+}
+
+// Runs `decide` on the student's recap, with the student's row locked for the
+// transaction (made first if it is new), so two tabs take turns, and the
+// student's planets locked after it, so a test on one of them can't write its
+// questions seen in between. It says what to change and what to hand back; it
+// throws to change nothing.
+export function withRecap<T>(
+  userId: number,
+  courseKey: string,
+  decide: (row: RecapRow) => { change: RecapChange | null; result: T },
+): Promise<T> {
+  return prisma.$transaction(async (tx) => {
+    await tx.laniakeaPlayer.createMany({ data: [{ userId }], skipDuplicates: true });
+    const [player] = await tx.$queryRaw<{ recap: StoredRecap | null; recap_at: Date | null }[]>`
+      SELECT recap, recap_at FROM laniakea_players WHERE user_id = ${userId} FOR UPDATE`;
+    const planets = await tx.$queryRaw<
+      {
+        lesson_slug: string;
+        level: number;
+        passed_at: Date | null;
+        retry_at: Date | null;
+        seen: string[] | null;
+      }[]
+    >`
+      SELECT lesson_slug, level, passed_at, retry_at, seen FROM laniakea_planets
+      WHERE user_id = ${userId} AND course_key = ${courseKey}
+      ORDER BY lesson_slug
+      FOR UPDATE`;
+    const { change, result } = decide({
+      recap: player.recap,
+      recapAt: player.recap_at,
+      planets: planets.map((p) => ({
+        lessonSlug: p.lesson_slug,
+        level: p.level,
+        passedAt: p.passed_at,
+        retryAt: p.retry_at,
+        seen: p.seen ?? [],
+      })),
+    });
+    if (!change) return result;
+    if (change.recap) {
+      const { recap, recapAt } = change.recap;
+      await tx.laniakeaPlayer.update({
+        where: { userId },
+        data: {
+          recap: recap === null ? Prisma.DbNull : (recap as unknown as Prisma.InputJsonValue),
+          recapAt,
+        },
+      });
+    }
+    for (const { lessonSlug, ...data } of change.planets ?? []) {
+      await tx.laniakeaPlanet.update({
+        where: { userId_courseKey_lessonSlug: { userId, courseKey, lessonSlug } },
+        data,
+      });
+    }
+    if (change.counted) {
+      const { lessonSlug, ...counted } = change.counted;
+      await countAnswer(tx, courseKey, lessonSlug, counted);
+    }
+    for (const { lessonSlug, passedAt } of change.grew ?? []) {
+      await tx.laniakeaPass.create({ data: { userId, courseKey, lessonSlug, passedAt } });
+    }
+    return result;
+  });
+}
+
 // When each of the student's planets moved, for the activity heatmap and the streak
 export async function listPasses(userId: number): Promise<Date[]> {
   const rows = await prisma.laniakeaPass.findMany({
