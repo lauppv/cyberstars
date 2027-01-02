@@ -11,8 +11,8 @@ import {
 // What the app marks New for a while after it launches: Web Development (its
 // card on Courses), Projects and the Books (their sidebar rows), a course behind a feature (its
 // card on Courses) and a feature the landing page lists. Taking a key out
-// takes its marks away
-const MARKED_NEW: readonly FeatureKey[] = ['gitCourse', 'embeddedCourse', 'books'];
+// takes its marks away; nothing is marked today
+const MARKED_NEW: readonly FeatureKey[] = [];
 
 // New only once launched: while in preview it says Coming soon instead
 export function isMarkedNew(feature: FeatureKey): boolean {
@@ -20,9 +20,8 @@ export function isMarkedNew(feature: FeatureKey): boolean {
 }
 
 // Courses that got new lessons, marked on their card on Courses for a while
-// with "New lessons": Linux, rebuilt as a story (#602). Taking a key out
-// takes its mark away
-const NEW_LESSONS: readonly string[] = ['linux'];
+// with "New lessons". Taking a key out takes its mark away; none is marked today
+const NEW_LESSONS: readonly string[] = [];
 
 export function hasNewLessons(courseKey: string): boolean {
   return NEW_LESSONS.includes(courseKey) && !isClosedCourse(courseKey);

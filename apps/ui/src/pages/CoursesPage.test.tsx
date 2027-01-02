@@ -278,7 +278,7 @@ describe('CoursesPage', () => {
     }
   });
 
-  it('once launched shows Git like any other course, marked New', () => {
+  it('once launched shows Git like any other course', () => {
     const original = PREVIEW_FEATURES.gitCourse;
     PREVIEW_FEATURES.gitCourse = false;
     try {
@@ -291,7 +291,7 @@ describe('CoursesPage', () => {
       });
       renderPage('/courses/git');
       expect(within(setCard('Git')).queryByText('Coming soon')).toBeNull();
-      expect(within(setCard('Git')).getByText('New')).toBeInTheDocument();
+      expect(within(setCard('Git')).queryByText('New')).toBeNull();
       expect(screen.getByRole('link', { name: /Meet Git/ })).toBeInTheDocument();
     } finally {
       PREVIEW_FEATURES.gitCourse = original;
@@ -299,14 +299,14 @@ describe('CoursesPage', () => {
     }
   });
 
-  it('marks Linux with New lessons, and no other course', () => {
+  it('marks no course with New lessons', () => {
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse, linuxCourse],
       isLoading: false,
       refresh: vi.fn(),
     });
     renderPage();
-    expect(within(setCard('Linux')).getByText('New lessons')).toBeInTheDocument();
+    expect(within(setCard('Linux')).queryByText('New lessons')).toBeNull();
     expect(within(setCard('Python')).queryByText('New lessons')).toBeNull();
   });
 
@@ -346,7 +346,7 @@ describe('CoursesPage', () => {
     }
   });
 
-  it('once launched shows Embedded Programming like any other course, marked New', () => {
+  it('once launched shows Embedded Programming like any other course', () => {
     vi.stubEnv('PROD', true);
     mockUseCurriculum.mockReturnValue({
       courses: [pythonCourse, embeddedCourse],
@@ -359,7 +359,7 @@ describe('CoursesPage', () => {
         const { unmount } = renderPage('/courses/embedded');
         const card = setCard('Embedded Programming');
         expect(within(card).queryByText('Coming soon')).toBeNull();
-        expect(within(card).getByText('New')).toBeInTheDocument();
+        expect(within(card).queryByText('New')).toBeNull();
         expect(screen.getByRole('link', { name: /First Light/ })).toBeInTheDocument();
         unmount();
       }
