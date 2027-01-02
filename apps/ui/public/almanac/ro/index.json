@@ -2313,5 +2313,13 @@
       "license": "Domeniu public",
       "focus": "50% 35%"
     }
+  },
+  {
+    "slug": "grigore-moisil-and-the-first-computers",
+    "cat": "legends",
+    "year": "1957",
+    "title": "Grigore Moisil: logicianul care a sprijinit primele calculatoare",
+    "excerpt": "Un profesor de matematică studia logica și a ajutat România să înceapă să lucreze cu calculatoarele.",
+    "readTime": "2 min"
   }
 ]

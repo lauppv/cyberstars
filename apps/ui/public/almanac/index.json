@@ -2313,5 +2313,13 @@
       "license": "Public domain",
       "focus": "50% 35%"
     }
+  },
+  {
+    "slug": "grigore-moisil-and-the-first-computers",
+    "cat": "legends",
+    "year": "1957",
+    "title": "Grigore Moisil: a logician who backed Romania's first computers",
+    "excerpt": "A mathematics professor studied logic, and helped Romania start working with computers.",
+    "readTime": "2 min"
   }
 ]
