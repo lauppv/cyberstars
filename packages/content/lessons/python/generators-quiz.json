@@ -1,0 +1,252 @@
+{
+  "questions": [
+    {
+      "id": "ge-yield",
+      "text": "What does `yield` do in a generator?",
+      "options": [
+        "Hands out a value and pauses there",
+        "Ends the function for good",
+        "Prints a value on the screen",
+        "Sends a value to the next line"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ge-loop",
+      "text": "What does this print?",
+      "code": "def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\nfor n in countdown(3):\n    print(n)",
+      "options": ["3\n2\n1", "3", "3\n2\n1\n0", "[3, 2, 1]"],
+      "answer": 0
+    },
+    {
+      "id": "ge-call",
+      "text": "We call a generator function. What happens right away?",
+      "options": [
+        "Its code runs up to the end",
+        "We get the first value",
+        "We get a list with all the values",
+        "We get a generator object"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ge-next-list",
+      "text": "What does this print?",
+      "code": "def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\ntimer = countdown(3)\nprint(next(timer))\nprint(list(timer))",
+      "options": ["3\n[3, 2, 1]", "3\n[2, 1]", "3\n2", "[3, 2, 1]\n[]"],
+      "answer": 1
+    },
+    {
+      "id": "ge-stop",
+      "text": "Nothing is left in the generator `timer`. What does `next(timer)` do?",
+      "options": [
+        "Gives back None",
+        "Starts again from the first value",
+        "Stops with StopIteration",
+        "Gives the last value once more"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ge-default",
+      "text": "The generator has no values to give. What does this print?",
+      "code": "def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\nprint(next(countdown(0), \"nothing\"))",
+      "options": ["0", "None", "StopIteration", "nothing"],
+      "answer": 3
+    },
+    {
+      "id": "ge-once",
+      "text": "How many times is `starting` printed?",
+      "code": "def countdown(start):\n    print(\"starting\")\n    while start > 0:\n        yield start\n        start -= 1\n\nfor n in countdown(3):\n    pass",
+      "options": ["Once", "Twice", "Three times", "Never"],
+      "answer": 0
+    },
+    {
+      "id": "ge-forever",
+      "text": "A generator has `while True` in it. Why can our program still end?",
+      "options": [
+        "Python ends any loop after a while",
+        "True turns into False at the end",
+        "The generator pauses at each yield, and our loop can stop asking",
+        "A generator gives at most ten values"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ge-break",
+      "text": "Which squares are found? What does this print?",
+      "code": "def squares():\n    n = 1\n    while True:\n        yield n * n\n        n += 1\n\nfound = []\nfor s in squares():\n    if s > 10:\n        break\n    found.append(s)\nprint(found)",
+      "options": ["[1, 4, 9, 16]", "[1, 4]", "[1, 4, 9]", "[16]"],
+      "answer": 2
+    },
+    {
+      "id": "ge-return",
+      "text": "What does a `return` with no value do in a generator?",
+      "options": [
+        "Hands out None and goes on",
+        "Ends it, without a value",
+        "Starts it from the beginning",
+        "Gives all the values at once"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ge-memory",
+      "text": "Why is a generator better than a list for a million values?",
+      "options": [
+        "It sorts them while it makes them",
+        "It can be read again and again",
+        "It skips the values that repeat",
+        "It does not keep them all in memory"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ge-second-list",
+      "text": "What does this print?",
+      "code": "def countdown(start):\n    while start > 0:\n        yield start\n        start -= 1\n\ntimer = countdown(2)\nprint(list(timer))\nprint(list(timer))",
+      "options": ["[2, 1]\n[2, 1]", "[2, 1]\n[]", "[2, 1]\nNone", "[]\n[2, 1]"],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "ge-list",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}(limit):\n    n = {{s}}\n    while n {{op}} limit:\n        yield n\n        n {{step}}\n\nprint(list({{f}}({{x}})))",
+      "values": [
+        { "f": "tens", "s": 10, "op": "<=", "step": "+= 10", "x": 40 },
+        { "f": "powers", "s": 1, "op": "<", "step": "*= 2", "x": 20 },
+        { "f": "steps", "s": 9, "op": ">", "step": "-= 3", "x": 0 }
+      ],
+      "mistakes": [
+        ["print(list({{f}}({{x}})))", "print(next({{f}}({{x}})))"],
+        ["        yield n\n        n {{step}}", "        n {{step}}\n        yield n"],
+        ["list({{f}}({{x}}))", "list({{f}}({{x}}))[1:]"],
+        ["list({{f}}({{x}}))", "list({{f}}({{x}}))[:-1]"]
+      ]
+    },
+    {
+      "id": "ge-next",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}():\n    yield {{a}}\n    yield {{b}}\n    yield {{c}}\n\ngen = {{f}}()\nprint(next(gen))\nprint(next(gen))",
+      "values": [
+        { "f": "colors", "a": "\"red\"", "b": "\"green\"", "c": "\"blue\"" },
+        { "f": "stages", "a": "\"ready\"", "b": "\"go\"", "c": "\"up\"" },
+        { "f": "numbers", "a": 7, "b": 4, "c": 9 },
+        { "f": "crew", "a": "\"Ada\"", "b": "\"Ken\"", "c": "\"Mia\"" }
+      ],
+      "mistakes": [
+        [
+          "gen = {{f}}()\nprint(next(gen))\nprint(next(gen))",
+          "gen = {{f}}()\nprint(next(gen))\nprint(next({{f}}()))"
+        ],
+        [
+          "gen = {{f}}()\nprint(next(gen))\nprint(next(gen))",
+          "gen = {{f}}()\nprint(next(gen))\nprint(list(gen))"
+        ],
+        ["gen = {{f}}()", "gen = {{f}}()\nnext(gen)"]
+      ]
+    },
+    {
+      "id": "ge-holds",
+      "kind": "holds",
+      "text": "What is in `left` at the end?",
+      "code": "def {{f}}(limit):\n    for n in range({{r}}):\n        yield n{{k}}\n\ngen = {{f}}({{x}})\nnext(gen)\nleft = list(gen)",
+      "values": [
+        { "f": "doubles", "r": "1, limit", "k": " * 2", "x": 5 },
+        { "f": "squares", "r": "limit", "k": " * n", "x": 4 },
+        { "f": "multiples", "r": "1, limit + 1", "k": " * 5", "x": 3 }
+      ],
+      "variable": "left",
+      "mistakes": [
+        ["next(gen)\n", ""],
+        ["next(gen)\n", "next(gen)\nnext(gen)\n"],
+        ["list(gen)", "next(gen)"],
+        ["next(gen)\n", "list(gen)\n"]
+      ]
+    },
+    {
+      "id": "ge-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def {{f}}({{v}}):\n    for x in {{v}}:\n        if {{t}}:\n            ___ x\n\nprint(list({{f}}([{{x}}])))",
+      "values": [
+        { "f": "big", "v": "numbers", "t": "x > 10", "x": "4, 12, 30" },
+        { "f": "small", "v": "readings", "t": "x < 5", "x": "3, 8, 1" },
+        { "f": "scan", "v": "names", "t": "len(x) == 3", "x": "\"Ada\", \"Alan\", \"Ken\"" }
+      ],
+      "answer": "yield",
+      "wrong": ["return", "print", "next"]
+    },
+    {
+      "id": "ge-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "def {{f}}(limit):\n    n = {{s}}\n    while n <= limit:\n        yield n\n        n += {{k}}\n\ngen = {{f}}({{x}})\nprint(next(gen))\nprint(list(gen))",
+      "values": [
+        { "f": "tens", "s": 10, "k": 10, "x": 40 },
+        { "f": "steps", "s": 1, "k": 3, "x": 10 },
+        { "f": "evens_up_to", "s": 2, "k": 2, "x": 8 }
+      ],
+      "bug": ["print(list(gen))", "print(next(gen))"]
+    },
+    {
+      "id": "ge-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "def {{f}}():\n    yield {{a}}\n    yield {{b}}\n\ngen = {{f}}()\nprint({{e}})\nprint(next(gen))",
+      "values": [
+        { "f": "colors", "a": "\"red\"", "b": "\"blue\"", "e": "next(gen), word" },
+        { "f": "numbers", "a": 5, "b": 8, "e": "gen[0]" },
+        { "f": "stages", "a": "\"ready\"", "b": "\"go\"", "e": "int(next(gen))" },
+        { "f": "values", "a": 3, "b": "3 / 0", "e": "next(gen)" }
+      ],
+      "wrong": ["TypeError", "ZeroDivisionError", "ValueError", "NameError", "IndexError"]
+    },
+    {
+      "id": "ge-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "def {{f}}(n):\n    while n > 0:\n        yield n\n        n -= {{k}}\n\nfor x in {{f}}({{x}}):\n    print(x)",
+      "values": [
+        { "f": "countdown", "k": 1, "x": 3 },
+        { "f": "steps", "k": 5, "x": 15 },
+        { "f": "timer", "k": 2, "x": 6 }
+      ],
+      "mistakes": [
+        ["yield n", "return n"],
+        ["for x in {{f}}({{x}}):\n    print(x)", "print(list({{f}}({{x}})))"],
+        ["for x in {{f}}({{x}}):\n    print(x)", "print(next({{f}}({{x}})))"],
+        ["n > 0", "n >= 0"]
+      ]
+    },
+    {
+      "id": "ge-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def {{f}}():\n    n = {{s}}\n    while n < 200:\n        yield n\n        n {{step}}\n\nfound = []\nfor x in {{f}}():\n    if x > {{k}}:\n        ___\n    found.append(x)\nprint(found)",
+      "values": [
+        { "f": "powers", "s": 1, "step": "*= 3", "k": 30 },
+        { "f": "multiples", "s": 4, "step": "+= 4", "k": 15 },
+        { "f": "tens", "s": 10, "step": "+= 10", "k": 50 }
+      ],
+      "answer": "break",
+      "wrong": ["found = []", "return", "found.append(x)"]
+    },
+    {
+      "id": "ge-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "def doubles(limit):\n    for n in range(1, limit + 1):\n        yield n * 2\n\nprint(list(doubles(int(input()))))",
+      "values": [
+        { "a": 3, "b": 6, "c": 4, "d": 2 },
+        { "a": 5, "b": 10, "c": 4, "d": 6 }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

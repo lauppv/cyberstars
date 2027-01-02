@@ -1,0 +1,283 @@
+{
+  "questions": [
+    {
+      "id": "gx-brackets",
+      "text": "How does a generator expression look different from a list comprehension?",
+      "options": [
+        "It has curly brackets, not square ones",
+        "It has the word yield in it",
+        "It has round brackets",
+        "It has no for anywhere in it"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "gx-list",
+      "text": "What does this print?",
+      "code": "numbers = [1, 2, 3]\ngen = (n * n for n in numbers)\nprint(list(gen))",
+      "options": ["(1, 4, 9)", "[1, 4, 9]", "14", "[1, 2, 3]"],
+      "answer": 1
+    },
+    {
+      "id": "gx-print",
+      "text": "We print a generator expression itself, without `list()`. What do we see?",
+      "options": [
+        "All its values, in round brackets",
+        "A text like <generator object ...>",
+        "Only its first value",
+        "An empty line"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "gx-sum",
+      "text": "What does this print?",
+      "code": "prices = [4, 10, 25]\ncounts = [3, 0, 2]\nprint(sum(p * c for p, c in zip(prices, counts)))",
+      "options": ["62", "39", "5", "[12, 0, 50]"],
+      "answer": 0
+    },
+    {
+      "id": "gx-drop",
+      "text": "When can we drop the brackets of a generator expression?",
+      "options": [
+        "When it has an if at the end",
+        "When it gives only numbers",
+        "When it is the only thing in the call",
+        "Whenever we want to"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "gx-any",
+      "text": "What does `any()` answer?",
+      "options": [
+        "Is every value true?",
+        "Is at least one value true?",
+        "How many values are true?",
+        "Which value is true first?"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "gx-any-all",
+      "text": "What does this print?",
+      "code": "temperatures = [21, 35, 19]\nprint(any(t > 30 for t in temperatures))\nprint(all(t > 20 for t in temperatures))",
+      "options": ["True\nFalse", "True\nTrue", "False\nFalse", "35\n19"],
+      "answer": 0
+    },
+    {
+      "id": "gx-stops",
+      "text": "Which values does `any()` look at here?",
+      "code": "temperatures = [21, 35, 19]\nprint(any(t > 30 for t in temperatures))",
+      "options": ["21, 35 and 19", "Only 35", "Only 21", "21 and 35"],
+      "answer": 3
+    },
+    {
+      "id": "gx-twice",
+      "text": "The same generator is used twice. What does this print?",
+      "code": "gen = (n for n in [1, 2, 3])\nprint(sum(gen))\nprint(sum(gen))",
+      "options": ["6\n6", "6\n12", "0\n6", "6\n0"],
+      "answer": 3
+    },
+    {
+      "id": "gx-why",
+      "text": "Why use `sum(n for n in ...)` and not `sum([n for n in ...])` for a million numbers?",
+      "options": [
+        "The sum comes out a bit more exact",
+        "A list cannot hold a million numbers",
+        "sum() does not work with any list",
+        "No big list is kept in memory"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "gx-longest",
+      "text": "Which line prints the length of the longest word?",
+      "code": "words = [\"Mars\", \"Jupiter\", \"Venus\"]",
+      "options": [
+        "print(len(max(w for w in words)))",
+        "print(max(w for w in len(words)))",
+        "print(max(len(w) for w in words))",
+        "print(sum(len(w) for w in words))"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "gx-values",
+      "text": "When does a generator expression make its values?",
+      "options": [
+        "One at a time, when asked",
+        "All at once, when it is written",
+        "All at once, when it is printed",
+        "After the program ends"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "gx-total",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{x}}]\nprint({{f}}({{e}} for n in {{v}}))",
+      "values": [
+        { "v": "boxes", "x": "2, 5, 3", "f": "sum", "e": "n * 10", "g": "max" },
+        {
+          "v": "words",
+          "x": "\"moon\", \"rocket\", \"star\"",
+          "f": "max",
+          "e": "len(n)",
+          "g": "sum"
+        },
+        { "v": "distances", "x": "-4, 3, 1", "f": "max", "e": "n * n", "g": "min" },
+        { "v": "seats", "x": "4, 6", "f": "sum", "e": "n - 1", "g": "min" }
+      ],
+      "mistakes": [
+        ["{{f}}({{e}}", "{{g}}({{e}}"],
+        ["{{f}}({{e}} for n in {{v}})", "[{{e}} for n in {{v}}]"],
+        ["{{f}}({{e}} for n in {{v}})", "len({{v}})"]
+      ]
+    },
+    {
+      "id": "gx-if",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{x}}]\nprint({{f}}(n for n in {{v}} if {{t}}))",
+      "values": [
+        { "v": "scores", "x": "40, 70, 90", "f": "sum", "t": "n >= 50", "u": "n < 50" },
+        { "v": "numbers", "x": "3, 8, 6, 5", "f": "max", "t": "n % 2 == 1", "u": "n % 2 == 0" },
+        { "v": "weights", "x": "12, 4, 30", "f": "min", "t": "n > 10", "u": "n < 10" }
+      ],
+      "mistakes": [
+        [" if {{t}}", ""],
+        ["if {{t}}", "if {{u}}"],
+        ["{{f}}(n for n in {{v}} if {{t}})", "[n for n in {{v}} if {{t}}]"],
+        ["{{f}}(n for n in {{v}} if {{t}})", "len([n for n in {{v}} if {{t}}])"]
+      ]
+    },
+    {
+      "id": "gx-holds",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "{{v}} = [{{x}}]\nresult = {{f}}(n {{op}} {{k}} for n in {{v}})",
+      "values": [
+        { "v": "readings", "x": "12, 31, 7", "f": "any", "op": ">", "k": 30 },
+        { "v": "ages", "x": "20, 17, 41", "f": "all", "op": ">=", "k": 18 },
+        { "v": "levels", "x": "5, 5, 2", "f": "sum", "op": "*", "k": 2 },
+        { "v": "speeds", "x": "80, 95", "f": "all", "op": "<", "k": 100 }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "not {{f}}(n {{op}} {{k}} for n in {{v}})"],
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "[n {{op}} {{k}} for n in {{v}}]"],
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "len([n {{op}} {{k}} for n in {{v}}])"],
+        ["{{f}}(n {{op}} {{k}} for n in {{v}})", "max({{v}})"]
+      ]
+    },
+    {
+      "id": "gx-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\nprint(___(n > {{k}} for n in {{v}}))",
+      "values": [
+        {
+          "v": "delays",
+          "x": "0, 15, 3",
+          "k": 10,
+          "a": "any",
+          "b": "all",
+          "c": "list",
+          "d": "sum"
+        },
+        {
+          "v": "tanks",
+          "x": "90, 40, 75",
+          "k": 50,
+          "a": "all",
+          "b": "any",
+          "c": "max",
+          "d": "sum"
+        },
+        { "v": "scores", "x": "7, 2, 9, 6", "k": 5, "a": "sum", "b": "any", "c": "all", "d": "max" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "gx-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{x}}]\ntotal = {{f}}(n * {{k}} for n in {{v}})\nprint({{v}})\nprint(total)",
+      "values": [
+        { "v": "numbers", "x": "1, 2, 4", "k": 2, "f": "sum", "g": "max" },
+        { "v": "weights", "x": "10, 30", "k": 3, "f": "max", "g": "sum" },
+        { "v": "levels", "x": "5, 1, 6, 2", "k": 10, "f": "min", "g": "max" }
+      ],
+      "bug": ["{{f}}(n * {{k}}", "{{g}}(n * {{k}}"]
+    },
+    {
+      "id": "gx-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{v}} = [{{x}}]\ngen = ({{e}} for n in {{v}})\nprint({{p}})",
+      "values": [
+        { "v": "numbers", "x": "4, 0, 2", "e": "8 / n", "p": "sum(gen)" },
+        { "v": "words", "x": "\"sun\", \"moon\"", "e": "len(n)", "p": "gen[1]" },
+        { "v": "names", "x": "\"Ada\", \"x\"", "e": "int(n)", "p": "list(gen)" }
+      ],
+      "wrong": ["ZeroDivisionError", "TypeError", "ValueError", "IndexError", "NameError"]
+    },
+    {
+      "id": "gx-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{v}} = [{{x}}]\nprint(sum(1 for n in {{v}} if {{t}}))",
+      "values": [
+        { "v": "scores", "x": "40, 70, 90, 55, 50", "t": "n >= 50" },
+        { "v": "words", "x": "\"comet\", \"star\", \"orbit\"", "t": "len(n) > 4" },
+        { "v": "temperatures", "x": "31, 18, 35, 33", "t": "n > 30" }
+      ],
+      "mistakes": [
+        ["sum(1 for n in {{v}} if {{t}})", "[1 for n in {{v}} if {{t}}]"],
+        [" if {{t}}", ""],
+        ["sum(1 for n in {{v}} if {{t}})", "any({{t}} for n in {{v}})"]
+      ]
+    },
+    {
+      "id": "gx-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\n___\nprint({{w}})",
+      "values": [
+        { "v": "ages", "x": "20, 17, 41", "w": "safe", "f": "all", "g": "any", "t": "n >= 18" },
+        {
+          "v": "temperatures",
+          "x": "25, 38, 30",
+          "w": "hot",
+          "f": "any",
+          "g": "all",
+          "t": "n > 35"
+        },
+        { "v": "delays", "x": "0, 4, 0", "w": "any_late", "f": "any", "g": "all", "t": "n > 0" }
+      ],
+      "answer": "{{w}} = {{f}}({{t}} for n in {{v}})",
+      "wrong": [
+        "{{w}} = {{g}}({{t}} for n in {{v}})",
+        "{{w}} = ({{t}} for n in {{v}})",
+        "{{w}} = [{{t}} for n in {{v}}]"
+      ]
+    },
+    {
+      "id": "gx-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "numbers = input().split()\nprint(sum(int(n) for n in numbers), all(int(n) > 0 for n in numbers))",
+      "values": [
+        { "a": "4 6", "b": "10 0", "c": "4 5", "d": "46" },
+        { "a": "9 -2", "b": "5 2", "c": "7 1 -2", "d": "9 2" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "questions": [
+    {
+      "id": "ds-brackets",
+      "text": "What tells a dictionary comprehension from a set comprehension?",
+      "options": [
+        "The square brackets",
+        "The word dict in front of it",
+        "The if at the end",
+        "The colon between a key and its value"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ds-lengths",
+      "text": "What does this print?",
+      "code": "names = [\"Ada\", \"Alan\"]\nprint({n: len(n) for n in names})",
+      "options": ["{3: 'Ada', 4: 'Alan'}", "['Ada', 'Alan']", "{3, 4}", "{'Ada': 3, 'Alan': 4}"],
+      "answer": 3
+    },
+    {
+      "id": "ds-if",
+      "text": "What does this print?",
+      "code": "scores = {\"Ada\": 92, \"Alan\": 48, \"Grace\": 75}\nprint({n: s for n, s in scores.items() if s >= 50})",
+      "options": [
+        "{'Alan': 48}",
+        "['Ada', 'Grace']",
+        "{'Ada': 92, 'Grace': 75}",
+        "{'Ada': True, 'Alan': False, 'Grace': True}"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ds-swap",
+      "text": "Keys and values trade places here. What does this print?",
+      "code": "codes = {\"MER\": \"Mercury\", \"VEN\": \"Venus\"}\nby_name = {p: c for c, p in codes.items()}\nprint(by_name[\"Venus\"])",
+      "options": ["Venus", "VEN", "MER", "{'Venus': 'VEN'}"],
+      "answer": 1
+    },
+    {
+      "id": "ds-set-once",
+      "text": "How many values are left in the set?",
+      "code": "numbers = [3, 1, 3, 2]\nprint(len({n * n for n in numbers}))",
+      "options": ["4", "6", "3", "1"],
+      "answer": 2
+    },
+    {
+      "id": "ds-why-sorted",
+      "text": "Why do we print `sorted(first)` and not the set `first`?",
+      "options": [
+        "A set has no order",
+        "A set cannot be printed",
+        "sorted() removes the repeats",
+        "A set holds only numbers"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-need-lookup",
+      "text": "We want to look up an age by a name. What do we build?",
+      "options": ["A list of ages", "A dictionary", "A set of names", "A set of ages and names"],
+      "answer": 1
+    },
+    {
+      "id": "ds-same-loop",
+      "text": "Which comprehension does the same as this loop?",
+      "code": "lengths = {}\nfor n in names:\n    lengths[n] = len(n)",
+      "options": [
+        "{n, len(n) for n in names}",
+        "[n: len(n) for n in names]",
+        "{n: len(n) for n in names}",
+        "{len(n): n for n in names}"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ds-if-place",
+      "text": "Where does the `if` that keeps only some items go?",
+      "options": [
+        "At the start, before the key",
+        "Between the key and the value",
+        "On the line above",
+        "At the end, after the for part"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ds-list-or-set",
+      "text": "Order and repeats matter. Which brackets do we pick?",
+      "options": [
+        "Curly ones, for a set",
+        "Square ones, for a list",
+        "Curly ones, for a dictionary",
+        "Any: they work the same"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ds-same-key",
+      "text": "The key 3 comes up twice. What does this print?",
+      "code": "names = [\"Ada\", \"Alan\", \"Ken\"]\nprint({len(n): n for n in names})",
+      "options": [
+        "{3: 'Ken', 4: 'Alan'}",
+        "{3: 'Ada', 4: 'Alan'}",
+        "{3: 'Ada', 4: 'Alan', 3: 'Ken'}",
+        "{3: ['Ada', 'Ken'], 4: 'Alan'}"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ds-zip",
+      "text": "Which line builds `{\"Ada\": 36, \"Alan\": 41}`?",
+      "code": "names = [\"Ada\", \"Alan\"]\nages = [36, 41]",
+      "options": [
+        "{n: a for n, a in zip(names, ages)}",
+        "{n: a for n in names for a in ages}",
+        "{n: a for n, a in names, ages}",
+        "{a: n for n, a in zip(names, ages)}"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "ds-dict",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{x}}]\nprint({n: {{e}} for n in {{v}}})",
+      "values": [
+        { "v": "numbers", "x": "2, 5", "e": "n * n", "u": "n + n" },
+        { "v": "words", "x": "\"moon\", \"rocket\"", "e": "len(n)", "u": "n[0]" },
+        { "v": "levels", "x": "1, 2, 3", "e": "n * 10", "u": "n + 10" },
+        { "v": "codes", "x": "\"a1\", \"b2\"", "e": "n.upper()", "u": "n[1]" }
+      ],
+      "mistakes": [
+        ["{n: {{e}} for n in {{v}}}", "[{{e}} for n in {{v}}]"],
+        ["n: {{e}}", "{{e}}: n"],
+        ["n: {{e}}", "n: {{u}}"]
+      ]
+    },
+    {
+      "id": "ds-filter",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = {{d}}\nprint({k: v for k, v in {{v}}.items() if {{t}}})",
+      "values": [
+        {
+          "v": "stock",
+          "d": "{\"fuel\": 40, \"water\": 5, \"food\": 12}",
+          "t": "v > 10",
+          "u": "v < 10"
+        },
+        { "v": "prices", "d": "{\"lamp\": 30, \"rope\": 12}", "t": "v < 20", "u": "v > 20" },
+        {
+          "v": "moons",
+          "d": "{\"Mars\": 2, \"Venus\": 0, \"Earth\": 1}",
+          "t": "v > 0",
+          "u": "v == 0"
+        }
+      ],
+      "mistakes": [
+        ["{k: v for", "{v: k for"],
+        [" if {{t}}", ""],
+        ["if {{t}}", "if {{u}}"]
+      ]
+    },
+    {
+      "id": "ds-holds",
+      "kind": "holds",
+      "text": "What is in `{{w}}` at the end?",
+      "code": "{{v}} = {{d}}\n{{w}} = {v: k for k, v in {{v}}.items()}",
+      "values": [
+        { "v": "rooms", "d": "{\"lab\": 3, \"gym\": 1}", "w": "by_floor" },
+        { "v": "badges", "d": "{\"Ada\": 7, \"Ken\": 4}", "w": "by_name" },
+        { "v": "ships", "d": "{\"Vega\": \"V1\", \"Apollo\": \"A3\"}", "w": "codes" }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        ["v: k for", "k: v for"],
+        ["v: k for", "k: k for"],
+        ["v: k for", "v: v for"]
+      ]
+    },
+    {
+      "id": "ds-set",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{{e}} for n in {{v}}}))",
+      "values": [
+        { "v": "numbers", "x": "4, 1, 4, 2", "e": "n + 1" },
+        { "v": "words", "x": "\"star\", \"sky\", \"moon\"", "e": "n[0]" }
+      ],
+      "mistakes": [
+        ["{{{e}} for n in {{v}}}", "[{{e}} for n in {{v}}]"],
+        ["{{{e}} for n in {{v}}}", "{{v}}"],
+        ["{{{e}} for n in {{v}}}", "{n for n in {{v}}}"],
+        ["sorted({{{e}} for n in {{v}}})", "len({{{e}} for n in {{v}}})"]
+      ]
+    },
+    {
+      "id": "ds-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\nprint({___ for n in {{v}}})",
+      "values": [
+        {
+          "v": "names",
+          "x": "\"Ada\", \"Alan\"",
+          "a": "n: len(n)",
+          "b": "len(n): n",
+          "c": "n, len(n)",
+          "d": "n = len(n)"
+        },
+        {
+          "v": "numbers",
+          "x": "3, 8",
+          "a": "n: n * 2",
+          "b": "n * 2: n",
+          "c": "n, n * 2",
+          "d": "n = n * 2"
+        },
+        {
+          "v": "words",
+          "x": "\"sky\", \"sun\"",
+          "a": "n: n[0]",
+          "b": "n[0]: n",
+          "c": "n, n[0]",
+          "d": "n = n[0]"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "ds-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = {n: len(n) for n in {{v}} if len(n) > {{k}}}\nfor a, b in {{w}}.items():\n    print(a, b)\nprint(len({{v}}))",
+      "values": [
+        { "v": "words", "x": "\"moon\", \"rocket\", \"planet\"", "w": "lengths", "k": 4 },
+        { "v": "names", "x": "\"Ada\", \"Alan\", \"Tommy\"", "w": "kept", "k": 3 },
+        { "v": "ships", "x": "\"Vega\", \"Apollo\", \"Orion\"", "w": "big", "k": 4 }
+      ],
+      "bug": ["n: len(n) for", "len(n): n for"]
+    },
+    {
+      "id": "ds-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{v}} = {{d}}\n{{w}} = {{e}}\nprint({{w}}[\"{{k}}\"])",
+      "values": [
+        {
+          "v": "scores",
+          "d": "{\"Ada\": 92, \"Alan\": 48}",
+          "w": "passed",
+          "e": "{n: s for n, s in scores.items() if s >= 50}",
+          "k": "Alan"
+        },
+        {
+          "v": "names",
+          "d": "[\"Ada\", \"Alan\"]",
+          "w": "first",
+          "e": "{n[0] for n in names}",
+          "k": "Ada"
+        },
+        {
+          "v": "ages",
+          "d": "{\"Ada\": 36}",
+          "w": "doubled",
+          "e": "{n: a * 2 for n, age in ages.items()}",
+          "k": "Ada"
+        }
+      ],
+      "wrong": ["KeyError", "TypeError", "NameError", "IndexError", "ValueError"]
+    },
+    {
+      "id": "ds-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{{e}} for n in {{v}}}))",
+      "values": [
+        { "v": "temps", "x": "20, 25, 20", "e": "n" },
+        { "v": "numbers", "x": "-2, 2, 3", "e": "n * n" },
+        { "v": "sizes", "x": "11, 21, 30", "e": "n % 10" }
+      ],
+      "mistakes": [
+        ["{{{e}} for n in {{v}}}", "[{{e}} for n in {{v}}]"],
+        ["sorted({{{e}} for n in {{v}}})", "[{{e}} for n in {{v}}]"],
+        ["sorted({{{e}} for n in {{v}}})", "{n: {{e}} for n in {{v}}}"]
+      ]
+    },
+    {
+      "id": "ds-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = [{{y}}]\n___\nprint(result)",
+      "values": [
+        { "v": "names", "x": "\"Ada\", \"Ken\"", "w": "ages", "y": "36, 29" },
+        { "v": "rooms", "x": "\"lab\", \"dock\"", "w": "levels", "y": "3, 2" },
+        { "v": "ships", "x": "\"Vega\", \"Apollo\"", "w": "seats", "y": "4, 6" }
+      ],
+      "answer": "result = {a: b for a, b in zip({{v}}, {{w}})}",
+      "wrong": [
+        "result = [(a, b) for a, b in zip({{v}}, {{w}})]",
+        "result = {b: a for a, b in zip({{v}}, {{w}})}",
+        "result = {a: b for a in {{v}} for b in {{w}}}"
+      ]
+    },
+    {
+      "id": "ds-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "word = input()\nprint({c: word.count(c) for c in word})",
+      "values": [{ "a": "moon", "b": "noon", "c": "mon", "d": "moons" }],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

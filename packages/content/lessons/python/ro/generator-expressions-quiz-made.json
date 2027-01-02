@@ -1,0 +1,257 @@
+{
+  "note": "Made by npm run make:quiz from the templates in generator-expressions-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "gx-total-291b1c",
+      "text": "Ce afișează?",
+      "code": "cutii = [2, 5, 3]\nprint(sum(n * 10 for n in cutii))",
+      "options": ["100", "50", "[20, 50, 30]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-total-6868b4",
+      "text": "Ce afișează?",
+      "code": "cuvinte = [\"luna\", \"racheta\", \"stea\"]\nprint(max(len(n) for n in cuvinte))",
+      "options": ["7", "15", "[4, 7, 4]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-total-516a2b",
+      "text": "Ce afișează?",
+      "code": "distante = [-4, 3, 1]\nprint(max(n * n for n in distante))",
+      "options": ["16", "1", "[16, 9, 1]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-total-9e83e9",
+      "text": "Ce afișează?",
+      "code": "locuri = [4, 6]\nprint(sum(n - 1 for n in locuri))",
+      "options": ["8", "3", "[3, 5]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-if-e53289",
+      "text": "Ce afișează?",
+      "code": "punctaje = [40, 70, 90]\nprint(sum(n for n in punctaje if n >= 50))",
+      "options": ["160", "200", "40", "[70, 90]"],
+      "answer": 0
+    },
+    {
+      "id": "gx-if-4d4a0c",
+      "text": "Ce afișează?",
+      "code": "numere = [3, 8, 6, 5]\nprint(max(n for n in numere if n % 2 == 1))",
+      "options": ["5", "8", "[3, 5]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-if-91f250",
+      "text": "Ce afișează?",
+      "code": "greutati = [12, 4, 30]\nprint(min(n for n in greutati if n > 10))",
+      "options": ["12", "4", "[12, 30]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-683590",
+      "text": "Ce conține `result` la final?",
+      "code": "citiri = [12, 31, 7]\nrezultat = any(n > 30 for n in citiri)",
+      "options": ["True", "False", "[False, True, False]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-05354c",
+      "text": "Ce conține `result` la final?",
+      "code": "varste = [20, 17, 41]\nrezultat = all(n >= 18 for n in varste)",
+      "options": ["False", "True", "[True, False, True]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-b09660",
+      "text": "Ce conține `result` la final?",
+      "code": "niveluri = [5, 5, 2]\nrezultat = sum(n * 2 for n in niveluri)",
+      "options": ["24", "False", "[10, 10, 4]", "3"],
+      "answer": 0
+    },
+    {
+      "id": "gx-holds-fb5597",
+      "text": "Ce conține `result` la final?",
+      "code": "viteze = [80, 95]\nrezultat = all(n < 100 for n in viteze)",
+      "options": ["True", "False", "[True, True]", "2"],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-5a3208",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "intarzieri = [0, 15, 3]\nprint(___(n > 10 for n in intarzieri))",
+      "output": "True",
+      "options": ["any", "all", "list", "sum"],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-3d4a42",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "rezervoare = [90, 40, 75]\nprint(___(n > 50 for n in rezervoare))",
+      "output": "False",
+      "options": ["all", "any", "max", "sum"],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-54b1c3",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "punctaje = [7, 2, 9, 6]\nprint(___(n > 5 for n in punctaje))",
+      "output": "3",
+      "options": ["sum", "any", "all", "max"],
+      "answer": 0
+    },
+    {
+      "id": "gx-bad-b7a551",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "numere = [1, 2, 4]\ntotal = max(n * 2 for n in numere)\nprint(numere)\nprint(total)",
+      "output": "[1, 2, 4]\n14",
+      "options": [
+        "total = max(n * 2 for n in numere)",
+        "numere = [1, 2, 4]",
+        "print(numere)",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-bad-bfe2d4",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "greutati = [10, 30]\ntotal = sum(n * 3 for n in greutati)\nprint(greutati)\nprint(total)",
+      "output": "[10, 30]\n90",
+      "options": [
+        "total = sum(n * 3 for n in greutati)",
+        "greutati = [10, 30]",
+        "print(greutati)",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-bad-968e00",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "niveluri = [5, 1, 6, 2]\ntotal = max(n * 10 for n in niveluri)\nprint(niveluri)\nprint(total)",
+      "output": "[5, 1, 6, 2]\n10",
+      "options": [
+        "total = max(n * 10 for n in niveluri)",
+        "niveluri = [5, 1, 6, 2]",
+        "print(niveluri)",
+        "print(total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-error-b71076",
+      "text": "Ce eroare oprește acest program?",
+      "code": "numere = [4, 0, 2]\ngen = (8 / n for n in numere)\nprint(sum(gen))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "gx-error-7f1874",
+      "text": "Ce eroare oprește acest program?",
+      "code": "cuvinte = [\"soare\", \"luna\"]\ngen = (len(n) for n in cuvinte)\nprint(gen[1])",
+      "options": ["TypeError", "ZeroDivisionError", "ValueError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "gx-error-622864",
+      "text": "Ce eroare oprește acest program?",
+      "code": "nume = [\"Ada\", \"x\"]\ngen = (int(n) for n in nume)\nprint(list(gen))",
+      "options": ["ValueError", "ZeroDivisionError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "gx-which-14f6ec",
+      "text": "Care program afișează asta?",
+      "output": "4",
+      "options": [
+        "punctaje = [40, 70, 90, 55, 50]\nprint(sum(1 for n in punctaje if n >= 50))",
+        "punctaje = [40, 70, 90, 55, 50]\nprint([1 for n in punctaje if n >= 50])",
+        "punctaje = [40, 70, 90, 55, 50]\nprint(sum(1 for n in punctaje))",
+        "punctaje = [40, 70, 90, 55, 50]\nprint(any(n >= 50 for n in punctaje))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-which-36436d",
+      "text": "Care program afișează asta?",
+      "output": "2",
+      "options": [
+        "cuvinte = [\"cometa\", \"stea\", \"orbita\"]\nprint(sum(1 for n in cuvinte if len(n) > 4))",
+        "cuvinte = [\"cometa\", \"stea\", \"orbita\"]\nprint([1 for n in cuvinte if len(n) > 4])",
+        "cuvinte = [\"cometa\", \"stea\", \"orbita\"]\nprint(sum(1 for n in cuvinte))",
+        "cuvinte = [\"cometa\", \"stea\", \"orbita\"]\nprint(any(len(n) > 4 for n in cuvinte))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-which-169224",
+      "text": "Care program afișează asta?",
+      "output": "3",
+      "options": [
+        "temperaturi = [31, 18, 35, 33]\nprint(sum(1 for n in temperaturi if n > 30))",
+        "temperaturi = [31, 18, 35, 33]\nprint([1 for n in temperaturi if n > 30])",
+        "temperaturi = [31, 18, 35, 33]\nprint(sum(1 for n in temperaturi))",
+        "temperaturi = [31, 18, 35, 33]\nprint(any(n > 30 for n in temperaturi))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-line-227759",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "varste = [20, 17, 41]\n___\nprint(sigur)",
+      "output": "False",
+      "options": [
+        "sigur = all(n >= 18 for n in varste)",
+        "sigur = any(n >= 18 for n in varste)",
+        "sigur = (n >= 18 for n in varste)",
+        "sigur = [n >= 18 for n in varste]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-line-01338b",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "temperaturi = [25, 38, 30]\n___\nprint(cald)",
+      "output": "True",
+      "options": [
+        "cald = any(n > 35 for n in temperaturi)",
+        "cald = all(n > 35 for n in temperaturi)",
+        "cald = (n > 35 for n in temperaturi)",
+        "cald = [n > 35 for n in temperaturi]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-gap-line-b5f35a",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "intarzieri = [0, 4, 0]\n___\nprint(vreun_tarziu)",
+      "output": "True",
+      "options": [
+        "vreun_tarziu = any(n > 0 for n in intarzieri)",
+        "vreun_tarziu = all(n > 0 for n in intarzieri)",
+        "vreun_tarziu = (n > 0 for n in intarzieri)",
+        "vreun_tarziu = [n > 0 for n in intarzieri]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gx-input-9bd9eb",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "numere = input().split()\nprint(sum(int(n) for n in numere), all(int(n) > 0 for n in numere))",
+      "output": "10 True",
+      "options": ["4 6", "10 0", "4 5", "46"],
+      "answer": 0
+    },
+    {
+      "id": "gx-input-7399d6",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "numere = input().split()\nprint(sum(int(n) for n in numere), all(int(n) > 0 for n in numere))",
+      "output": "7 False",
+      "options": ["9 -2", "5 2", "7 1 -2", "9 2"],
+      "answer": 0
+    }
+  ]
+}
