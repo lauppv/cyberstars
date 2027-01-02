@@ -1,0 +1,18 @@
+{
+  "slug": "left-pad-eleven-lines-that-broke-thousands-of-projects",
+  "cat": "oss",
+  "year": "2016",
+  "title": "left-pad: unsprezece linii de cod care au stricat mii de proiecte",
+  "excerpt": "Un programator și-a luat codul înapoi. Apoi s-au stricat proiecte din toată lumea.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/npm-dependency-tree.webp",
+    "alt": "O listă într-un terminal, din 2021: pachetele npm de care are nevoie un alt pachet, webpack",
+    "credit": "NNikkhoui (WMF)",
+    "source": "https://commons.wikimedia.org/wiki/File:NPMDependencyTree.png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 0%"
+  },
+  "fullText": "left-pad era un program foarte mic. Avea o singură treabă. Dacă un text era prea scurt, îi adăuga spații sau zerouri în stânga. Așa, „5” putea deveni „005”. Tot codul avea 11 linii.\n\nAutorul lui era Azer Koçulu, un programator care locuia în Oakland, California. L-a pus pe npm. Acolo, cei care scriu JavaScript își împart pachetele, adică bucăți mici de cod pe care le poate folosi oricine.\n\nUn pachet poate folosi alte pachete, iar acelea pot folosi și ele altele. Așa ajunge un lucru mic să fie peste tot. Puțini știau numele left-pad, dar mii de proiecte aveau nevoie de el.\n\nNecazul a început cu alt pachet de-al lui, numit kik. În martie 2016, o firmă cu o aplicație de mesaje, numită tot Kik, i-a cerut să schimbe numele. El a zis nu. Atunci firma s-a dus la npm, iar npm a hotărât să-i dea ei numele.\n\nAzer s-a supărat. A scris că npm e „pământul privat al cuiva, unde corporațiile au mai multă putere decât oamenii”. Pe 22 martie și-a scos toate pachetele de pe npm. Erau 273, iar left-pad era unul dintre ele.\n\nCurând, programatori din toată lumea au început să vadă erori. Proiectele lor nu mai treceau de build. Build înseamnă pasul în care toate piesele sunt puse într-un program care merge. Una dintre uneltele stricate era Babel, folosită de multe proiecte JavaScript. Babel nu cerea direct left-pad. Folosea un pachet numit line-numbers, iar line-numbers folosea left-pad. Au avut probleme chiar și programatorii de la Kik.\n\nCodul left-pad era open source, deci îl putea copia oricine. Un alt programator a pus repede o copie pe npm. Dar copia avea alt număr de versiune, iar multe proiecte o cereau pe cea veche, 0.0.3. Așa că tot nu mergeau.\n\nAtunci npm a făcut ceva ce nu mai făcuse niciodată. A pus la loc versiunea veche. De obicei, o versiune ștearsă era pierdută pentru totdeauna. După câteva ore, problema era rezolvată.\n\nOamenii nu s-au înțeles cine a greșit. Unii au zis că firma Kik, alții că npm. Iar alții au pus altă întrebare: de ce ne trebuie un pachet pentru 11 linii? Am uitat să programăm?\n\nDupă o săptămână, npm și-a schimbat regulile. După 24 de ore, autorul nu mai putea șterge singur un pachet. Trebuia să ceară asta la npm. Iar dacă alte proiecte aveau nevoie de el, npm nu îl ștergea.\n\nIar azi nu mai ai nevoie de left-pad. JavaScript știe să facă singur treaba asta. Deschide consola browserului și scrie '5'.padStart(3, '0'). O să primești „005”."
+}

@@ -2125,5 +2125,22 @@
       "license": "Domeniu public",
       "focus": "45% 35%"
     }
+  },
+  {
+    "slug": "left-pad-eleven-lines-that-broke-thousands-of-projects",
+    "cat": "oss",
+    "year": "2016",
+    "title": "left-pad: unsprezece linii de cod care au stricat mii de proiecte",
+    "excerpt": "Un programator și-a luat codul înapoi. Apoi s-au stricat proiecte din toată lumea.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/npm-dependency-tree.webp",
+      "alt": "O listă într-un terminal, din 2021: pachetele npm de care are nevoie un alt pachet, webpack",
+      "credit": "NNikkhoui (WMF)",
+      "source": "https://commons.wikimedia.org/wiki/File:NPMDependencyTree.png",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 0%"
+    }
   }
 ]

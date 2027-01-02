@@ -2125,5 +2125,22 @@
       "license": "Public domain",
       "focus": "45% 35%"
     }
+  },
+  {
+    "slug": "left-pad-eleven-lines-that-broke-thousands-of-projects",
+    "cat": "oss",
+    "year": "2016",
+    "title": "left-pad: eleven lines of code that broke thousands of projects",
+    "excerpt": "A programmer took back his own code. Then projects all over the world stopped building.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/npm-dependency-tree.webp",
+      "alt": "A list in a terminal from 2021: the npm packages that one package, webpack, needs",
+      "credit": "NNikkhoui (WMF)",
+      "source": "https://commons.wikimedia.org/wiki/File:NPMDependencyTree.png",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 0%"
+    }
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "slug": "left-pad-eleven-lines-that-broke-thousands-of-projects",
+  "cat": "oss",
+  "year": "2016",
+  "title": "left-pad: eleven lines of code that broke thousands of projects",
+  "excerpt": "A programmer took back his own code. Then projects all over the world stopped building.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/npm-dependency-tree.webp",
+    "alt": "A list in a terminal from 2021: the npm packages that one package, webpack, needs",
+    "credit": "NNikkhoui (WMF)",
+    "source": "https://commons.wikimedia.org/wiki/File:NPMDependencyTree.png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 0%"
+  },
+  "fullText": "left-pad was a very small program. It had one job. If a text was too short, it added spaces or zeros on the left side. So \"5\" could become \"005\". All the code had 11 lines.\n\nIts author was Azer Koçulu, a programmer who lived in Oakland, California. He put it on npm. This is the place where people who write JavaScript share packages, small pieces of code that anyone can use.\n\nA package can use other packages, and those can use others too. This is how a small thing can end up everywhere. Few people knew the name left-pad, but thousands of projects needed it.\n\nThe trouble began with another package of his, called kik. In March 2016, a company with a message app, also called Kik, asked him to change the name. He said no. So the company went to npm, and npm decided to give it the name.\n\nAzer was angry. He wrote that npm was \"someone's private land where corporate is more powerful than the people\". On March 22, he took all his packages off npm. There were 273 of them, and left-pad was one.\n\nSoon, programmers all over the world saw errors. Their projects did not build any more. To build means to put all the pieces together into a working program. One of the broken tools was Babel, which many JavaScript projects used. Babel did not ask for left-pad directly. It used a package called line-numbers, and line-numbers used left-pad. Even the programmers at Kik had problems.\n\nThe code of left-pad was open source, so anyone could copy it. Another programmer quickly put a copy on npm. But the copy had a new version number, and many projects asked for the old one, 0.0.3. They were still broken.\n\nThen npm did something that it had never done before. It put the old version back. Usually, a removed version was gone for good. After a few hours, the problem was over.\n\nPeople did not agree about who was wrong. Some said Kik, some said npm. Others asked a different question: why do we need a package for 11 lines? Have we forgotten how to program?\n\nOne week later, npm changed its rules. After 24 hours, authors could not remove a package alone. They had to ask npm. If other projects needed it, npm would not remove it.\n\nAnd today you don't need left-pad. JavaScript can do the same job by itself. Open the console of your browser and write '5'.padStart(3, '0'). You will get \"005\"."
+}
