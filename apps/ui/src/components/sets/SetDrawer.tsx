@@ -11,6 +11,7 @@ export interface SetDrawerProps {
   setKey: string;
   title: string;
   beta?: boolean;
+  betaHint?: string;
   // The short facts under the title; an accent one is the XP
   meta: { text: string; accent?: boolean }[];
   description: string;
@@ -34,6 +35,7 @@ export function SetDrawer({
   setKey,
   title,
   beta,
+  betaHint,
   meta,
   description,
   progress,
@@ -112,7 +114,7 @@ export function SetDrawer({
           <div className="flex-1 min-w-0">
             <h2 id={titleId} className="m-0 text-xl font-bold mb-1 flex items-center gap-2">
               {title}
-              {beta && <BetaBadge />}
+              {beta && <BetaBadge hint={betaHint} />}
             </h2>
             <div className="flex gap-3 text-xs text-[var(--text3)]">
               {meta.map((m) => (
