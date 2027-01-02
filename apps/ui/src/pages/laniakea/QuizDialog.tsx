@@ -84,6 +84,7 @@ export function TestDialog<V extends TestView, R extends TestResult>({
   title,
   label,
   source,
+  titles,
   start,
   answer,
   head,
@@ -98,6 +99,9 @@ export function TestDialog<V extends TestView, R extends TestResult>({
   label: (view: V) => string;
   // Where its questions come from, under the title, when that needs saying.
   source?: (view: V) => string | null;
+  // The planets' names: a borrowed question says which one it is from, since it
+  // may speak of "the lesson".
+  titles: Map<string, string>;
   // Opens the test, or another one once it is over.
   start: (again: boolean) => Promise<V>;
   answer: (view: V, index: number, reply: QuizReply) => Promise<R>;
@@ -281,6 +285,7 @@ export function TestDialog<V extends TestView, R extends TestResult>({
             {head({ view, answers, shown })}
             <div className="text-[12px] lnk-dim mb-2">
               {t('laniakea.quiz.question', { n: shown + 1, total: view.questions.length })}
+              {question.owner && ` · ${titles.get(question.owner) ?? question.owner}`}
             </div>
             <p className="lnk-question">
               {question.form === 'order'
@@ -430,12 +435,14 @@ export function TestDialog<V extends TestView, R extends TestResult>({
 export function QuizDialog({
   slug,
   title,
+  titles,
   lang,
   now,
   onClose,
 }: {
   slug: string;
   title: string;
+  titles: Map<string, string>;
   lang: 'en' | 'ro';
   now: number;
   onClose: (result: QuizAnswerResult | null) => void;
@@ -447,6 +454,7 @@ export function QuizDialog({
       title={() => title}
       label={(view) => t(`laniakea.quiz.${view.mode}`)}
       source={(view) => (view.from ? t(`laniakea.quiz.from.${view.from}`) : null)}
+      titles={titles}
       start={start}
       answer={(_, index, reply) => laniakeaService.answerQuiz(slug, index, reply)}
       head={(progress) => <Battle {...progress} />}
