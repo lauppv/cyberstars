@@ -2214,5 +2214,22 @@
       "license": "Public domain",
       "focus": "50% 45%"
     }
+  },
+  {
+    "slug": "kevin-mitnick-the-hacker-who-talked-people",
+    "cat": "security",
+    "year": "1995",
+    "title": "Kevin Mitnick: the hacker who talked his way in",
+    "excerpt": "He got into big companies' computers. One of his best tools was simply talking to people.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/kevin-mitnick-2010.webp",
+      "alt": "Kevin Mitnick speaking on a stage in Mexico in 2010, holding a small electronic device",
+      "credit": "Eneas De Troya",
+      "source": "https://commons.wikimedia.org/wiki/File:Kevin_Mitnick_(4892570820).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "60% 35%"
+    }
   }
 ]

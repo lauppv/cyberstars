@@ -2214,5 +2214,22 @@
       "license": "Domeniu public",
       "focus": "50% 45%"
     }
+  },
+  {
+    "slug": "kevin-mitnick-the-hacker-who-talked-people",
+    "cat": "security",
+    "year": "1995",
+    "title": "Kevin Mitnick: hackerul care deschidea uși vorbind",
+    "excerpt": "A intrat în calculatoarele unor firme mari. Una dintre cele mai bune unelte ale lui era pur și simplu vorba.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/kevin-mitnick-2010.webp",
+      "alt": "Kevin Mitnick vorbind pe o scenă din Mexic, în 2010, cu un mic dispozitiv electronic în mână",
+      "credit": "Eneas De Troya",
+      "source": "https://commons.wikimedia.org/wiki/File:Kevin_Mitnick_(4892570820).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "60% 35%"
+    }
   }
 ]
