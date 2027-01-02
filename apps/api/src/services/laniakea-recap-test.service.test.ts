@@ -364,6 +364,16 @@ describe('answerRecap', () => {
     if (row.recap) expect(row.recap.grown).toEqual([A]);
   });
 
+  it('ends the hold of a failed practice on a planet it grows', async () => {
+    row.planets = [planet(A, 1000, { retryAt: later(60_000) })];
+    await service.startRecap(4, 'en', null, NOW);
+
+    const result = await answer(row.recap!, 2);
+
+    expect(result.planet).toMatchObject({ level: 2, retryAt: null });
+    expect(row.planets[0]).toMatchObject({ level: 2, retryAt: null });
+  });
+
   it('leaves a planet ready, as it was, when one of its answers is wrong', async () => {
     const { recap, of } = await open();
     const [first, second] = of(B);

@@ -243,10 +243,12 @@ export async function answerRecap(
       ? planet.seen
       : [...planet.seen, recap.ids[index]];
     const decided = own.every((i) => i < answers.length);
-    const moved =
+    const step =
       decided && own.every((i) => correct(answers, i))
         ? afterRecap(planet.level, planet.passedAt, now, day)
         : null;
+    // Growing also ends the hold a failed practice left on the planet
+    const moved = step && { ...step, retryAt: null };
     const grown = moved ? [...recap.grown, slug] : recap.grown;
     const done = answers.length === recap.ids.length;
     return {
