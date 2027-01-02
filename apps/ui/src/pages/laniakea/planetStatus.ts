@@ -5,7 +5,7 @@ import { FOREVER_LEVEL, type LaniakeaPlanet } from '@cyberstars/shared/laniakea'
 //   soon         its lesson is done but it has no questions yet
 //   conquerable  ready for its first test
 //   retry        a test failed a moment ago, the next try opens soon
-//   recap        theirs, and its next recap is open
+//   recap        theirs, and ready to grow: the recap waits for no try
 //   owned        theirs, waiting for its next recap
 //   forever      theirs for good
 export type PlanetStatus =
@@ -20,10 +20,15 @@ export type PlanetStatus =
 export function statusOf(planet: LaniakeaPlanet, now: number): PlanetStatus {
   if (!planet.lessonDone) return 'locked';
   if (!planet.hasQuiz) return 'soon';
+  const ready =
+    planet.level >= 1 &&
+    planet.level < FOREVER_LEVEL &&
+    !!planet.nextRecapAt &&
+    Date.parse(planet.nextRecapAt) <= now;
+  if (ready) return 'recap';
   if (planet.retryAt && Date.parse(planet.retryAt) > now) return 'retry';
   if (planet.level < 1) return 'conquerable';
   if (planet.level >= FOREVER_LEVEL) return 'forever';
-  if (planet.nextRecapAt && Date.parse(planet.nextRecapAt) <= now) return 'recap';
   return 'owned';
 }
 
@@ -31,7 +36,8 @@ export function isOwned(planet: LaniakeaPlanet): boolean {
   return planet.level >= 1;
 }
 
-// A test can be opened on it now.
+// A test can be opened by landing on it now: its own, or the recap when it is
+// ready to grow.
 export function canFly(status: PlanetStatus): boolean {
   return (
     status === 'conquerable' || status === 'recap' || status === 'owned' || status === 'forever'
