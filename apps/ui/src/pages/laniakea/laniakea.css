@@ -588,6 +588,65 @@ kbd.lnk-kbd {
   border-color: rgba(255, 107, 138, 0.85);
   background: rgba(255, 107, 138, 0.12);
 }
+/* A program's lines to put in order: each a row with its arrows, its text
+   wrapped so the arrows stay in sight */
+.lnk-order-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lnk-order-row + .lnk-order-row {
+  margin-top: 2px;
+}
+.lnk-order-row .lnk-line {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  touch-action: manipulation;
+}
+.lnk-order-row .lnk-line-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lnk-line.lnk-picked {
+  border-color: #afd2f3;
+  background: rgba(123, 173, 219, 0.28);
+}
+.lnk-move {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.lnk-move:hover:not([disabled]) {
+  border-color: rgba(175, 210, 243, 0.7);
+  background: rgba(123, 173, 219, 0.14);
+}
+.lnk-move:focus-visible {
+  outline: 2px solid #afd2f3;
+  outline-offset: 1px;
+}
+.lnk-move[disabled] {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (pointer: coarse) {
+  .lnk-order-row .lnk-line {
+    padding: 8px;
+  }
+  .lnk-move {
+    width: 36px;
+    height: 36px;
+  }
+}
 .lnk-options {
   display: grid;
   gap: 8px;

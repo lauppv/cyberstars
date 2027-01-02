@@ -18,6 +18,7 @@ import { withCode } from './codeText';
 import { SendFeedback } from '../../components/support/SendFeedback';
 import { TypedAnswer } from './TypedAnswer';
 import { LineAnswer } from './LineAnswer';
+import { OrderAnswer } from './OrderAnswer';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -26,6 +27,12 @@ type Phase = 'loading' | 'failed' | 'asking' | 'done';
 // The question as the student saw it, for a report about it
 function asShown(question: QuizQuestion, answer: QuizAnswer): string {
   const lines = [question.text, question.code, question.output && `Output:\n${question.output}`];
+  if (question.form === 'order') {
+    const put = (order: unknown) =>
+      (Array.isArray(order) ? order : []).map((i: number) => question.lines[i]).join('\n');
+    lines[0] = 'Put the lines in order so that the program prints the output.';
+    lines.push(`Put in this order:\n${put(answer.reply)}`, `Right:\n${put(answer.right)}`);
+  }
   if (question.form === 'type') {
     lines.push(`Typed: ${answer.reply}`, `Right: ${answer.right}`);
   }
@@ -253,7 +260,9 @@ export function QuizDialog({
             <div className="text-[12px] lnk-dim mb-2">
               {t('laniakea.quiz.question', { n: shown + 1, total: QUIZ_LENGTH })}
             </div>
-            <p className="lnk-question">{withCode(question.text)}</p>
+            <p className="lnk-question">
+              {question.form === 'order' ? t('laniakea.quiz.orderPrompt') : withCode(question.text)}
+            </p>
             {question.form === 'click-line' && question.code ? (
               <LineAnswer
                 key={shown}
@@ -270,6 +279,15 @@ export function QuizDialog({
                 <div className="lnk-label mb-1">{t('laniakea.quiz.output')}</div>
                 <pre className="lnk-code">{question.output}</pre>
               </>
+            )}
+            {question.form === 'order' && (
+              <OrderAnswer
+                key={shown}
+                lines={question.lines}
+                answer={answered}
+                pending={pending}
+                onReply={reply}
+              />
             )}
             {question.form === 'choose' && (
               <ul className="lnk-options">
