@@ -2466,7 +2466,7 @@
     "cat": "security",
     "year": "2024",
     "title": "CrowdStrike: one bad update, millions of blue screens",
-    "excerpt": "In July 2024, a small faulty file from a security company stopped Windows computers worldwide.",
+    "excerpt": "In July 2024, a faulty file from a security company stopped Windows computers worldwide.",
     "readTime": "2 min",
     "photo": {
       "src": "/almanac/photos/crowdstrike-boise-airport.webp",
