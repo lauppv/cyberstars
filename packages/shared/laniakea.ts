@@ -68,7 +68,7 @@ export function rankOf(owned: number): { rank: Rank; next: { rank: Rank; left: n
 // A test: QUIZ_LENGTH questions drawn from the lesson's pool, four options
 // each. It ends as soon as QUIZ_OUT answers are wrong, since it can no longer
 // reach QUIZ_PASS right ones; otherwise every question is asked.
-export const QUIZ_LENGTH = 10;
+export const QUIZ_LENGTH = 6;
 export const QUIZ_OPTIONS = 4;
 
 // The rule comes from a test's own length, so a test drawn when tests were
@@ -88,8 +88,8 @@ export const QUIZ_OUT = quizOut(QUIZ_LENGTH);
 
 // A test takes at most QUIZ_SAME_TEXT questions with the same text, when its
 // planet's pool lets it. So a pool holds no text on more than that share of
-// it, 30 of 100, and every test of a round can keep the limit.
-export const QUIZ_SAME_TEXT = 3;
+// it, 33 of 100, and every test of a round can keep the limit.
+export const QUIZ_SAME_TEXT = 2;
 
 // The ways a question can be asked: picking one of its four options, typing
 // the answer, or clicking the line of the code the question asks for. A test

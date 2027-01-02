@@ -118,7 +118,7 @@ test('conquers First steps with every answer right', async ({ page }) => {
   const [slug] = await openGame(page, 6);
   const dialog = await takeTest(page, slug, () => true);
   await expect(dialog.getByRole('heading', { name: 'Planet conquered' })).toBeVisible();
-  await expect(dialog.getByText('10 right, 0 wrong')).toBeVisible();
+  await expect(dialog.getByText('6 right, 0 wrong')).toBeVisible();
   await dialog.getByRole('button', { name: 'Back to the ship' }).click();
 
   const board = page.getByRole('region', { name: 'Board' });
@@ -128,11 +128,11 @@ test('conquers First steps with every answer right', async ({ page }) => {
   await expect(page.getByText(/Hold W to fly|close enough/)).toBeHidden();
 });
 
-test('a test with five wrong answers holds the planet for another try', async ({ page }) => {
+test('a test with three wrong answers holds the planet for another try', async ({ page }) => {
   const [slug] = await openGame(page, 6);
   const dialog = await takeTest(page, slug, () => false);
   await expect(dialog.getByRole('heading', { name: 'Not this time' })).toBeVisible();
-  await expect(dialog.getByText('0 right, 5 wrong')).toBeVisible();
+  await expect(dialog.getByText('0 right, 3 wrong')).toBeVisible();
   await dialog.getByRole('button', { name: 'Back to the ship' }).click();
 
   const board = page.getByRole('region', { name: 'Board' });
