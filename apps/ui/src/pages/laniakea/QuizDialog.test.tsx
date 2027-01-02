@@ -168,6 +168,15 @@ describe('QuizDialog', () => {
       'it can grow again in 1h 0m.',
     ],
     [
+      'practice whose planet became ready to grow meanwhile',
+      reply({
+        status: 'passed',
+        planet: testPlanet({ level: 2, nextRecapAt: new Date(NOW - 1000).toISOString() }),
+      }),
+      'Practice done',
+      'it is ready now: its recap grows it.',
+    ],
+    [
       'practice on a planet kept for good',
       reply({ status: 'passed', planet: testPlanet({ level: 8 }) }),
       'Practice done',

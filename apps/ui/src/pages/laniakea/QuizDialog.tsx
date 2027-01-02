@@ -12,6 +12,7 @@ import {
   type QuizView,
 } from '@cyberstars/shared/laniakea';
 import * as laniakeaService from '../../services/laniakeaService';
+import { statusOf } from './planetStatus';
 import { formatWait } from './waitText';
 import { withCode } from './codeText';
 import { SendFeedback } from '../../components/support/SendFeedback';
@@ -473,10 +474,9 @@ function Outcome({
     body = t('laniakea.quiz.conqueredBody', { wait });
   } else {
     heading = t('laniakea.quiz.practiceTitle');
-    body =
-      planet.level >= FOREVER_LEVEL
-        ? t('laniakea.quiz.practiceForeverBody')
-        : t('laniakea.quiz.practiceBody', { wait });
+    if (planet.level >= FOREVER_LEVEL) body = t('laniakea.quiz.practiceForeverBody');
+    else if (statusOf(planet, now) === 'recap') body = t('laniakea.quiz.practiceReadyBody');
+    else body = t('laniakea.quiz.practiceBody', { wait });
   }
   return (
     <div className="mt-5" role="status">
