@@ -22,6 +22,7 @@ Live at [cyberstars.app](https://cyberstars.app), in English and Romanian.
 - **40 projects**: real programs in Python, C, Java and Linux, built step by step and finished by passing the judge
 - **Git as at work**: the Git course runs in a real terminal, on repositories with a history of their own, with small practice terminals in the lesson's text
 - **A rover to drive**: in the Embedded Programming course your C is compiled for the chip of an Arduino Uno and runs on an emulated one, with the rover on Mars in 3D, its board and the serial monitor beside the code
+- **Eleven programming books** to read on the site, such as Think Python, Pro Git and Eloquent JavaScript, ten of them in Romanian too
 - **Split-screen lessons**: the lesson on the left, a live editor on the right, and every example in the text runnable
 - **Graded, not honor-system**: a lesson counts as done only once the server's judge passes it
 - **Step-by-step visuals** of arrays, linked lists, trees, graphs and stacks, some asking you to predict the next step
