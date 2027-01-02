@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Check, Rocket, Shield, X } from 'lucide-react';
 import {
   FOREVER_LEVEL,
-  QUIZ_OUT,
-  QUIZ_PASS,
+  quizOut,
+  quizPass,
   type QuizAnswer,
   type QuizAnswerResult,
   type QuizQuestion,
@@ -70,6 +70,7 @@ export interface TestProgress<V> {
 export function TestDialog<V extends TestView, R extends TestResult>({
   title,
   label,
+  source,
   start,
   answer,
   head,
@@ -82,6 +83,8 @@ export function TestDialog<V extends TestView, R extends TestResult>({
   // The dialog's name, before the test is read too, and the line over it.
   title: (view: V | null) => string;
   label: (view: V) => string;
+  // Where its questions come from, under the title, when that needs saying.
+  source?: (view: V) => string | null;
   // Opens the test, or another one once it is over.
   start: (again: boolean) => Promise<V>;
   answer: (view: V, index: number, reply: QuizReply) => Promise<R>;
@@ -187,6 +190,7 @@ export function TestDialog<V extends TestView, R extends TestResult>({
       question.output !== null ||
       question.options.some((o) => o.includes('\n')));
   const name = title(view);
+  const from = view && source?.(view);
   const progress = view && { view, answers, shown };
   const more = phase === 'done' && progress ? (another?.(progress) ?? null) : null;
 
@@ -202,6 +206,7 @@ export function TestDialog<V extends TestView, R extends TestResult>({
           <div className="min-w-0">
             <div className="lnk-label">{view ? label(view) : ''}</div>
             <h2 className="m-0 text-[17px] font-semibold truncate">{name}</h2>
+            {from && <div className="text-[11px] lnk-dim">{from}</div>}
           </div>
           <button
             type="button"
@@ -369,7 +374,9 @@ export function TestDialog<V extends TestView, R extends TestResult>({
 
 // A test on a planet, told as a fight: a right answer breaks one of the
 // planet's shields and a wrong one hits the ship; it is over after the last
-// question or the fifth hit.
+// question or the last hit the ship can take. How many right answers pass it
+// and how many hits end it come from the test's own length, so a test drawn
+// when tests were longer goes on by the rule it began under.
 export function QuizDialog({
   slug,
   title,
@@ -389,10 +396,11 @@ export function QuizDialog({
     <TestDialog<QuizView, QuizAnswerResult>
       title={() => title}
       label={(view) => t(`laniakea.quiz.${view.mode}`)}
+      source={(view) => (view.from ? t(`laniakea.quiz.from.${view.from}`) : null)}
       start={start}
       answer={(_, index, reply) => laniakeaService.answerQuiz(slug, index, reply)}
       head={(progress) => <Battle {...progress} />}
-      about={() => ({ planet: title, path: slug })}
+      about={(view, index) => ({ planet: title, path: view.questions[index].owner ?? slug })}
       outcome={({ answers }, result) => <Outcome result={result} now={now} answers={answers} />}
       onClose={onClose}
     />
@@ -404,6 +412,8 @@ function Battle({ view, answers, shown }: TestProgress<QuizView>) {
   const answered = answers[shown];
   const wrong = answers.filter((a) => !a.correct).length;
   const right = answers.length - wrong;
+  const pass = quizPass(view.questions.length);
+  const out = quizOut(view.questions.length);
   return (
     <div className={`lnk-battle ${answered && !answered.correct ? 'lnk-hit' : ''}`}>
       <div>
@@ -412,7 +422,7 @@ function Battle({ view, answers, shown }: TestProgress<QuizView>) {
             <Shield size={12} /> {t('laniakea.quiz.shields')}
           </span>
           <span className="inline-flex items-center gap-1 lnk-teal">
-            <Check size={13} /> {right}/{QUIZ_PASS}
+            <Check size={13} /> {right}/{pass}
           </span>
         </div>
         <div className="lnk-progress" aria-hidden="true">
@@ -438,12 +448,12 @@ function Battle({ view, answers, shown }: TestProgress<QuizView>) {
             <Rocket size={12} /> {t('laniakea.quiz.ship')}
           </span>
           <span className="inline-flex items-center gap-1" style={{ color: '#ff6b8a' }}>
-            <X size={13} /> {wrong}/{QUIZ_OUT}
+            <X size={13} /> {wrong}/{out}
           </span>
         </div>
         <div className="lnk-progress lnk-hull" aria-hidden="true">
-          {Array.from({ length: QUIZ_OUT }, (_, i) => (
-            <span key={i} className={i < QUIZ_OUT - wrong ? 'lnk-on' : 'lnk-wrong'} />
+          {Array.from({ length: out }, (_, i) => (
+            <span key={i} className={i < out - wrong ? 'lnk-on' : 'lnk-wrong'} />
           ))}
         </div>
       </div>
@@ -469,7 +479,8 @@ function Outcome({
   let body: string;
   if (result.status === 'failed') {
     heading = t('laniakea.quiz.outTitle');
-    body = t('laniakea.quiz.outBody');
+    // The test ended on the last hit the ship could take
+    body = t('laniakea.quiz.outBody', { count: wrong });
   } else if (result.leveledUp) {
     heading = t('laniakea.quiz.conqueredTitle');
     body = t('laniakea.quiz.conqueredBody', { wait });
@@ -483,7 +494,13 @@ function Outcome({
     <div className="mt-5" role="status">
       <h3 className="m-0 text-[20px] font-bold">{heading}</h3>
       <p className="mt-2 mb-0 text-[14px] leading-relaxed lnk-dim">{body}</p>
-      <p className="mt-3 mb-0 text-[12px] lnk-dim">{t('laniakea.quiz.score', { right, wrong })}</p>
+      <p className="mt-3 mb-0 text-[12px] lnk-dim">
+        {/* Each count is said on its own, since a language may count them apart */}
+        {t('laniakea.quiz.score', {
+          right: t('laniakea.quiz.scoreRight', { count: right }),
+          wrong: t('laniakea.quiz.scoreWrong', { count: wrong }),
+        })}
+      </p>
     </div>
   );
 }

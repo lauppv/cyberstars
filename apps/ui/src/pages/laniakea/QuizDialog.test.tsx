@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import i18n from 'i18next';
 import type { QuizAnswerResult, QuizView } from '@cyberstars/shared/laniakea';
 import { testPlanet } from './testPlanets';
 
@@ -12,13 +13,14 @@ import { QuizDialog } from './QuizDialog';
 
 const NOW = Date.parse('2026-10-24T12:00:00Z');
 
-// Ten questions, the first with code and the second with an output; the right
-// option is always the second shown.
-function quiz(over: Partial<QuizView> = {}): QuizView {
+// Six questions, or `length` for a test drawn when tests were longer, the
+// first with code and the second with an output; the right option is always
+// the second shown.
+function quiz(over: Partial<QuizView> = {}, length = 6): QuizView {
   return {
     slug: 'print',
     mode: 'conquer',
-    questions: Array.from({ length: 10 }, (_, i) => ({
+    questions: Array.from({ length }, (_, i) => ({
       form: 'choose' as const,
       text: `Question ${i + 1}: what does \`print\` do?`,
       code: i === 0 ? 'print("5")' : null,
@@ -54,11 +56,34 @@ describe('QuizDialog', () => {
     service.startQuiz.mockResolvedValue(quiz());
     open();
     expect(screen.getByText('Opening the test…')).toBeInTheDocument();
-    expect(await screen.findByText('Question 1 of 10')).toBeInTheDocument();
+    expect(await screen.findByText('Question 1 of 6')).toBeInTheDocument();
     expect(service.startQuiz).toHaveBeenCalledWith('print', 'en');
     expect(screen.getByText('Conquest')).toBeInTheDocument();
     expect(screen.getByText('print("5")')).toBeInTheDocument();
     expect(screen.getAllByText('print')[0].tagName).toBe('CODE');
+  });
+
+  it('says where the questions of a planet with none of its own come from', async () => {
+    service.startQuiz.mockResolvedValue(quiz({ from: 'chapter' }));
+    open();
+    expect(
+      await screen.findByText('Questions from every planet of this constellation'),
+    ).toBeInTheDocument();
+  });
+
+  it('says a project asks every planet before it', async () => {
+    service.startQuiz.mockResolvedValue(quiz({ from: 'before' }));
+    open();
+    expect(
+      await screen.findByText('Questions from every planet before this one'),
+    ).toBeInTheDocument();
+  });
+
+  it("says nothing of a planet's own questions", async () => {
+    service.startQuiz.mockResolvedValue(quiz());
+    open();
+    await screen.findByText('Question 1 of 6');
+    expect(screen.queryByText(/Questions from every planet/)).not.toBeInTheDocument();
   });
 
   it('shows the right answer at once, then moves on', async () => {
@@ -74,13 +99,13 @@ describe('QuizDialog', () => {
     expect(screen.getByRole('button', { name: /c1/ })).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Next question' }));
-    expect(screen.getByText('Question 2 of 10')).toBeInTheDocument();
+    expect(screen.getByText('Question 2 of 6')).toBeInTheDocument();
   });
 
   it('shows the output a question asks for under its label, the options as code', async () => {
     service.startQuiz.mockResolvedValue(quiz({ answers: [{ reply: 1, correct: true, right: 1 }] }));
     open();
-    expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
+    expect(await screen.findByText('Question 2 of 6')).toBeInTheDocument();
     expect(screen.getByText('It prints')).toBeInTheDocument();
     expect(screen.getByText(/Ready\s+Go/).tagName).toBe('PRE');
     expect(screen.getByRole('button', { name: /a2/ })).toHaveClass('lnk-is-code');
@@ -90,12 +115,12 @@ describe('QuizDialog', () => {
     service.startQuiz.mockResolvedValue(quiz());
     service.answerQuiz.mockResolvedValue(reply());
     open();
-    const card = (await screen.findByText('Question 1 of 10')).closest('.lnk-quiz-card')!;
+    const card = (await screen.findByText('Question 1 of 6')).closest('.lnk-quiz-card')!;
     fireEvent.keyDown(card, { key: '2' });
     expect(await screen.findByText('Right')).toBeInTheDocument();
     expect(service.answerQuiz).toHaveBeenCalledWith('print', 0, 1);
     fireEvent.keyDown(card, { key: 'Enter' });
-    expect(screen.getByText('Question 2 of 10')).toBeInTheDocument();
+    expect(screen.getByText('Question 2 of 6')).toBeInTheDocument();
     fireEvent.keyDown(card, { key: 'c' });
     await waitFor(() => expect(service.answerQuiz).toHaveBeenLastCalledWith('print', 1, 2));
   });
@@ -103,7 +128,7 @@ describe('QuizDialog', () => {
   it('picks up a test where it was', async () => {
     service.startQuiz.mockResolvedValue(quiz({ answers: [{ reply: 1, correct: true, right: 1 }] }));
     open();
-    expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
+    expect(await screen.findByText('Question 2 of 6')).toBeInTheDocument();
   });
 
   it('breaks a shield with each right answer and takes a hit with each wrong one', async () => {
@@ -112,11 +137,39 @@ describe('QuizDialog', () => {
     service.startQuiz.mockResolvedValue(quiz({ answers: [right, wrong, right] }));
     open();
     const shields = (await screen.findByText("Planet's shields")).closest('.lnk-side')!;
-    expect(shields).toHaveTextContent('2/6');
+    expect(shields).toHaveTextContent('2/4');
     expect(shields.parentElement!.querySelectorAll('.lnk-right')).toHaveLength(2);
+    expect(shields.parentElement!.querySelectorAll('.lnk-progress > span')).toHaveLength(6);
     const ship = screen.getByText('Your ship').closest('.lnk-side')!;
-    expect(ship).toHaveTextContent('1/5');
-    expect(ship.parentElement!.querySelectorAll('.lnk-on')).toHaveLength(4);
+    expect(ship).toHaveTextContent('1/3');
+    expect(ship.parentElement!.querySelectorAll('.lnk-on')).toHaveLength(2);
+    expect(ship.parentElement!.querySelectorAll('.lnk-progress > span')).toHaveLength(3);
+  });
+
+  it('goes on with a test of ten by the rule it began under', async () => {
+    const right = { reply: 1, correct: true, right: 1 };
+    const wrong = { reply: 0, correct: false, right: 1 };
+    service.startQuiz.mockResolvedValue(quiz({ answers: [right, wrong, wrong, wrong] }, 10));
+    const planet = testPlanet({ retryAt: new Date(NOW + 300_000).toISOString() });
+    service.answerQuiz
+      .mockResolvedValueOnce(reply(wrong))
+      .mockResolvedValueOnce(reply({ ...wrong, status: 'failed', planet }));
+    open();
+    expect(await screen.findByText('Question 5 of 10')).toBeInTheDocument();
+    const shields = screen.getByText("Planet's shields").closest('.lnk-side')!;
+    expect(shields).toHaveTextContent('1/6');
+    expect(shields.parentElement!.querySelectorAll('.lnk-progress > span')).toHaveLength(10);
+    const ship = screen.getByText('Your ship').closest('.lnk-side')!;
+    expect(ship).toHaveTextContent('3/5');
+    expect(ship.parentElement!.querySelectorAll('.lnk-on')).toHaveLength(2);
+
+    // A fourth wrong answer doesn't end it, the fifth does
+    fireEvent.click(screen.getByRole('button', { name: /a5/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Next question' }));
+    fireEvent.click(screen.getByRole('button', { name: /a6/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'See the result' }));
+    expect(screen.getByText(/took 5 hits/)).toBeInTheDocument();
+    expect(screen.getByText('1 right, 5 wrong')).toBeInTheDocument();
   });
 
   it('shakes the two sides only while a wrong answer shows', async () => {
@@ -131,18 +184,18 @@ describe('QuizDialog', () => {
     expect(battle).not.toHaveClass('lnk-hit');
   });
 
-  it('ends at the fifth wrong answer and says when to try again', async () => {
+  it('ends at the third wrong answer and says when to try again', async () => {
     const wrong = { reply: 0, correct: false, right: 1 };
-    service.startQuiz.mockResolvedValue(quiz({ answers: [wrong, wrong, wrong, wrong] }));
+    service.startQuiz.mockResolvedValue(quiz({ answers: [wrong, wrong] }));
     const planet = testPlanet({ retryAt: new Date(NOW + 300_000).toISOString() });
     service.answerQuiz.mockResolvedValue(reply({ ...wrong, status: 'failed', planet }));
     const onClose = open();
-    fireEvent.click(await screen.findByRole('button', { name: /a5/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /a3/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'See the result' }));
 
     expect(screen.getByText('Not this time')).toBeInTheDocument();
-    expect(screen.getByText(/took 5 hits.*Nothing is lost/)).toBeInTheDocument();
-    expect(screen.getByText('0 right, 5 wrong')).toBeInTheDocument();
+    expect(screen.getByText(/took 3 hits.*Nothing is lost/)).toBeInTheDocument();
+    expect(screen.getByText('0 right, 3 wrong')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Back to the ship' }));
     expect(onClose).toHaveBeenCalledWith(expect.objectContaining({ status: 'failed' }));
   });
@@ -184,10 +237,10 @@ describe('QuizDialog', () => {
     ],
   ])('tells the outcome of %s', async (_, result, heading, words) => {
     const right = { reply: 1, correct: true, right: 1 };
-    service.startQuiz.mockResolvedValue(quiz({ answers: Array(9).fill(right) }));
+    service.startQuiz.mockResolvedValue(quiz({ answers: Array(5).fill(right) }));
     service.answerQuiz.mockResolvedValue(result);
     open();
-    fireEvent.click(await screen.findByRole('button', { name: /b10/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /b6/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'See the result' }));
     expect(screen.getByText(heading)).toBeInTheDocument();
     expect(screen.getByText(new RegExp(words.replace(/[.()]/g, '\\$&')))).toBeInTheDocument();
@@ -199,7 +252,7 @@ describe('QuizDialog', () => {
     open();
     expect(await screen.findByRole('alert')).toHaveTextContent('opens for another try soon');
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
-    expect(await screen.findByText('Question 1 of 10')).toBeInTheDocument();
+    expect(await screen.findByText('Question 1 of 6')).toBeInTheDocument();
   });
 
   it('keeps the question when an answer fails to send', async () => {
@@ -214,11 +267,40 @@ describe('QuizDialog', () => {
   it('can be left halfway, from its button or with Escape', async () => {
     service.startQuiz.mockResolvedValue(quiz());
     const onClose = open();
-    await screen.findByText('Question 1 of 10');
+    await screen.findByText('Question 1 of 6');
     fireEvent.click(screen.getByRole('button', { name: 'Leave the test' }));
     expect(onClose).toHaveBeenCalledWith(null);
     fireEvent.keyDown(screen.getByRole('dialog').firstChild!, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('QuizDialog score in Romanian', () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage('ro');
+  });
+  afterEach(async () => {
+    await i18n.changeLanguage('en');
+  });
+
+  it.each([
+    [0, 3, '0 corecte, 3 greșite'],
+    [1, 3, '1 corect, 3 greșite'],
+    [5, 1, '5 corecte, 1 greșit'],
+  ])('counts %i right and %i wrong each in its own form', async (right, wrong, words) => {
+    const answers = [
+      ...Array(right).fill({ reply: 1, correct: true, right: 1 }),
+      ...Array(wrong).fill({ reply: 0, correct: false, right: 1 }),
+    ];
+    const last = answers.pop();
+    service.startQuiz.mockResolvedValue(quiz({ answers }));
+    service.answerQuiz.mockResolvedValue(
+      reply({ ...last, status: wrong < 3 ? 'passed' : 'failed', planet: testPlanet() }),
+    );
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: new RegExp(`a${right + wrong}`) }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Vezi rezultatul' }));
+    expect(screen.getByText(words)).toBeInTheDocument();
   });
 });
 
@@ -228,7 +310,7 @@ describe('QuizDialog feedback', () => {
     service.answerQuiz.mockResolvedValue(reply({ reply: 0, correct: false, right: 1 }));
     support.createTicket.mockResolvedValue({ ticketId: 4 });
     open();
-    await screen.findByText('Question 1 of 10');
+    await screen.findByText('Question 1 of 6');
     expect(screen.queryByRole('button', { name: /Something off/ })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /a1/ }));
 
@@ -236,7 +318,7 @@ describe('QuizDialog feedback', () => {
     const field = screen.getByRole('textbox');
     // Typing a letter or Enter here doesn't answer or move on
     fireEvent.keyDown(field, { key: 'Enter' });
-    expect(screen.getByText('Question 1 of 10')).toBeInTheDocument();
+    expect(screen.getByText('Question 1 of 6')).toBeInTheDocument();
     fireEvent.change(field, { target: { value: 'B looks wrong' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
 
@@ -247,6 +329,25 @@ describe('QuizDialog feedback', () => {
         message:
           'B looks wrong\n\nQuestion 1: what does `print` do?\nprint("5")\nA. a1 (picked)\nB. b1 (right)\nC. c1\nD. d1',
       }),
+    );
+  });
+
+  it('names the planet a borrowed question belongs to', async () => {
+    const view = quiz({ from: 'chapter' });
+    view.questions[0].owner = 'split-join';
+    service.startQuiz.mockResolvedValue(view);
+    service.answerQuiz.mockResolvedValue(reply());
+    support.createTicket.mockResolvedValue({ ticketId: 4 });
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: /b1/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Something off/ }));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Typo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+
+    await waitFor(() =>
+      expect(support.createTicket).toHaveBeenCalledWith(
+        expect.objectContaining({ subject: 'Laniakea question: Print (split-join)' }),
+      ),
     );
   });
 
@@ -340,7 +441,7 @@ describe('QuizDialog typed questions', () => {
     });
     open();
     // the second question waits; the first keeps what was typed
-    expect(await screen.findByText('Question 2 of 10')).toBeInTheDocument();
+    expect(await screen.findByText('Question 2 of 6')).toBeInTheDocument();
     expect(screen.getByLabelText(/Type the value/)).toHaveValue('');
   });
 });
@@ -384,7 +485,7 @@ describe('QuizDialog line questions', () => {
   it('takes no option keys on a line question', async () => {
     service.startQuiz.mockResolvedValue(lines());
     open();
-    const card = (await screen.findByText('Question 1 of 10')).closest('.lnk-quiz-card')!;
+    const card = (await screen.findByText('Question 1 of 6')).closest('.lnk-quiz-card')!;
     fireEvent.keyDown(card, { key: '1' });
     fireEvent.keyDown(card, { key: 'a' });
     expect(service.answerQuiz).not.toHaveBeenCalled();

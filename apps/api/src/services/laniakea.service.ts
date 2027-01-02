@@ -1,14 +1,14 @@
-import { lessons } from '@cyberstars/content/curriculum';
 import {
   DAY_MS,
   LANIAKEA_COURSE,
   QUIZ_IDLE_MS,
   QUIZ_LENGTH,
-  QUIZ_OUT,
   QUIZ_RETRY_MS,
   QUIZ_SAME_TEXT,
   nextRecapAt,
-  planetLessons,
+  questionOwner,
+  quizOut,
+  quizSources,
   type LaniakeaPlanet,
   type LaniakeaState,
   type QuizAnswer,
@@ -24,7 +24,8 @@ import * as progressRepo from '../repositories/progress.repository.js';
 import * as laniakeaRepo from '../repositories/laniakea.repository.js';
 import type { PlanetRow, StoredQuiz } from '../repositories/laniakea.repository.js';
 import { config } from '../config/index.js';
-import { loadQuiz, quizSlugs, type PoolQuestion, type QuizSpec } from './laniakea-quiz.js';
+import { loadQuiz, quizPlanets, type PoolQuestion, type QuizSpec } from './laniakea-quiz.js';
+import { PLANET_LIST } from './laniakea-planets.js';
 import {
   assignForms,
   formsOf,
@@ -34,15 +35,8 @@ import {
   typedRight,
 } from './laniakea-forms.js';
 
-// The game's planets in their lessons' order, each with the lessons it covers:
-// First steps, whose lessons open the game, then one for each lesson.
-const PLANET_LIST = planetLessons(
-  lessons
-    .filter((l) => l.courseKey === LANIAKEA_COURSE)
-    .sort((a, b) => a.sortOrder - b.sortOrder)
-    .map((l) => l.slug),
-);
 const PLANETS = new Map(PLANET_LIST.map((p) => [p.slug, p.lessons]));
+const PLANET_ORDER = PLANET_LIST.map((p) => p.slug);
 const FIRST_STEPS = PLANET_LIST[0].lessons;
 
 // A shorter day lets a recap be tried out on dev without waiting for it; prod
@@ -69,17 +63,24 @@ function counter(questions: Drawable[], key: (q: Drawable) => string) {
   return (q: Drawable) => counts.get(key(q)) ?? 0;
 }
 
+// The planet a question of a borrowed pool comes from. A planet's own
+// questions all come from one.
+const sourceOf = (q: Drawable) => questionOwner('', q.id).planet;
+
 // Fills a test of `n` with questions of `from` after those `taken`: no two
 // from one template and at most QUIZ_SAME_TEXT with the same text. The limits are
 // spread over the `round` the questions belong to: a template or a text with
 // more questions in it than the round has tests takes its share of each one.
 // The questions whose template and text have the most in the round tend to
-// come first, so the round's last tests aren't left with several of one. When
-// the limits can't fill the test, the text one gives way, then the template one.
+// come first, so the round's last tests aren't left with several of one. A
+// borrowed pool's test also takes an even share from each planet the round
+// still has questions of, so it spreads over them. When the limits can't fill
+// the test, that share gives way, then the text one, then the template one.
 function fillTest(from: Drawable[], taken: Drawable[], n: number, round: Drawable[]): Drawable[] {
   const tests = Math.max(1, Math.ceil(round.length / n));
   const inTemplate = counter(round, (q) => q.template);
   const withText = counter(round, (q) => q.text);
+  const share = Math.ceil(n / new Set(round.map(sourceOf)).size);
   // A random order, each question weighted by how much its template and its
   // text hold (Efraimidis and Spirakis' weighted sampling)
   const order = from
@@ -90,17 +91,25 @@ function fillTest(from: Drawable[], taken: Drawable[], n: number, round: Drawabl
   const test: Drawable[] = [];
   const templates = new Map<string, number>();
   const texts = new Map<string, number>();
+  const sources = new Map<string, number>();
   const add = (q: Drawable) => {
     test.push(q);
     templates.set(q.template, (templates.get(q.template) ?? 0) + 1);
     texts.set(q.text, (texts.get(q.text) ?? 0) + 1);
+    sources.set(sourceOf(q), (sources.get(sourceOf(q)) ?? 0) + 1);
   };
   taken.forEach(add);
   const templateFull = (q: Drawable) =>
     (templates.get(q.template) ?? 0) >= Math.ceil(inTemplate(q) / tests);
   const textFull = (q: Drawable) =>
     (texts.get(q.text) ?? 0) >= Math.max(QUIZ_SAME_TEXT, Math.ceil(withText(q) / tests));
-  for (const limits of [[templateFull, textFull], [templateFull], []]) {
+  const sourceFull = (q: Drawable) => (sources.get(sourceOf(q)) ?? 0) >= share;
+  for (const limits of [
+    [templateFull, textFull, sourceFull],
+    [templateFull, textFull],
+    [templateFull],
+    [],
+  ]) {
     for (const q of order) {
       if (test.length >= n) break;
       if (!test.includes(q) && !limits.some((full) => full(q))) add(q);
@@ -230,16 +239,25 @@ export function fits(quiz: StoredQuiz, index: number, reply: QuizReply, q: PoolQ
   return typeof reply === 'number' && Number.isInteger(reply) && reply >= 0 && reply < count;
 }
 
-// The test's question at `index` as the student sees it: in the test's
-// language, asked as drawn, its options shuffled as drawn.
+// The test's question at `index`, asked on the planet `slug`, as the student
+// sees it: in the test's language, asked as drawn, its options shuffled as
+// drawn, and with the planet it belongs to when `slug` borrowed it, for a
+// report about it.
 export function questionView(
+  slug: string,
   quiz: StoredQuiz,
   index: number,
   spec: QuizSpec,
   shown: QuizSpec,
 ): QuizQuestion {
   const q = shownAt(quiz, index, spec, shown);
-  const base = { text: q.text, code: q.code, output: q.output };
+  const owner = questionOwner(slug, quiz.ids[index]).planet;
+  const base = {
+    text: q.text,
+    code: q.code,
+    output: q.output,
+    ...(owner !== slug && { owner }),
+  };
   const form = formAt(quiz, index, q);
   if (form === 'type') return { ...base, form, typed: typedAnswer(q)! };
   if (form === 'click-line') return { ...base, form };
@@ -254,10 +272,14 @@ function quizView(
   spec: QuizSpec,
   shown: QuizSpec,
 ): QuizView {
+  // A test of borrowed questions says where they come from
+  const borrowed = quiz.ids.some((id) => questionOwner(slug, id).planet !== slug);
+  const from = borrowed ? quizSources(PLANET_ORDER, slug)?.from : undefined;
   return {
     slug,
     mode,
-    questions: quiz.ids.map((_, i) => questionView(quiz, i, spec, shown)),
+    ...(from && { from }),
+    questions: quiz.ids.map((_, i) => questionView(slug, quiz, i, spec, shown)),
     answers: quiz.answers.map((reply, i) => answerOf(quiz, i, reply, spec, shown)),
   };
 }
@@ -295,7 +317,7 @@ export async function getState(userId: number, now = new Date()): Promise<Laniak
     completedLessons(userId),
     laniakeaRepo.listPlanets(userId, LANIAKEA_COURSE),
   ]);
-  const quizzes = new Set(quizSlugs());
+  const quizzes = new Set(quizPlanets());
   const bySlug = new Map(rows.map((r) => [r.lessonSlug, r]));
   const day = dayMs();
   return {
@@ -329,8 +351,8 @@ export function askQuestions(drawn: { q: PoolQuestion; shown: PoolQuestion }[]):
   };
 }
 
-// The lesson's questions, the English ones holding the ids and right answers
-// every language shares.
+// The planet's questions, its lesson's own or the ones it borrows, the English
+// ones holding the ids and right answers every language shares.
 export function questionsFor(slug: string): QuizSpec {
   const spec = PLANETS.has(slug) ? loadQuiz(slug, 'en') : null;
   if (!spec) throw new AppError(404, 'This planet has no questions yet');
@@ -387,10 +409,11 @@ export async function startQuiz(
 }
 
 // Answers the test's next question. The right answer comes back at once; the
-// test ends once QUIZ_OUT answers are wrong, a failure that holds the planet for
-// QUIZ_RETRY_MS, or after its last question, a pass. The same answer sent again
-// gets the same reply. Each new answer also counts for its question, for the
-// admin's list of the most missed ones.
+// test ends once it can no longer be passed (quizOut of its own length, so a
+// test drawn when tests were longer ends by the rule it began under), a failure
+// that holds the planet for QUIZ_RETRY_MS, or after its last question, a pass.
+// The same answer sent again gets the same reply. Each new answer also counts
+// for its question, for the admin's list of the most missed ones.
 export async function answerQuiz(
   userId: number,
   slug: string,
@@ -429,7 +452,7 @@ export async function answerQuiz(
       correct: answer.correct,
     };
 
-    if (wrong >= QUIZ_OUT) {
+    if (wrong >= quizOut(quiz.ids.length)) {
       const retryAt = new Date(now.getTime() + QUIZ_RETRY_MS);
       const planet = planetView(slug, { ...row, retryAt }, true, true, now, day);
       return {

@@ -12,7 +12,7 @@ import {
 import { AppError } from '@cyberstars-framework/server-kit/errors';
 import * as laniakeaRepo from '../repositories/laniakea.repository.js';
 import type { RecapPlanetRow, RecapRow, StoredRecap } from '../repositories/laniakea.repository.js';
-import { loadQuiz, quizSlugs, type QuizSpec } from './laniakea-quiz.js';
+import { loadQuiz, quizPlanets, type QuizSpec } from './laniakea-quiz.js';
 import {
   afterRecap,
   answerOf,
@@ -122,7 +122,7 @@ function recapView(recap: StoredRecap, pools: Map<string, Pool>): RecapView {
     planets: recap.planets,
     grown: recap.grown,
     questions: recap.ids.map((_, i) => ({
-      ...questionView(recap, i, at(i).spec, at(i).shown),
+      ...questionView(recap.slugs[i], recap, i, at(i).spec, at(i).shown),
       planet: recap.slugs[i],
     })),
     answers: recap.answers.map((reply, i) => answerOf(recap, i, reply, at(i).spec, at(i).shown)),
@@ -141,7 +141,7 @@ export async function startRecap(
 ): Promise<RecapView> {
   const done = await completedLessons(userId);
   if (!unlocked(done)) throw new AppError(403, 'Laniakea is still locked');
-  const quizzes = new Set(quizSlugs());
+  const quizzes = new Set(quizPlanets());
   const day = dayMs();
 
   return laniakeaRepo.withRecap(userId, LANIAKEA_COURSE, (row) => {

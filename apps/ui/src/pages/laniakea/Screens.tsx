@@ -2,7 +2,13 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Lock, Monitor, Play, Rocket } from 'lucide-react';
-import { rankOf, type LaniakeaPlanet, type LaniakeaState } from '@cyberstars/shared/laniakea';
+import {
+  QUIZ_LENGTH,
+  QUIZ_PASS,
+  rankOf,
+  type LaniakeaPlanet,
+  type LaniakeaState,
+} from '@cyberstars/shared/laniakea';
 import { isOwned, statusOf } from './planetStatus';
 import { BetaBadge } from '../../components/ui/BetaBadge';
 
@@ -120,7 +126,7 @@ export function IntroScreen({
       {owned === 0 ? (
         <>
           <h1>{t('laniakea.intro.title', { rank })}</h1>
-          <p>{t('laniakea.intro.body')}</p>
+          <p>{t('laniakea.intro.body', { questions: QUIZ_LENGTH, pass: QUIZ_PASS })}</p>
         </>
       ) : (
         <>

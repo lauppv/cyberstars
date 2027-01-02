@@ -151,6 +151,28 @@ describe('withPlanet', () => {
     ]);
   });
 
+  it('counts a borrowed question for the planet that owns it', async () => {
+    tx.$queryRaw.mockResolvedValue([stored]);
+
+    await repo.withPlanet(4, 'python', 'recap-strings', () => ({
+      change: null,
+      counted: { questionId: 'split-join/sj-parts-0c7d7', pick: null, correct: false },
+      result: null,
+    }));
+    await repo.withPlanet(4, 'python', 'recap-strings', () => ({
+      change: null,
+      counted: { questionId: 'slicing-steps/q7', pick: 1, correct: true },
+      result: null,
+    }));
+
+    expect(tx.$executeRaw.mock.calls[0].slice(1, 4)).toEqual([
+      'python',
+      'split-join',
+      'sj-parts-0c7d7',
+    ]);
+    expect(tx.$executeRaw.mock.calls[1].slice(1, 4)).toEqual(['python', 'slicing-steps', 'q7']);
+  });
+
   it('keeps a pass in the same transaction, and none when the planet did not move', async () => {
     tx.$queryRaw.mockResolvedValue([stored]);
 

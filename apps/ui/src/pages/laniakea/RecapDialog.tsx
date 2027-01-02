@@ -114,8 +114,8 @@ export function RecapDialog({
         )
       }
       about={(view, index) => {
-        const slug = view.questions[index].planet;
-        return { planet: name(slug), path: slug };
+        const { planet, owner } = view.questions[index];
+        return { planet: name(planet), path: owner ?? planet };
       }}
       outcome={({ view, answers }) => (
         <Outcome

@@ -202,4 +202,22 @@ describe('RecapDialog', () => {
       ),
     );
   });
+
+  it('names the planet a borrowed question belongs to in a report', async () => {
+    const view = recap();
+    view.questions[0].owner = 'split-join';
+    service.startRecap.mockResolvedValue(view);
+    service.answerRecap.mockResolvedValue(reply());
+    support.createTicket.mockResolvedValue({ ticketId: 4 });
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: /b1/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /Something off/ }));
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Typo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    await waitFor(() =>
+      expect(support.createTicket).toHaveBeenCalledWith(
+        expect.objectContaining({ subject: 'Laniakea question: Print (split-join)' }),
+      ),
+    );
+  });
 });

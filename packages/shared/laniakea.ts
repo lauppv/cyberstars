@@ -40,6 +40,43 @@ export function planetChapters(planets: string[]): { slug: string; planets: stri
   return chapters;
 }
 
+// A recap lesson teaches nothing new and a project uses what came before it.
+// So a planet of either that has no questions of its own asks other planets':
+// a recap those of its chapter's other planets, a project those of every planet
+// before it. Any other planet asks only its own, so it has no sources.
+const PROJECT_PREFIX = 'project-';
+
+export type QuizSource = 'chapter' | 'before';
+
+export function quizSources(
+  planets: string[],
+  slug: string,
+): { from: QuizSource; planets: string[] } | null {
+  const at = planets.indexOf(slug);
+  if (at < 0) return null;
+  if (slug.startsWith(RECAP_PREFIX)) {
+    const chapter = planetChapters(planets).find((c) => c.slug === slug)!;
+    return { from: 'chapter', planets: chapter.planets.filter((p) => p !== slug) };
+  }
+  if (slug.startsWith(PROJECT_PREFIX)) return { from: 'before', planets: planets.slice(0, at) };
+  return null;
+}
+
+// In a pool borrowed from other planets a question is named by the planet that
+// owns it and its id there, so it keeps one name for good wherever it is
+// asked, and ids that repeat from lesson to lesson (q1) stay apart.
+const OWNER_MARK = '/';
+
+export function borrowedId(planet: string, id: string): string {
+  return planet + OWNER_MARK + id;
+}
+
+// The planet a question asked on `planet` belongs to, and its id there.
+export function questionOwner(planet: string, id: string): { planet: string; id: string } {
+  const at = id.indexOf(OWNER_MARK);
+  return at < 0 ? { planet, id } : { planet: id.slice(0, at), id: id.slice(at + 1) };
+}
+
 // The ranks a student climbs by conquering planets, each with the number of
 // planets that brings it. A planet is never lost, so neither is a rank.
 const RANKS = [
@@ -67,15 +104,28 @@ export function rankOf(owned: number): { rank: Rank; next: { rank: Rank; left: n
 // A test: QUIZ_LENGTH questions drawn from the lesson's pool, four options
 // each. It ends as soon as QUIZ_OUT answers are wrong, since it can no longer
 // reach QUIZ_PASS right ones; otherwise every question is asked.
-export const QUIZ_LENGTH = 10;
-export const QUIZ_PASS = 6;
-export const QUIZ_OUT = QUIZ_LENGTH - QUIZ_PASS + 1;
+export const QUIZ_LENGTH = 6;
 export const QUIZ_OPTIONS = 4;
+
+// The rule comes from a test's own length, so a test drawn when tests were
+// longer still ends as it began: three fifths of its questions pass it, rounded
+// up (4 of 6, 6 of 10), and it is out once that can no longer be reached (3
+// wrong of 6, 5 of 10).
+export function quizPass(length: number): number {
+  return Math.ceil((length * 3) / 5);
+}
+
+export function quizOut(length: number): number {
+  return length - quizPass(length) + 1;
+}
+
+export const QUIZ_PASS = quizPass(QUIZ_LENGTH);
+export const QUIZ_OUT = quizOut(QUIZ_LENGTH);
 
 // A test takes at most QUIZ_SAME_TEXT questions with the same text, when its
 // planet's pool lets it. So a pool holds no text on more than that share of
-// it, 30 of 100, and every test of a round can keep the limit.
-export const QUIZ_SAME_TEXT = 3;
+// it, 33 of 100, and every test of a round can keep the limit.
+export const QUIZ_SAME_TEXT = 2;
 
 // The ways a question can be asked: picking one of its four options, typing
 // the answer, or clicking the line of the code the question asks for. A test
@@ -158,6 +208,8 @@ interface QuizQuestionBase {
   // What a program prints, shown under the code: the output the student has to
   // get with a line, a value or a whole program.
   output: string | null;
+  // The planet the question belongs to, when the planet tested borrowed it.
+  owner?: string;
 }
 
 // A question as the test asks it: with its options, in the order shown, which
@@ -182,6 +234,8 @@ export interface QuizAnswer {
 export interface QuizView {
   slug: string;
   mode: QuizMode;
+  // Where the questions come from, when the planet has none of its own.
+  from?: QuizSource;
   questions: QuizQuestion[];
   // The questions answered so far, in order: a test opened again picks up where
   // it was.

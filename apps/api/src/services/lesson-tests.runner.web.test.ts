@@ -231,6 +231,22 @@ describe.skipIf(!hasBrowser())('web runner', { timeout: 30_000 }, () => {
     expect(busy).toMatchObject({ passed: true });
   });
 
+  // As the interval above on a slow machine, where a newer fetch is always on its
+  // way before the last answer is in; here at any speed
+  it('judges a page that always has a request in flight', () => {
+    const files = {
+      'index.html': `<p>Radar</p><script>
+        const ask = () => fetch('scan.json').then(ask);
+        for (let i = 0; i < 6; i += 1) ask();
+      </script>`,
+      'scan.json': '{}',
+    };
+    const [busy] = verdicts(files, [
+      { name: 'It shows', visible: true, steps: [{ text: 'p', equals: 'Radar', label: 'it' }] },
+    ]);
+    expect(busy).toMatchObject({ passed: true });
+  });
+
   it('answers fetch of an outside address only as the case says', () => {
     const page = `<p id="out"></p><script>
       fetch('https://api.station.test/crew').then((r) => r.json())
@@ -302,6 +318,33 @@ describe.skipIf(!hasBrowser())('web runner', { timeout: 30_000 }, () => {
       },
     ]);
     expect(result.passed).toBe(true);
+  });
+
+  // The checks before a wait take longer than the hold on any machine
+  it('holds an answer for the time the waits let pass, however long the checks take', () => {
+    const API = 'https://api.station.test/ships';
+    const page = `<p id="first">Loading</p><p id="second">Loading</p><script>
+      const show = (id, text) => { document.getElementById(id).textContent = text; };
+      fetch('${API}').then(() => show('first', 'In')).then(() => fetch('${API}'))
+        .then(() => show('second', 'In'));
+    </script>`;
+    const says = (id: string, equals: string) => ({ text: `#${id}`, equals, label: id });
+    const [result] = verdicts({ 'index.html': page }, [
+      {
+        name: 'One answer after the other',
+        visible: true,
+        fetch: { [API]: { body: '[1, 2]', delay: 50 } },
+        steps: [
+          says('first', 'Loading'),
+          { wait: 80 },
+          says('first', 'In'),
+          says('second', 'Loading'),
+          { wait: 80 },
+          says('second', 'In'),
+        ],
+      },
+    ]);
+    expect(result).toMatchObject({ passed: true });
   });
 
   it('answers by method, holds an answer until a wait, and notes what the page sent', () => {

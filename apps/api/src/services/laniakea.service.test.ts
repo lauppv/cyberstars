@@ -3,7 +3,7 @@ import type { CountedAnswer, PlanetRow, StoredQuiz } from '../repositories/lania
 
 const mockProgress = { getByCourse: vi.fn() };
 const mockRepo = { listPlanets: vi.fn(), withPlanet: vi.fn() };
-const mockQuiz = { loadQuiz: vi.fn(), quizSlugs: vi.fn() };
+const mockQuiz = { loadQuiz: vi.fn(), quizPlanets: vi.fn() };
 
 vi.mock('../repositories/progress.repository.js', () => mockProgress);
 vi.mock('../repositories/laniakea.repository.js', () => mockRepo);
@@ -79,7 +79,7 @@ beforeEach(() => {
   passes = [];
   mockProgress.getByCourse.mockResolvedValue(done(...FIRST_STEPS));
   mockQuiz.loadQuiz.mockImplementation((_slug: string, lang: string) => (lang === 'ro' ? RO : EN));
-  mockQuiz.quizSlugs.mockReturnValue(['print', 'if-else']);
+  mockQuiz.quizPlanets.mockReturnValue(['print', 'if-else']);
   mockRepo.listPlanets.mockResolvedValue([]);
   mockRepo.withPlanet.mockImplementation(
     async (
@@ -151,70 +151,152 @@ describe('drawQuestions', () => {
 
   it('takes no two questions from one template', () => {
     for (let i = 0; i < 200; i++) {
-      const templates = templatesIn(planet, service.drawQuestions(planet, [], 10).ids);
-      expect(new Set(templates).size).toBe(10);
+      const templates = templatesIn(planet, service.drawQuestions(planet, [], 6).ids);
+      expect(new Set(templates).size).toBe(6);
     }
   });
 
-  it('takes at most three questions with the same text', () => {
+  it('takes at most two questions with the same text', () => {
     const pool = [...hand(letters(12), 'What does this print?'), ...hand(['a', 'b', 'c'])];
     const more = [...pool, ...hand(Array.from({ length: 25 }, (_, i) => `x${i}`))];
     for (let i = 0; i < 200; i++) {
-      const ids = service.drawQuestions(more, [], 10).ids;
-      expect(ids.filter((id) => id.startsWith('h')).length).toBeLessThanOrEqual(3);
+      const ids = service.drawQuestions(more, [], 6).ids;
+      expect(ids.filter((id) => id.startsWith('h')).length).toBeLessThanOrEqual(2);
     }
   });
 
-  it('spreads a text that holds more of the pool than three a test over the round', () => {
-    // 20 of 40 share a text: four tests, five of them in each
+  it('spreads a text that holds more of the pool than two a test over the round', () => {
+    // 20 of 40 share a text: seven tests, three of them in each
     const pool = [...hand(letters(20), 'What does this print?'), ...made('t', 20)];
     for (let i = 0; i < 100; i++) {
-      const drawn = service.drawQuestions(pool, [], 10).ids;
-      expect(drawn.filter((id) => id.startsWith('h'))).toHaveLength(5);
+      const drawn = service.drawQuestions(pool, [], 6).ids;
+      expect(drawn.filter((id) => id.startsWith('h'))).toHaveLength(3);
     }
   });
 
   it('lets the text rule give way first, then the template one', () => {
-    // 12 left: six from one template, six with one text
-    const pool = [...made('t', 6), ...hand(letters(6), 'Same?')];
-    const drawn = service.drawQuestions(pool, [], 10).ids;
-    expect(drawn.filter((id) => id.startsWith('h'))).toHaveLength(6);
-    expect(drawn.filter((id) => id.startsWith('t'))).toHaveLength(4);
+    // Eight left: four from one template, four with one text
+    const pool = [...made('t', 4), ...hand(letters(4), 'Same?')];
+    const drawn = service.drawQuestions(pool, [], 6).ids;
+    expect(drawn.filter((id) => id.startsWith('h'))).toHaveLength(4);
+    expect(drawn.filter((id) => id.startsWith('t'))).toHaveLength(2);
   });
 
   it('fills the test from one template when nothing else is left', () => {
-    // Twelve left over two tests: the template rule alone would take six
-    const pool = made('t', 12);
-    expect(new Set(service.drawQuestions(pool, [], 10).ids).size).toBe(10);
+    // Eight left over two tests: the template rule alone would take four
+    const pool = made('t', 8);
+    expect(new Set(service.drawQuestions(pool, [], 6).ids).size).toBe(6);
   });
 
   it('asks every question once in a round before any again', () => {
     let seen: string[] = [];
     const asked: string[] = [];
-    for (let test = 0; test < 10; test++) {
-      const drawn = service.drawQuestions(planet, seen, 10);
+    for (let test = 0; test < 16; test++) {
+      const drawn = service.drawQuestions(planet, seen, 6);
       expect(drawn.seen).toEqual(seen);
       asked.push(...drawn.ids);
       seen = [...seen, ...drawn.ids];
     }
-    expect(new Set(asked).size).toBe(100);
-    expect(service.drawQuestions(planet, seen, 10).seen).toEqual([]);
+    expect(new Set(asked).size).toBe(96);
+    // The four left don't fill a test: they open the next round's first one
+    const left = planet.map((q) => q.id).filter((id) => !asked.includes(id));
+    const next = service.drawQuestions(planet, seen, 6);
+    expect(next.seen).toEqual([]);
+    expect(next.ids).toEqual(expect.arrayContaining(left));
+    expect(new Set(next.ids).size).toBe(6);
   });
 
   it('draws a template with many questions early, so the round rarely ends with two of it', () => {
-    // Ten questions from one template among 90 by hand, over the ten tests of
-    // a round: drawn at random, about a fifth of the tests would get two of it
+    // Ten questions from one template among 90 by hand, over the sixteen full
+    // tests of a round: drawn at random, about one test in eight would get two
+    // of it
     const pool = [...made('t', 10), ...hand(Array.from({ length: 90 }, (_, i) => `x${i}`))];
     let twice = 0;
     for (let round = 0; round < 50; round++) {
       let seen: string[] = [];
-      for (let test = 0; test < 10; test++) {
-        const drawn = service.drawQuestions(pool, seen, 10);
+      for (let test = 0; test < 16; test++) {
+        const drawn = service.drawQuestions(pool, seen, 6);
         if (drawn.ids.filter((id) => id.startsWith('t-')).length > 1) twice++;
         seen = [...seen, ...drawn.ids];
       }
     }
-    expect(twice).toBeLessThan(25);
+    expect(twice).toBeLessThan(20);
+  });
+
+  // A pool borrowed from other planets: each question named by its planet
+  const from = (planet: string, count: number, text?: string) =>
+    hand(
+      Array.from({ length: count }, (_, i) => `${planet}/q${i}`),
+      text,
+    );
+  const planetsOf = (ids: string[]) => ids.map((id) => id.split('/')[0]);
+  const perPlanet = (ids: string[]) => {
+    const counts: Record<string, number> = {};
+    for (const planet of planetsOf(ids)) counts[planet] = (counts[planet] ?? 0) + 1;
+    return counts;
+  };
+
+  it("spreads a borrowed pool's test evenly over its planets", () => {
+    const chapter = [...from('lists', 20), ...from('tuples', 20), ...from('sets', 20)];
+    const six = ['a', 'b', 'c', 'd', 'e', 'f'].flatMap((planet) => from(planet, 20));
+    for (let i = 0; i < 100; i++) {
+      expect(perPlanet(service.drawQuestions(chapter, [], 6).ids)).toEqual({
+        lists: 2,
+        tuples: 2,
+        sets: 2,
+      });
+      expect(new Set(planetsOf(service.drawQuestions(six, [], 6).ids)).size).toBe(6);
+      expect(new Set(planetsOf(service.drawQuestions(chapter, [], 2).ids)).size).toBe(2);
+    }
+  });
+
+  it('takes no two questions from one planet when the pool has more planets than a test asks', () => {
+    const course = Array.from({ length: 30 }, (_, i) => from(`p${i}`, 10)).flat();
+    for (let i = 0; i < 100; i++) {
+      expect(new Set(planetsOf(service.drawQuestions(course, [], 6).ids)).size).toBe(6);
+    }
+  });
+
+  it('keeps a small planet in the tests of a pool shared with big ones', () => {
+    // A round's first tests: 2 each of 100, 100 and 12
+    const chapter = [...from('big', 100), ...from('large', 100), ...from('small', 12)];
+    let seen: string[] = [];
+    for (let test = 0; test < 6; test++) {
+      const drawn = service.drawQuestions(chapter, seen, 6);
+      expect(perPlanet(drawn.ids).small).toBe(2);
+      seen = [...seen, ...drawn.ids];
+    }
+    // The small planet's are all asked: the others fill the test
+    expect(perPlanet(service.drawQuestions(chapter, seen, 6).ids)).toEqual({ big: 3, large: 3 });
+  });
+
+  it('lets the even share give way before the text rule', () => {
+    // One planet has a single question left: the other gives five, and still no
+    // more of one text than a test takes
+    const pool = [...from('lists', 1), ...from('tuples', 5)];
+    const same = hand(
+      Array.from({ length: 8 }, (_, i) => `tuples/s${i}`),
+      'What does this print?',
+    );
+    for (let i = 0; i < 100; i++) {
+      const ids = service.drawQuestions([...pool, ...same], [], 6).ids;
+      expect(ids).toHaveLength(6);
+      expect(ids).toContain('lists/q0');
+      expect(ids.filter((id) => id.startsWith('tuples/s')).length).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('asks every question of a borrowed pool once in a round, whatever its planets hold', () => {
+    const chapter = [...from('lists', 30), ...from('tuples', 12), ...from('sets', 18)];
+    let seen: string[] = [];
+    for (let test = 0; test < 10; test++) {
+      const drawn = service.drawQuestions(chapter, seen, 6);
+      expect(drawn.ids).toHaveLength(6);
+      expect(drawn.seen).toEqual(seen);
+      seen = [...seen, ...drawn.ids];
+    }
+    expect(new Set(seen).size).toBe(60);
+    expect(service.drawQuestions(chapter, seen, 6).seen).toEqual([]);
   });
 
   it('starts a new round under the template rule too', () => {
@@ -396,15 +478,15 @@ describe('startQuiz', () => {
     });
   });
 
-  it('draws ten questions with their options shuffled, in the page language', async () => {
+  it('draws six questions with their options shuffled, in the page language', async () => {
     const view = await service.startQuiz(4, 'print', 'ro', NOW);
 
     expect(view.slug).toBe('print');
     expect(view.mode).toBe('conquer');
-    expect(view.questions).toHaveLength(10);
+    expect(view.questions).toHaveLength(6);
     expect(view.answers).toEqual([]);
     const quiz = written!.quiz as StoredQuiz;
-    expect(new Set(quiz.ids).size).toBe(10);
+    expect(new Set(quiz.ids).size).toBe(6);
     quiz.ids.forEach((id, i) => {
       const n = Number(id.slice(1));
       expect(view.questions[i].text).toBe(`Intrebarea ${n}?`);
@@ -417,7 +499,7 @@ describe('startQuiz', () => {
       expect([...quiz.orders[i]].sort()).toEqual([0, 1, 2, 3]);
     });
     expect(written).toMatchObject({ quizAt: NOW, seen: [], retryAt: null });
-    expect(quiz.forms).toEqual(Array(10).fill('choose'));
+    expect(quiz.forms).toEqual(Array(6).fill('choose'));
     expect(quiz.lang).toBe('ro');
   });
 
@@ -447,11 +529,11 @@ describe('startQuiz', () => {
       quizAt: ago(QUIZ_IDLE_MS),
     });
     await service.startQuiz(4, 'print', 'en', NOW);
-    expect((written!.quiz as StoredQuiz).ids).toHaveLength(10);
+    expect((written!.quiz as StoredQuiz).ids).toHaveLength(6);
 
     row = planet({ quiz: { ids: ['gone'], orders: [[0, 1, 2, 3]], answers: [] }, quizAt: NOW });
     await service.startQuiz(4, 'print', 'en', NOW);
-    expect((written!.quiz as StoredQuiz).ids).toHaveLength(10);
+    expect((written!.quiz as StoredQuiz).ids).toHaveLength(6);
   });
 
   it('waits out the pause after a failed test', async () => {
@@ -526,10 +608,10 @@ describe('answerQuiz', () => {
 
   it('counts the answer that ends the test too', async () => {
     const right = await started();
-    for (let i = 0; i < 5; i++) await service.answerQuiz(4, 'print', i, wrong(right[i]), NOW);
+    for (let i = 0; i < 3; i++) await service.answerQuiz(4, 'print', i, wrong(right[i]), NOW);
 
     expect(row.quiz).toBeNull();
-    expect(counted).toHaveLength(5);
+    expect(counted).toHaveLength(3);
     expect(counted.every((c) => !c.correct)).toBe(true);
   });
 
@@ -548,25 +630,28 @@ describe('answerQuiz', () => {
     });
   });
 
-  it('fails the test at the fifth wrong answer and holds the planet a while', async () => {
+  it('fails the test at the third wrong answer and holds the planet a while', async () => {
     const right = await started();
-    for (let i = 0; i < 4; i++) await service.answerQuiz(4, 'print', i, wrong(right[i]), NOW);
+    for (let i = 0; i < 2; i++) {
+      const miss = await service.answerQuiz(4, 'print', i, wrong(right[i]), NOW);
+      expect(miss.status).toBe('active');
+    }
 
-    const out = await service.answerQuiz(4, 'print', 4, wrong(right[4]), NOW);
+    const out = await service.answerQuiz(4, 'print', 2, wrong(right[2]), NOW);
 
     const retryAt = new Date(NOW.getTime() + QUIZ_RETRY_MS).toISOString();
     expect(out).toMatchObject({ status: 'failed', leveledUp: false });
     expect(out.planet).toMatchObject({ level: 0, retryAt });
     expect(row).toMatchObject({ quiz: null, quizAt: null, level: 0 });
-    expect(row.seen).toHaveLength(5);
+    expect(row.seen).toHaveLength(3);
     expect(passes).toEqual([]);
   });
 
-  it('conquers the planet with four wrong answers and six right', async () => {
+  it('conquers the planet with two wrong answers and four right', async () => {
     const right = await started();
     let last;
-    for (let i = 0; i < 10; i++) {
-      last = await service.answerQuiz(4, 'print', i, i < 4 ? wrong(right[i]) : right[i], NOW);
+    for (let i = 0; i < 6; i++) {
+      last = await service.answerQuiz(4, 'print', i, i < 2 ? wrong(right[i]) : right[i], NOW);
     }
 
     expect(last).toMatchObject({ status: 'passed', leveledUp: true });
@@ -579,7 +664,7 @@ describe('answerQuiz', () => {
     const passedAt = ago(DAY_MS / 2);
     const right = await started({ level: 1, passedAt });
     let last;
-    for (let i = 0; i < 10; i++) last = await service.answerQuiz(4, 'print', i, right[i], NOW);
+    for (let i = 0; i < 6; i++) last = await service.answerQuiz(4, 'print', i, right[i], NOW);
 
     expect(last).toMatchObject({ status: 'passed', leveledUp: false });
     expect(row).toMatchObject({ level: 1, passedAt });
@@ -590,12 +675,47 @@ describe('answerQuiz', () => {
     const passedAt = ago(3 * DAY_MS);
     const right = await started({ level: 1, passedAt });
     let last;
-    for (let i = 0; i < 10; i++) last = await service.answerQuiz(4, 'print', i, right[i], NOW);
+    for (let i = 0; i < 6; i++) last = await service.answerQuiz(4, 'print', i, right[i], NOW);
 
     expect(last).toMatchObject({ status: 'passed', leveledUp: false });
     expect(last!.planet).toMatchObject({ level: 1, nextRecapAt: ago(2 * DAY_MS).toISOString() });
     expect(row).toMatchObject({ level: 1, passedAt });
     expect(passes).toEqual([]);
+  });
+
+  // A test drawn when tests had ten questions, still going on: the option
+  // shown first is the right one, the second a wrong one
+  function tenGoingOn(): void {
+    row = planet({
+      quiz: {
+        ids: EN.questions.slice(0, 10).map((q) => q.id),
+        orders: Array(10).fill([0, 1, 2, 3]),
+        answers: [],
+        forms: Array(10).fill('choose'),
+        lang: 'en',
+      },
+      quizAt: NOW,
+    });
+  }
+
+  it('fails a test of ten at its fifth wrong answer, not its third', async () => {
+    tenGoingOn();
+    for (let i = 0; i < 4; i++) {
+      expect((await service.answerQuiz(4, 'print', i, 1, NOW)).status).toBe('active');
+    }
+    expect(await service.answerQuiz(4, 'print', 4, 1, NOW)).toMatchObject({ status: 'failed' });
+    expect(row.quiz).toBeNull();
+  });
+
+  it('passes a test of ten after its tenth question, with six right', async () => {
+    tenGoingOn();
+    let last;
+    for (let i = 0; i < 10; i++) {
+      last = await service.answerQuiz(4, 'print', i, i < 4 ? 1 : 0, NOW);
+      expect(last.status).toBe(i < 9 ? 'active' : 'passed');
+    }
+    expect(last).toMatchObject({ leveledUp: true });
+    expect(row).toMatchObject({ level: 1, quiz: null });
   });
 
   it('refuses a lesson without questions', async () => {
@@ -660,6 +780,85 @@ function kinds(word: string) {
   };
   return base;
 }
+
+describe('a planet that borrows its questions', () => {
+  // The pool of a recap planet: twelve questions of each of two planets of
+  // its chapter, named by their planet
+  function borrowed(word: string) {
+    return {
+      questions: ['slicing-steps', 'split-join'].flatMap((owner) =>
+        spec(word).questions.map((q) => ({
+          ...q,
+          id: `${owner}/${q.id}`,
+          template: `${owner}/${q.template}`,
+          text: `${owner}: ${q.text}`,
+        })),
+      ),
+    };
+  }
+  const POOLS = { en: borrowed('Question'), ro: borrowed('Intrebarea') };
+
+  beforeEach(() => {
+    mockProgress.getByCourse.mockResolvedValue(
+      done(...FIRST_STEPS, 'recap-strings', 'project-bank-account'),
+    );
+    mockQuiz.loadQuiz.mockImplementation((slug: string, lang: 'en' | 'ro') =>
+      slug === 'print' ? (lang === 'ro' ? RO : EN) : POOLS[lang],
+    );
+    row = planet({ lessonSlug: 'recap-strings' });
+  });
+
+  it("says a recap asks its chapter's planets, and which planet each question is from", async () => {
+    const view = await service.startQuiz(4, 'recap-strings', 'ro', NOW);
+
+    expect(view.from).toBe('chapter');
+    const { ids } = row.quiz!;
+    expect(ids.every((id) => /^(slicing-steps|split-join)\/q\d+$/.test(id))).toBe(true);
+    view.questions.forEach((q, i) => {
+      const [owner, id] = ids[i].split('/');
+      expect(q.owner).toBe(owner);
+      expect(q.text).toBe(`${owner}: Intrebarea ${id.slice(1)}?`);
+    });
+    const fromFirst = ids.filter((id) => id.startsWith('slicing-steps/')).length;
+    expect(fromFirst).toBe(ids.length / 2);
+  });
+
+  it('says a project asks every planet before it', async () => {
+    const view = await service.startQuiz(4, 'project-bank-account', 'en', NOW);
+    expect(view.from).toBe('before');
+  });
+
+  it("says nothing of a planet's own questions", async () => {
+    row = planet();
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view).not.toHaveProperty('from');
+    expect(view.questions.every((q) => !('owner' in q))).toBe(true);
+  });
+
+  it('checks an answer, counts it by its borrowed name and remembers it as seen', async () => {
+    await service.startQuiz(4, 'recap-strings', 'en', NOW);
+    const { ids, orders } = row.quiz!;
+    const right = orders[0].indexOf(0);
+
+    const hit = await service.answerQuiz(4, 'recap-strings', 0, right, NOW);
+
+    expect(hit).toMatchObject({ correct: true, right, status: 'active' });
+    expect(counted).toEqual([{ questionId: ids[0], pick: 0, correct: true }]);
+    expect(row.seen).toEqual([ids[0]]);
+  });
+
+  it('picks the test up where it was, with the same questions', async () => {
+    const first = await service.startQuiz(4, 'recap-strings', 'en', NOW);
+    const again = await service.startQuiz(
+      4,
+      'recap-strings',
+      'en',
+      new Date(NOW.getTime() + 60_000),
+    );
+    expect(again).toEqual(first);
+    expect(written).toBeNull();
+  });
+});
 
 describe('answerQuiz in other ways', () => {
   const EN_KINDS = kinds('Question');

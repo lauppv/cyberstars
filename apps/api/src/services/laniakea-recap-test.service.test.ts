@@ -8,7 +8,7 @@ import type {
 
 const mockProgress = { getByCourse: vi.fn() };
 const mockRepo = { withRecap: vi.fn() };
-const mockQuiz = { loadQuiz: vi.fn(), quizSlugs: vi.fn() };
+const mockQuiz = { loadQuiz: vi.fn(), quizPlanets: vi.fn() };
 
 vi.mock('../repositories/progress.repository.js', () => mockProgress);
 vi.mock('../repositories/laniakea.repository.js', () => mockRepo);
@@ -80,7 +80,7 @@ beforeEach(() => {
   mockQuiz.loadQuiz.mockImplementation((slug: string, lang: string) =>
     spec(lang === 'ro' ? 'Intrebarea' : 'Question', slug),
   );
-  mockQuiz.quizSlugs.mockReturnValue(SLUGS);
+  mockQuiz.quizPlanets.mockReturnValue(SLUGS);
   mockRepo.withRecap.mockImplementation(
     async (
       _u: number,
@@ -213,11 +213,24 @@ describe('startRecap', () => {
     mockProgress.getByCourse.mockResolvedValue(
       [...FIRST_STEPS, B].map((lessonSlug) => ({ lessonSlug, completed: true })),
     );
-    mockQuiz.quizSlugs.mockReturnValue([A, C]);
+    mockQuiz.quizPlanets.mockReturnValue([A, C]);
 
     const view = await service.startRecap(4, 'en', null, NOW);
 
     expect(view.planets).toEqual([A]);
+  });
+
+  it('asks a planet that borrows its questions, each naming the planet it belongs to', async () => {
+    row.planets = [planet(B, 1000)];
+    mockQuiz.loadQuiz.mockImplementation((slug: string) => {
+      const { questions } = spec('Question', slug);
+      return { questions: questions.map((q) => ({ ...q, id: `${A}/${q.id}` })) };
+    });
+
+    const view = await service.startRecap(4, 'en', null, NOW);
+
+    expect(view.questions).toHaveLength(2);
+    expect(view.questions.every((q) => q.planet === B && q.owner === A)).toBe(true);
   });
 
   it("draws through each planet's own rotation", async () => {
@@ -260,7 +273,7 @@ describe('startRecap', () => {
 
     // a planet that lost its questions
     const kept = row.recap!.key;
-    mockQuiz.quizSlugs.mockReturnValue([]);
+    mockQuiz.quizPlanets.mockReturnValue([]);
     mockQuiz.loadQuiz.mockReturnValue(null);
     await expect(service.startRecap(4, 'en', null, later(QUIZ_IDLE_MS))).rejects.toMatchObject({
       statusCode: 409,
