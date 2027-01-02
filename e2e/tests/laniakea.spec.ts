@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { test, expect, type Page } from '@playwright/test';
-import { completeLessons, resetDB } from '../helpers/db.js';
+import { test, expect, type Locator, type Page } from '@playwright/test';
+import { completeLessons, conquerPlanets, resetDB } from '../helpers/db.js';
 import { signupViaAPI } from '../helpers/auth.js';
 
 interface Question {
@@ -75,16 +75,27 @@ async function landOnFirstSteps(page: Page, slug: string) {
 
 // Lands and answers the test's questions, right ones while `right` says so
 async function takeTest(page: Page, slug: string, right: (index: number) => boolean) {
-  const answers = rightAnswers(slug);
   const { questions } = await landOnFirstSteps(page, slug);
 
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByText("Planet's shields")).toBeVisible();
   await expect(dialog.getByText('Your ship')).toBeVisible();
+  await answerAll(dialog, questions, () => slug, right);
+  return dialog;
+}
+
+// Answers the questions of the test on screen until its result shows; `planet`
+// names the one whose files hold the question at an index
+async function answerAll(
+  dialog: Locator,
+  questions: Question[],
+  planet: (index: number) => string,
+  right: (index: number) => boolean,
+) {
   for (let i = 0; ; i++) {
     const q = questions[i];
-    const answer = answers.get(keyOf(q));
-    expect(answer, `question ${i + 1} is in ${slug}'s files`).toBeDefined();
+    const answer = rightAnswers(planet(i)).get(keyOf(q));
+    expect(answer, `question ${i + 1} is in ${planet(i)}'s files`).toBeDefined();
     if (q.form === 'type') {
       await dialog.locator('.lnk-typed-field').fill(right(i) ? answer! : `not ${answer}`);
       await dialog.getByRole('button', { name: 'Check' }).click();
@@ -108,7 +119,7 @@ async function takeTest(page: Page, slug: string, right: (index: number) => bool
     await expect(result.or(next)).toBeVisible();
     if (await result.isVisible()) {
       await result.click();
-      return dialog;
+      return;
     }
     await next.click();
   }
@@ -138,6 +149,39 @@ test('a test with five wrong answers holds the planet for another try', async ({
   const board = page.getByRole('region', { name: 'Board' });
   await expect(board.getByRole('button', { name: /First steps.*Next try in/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Land', exact: true })).toBeHidden();
+});
+
+test('grows the planets ready through one recap from the board', async ({ page }) => {
+  await resetDB();
+  const { email } = await signupViaAPI(page.context().request);
+  const slugs = await completeLessons(email, 'python', 7);
+  await conquerPlanets(email, [slugs[0], slugs[6]]);
+  await page.goto('/laniakea');
+  await page.getByRole('button', { name: 'Take the helm' }).click();
+
+  const opened = page.waitForResponse((r) => r.url().endsWith('/api/laniakea/recap'));
+  await page.getByRole('button', { name: 'Grow 2 planets' }).click();
+  const { questions } = (await (await opened).json()) as {
+    questions: (Question & { planet: string })[];
+  };
+  // both about First steps right, the first about the other planet wrong
+  const missed = questions.findIndex((q) => q.planet === slugs[6]);
+  const dialog = page.getByRole('dialog', { name: '2 planets' });
+  await answerAll(
+    dialog,
+    questions,
+    (i) => questions[i].planet,
+    (i) => i !== missed,
+  );
+
+  await expect(dialog.getByRole('heading', { name: '1 of 2 planets grew' })).toBeVisible();
+  await expect(dialog.getByText('1 of 2 right: it stays ready to grow')).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Another test' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Back to the ship' }).click();
+
+  const board = page.getByRole('region', { name: 'Board' });
+  await expect(board.getByRole('button', { name: /First steps.*Can grow again in/ })).toBeVisible();
+  await expect(board.getByRole('button', { name: 'Grow 1 planet' })).toBeVisible();
 });
 
 test('the game stays locked with five of the six lessons done', async ({ page }) => {
