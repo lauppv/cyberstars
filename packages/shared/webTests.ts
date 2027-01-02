@@ -51,10 +51,11 @@ interface WebFetchAnswer {
   /** application/json by default */
   type?: string;
   /**
-   * Held this many ms (at most WEB_MAX_FETCH_DELAY_MS) before it comes, so a
-   * check can see what the page shows while it waits; a `wait` lets it come.
-   * The steps don't wait for it as they do for other answers. Not with a
-   * `clock`, whose waits move only the page's time.
+   * Held until the case's `wait` steps have let this many ms pass since it was
+   * asked for (at most WEB_MAX_FETCH_DELAY_MS), so a check before them sees what
+   * the page shows while it waits, however slow the machine. The other steps
+   * don't wait for it, as they do for other answers. Not with a `clock`, whose
+   * waits move only the page's time.
    */
   delay?: number;
 }

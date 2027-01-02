@@ -304,6 +304,33 @@ describe.skipIf(!hasBrowser())('web runner', { timeout: 30_000 }, () => {
     expect(result.passed).toBe(true);
   });
 
+  // The checks before a wait take longer than the hold on any machine
+  it('holds an answer for the time the waits let pass, however long the checks take', () => {
+    const API = 'https://api.station.test/ships';
+    const page = `<p id="first">Loading</p><p id="second">Loading</p><script>
+      const show = (id, text) => { document.getElementById(id).textContent = text; };
+      fetch('${API}').then(() => show('first', 'In')).then(() => fetch('${API}'))
+        .then(() => show('second', 'In'));
+    </script>`;
+    const says = (id: string, equals: string) => ({ text: `#${id}`, equals, label: id });
+    const [result] = verdicts({ 'index.html': page }, [
+      {
+        name: 'One answer after the other',
+        visible: true,
+        fetch: { [API]: { body: '[1, 2]', delay: 50 } },
+        steps: [
+          says('first', 'Loading'),
+          { wait: 80 },
+          says('first', 'In'),
+          says('second', 'Loading'),
+          { wait: 80 },
+          says('second', 'In'),
+        ],
+      },
+    ]);
+    expect(result).toMatchObject({ passed: true });
+  });
+
   it('answers by method, holds an answer until a wait, and notes what the page sent', () => {
     const API = 'https://api.station.test/ships';
     const page = `<p id="status">Loading</p><p id="sent"></p><button id="send">Send</button><script>
