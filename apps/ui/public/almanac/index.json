@@ -2142,5 +2142,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 0%"
     }
+  },
+  {
+    "slug": "radia-perlman-and-the-spanning-tree",
+    "cat": "legends",
+    "year": "1985",
+    "title": "Radia Perlman: a tree that keeps networks out of circles",
+    "excerpt": "She solved a network problem in one night, and spent the rest of the week writing a poem about it.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/radia-perlman.webp",
+      "alt": "Radia Perlman smiling, with a copy of her book Interconnections in her hands",
+      "credit": "Scientist-100 at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Radia_Perlman_2009.jpg",
+      "license": "Public domain",
+      "focus": "50% 25%"
+    }
   }
 ]

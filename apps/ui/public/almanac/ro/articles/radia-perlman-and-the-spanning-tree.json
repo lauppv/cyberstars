@@ -1,0 +1,17 @@
+{
+  "slug": "radia-perlman-and-the-spanning-tree",
+  "cat": "legends",
+  "year": "1985",
+  "title": "Radia Perlman: arborele care ferește rețelele de cercuri",
+  "excerpt": "A rezolvat o problemă de rețea într-o noapte, iar restul săptămânii a scris o poezie despre ea.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/radia-perlman.webp",
+    "alt": "Radia Perlman zâmbind, cu un exemplar al cărții ei Interconnections în mâini",
+    "credit": "Scientist-100 at English Wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:Radia_Perlman_2009.jpg",
+    "license": "Domeniu public",
+    "focus": "50% 25%"
+  },
+  "fullText": "În 1985, o ingineră avea o săptămână să rezolve o problemă de rețea. I-a ajuns o noapte.\n\nRadia Perlman a crescut în New Jersey și a studiat matematica la MIT. Ca studentă, a construit un sistem numit TORTIS, ca să îi învețe programare pe copiii foarte mici. Mai târziu a intrat la DEC, o mare firmă de calculatoare.\n\nAcolo, multe calculatoare erau legate prin Ethernet, un tip de rețea locală. Oamenii voiau să lege între ele mai multe rețele Ethernet. Era riscant. Dacă existau două drumuri între aceleași locuri, mesajele puteau merge în cerc și blocau rețeaua.\n\nÎntr-o vineri, șeful ei i-a cerut să rezolve problema. A adăugat o regulă grea. Metoda trebuia să folosească la fel de puțină memorie și într-o rețea uriașă. Apoi a plecat pentru o săptămână. În acea noapte, ea s-a trezit cu răspunsul.\n\nIdeea ei se numește spanning tree, adică arbore de acoperire. În matematică, un arbore nu are bucle. Dispozitivele care leagă rețelele vorbesc între ele și aleg un arbore. Închid legăturile în plus, așa că rămâne un singur drum.\n\nLuni și marți, a scris proiectul. Era o vreme fără e-mail și fără telefoane mobile, iar șeful era încă plecat. Așa că a scris o poezie despre ideea ei. A numit-o „Algorhyme” și a pornit de la o poezie cunoscută despre copaci. Începe așa: „I think that I shall never see / A graph more lovely than a tree.” Adică: „Cred că nu voi vedea niciodată un graf mai frumos decât un arbore.” Mai târziu, fiul ei a pus versurile pe muzică, iar fiica ei le-a cântat.\n\nLui Perlman însăși nu îi plăcea acest fel de rezolvare. Voia ca acele calculatoare să lucreze cu routere adevărate, care trimit mesajele între rețele. Se aștepta ca soluția ei să fie folosită doar puțin timp. S-a înșelat. Oamenii folosesc spanning tree și azi.\n\nA făcut mult mai multe. La DEC, a proiectat și IS-IS, o metodă de a găsi drumuri în rețele mari. Este folosită și azi pe internet. În 1988 a obținut un doctorat la MIT. Mai târziu, a proiectat TRILL, care poate înlocui spanning tree și folosește mai bine legăturile.\n\nUnii îi spun „mama internetului”. Ea nu ar fi ales acest nume. După părerea ei, internetul nu a fost inventat de un singur om. Are multe piese diferite, făcute de mulți oameni."
+}

@@ -2142,5 +2142,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 0%"
     }
+  },
+  {
+    "slug": "radia-perlman-and-the-spanning-tree",
+    "cat": "legends",
+    "year": "1985",
+    "title": "Radia Perlman: arborele care ferește rețelele de cercuri",
+    "excerpt": "A rezolvat o problemă de rețea într-o noapte, iar restul săptămânii a scris o poezie despre ea.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/radia-perlman.webp",
+      "alt": "Radia Perlman zâmbind, cu un exemplar al cărții ei Interconnections în mâini",
+      "credit": "Scientist-100 at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Radia_Perlman_2009.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 25%"
+    }
   }
 ]

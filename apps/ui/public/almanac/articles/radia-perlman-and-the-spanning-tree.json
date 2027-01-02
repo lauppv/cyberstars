@@ -1,0 +1,17 @@
+{
+  "slug": "radia-perlman-and-the-spanning-tree",
+  "cat": "legends",
+  "year": "1985",
+  "title": "Radia Perlman: a tree that keeps networks out of circles",
+  "excerpt": "She solved a network problem in one night, and spent the rest of the week writing a poem about it.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/radia-perlman.webp",
+    "alt": "Radia Perlman smiling, with a copy of her book Interconnections in her hands",
+    "credit": "Scientist-100 at English Wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:Radia_Perlman_2009.jpg",
+    "license": "Public domain",
+    "focus": "50% 25%"
+  },
+  "fullText": "In 1985, an engineer had a week to solve a network problem. She needed one night.\n\nRadia Perlman grew up in New Jersey and studied mathematics at MIT. As a student, she built a system called TORTIS, to teach programming to very young children. Later, she joined DEC, a big computer company.\n\nMany computers there were connected by Ethernet, a type of local network. People wanted to join several Ethernets together. This was risky. If there were two paths between the same places, messages could go around in circles and block the network.\n\nOne Friday, her manager asked her to fix this. He added a hard rule. The method had to use the same small amount of memory, even in a huge network. Then he went away for a week. That night, she woke up with the answer.\n\nHer idea is called the spanning tree. In mathematics, a tree has no loops. The devices that join the networks talk to each other and choose a tree. They switch off the extra links, so only one path is left.\n\nOn Monday and Tuesday, she wrote the design down. It was a time before email and mobile phones, and her boss was still away. So she wrote a poem about her idea. She called it \"Algorhyme\" and based it on a famous poem about trees. It begins: \"I think that I shall never see / A graph more lovely than a tree.\" Later, her son set it to music, and her daughter sang it.\n\nPerlman herself did not like this kind of fix. She wanted the computers to work with real routers, which send messages between networks. She expected her solution to be used only for a short time. She was wrong. People still use spanning tree today.\n\nShe did much more. At DEC, she also designed IS-IS, a way to find paths in big networks. It is still used on the Internet. In 1988, she got a doctorate from MIT. Later, she designed TRILL, which can replace spanning tree and uses the links better.\n\nSome people call her \"the mother of the Internet\". She would not have chosen this name. In her view, no one person invented the Internet. It has many different pieces, and many people built them."
+}
