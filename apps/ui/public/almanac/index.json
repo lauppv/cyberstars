@@ -1961,5 +1961,21 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
+  },
+  {
+    "slug": "cifa-1-first-romanian-computer",
+    "cat": "history",
+    "year": "1957",
+    "title": "CIFA-1: the first computer built in Romania",
+    "excerpt": "In 1957 a team led by Victor Toma had a working computer with about 1,500 vacuum tubes.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/cifa-3.webp",
+      "alt": "Two people in white coats work at CIFA-3, a later computer from the same institute as CIFA-1",
+      "credit": "Unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:CIFA-3.jpg",
+      "license": "Public domain",
+      "focus": "50% 40%"
+    }
   }
 ]

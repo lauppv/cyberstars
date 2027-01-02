@@ -1961,5 +1961,21 @@
       "license": "CC BY-SA 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
     }
+  },
+  {
+    "slug": "cifa-1-first-romanian-computer",
+    "cat": "history",
+    "year": "1957",
+    "title": "CIFA-1: primul calculator construit în România",
+    "excerpt": "În 1957, o echipă condusă de Victor Toma avea un calculator care funcționa, cu circa 1.500 de tuburi electronice.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/cifa-3.webp",
+      "alt": "Doi oameni în halate albe lucrează la CIFA-3, un calculator de mai târziu de la același institut ca CIFA-1",
+      "credit": "autor necunoscut",
+      "source": "https://commons.wikimedia.org/wiki/File:CIFA-3.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 40%"
+    }
   }
 ]

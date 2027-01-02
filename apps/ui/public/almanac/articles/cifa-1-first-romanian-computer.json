@@ -1,0 +1,17 @@
+{
+  "slug": "cifa-1-first-romanian-computer",
+  "cat": "history",
+  "year": "1957",
+  "title": "CIFA-1: the first computer built in Romania",
+  "excerpt": "In 1957 a team led by Victor Toma had a working computer with about 1,500 vacuum tubes.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/cifa-3.webp",
+    "alt": "Two people in white coats work at CIFA-3, a later computer from the same institute as CIFA-1",
+    "credit": "Unknown",
+    "source": "https://commons.wikimedia.org/wiki/File:CIFA-3.jpg",
+    "license": "Public domain",
+    "focus": "50% 40%"
+  },
+  "fullText": "In 1957 an electronic computer was working in Romania for the first time. A team had built it at the Institute of Atomic Physics in Bucharest. Its name, CIFA-1, comes from the Romanian words for \"the Computer of the Institute of Atomic Physics\".\n\nThe leader was Victor Toma, born in 1922, who came from Bessarabia. The work took about four years. In 1955 it was presented in Dresden, and in 1957 the machine was working.\n\nIt was a large machine with about 1,500 vacuum tubes. These are electronic parts that could burn out and had to be replaced. It could do 50 operations in one second. Its memory held only 512 words, and it sat on a magnetic drum, a cylinder that kept turning.\n\nPeople wrote its programs in machine code. That means numbers which the computer can carry out directly. There were no friendly words like \"print\" or \"if\". A programmer had to think almost like the machine.\n\nCIFA-1 worked for about two years. Then the team made CIFA-2, in 1959. It needed only 800 tubes, so there was less to burn out.\n\nNext was CIFA-3. It went to the computing center of the University of Bucharest. In Bulgaria, a computer called Vitosha was built after the same model. In 1962 and 1963, Toma and the team helped to build it in Sofia. Later, the same institute made the CET 500, which used transistors instead of tubes.\n\nIn 1993, the Romanian Academy made Victor Toma an honorary member. It is a way of saying thank you for a life of work.\n\nSo a slow first machine opened the way. Today your phone does far more than CIFA-1 ever could. But at the start, each part had to be planned, built and tested by people in a lab.\n\nWhen your first program is slow or clumsy, remember this. A first version does not have to be fast. It has to work. Then it teaches you what to change in the next one. Write down what was hard.\n\nShow your work to other people too, even when it is not perfect. The team presented CIFA-1 in Dresden two years before the date when it was put to work. Somebody may ask a good question, and you may see your own program in a new way. Keep it, look at it again later, and you will see how far you have come."
+}
