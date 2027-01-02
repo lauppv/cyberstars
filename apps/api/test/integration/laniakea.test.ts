@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createAuthenticatedAgent, userIdFor } from './helpers.js';
 import { prisma } from '../../src/config/db.js';
 import { lessons } from '@cyberstars/content/curriculum';
-import { DAY_MS, LANIAKEA_COURSE, planetLessons } from '@cyberstars/shared/laniakea';
+import { DAY_MS, LANIAKEA_COURSE, QUIZ_FORMS, planetLessons } from '@cyberstars/shared/laniakea';
 import { hasQuiz, loadQuiz } from '../../src/services/laniakea-quiz.js';
 import { tellOpenRecaps } from '../../src/services/laniakea-recaps.service.js';
 import type { StoredQuiz } from '../../src/repositories/laniakea.repository.js';
@@ -21,6 +21,9 @@ const FIRST_STEPS = [
   'recap-variables',
   'comment',
 ];
+
+// What the page gets of a question whose lines are to be put in order
+const ORDER_KEYS = ['code', 'form', 'lines', 'output', 'text'];
 
 // The game's planets, from the course's lessons in their order
 const PLANETS = planetLessons(
@@ -52,16 +55,23 @@ const PRINT = (userId: number) => ({
   userId_courseKey_lessonSlug: { userId, courseKey: 'python', lessonSlug: 'print' },
 });
 
-// Asks every question of the test going on with its options, and gives where
-// the right option of each shows
+// Asks every question of the test going on with its options, as their file has
+// them (a question with its lines to put in order keeps the lines' places
+// instead), and gives where the right option of each shows
 async function rightChoices(userId: number): Promise<number[]> {
   const row = await prisma.laniakeaPlanet.findUniqueOrThrow({ where: PRINT(userId) });
   const quiz = row.quiz as unknown as StoredQuiz;
   await prisma.laniakeaPlanet.update({
     where: PRINT(userId),
-    data: { quiz: { ...quiz, forms: quiz.ids.map(() => 'choose') } },
+    data: {
+      quiz: {
+        ...quiz,
+        forms: quiz.ids.map(() => 'choose'),
+        orders: quiz.ids.map(() => [0, 1, 2, 3]),
+      },
+    },
   });
-  return quiz.ids.map((id, i) => quiz.orders[i].indexOf(answers.get(id)!));
+  return quiz.ids.map((id) => answers.get(id)!);
 }
 
 const answer = (a: Agent, index: number, reply: number) =>
@@ -93,13 +103,18 @@ describe('Laniakea', () => {
 
   it('conquers a planet with a passed test, then keeps it waiting for its first recap', async () => {
     const { agent, userId } = await student();
-    const opened = await agent.post('/api/laniakea/print/quiz').send({ lang: 'ro' }).expect(200);
+    const opened = await agent
+      .post('/api/laniakea/print/quiz')
+      .send({ lang: 'ro', forms: QUIZ_FORMS })
+      .expect(200);
     expect(opened.body.mode).toBe('conquer');
     expect(opened.body.questions).toHaveLength(10);
     for (const q of opened.body.questions) {
-      expect(['choose', 'type', 'click-line']).toContain(q.form);
+      expect(QUIZ_FORMS).toContain(q.form);
       if (q.form === 'choose') expect(q.options).toHaveLength(4);
       else expect(q.options).toBeUndefined();
+      // The shuffled lines come without the orders that are right
+      if (q.form === 'order') expect(Object.keys(q).sort()).toEqual(ORDER_KEYS);
     }
 
     const right = await rightChoices(userId);
