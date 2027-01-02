@@ -815,6 +815,20 @@ async function act(page, step, nav, stepMs, clocked) {
 const QUIET_TURNS = 4;
 const QUIET_MS = 1_000;
 
+// How many times a step waits for everything in flight to be answered: a
+// script's fetch, the one its answer leads to, and so on
+const ANSWER_ROUNDS = 5;
+
+// Waits for the requests in flight now, not for the ones asked meanwhile. When
+// answers take longer than a page's interval between two fetches, there is
+// always a newer one in flight, and waiting for none at all would never end. A
+// page that moves on meanwhile is waited for by its load instead
+async function answered(page, nav, until) {
+  const asked = [...nav.inflight];
+  const waiting = () => asked.some((request) => nav.inflight.has(request));
+  while (Date.now() < until && !nav.pending && waiting()) await page.waitForTimeout(20);
+}
+
 // One turn of the page's own event loop: what was in line on it has run. Its
 // timers may be faked by a case's clock; a message channel isn't
 function pageTurn(page) {
@@ -846,7 +860,7 @@ async function quiet(page, nav, until) {
       () => true,
       () => false,
     );
-    const still = turned && !nav.pending && nav.inflight === 0 && nav.asked === asked;
+    const still = turned && !nav.pending && nav.inflight.size === 0 && nav.asked === asked;
     turns = still ? turns + 1 : 0;
     asked = nav.asked;
   }
@@ -865,7 +879,7 @@ async function letPass(page, nav, ms) {
     const due = [...nav.held].filter(([, answer]) => answer.at <= nav.waited);
     for (const [request, answer] of due) {
       nav.held.delete(request);
-      nav.inflight += 1;
+      nav.inflight.add(request);
       answer.come();
     }
     if (due.length > 0) await quiet(page, nav, Date.now() + QUIET_MS);
@@ -881,10 +895,13 @@ async function letPass(page, nav, ms) {
 async function settle(page, nav, stepMs) {
   const until = Date.now() + stepMs;
   await page.waitForTimeout(30);
+  let rounds = 0;
   while (Date.now() < until) {
     if (nav.pending) await page.waitForEvent('load', { timeout: stepMs });
-    else if (nav.inflight > 0) await page.waitForTimeout(20);
-    else break;
+    else if (nav.inflight.size > 0 && rounds < ANSWER_ROUNDS) {
+      await answered(page, nav, until);
+      rounds += 1;
+    } else break;
   }
   await quiet(page, nav, Math.min(until, Date.now() + QUIET_MS));
   // A page just loaded under a fixed clock gets one frame of it: what it
@@ -911,9 +928,9 @@ async function runCase(browser, files, testCase, limits) {
   const seen = { logs: [], errors: [], dialogs: [], forms: [], requests: [] };
   const answers = testCase.fetch ?? {};
   const clocked = typeof testCase.clock === 'string';
-  // `asked` counts the requests so far, `loads` the pages loaded, `framed`
-  // those given their first frame
-  const nav = { pending: false, inflight: 0, asked: 0, clocked, loads: 0, framed: 0 };
+  // `inflight` holds the requests not answered yet, `asked` counts all so far,
+  // `loads` the pages loaded, `framed` those given their first frame
+  const nav = { pending: false, inflight: new Set(), asked: 0, clocked, loads: 0, framed: 0 };
   // The time the wait steps let pass so far, and the requests whose fixed
   // answer is held until enough of it has: the other steps don't wait for them
   nav.waited = 0;
@@ -1003,14 +1020,15 @@ async function runCase(browser, files, testCase, limits) {
       if (['fetch', 'xhr'].includes(request.resourceType())) {
         seen.requests.push({ method: request.method(), url, body: request.postData() ?? null });
       }
+      // The steps don't wait for a fixed answer that is held
       if (fixedAnswer(answers, request.method(), url)?.delay > 0) return;
-      nav.inflight += 1;
+      nav.inflight.add(request);
       nav.asked += 1;
       if (request.isNavigationRequest() && request.frame() === page.mainFrame()) nav.pending = true;
     });
     const done = (request) => {
-      if (nav.held.delete(request)) return;
-      nav.inflight = Math.max(0, nav.inflight - 1);
+      nav.held.delete(request);
+      nav.inflight.delete(request);
     };
     page.on('requestfinished', done);
     page.on('requestfailed', done);

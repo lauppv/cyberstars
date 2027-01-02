@@ -14,7 +14,7 @@ vi.mock('../repositories/laniakea.repository.js', () => mockRepo);
 vi.mock('../repositories/progress.repository.js', () => mockProgress);
 vi.mock('./notifications.service.js', () => mockNotifications);
 vi.mock('./laniakea.service.js', () => mockLaniakea);
-vi.mock('./laniakea-quiz.js', () => ({ quizSlugs: () => ['print', 'lists'] }));
+vi.mock('./laniakea-quiz.js', () => ({ quizPlanets: () => ['print', 'lists'] }));
 vi.mock('./visits.service.js', async () => {
   const format = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Bucharest' });
   return { today: (now: Date) => format.format(now) };
