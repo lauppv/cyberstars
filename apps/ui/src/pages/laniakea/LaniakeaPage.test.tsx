@@ -9,6 +9,8 @@ const h = vi.hoisted(() => ({
   getLaniakea: vi.fn(),
   startQuiz: vi.fn(),
   answerQuiz: vi.fn(),
+  startRecap: vi.fn(),
+  answerRecap: vi.fn(),
   markSeen: vi.fn(),
   loadThree: vi.fn(),
   engine: {
@@ -28,6 +30,8 @@ vi.mock('../../services/laniakeaService', () => ({
   getLaniakea: h.getLaniakea,
   startQuiz: h.startQuiz,
   answerQuiz: h.answerQuiz,
+  startRecap: h.startRecap,
+  answerRecap: h.answerRecap,
   markSeen: h.markSeen,
 }));
 vi.mock('./scene/loadThree', () => ({ loadThree: h.loadThree }));
@@ -304,42 +308,108 @@ describe('LaniakeaPage', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('takes in the planet a test moved and celebrates one kept for good', async () => {
-    h.startQuiz.mockResolvedValue({
-      slug: 'lists',
-      mode: 'recap',
-      questions: Array.from({ length: 6 }, () => ({
-        form: 'choose',
-        text: 'Q?',
-        code: null,
-        output: null,
-        options: ['a', 'b', 'c', 'd'],
-      })),
-      answers: Array(5).fill({ reply: 0, correct: true, right: 0 }),
-    });
+  // A recap over Lists alone, one of its two questions answered
+  const READY = testPlanet({ slug: 'lists', level: 7, nextRecapAt: '2026-10-24T11:00:00.000Z' });
+  const recapOfLists = () => ({
+    key: 'k1',
+    planets: ['lists'],
+    grown: [],
+    questions: Array.from({ length: 2 }, () => ({
+      planet: 'lists',
+      form: 'choose',
+      text: 'Q?',
+      code: null,
+      output: null,
+      options: ['a', 'b', 'c', 'd'],
+    })),
+    answers: [{ reply: 0, correct: true, right: 0 }],
+  });
+
+  it('opens the recap by landing on a planet ready to grow, with that planet', async () => {
+    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet(), READY] }));
+    h.startRecap.mockReturnValue(new Promise(() => {}));
+    await flying();
+    act(() => h.events!.onAim({ slug: 'lists', distance: 300, inReach: true }));
+    key('KeyE');
+
+    expect(await screen.findByRole('dialog', { name: 'Recap' })).toBeInTheDocument();
+    expect(h.startRecap).toHaveBeenCalledWith('en', 'lists');
+    expect(h.startQuiz).not.toHaveBeenCalled();
+    expect(h.engine.setActive).toHaveBeenLastCalledWith(false);
+    // the keys fly no ship under the recap
+    key('KeyB');
+    expect(screen.getByRole('button', { name: 'Close the board' })).toBeInTheDocument();
+  });
+
+  it('opens the recap from the board, with no planet asked for', async () => {
+    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet(), READY] }));
+    h.startRecap.mockReturnValue(new Promise(() => {}));
+    await flying();
+    fireEvent.click(screen.getByRole('button', { name: 'Grow 1 planet' }));
+
+    expect(await screen.findByRole('dialog', { name: 'Recap' })).toBeInTheDocument();
+    expect(h.startRecap).toHaveBeenCalledWith('en', null);
+  });
+
+  it('takes in a planet the recap grew at once, and celebrates one kept for good', async () => {
+    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet(), READY] }));
+    h.startRecap.mockResolvedValue(recapOfLists());
     const kept = testPlanet({ slug: 'lists', level: 8 });
-    h.answerQuiz.mockResolvedValue({
+    h.answerRecap.mockResolvedValue({
       reply: 0,
       correct: true,
       right: 0,
-      status: 'passed',
+      status: 'done',
       planet: kept,
-      leveledUp: true,
+      grew: true,
+    });
+    await flying();
+    act(() => h.events!.onAim({ slug: 'lists', distance: 300, inReach: true }));
+    fireEvent.click(screen.getByRole('button', { name: 'Land' }));
+    fireEvent.click((await screen.findAllByRole('button', { name: /a$/ }))[0]);
+
+    expect(await screen.findByText('Lists is yours for good')).toBeInTheDocument();
+    expect(h.answerRecap).toHaveBeenCalledWith('k1', 1, 0);
+    // the sky shows it while the recap is still open
+    await waitFor(() =>
+      expect(h.engine.setMarks).toHaveBeenLastCalledWith(
+        expect.objectContaining({ lists: 'forever' }),
+      ),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'See the result' }));
+    expect(screen.queryByRole('button', { name: 'Another test' })).toBeNull();
+    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet(), kept] }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the ship' }));
+
+    expect(await screen.findByText('Achievement: Lists is yours for good')).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('keeps a planet ready when the recap did not grow it, and offers another test', async () => {
+    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet(), READY] }));
+    h.startRecap.mockResolvedValue({
+      ...recapOfLists(),
+      answers: [{ reply: 1, correct: false, right: 0 }],
+    });
+    h.answerRecap.mockResolvedValue({
+      reply: 0,
+      correct: true,
+      right: 0,
+      status: 'done',
+      planet: READY,
+      grew: false,
     });
     await flying();
     act(() => h.events!.onAim({ slug: 'lists', distance: 300, inReach: true }));
     fireEvent.click(screen.getByRole('button', { name: 'Land' }));
     fireEvent.click((await screen.findAllByRole('button', { name: /a$/ }))[0]);
     fireEvent.click(await screen.findByRole('button', { name: 'See the result' }));
-    h.getLaniakea.mockResolvedValue(state({ planets: [testPlanet(), kept] }));
-    fireEvent.click(screen.getByRole('button', { name: 'Back to the ship' }));
 
-    expect(await screen.findByText('Achievement: Lists is yours for good')).toBeInTheDocument();
-    await waitFor(() =>
-      expect(h.engine.setMarks).toHaveBeenLastCalledWith(
-        expect.objectContaining({ lists: 'forever' }),
-      ),
-    );
+    expect(screen.getByText('No planet grew this time')).toBeInTheDocument();
+    h.startRecap.mockReturnValue(new Promise(() => {}));
+    fireEvent.click(screen.getByRole('button', { name: 'Another test' }));
+    expect(h.startRecap).toHaveBeenLastCalledWith('en', null);
+    expect(screen.queryByText(/Achievement/)).toBeNull();
   });
 
   it('draws the constellations and celebrates the conquest that completes one', async () => {

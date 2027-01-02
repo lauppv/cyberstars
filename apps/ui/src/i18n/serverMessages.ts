@@ -165,6 +165,7 @@ const RO: Record<string, string> = {
   'This planet has no questions yet': 'Planeta asta nu are încă întrebări',
   'This planet opens for another try soon': 'Planeta se deschide curând pentru o nouă încercare',
   'This test is over': 'Testul s-a încheiat',
+  'No planet is ready to grow': 'Nicio planetă nu e gata să crească',
   'Answer the questions in order': 'Răspunde la întrebări în ordine',
   "This answer doesn't fit the question": 'Răspunsul nu se potrivește cu întrebarea',
   'An answer needs a reply': 'Răspunsul lipsește',

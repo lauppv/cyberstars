@@ -5,6 +5,8 @@ import {
   type QuizAnswerResult,
   type QuizReply,
   type QuizView,
+  type RecapAnswerResult,
+  type RecapView,
 } from '@cyberstars/shared/laniakea';
 
 export function getLaniakea() {
@@ -20,6 +22,22 @@ export function startQuiz(slug: string, lang: 'en' | 'ro') {
 // shown lines' places in the order they were put, or true or false.
 export function answerQuiz(slug: string, index: number, reply: QuizReply) {
   return api.post<QuizAnswerResult>(`/api/laniakea/${slug}/quiz/answer`, { index, reply });
+}
+
+// Opens the recap over the planets ready to grow, or picks up the one going
+// on. `landed` is the planet the student landed on to start it, which is then
+// in it for sure; null when it starts from the board.
+export function startRecap(lang: 'en' | 'ro', landed: string | null) {
+  return api.post<RecapView>('/api/laniakea/recap', {
+    lang,
+    forms: QUIZ_FORMS,
+    ...(landed && { slug: landed }),
+  });
+}
+
+// `key` names the recap the answer is for.
+export function answerRecap(key: string, index: number, reply: QuizReply) {
+  return api.post<RecapAnswerResult>('/api/laniakea/recap/answer', { key, index, reply });
 }
 
 // The game is open: the recaps on its board need no count on the sidebar.

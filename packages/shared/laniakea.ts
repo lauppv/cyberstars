@@ -1,7 +1,6 @@
 // Laniakea, the explorer game: every lesson of a course is a planet. A student
-// conquers a planet by passing a test of multiple-choice questions on its
-// lesson, then keeps it by passing it again after longer and longer breaks,
-// until it is theirs for good. Shared by client and server so the rules shown
+// conquers a planet by passing a test of questions on its lesson, then grows it
+// through recaps after longer and longer breaks, until it is theirs for good. Shared by client and server so the rules shown
 // and the rules enforced can never disagree.
 
 // The course whose lessons are the planets.
@@ -145,10 +144,19 @@ export type TypedAnswer = 'output' | 'value' | 'error';
 export const QUIZ_RETRY_MS = 5 * 60 * 1000;
 export const QUIZ_IDLE_MS = 30 * 60 * 1000;
 
-// The days a conquered planet waits before each recap. A pass after the wait
-// moves it one step up; a pass before it is practice and changes nothing. A
-// planet whose last recap is passed is the student's for good.
+// The days a conquered planet waits before each recap. Once the wait is over
+// the planet is ready to grow, and the recap moves it one step up; a test on
+// the planet itself is practice and changes nothing. A planet whose last recap
+// is passed is the student's for good.
 export const RECAP_DAYS: readonly number[] = [1, 2, 4, 8, 16, 32, 64];
+
+// The recap is one mixed test over the planets ready to grow: RECAP_QUESTIONS
+// from each of at most RECAP_PLANETS planets, the ones ready longest first.
+// A planet grows when every question about it is answered right; otherwise it
+// stays ready, with nothing lost and no wait. Every question is asked: a recap
+// has no failing.
+export const RECAP_PLANETS = 5;
+export const RECAP_QUESTIONS = 2;
 
 // A planet's level counts the tests that moved it: 0 not conquered yet, 1 just
 // conquered, FOREVER_LEVEL once every recap is passed.
@@ -192,9 +200,9 @@ export interface LaniakeaState {
   planets: LaniakeaPlanet[];
 }
 
-// What a test is for: the first conquest, a recap that moves the planet up, or
-// practice, which changes nothing.
-export type QuizMode = 'conquer' | 'recap' | 'practice';
+// What a planet's test is for: the first conquest, or practice, which changes
+// nothing.
+export type QuizMode = 'conquer' | 'practice';
 
 interface QuizQuestionBase {
   text: string;
@@ -250,4 +258,29 @@ export interface QuizAnswerResult extends QuizAnswer {
   // moved it up.
   planet: LaniakeaPlanet | null;
   leveledUp: boolean;
+}
+
+// A question of the recap, with the planet it is about.
+type RecapQuestion = QuizQuestion & { planet: string };
+
+export interface RecapView {
+  // Names this test, so an answer meant for an earlier one is told apart.
+  key: string;
+  // The planets in the test, in the order they were picked, and those of them
+  // that have grown in it so far.
+  planets: string[];
+  grown: string[];
+  questions: RecapQuestion[];
+  // The questions answered so far, in order: a recap opened again picks up
+  // where it was.
+  answers: QuizAnswer[];
+}
+
+export interface RecapAnswerResult extends QuizAnswer {
+  // Done after the last question.
+  status: 'active' | 'done';
+  // Once the last question about its planet is answered, the planet as it now
+  // stands, and whether it grew.
+  planet: LaniakeaPlanet | null;
+  grew: boolean;
 }

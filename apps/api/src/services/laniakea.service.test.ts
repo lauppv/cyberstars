@@ -316,31 +316,35 @@ describe('afterPass', () => {
     expect(service.afterPass(0, null, NOW)).toEqual({ level: 1, passedAt: NOW, leveledUp: true });
   });
 
-  it('moves up once the recap is open, not before', () => {
-    expect(service.afterPass(1, ago(DAY_MS), NOW)).toEqual({
-      level: 2,
-      passedAt: NOW,
-      leveledUp: true,
-    });
-    const early = ago(DAY_MS - 1);
-    expect(service.afterPass(1, early, NOW)).toEqual({
-      level: 1,
-      passedAt: early,
-      leveledUp: false,
-    });
-  });
-
-  it('leaves a planet kept for good as it is', () => {
+  it('leaves a planet the student has as it is, its recap open or not', () => {
+    for (const passedAt of [ago(DAY_MS), ago(DAY_MS - 1)]) {
+      expect(service.afterPass(1, passedAt, NOW)).toEqual({
+        level: 1,
+        passedAt,
+        leveledUp: false,
+      });
+    }
     expect(service.afterPass(8, ago(400 * DAY_MS), NOW).leveledUp).toBe(false);
   });
 });
 
+describe('afterRecap', () => {
+  it('moves a planet a step up once its recap is open, not before', () => {
+    expect(service.afterRecap(1, ago(DAY_MS), NOW)).toEqual({ level: 2, passedAt: NOW });
+    expect(service.afterRecap(1, ago(DAY_MS - 1), NOW)).toBeNull();
+  });
+
+  it('moves no planet still to conquer or kept for good', () => {
+    expect(service.afterRecap(0, null, NOW)).toBeNull();
+    expect(service.afterRecap(8, ago(400 * DAY_MS), NOW)).toBeNull();
+  });
+});
+
 describe('quizMode', () => {
-  it('tells a conquest, a recap and practice apart', () => {
-    expect(service.quizMode(0, null, NOW)).toBe('conquer');
-    expect(service.quizMode(3, ago(4 * DAY_MS), NOW)).toBe('recap');
-    expect(service.quizMode(3, ago(DAY_MS), NOW)).toBe('practice');
-    expect(service.quizMode(8, ago(DAY_MS), NOW)).toBe('practice');
+  it('tells a conquest from practice', () => {
+    expect(service.quizMode(0)).toBe('conquer');
+    expect(service.quizMode(3)).toBe('practice');
+    expect(service.quizMode(8)).toBe('practice');
   });
 });
 
@@ -543,9 +547,9 @@ describe('startQuiz', () => {
     await expect(service.startQuiz(4, 'print', 'en', NOW)).resolves.toBeTruthy();
   });
 
-  it('tells a recap from practice', async () => {
+  it('is practice on a planet the student has, its recap open or not', async () => {
     row = planet({ level: 2, passedAt: ago(2 * DAY_MS) });
-    expect((await service.startQuiz(4, 'print', 'en', NOW)).mode).toBe('recap');
+    expect((await service.startQuiz(4, 'print', 'en', NOW)).mode).toBe('practice');
     row = planet({ level: 2, passedAt: ago(DAY_MS) });
     expect((await service.startQuiz(4, 'print', 'en', NOW)).mode).toBe('practice');
   });
@@ -664,6 +668,18 @@ describe('answerQuiz', () => {
     for (let i = 0; i < 6; i++) last = await service.answerQuiz(4, 'print', i, right[i], NOW);
 
     expect(last).toMatchObject({ status: 'passed', leveledUp: false });
+    expect(row).toMatchObject({ level: 1, passedAt });
+    expect(passes).toEqual([]);
+  });
+
+  it("grows no planet whose recap is open: that is the recap's to do", async () => {
+    const passedAt = ago(3 * DAY_MS);
+    const right = await started({ level: 1, passedAt });
+    let last;
+    for (let i = 0; i < 6; i++) last = await service.answerQuiz(4, 'print', i, right[i], NOW);
+
+    expect(last).toMatchObject({ status: 'passed', leveledUp: false });
+    expect(last!.planet).toMatchObject({ level: 1, nextRecapAt: ago(2 * DAY_MS).toISOString() });
     expect(row).toMatchObject({ level: 1, passedAt });
     expect(passes).toEqual([]);
   });

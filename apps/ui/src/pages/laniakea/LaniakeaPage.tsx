@@ -32,6 +32,7 @@ import { StarMap } from './StarMap';
 import { TargetReadout } from './TargetReadout';
 import { ShipStats, SpeedPanel } from './ShipStats';
 import { QuizDialog } from './QuizDialog';
+import { RecapDialog } from './RecapDialog';
 import { IntroScreen, LeaveScreen, LoadingScreen, LockedScreen, PauseScreen } from './Screens';
 import './laniakea.css';
 
@@ -81,6 +82,12 @@ export function LaniakeaPage() {
   const [paused, setPaused] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [quizSlug, setQuizSlug] = useState<string | null>(null);
+  // The recap over the planets ready to grow, with the planet the student
+  // landed on to open it, none from the board
+  const [recap, setRecap] = useState<{ landed: string | null } | null>(null);
+  // A planet the recap going on kept for good, said once it closes
+  const kept = useRef<string | null>(null);
+  const testOpen = !!quizSlug || !!recap;
   const [boardOpen, setBoardOpen] = useState(() => !isTouch && window.innerWidth > 900);
   const [target, setTarget] = useState<string | null>(null);
   const [engineFailed, setEngineFailed] = useState(false);
@@ -177,7 +184,7 @@ export function LaniakeaPage() {
   useEffect(() => engine.current?.setLevels(levels), [levels, engineReady]);
   useEffect(() => engine.current?.setLines(lines), [lines, engineReady]);
   useEffect(() => engine.current?.setTarget(target), [target, engineReady]);
-  const flying = started && !paused && !leaving && !quizSlug;
+  const flying = started && !paused && !leaving && !testOpen;
   useEffect(() => engine.current?.setActive(flying), [flying, engineReady]);
 
   const quit = useCallback(() => navigate('/'), [navigate]);
@@ -200,7 +207,11 @@ export function LaniakeaPage() {
   const land = useCallback(
     (slug: string) => {
       const planet = planets.get(slug);
-      if (planet && canFly(statusOf(planet, Date.now() + offset))) setQuizSlug(slug);
+      if (!planet) return;
+      const status = statusOf(planet, Date.now() + offset);
+      // a planet ready to grow opens the recap, any other its own test
+      if (status === 'recap') setRecap({ landed: slug });
+      else if (canFly(status)) setQuizSlug(slug);
     },
     [planets, offset],
   );
@@ -217,7 +228,7 @@ export function LaniakeaPage() {
   useEffect(() => {
     if (!unlocked) return;
     const onKey = (e: KeyboardEvent) => {
-      if (quizSlug) return;
+      if (testOpen) return;
       if (!started) {
         if (e.code === 'Enter' || e.code === 'Space') {
           e.preventDefault();
@@ -249,7 +260,7 @@ export function LaniakeaPage() {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [unlocked, started, paused, leaving, quizSlug, quit, land, jump, begin, feeds]);
+  }, [unlocked, started, paused, leaving, testOpen, quit, land, jump, begin, feeds]);
 
   useEffect(() => {
     if (!notice) return;
@@ -258,16 +269,12 @@ export function LaniakeaPage() {
   }, [notice]);
 
   const closeQuiz = (result: QuizAnswerResult | null) => {
-    const slug = quizSlug;
     setQuizSlug(null);
     if (result?.planet && state) {
       const moved = result.planet;
       const taken = (list: LaniakeaPlanet[]) =>
         list.map((p) => (p.slug === moved.slug ? moved : p));
       setState((s) => (s ? { ...s, planets: taken(s.planets) } : s));
-      if (result.leveledUp && moved.level >= FOREVER_LEVEL && slug) {
-        setNotice(t('laniakea.achievement', { planet: titles.get(slug) ?? slug }));
-      }
       // the conquest that takes the last planet of a constellation
       const group = constellationByPlanet(constellationsOf(taken(state.planets))).get(moved.slug);
       if (result.leveledUp && moved.level === 1 && group?.complete) {
@@ -277,6 +284,23 @@ export function LaniakeaPage() {
           }),
         );
       }
+    }
+    load();
+  };
+
+  // A planet of the recap got its last answer: it shows on the board and in
+  // the sky at once, as the test goes on
+  const recapPlanet = useCallback((moved: LaniakeaPlanet, grew: boolean) => {
+    setState((s) =>
+      s ? { ...s, planets: s.planets.map((p) => (p.slug === moved.slug ? moved : p)) } : s,
+    );
+    if (grew && moved.level >= FOREVER_LEVEL) kept.current = moved.slug;
+  }, []);
+  const closeRecap = () => {
+    setRecap(null);
+    if (kept.current) {
+      setNotice(t('laniakea.achievement', { planet: titles.get(kept.current) ?? kept.current }));
+      kept.current = null;
     }
     load();
   };
@@ -369,6 +393,7 @@ export function LaniakeaPage() {
             // a narrow board covers the sky, so it steps aside for the arrow
             if (window.innerWidth <= 900) setBoardOpen(false);
           }}
+          onGrow={() => setRecap({ landed: null })}
           onClose={() => setBoardOpen(false)}
         />
       )}
@@ -414,10 +439,10 @@ export function LaniakeaPage() {
       {!started && (
         <IntroScreen planets={state.planets} now={now} isTouch={isTouch} onBegin={begin} />
       )}
-      {started && paused && !leaving && !quizSlug && (
+      {started && paused && !leaving && !testOpen && (
         <PauseScreen onResume={() => setPaused(false)} onQuit={quit} />
       )}
-      {leaving && !quizSlug && <LeaveScreen onStay={() => setLeaving(false)} onLeave={quit} />}
+      {leaving && !testOpen && <LeaveScreen onStay={() => setLeaving(false)} onLeave={quit} />}
       {quizSlug && (
         <QuizDialog
           slug={quizSlug}
@@ -425,6 +450,19 @@ export function LaniakeaPage() {
           lang={lang}
           now={now}
           onClose={closeQuiz}
+        />
+      )}
+      {recap && (
+        <RecapDialog
+          landed={recap.landed}
+          planets={planets}
+          titles={titles}
+          lang={lang}
+          now={now}
+          ready={state.planets.filter((p) => statusOf(p, now) === 'recap').length}
+          onPlanet={recapPlanet}
+          onStale={load}
+          onClose={closeRecap}
         />
       )}
     </div>

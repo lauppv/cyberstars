@@ -404,11 +404,16 @@ model LaniakeaPass {
 }
 
 // When the student last opened the game and when the bell last told them of
-// open recaps: only recaps opened after both bring a new notification.
+// open recaps: only recaps opened after both bring a new notification. `recap`
+// is the recap going on, one mixed test over the planets ready to grow (its
+// questions, each with its planet, and the answers so far), touched last at
+// `recapAt`.
 model LaniakeaPlayer {
   userId     Int       @id @map("user_id")
   seenAt     DateTime? @map("seen_at")
   notifiedAt DateTime? @map("notified_at")
+  recap      Json?
+  recapAt    DateTime? @map("recap_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

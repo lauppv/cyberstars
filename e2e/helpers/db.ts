@@ -35,6 +35,22 @@ export async function completeLessons(email: string, courseKey: string, count: n
   return lessons.map((l) => l.slug);
 }
 
+// Gives an account planets of Laniakea conquered two days ago, so their first
+// recap is open.
+export async function conquerPlanets(email: string, slugs: string[]) {
+  const user = await prisma.user.findUniqueOrThrow({ where: { email } });
+  const passedAt = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
+  await prisma.laniakeaPlanet.createMany({
+    data: slugs.map((lessonSlug) => ({
+      userId: user.id,
+      courseKey: 'python',
+      lessonSlug,
+      level: 1,
+      passedAt,
+    })),
+  });
+}
+
 // The ids go on from test to test (no RESTART IDENTITY): the server counts a
 // user's runs a minute and keeps their sandboxes by id, so a test whose account
 // had the last one's id would start with that one's runs already counted

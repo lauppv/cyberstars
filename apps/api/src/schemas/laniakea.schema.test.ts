@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { answerQuizSchema, startQuizSchema } from './laniakea.schema.js';
+import {
+  answerQuizSchema,
+  answerRecapSchema,
+  startQuizSchema,
+  startRecapSchema,
+} from './laniakea.schema.js';
 
 describe('startQuizSchema', () => {
   it('takes the ways of asking the page names, ones it has never heard of too', () => {
@@ -45,6 +50,40 @@ describe('answerQuizSchema', () => {
       { index: 0, choice: 4 },
     ]) {
       expect(answerQuizSchema.safeParse(body).success).toBe(false);
+    }
+  });
+});
+
+describe('startRecapSchema', () => {
+  it('takes the recap from the board or for a planet landed on', () => {
+    for (const body of [{}, { lang: 'ro' }, { lang: 'en', slug: 'lists' }]) {
+      expect(startRecapSchema.safeParse(body).success).toBe(true);
+    }
+  });
+
+  it('refuses another language or a slug that is no text', () => {
+    for (const body of [{ lang: 'fr' }, { slug: 7 }, { slug: 'x'.repeat(101) }]) {
+      expect(startRecapSchema.safeParse(body).success).toBe(false);
+    }
+  });
+});
+
+describe('answerRecapSchema', () => {
+  it('takes a reply to a question of the recap it names', () => {
+    for (const reply of [0, 12, 'Hello']) {
+      expect(answerRecapSchema.safeParse({ key: 'k1', index: 9, reply }).success).toBe(true);
+    }
+  });
+
+  it('refuses an answer without its recap or its reply, or past the last question', () => {
+    for (const body of [
+      { index: 0, reply: 0 },
+      { key: '', index: 0, reply: 0 },
+      { key: 'k1', index: 0 },
+      { key: 'k1', index: 10, reply: 0 },
+      { key: 'k1', index: 0, reply: null },
+    ]) {
+      expect(answerRecapSchema.safeParse(body).success).toBe(false);
     }
   });
 });

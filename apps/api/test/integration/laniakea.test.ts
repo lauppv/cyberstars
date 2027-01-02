@@ -5,7 +5,7 @@ import { lessons } from '@cyberstars/content/curriculum';
 import { DAY_MS, LANIAKEA_COURSE, QUIZ_FORMS, planetLessons } from '@cyberstars/shared/laniakea';
 import { loadQuiz, quizPlanets } from '../../src/services/laniakea-quiz.js';
 import { tellOpenRecaps } from '../../src/services/laniakea-recaps.service.js';
-import type { StoredQuiz } from '../../src/repositories/laniakea.repository.js';
+import type { StoredQuiz, StoredRecap } from '../../src/repositories/laniakea.repository.js';
 
 type Agent = Awaited<ReturnType<typeof createAuthenticatedAgent>>['agent'];
 
@@ -293,6 +293,127 @@ describe('Laniakea', () => {
     const { agent } = await student([...FIRST_STEPS, BARE!]);
     const none = await agent.post(`/api/laniakea/${BARE}/quiz`).send({ lang: 'en' }).expect(404);
     expect(none.body.error).toBe('This planet has no questions yet');
+  });
+});
+
+describe('the recap over the planets ready to grow', () => {
+  // First steps and Lists ready to grow, Lists the longest, If/Else not yet
+  async function ready() {
+    const s = await student([...FIRST_STEPS, 'lists', 'if-else']);
+    const now = Date.now();
+    const planet = (lessonSlug: string, level: number, passedAt: number) => ({
+      userId: s.userId,
+      courseKey: 'python',
+      lessonSlug,
+      level,
+      passedAt: new Date(passedAt),
+    });
+    await prisma.laniakeaPlanet.createMany({
+      data: [
+        planet('print', 1, now - 2 * DAY_MS),
+        planet('lists', 2, now - 5 * DAY_MS),
+        planet('if-else', 1, now - 1000),
+      ],
+    });
+    return s;
+  }
+
+  const recapOf = async (userId: number) =>
+    (await prisma.laniakeaPlayer.findFirstOrThrow({ where: { userId } }))
+      .recap as unknown as StoredRecap;
+
+  // Asks the recap going on with its options, and gives where the right option
+  // of each question shows
+  async function rightOptions(userId: number): Promise<{ recap: StoredRecap; right: number[] }> {
+    const recap = await recapOf(userId);
+    const forms = recap.ids.map(() => 'choose' as const);
+    const orders = recap.ids.map(() => [0, 1, 2, 3]);
+    await prisma.laniakeaPlayer.updateMany({
+      where: { userId },
+      data: { recap: { ...recap, forms, orders } as object },
+    });
+    const right = recap.ids.map((id, i) => {
+      const q = loadQuiz(recap.slugs[i], 'en')!.questions.find((x) => x.id === id)!;
+      return q.answer;
+    });
+    return { recap: { ...recap, forms, orders }, right };
+  }
+
+  const reply = (a: Agent, key: string, index: number, choice: number) =>
+    a.post('/api/laniakea/recap/answer').send({ key, index, reply: choice });
+
+  it('grows the planet with both answers right and leaves the other ready', async () => {
+    const { agent, userId } = await ready();
+    const opened = await agent.post('/api/laniakea/recap').send({ lang: 'ro' }).expect(200);
+    expect(opened.body.planets).toEqual(['lists', 'print']);
+    expect(opened.body.questions).toHaveLength(4);
+    expect(JSON.stringify(opened.body)).not.toContain('"right"');
+
+    const { recap, right } = await rightOptions(userId);
+    const missed = recap.slugs.indexOf('print');
+    let last;
+    for (let i = 0; i < right.length; i++) {
+      const choice = i === missed ? (right[i] + 1) % 4 : right[i];
+      last = await reply(agent, recap.key, i, choice).expect(200);
+    }
+    expect(last!.body.status).toBe('done');
+
+    const state = await agent.get('/api/laniakea').expect(200);
+    const planet = (slug: string) =>
+      state.body.planets.find((p: { slug: string }) => p.slug === slug);
+    expect(planet('lists').level).toBe(3);
+    expect(planet('print').level).toBe(1);
+    expect(Date.parse(planet('print').nextRecapAt)).toBeLessThan(Date.now());
+    expect(planet('print').retryAt).toBeNull();
+    const passes = await prisma.laniakeaPass.findMany({ where: { userId } });
+    expect(passes.map((p) => p.lessonSlug)).toEqual(['lists']);
+    const counted = await prisma.laniakeaQuestionStat.findMany({ orderBy: { lessonSlug: 'asc' } });
+    expect(counted.map((c) => [c.lessonSlug, c.answered])).toEqual([
+      ['lists', 1],
+      ['lists', 1],
+      ['print', 1],
+      ['print', 1],
+    ]);
+
+    // the one left is ready at once, for a recap of its own
+    const next = await agent.post('/api/laniakea/recap').send({ lang: 'en' }).expect(200);
+    expect(next.body.planets).toEqual(['print']);
+  });
+
+  it('picks up where it was, and an answer sent twice at once counts once', async () => {
+    const { agent, userId } = await ready();
+    await agent.post('/api/laniakea/recap').send({ lang: 'en' }).expect(200);
+    const { recap, right } = await rightOptions(userId);
+    const [a, b] = await Promise.all([
+      reply(agent, recap.key, 0, right[0]),
+      reply(agent, recap.key, 0, right[0]),
+    ]);
+    expect([a.status, b.status]).toEqual([200, 200]);
+    expect(a.body).toEqual(b.body);
+
+    const again = await agent.post('/api/laniakea/recap').send({ lang: 'en' }).expect(200);
+    expect(again.body.key).toBe(recap.key);
+    expect(again.body.answers).toHaveLength(1);
+    const stats = await prisma.laniakeaQuestionStat.findMany();
+    expect(stats.map((s) => s.answered)).toEqual([1]);
+    await reply(agent, 'another', 1, 0).expect(404);
+  });
+
+  it('grows no planet through its own test, which is practice', async () => {
+    const { agent, userId } = await ready();
+    const opened = await agent.post('/api/laniakea/print/quiz').send({ lang: 'en' }).expect(200);
+    expect(opened.body.mode).toBe('practice');
+    const right = await rightChoices(userId);
+    let last;
+    for (let i = 0; i < right.length; i++) last = await answer(agent, i, right[i]).expect(200);
+    expect(last!.body).toMatchObject({ status: 'passed', leveledUp: false, planet: { level: 1 } });
+    expect(await prisma.laniakeaPass.count({ where: { userId } })).toBe(0);
+  });
+
+  it('has nothing to ask while no planet is ready', async () => {
+    const { agent } = await student();
+    const none = await agent.post('/api/laniakea/recap').send({ lang: 'en' }).expect(409);
+    expect(none.body.error).toBe('No planet is ready to grow');
   });
 });
 

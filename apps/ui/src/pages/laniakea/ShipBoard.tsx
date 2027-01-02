@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X } from 'lucide-react';
-import { FOREVER_LEVEL, type LaniakeaPlanet } from '@cyberstars/shared/laniakea';
+import { Sprout, X } from 'lucide-react';
+import { FOREVER_LEVEL, RECAP_PLANETS, type LaniakeaPlanet } from '@cyberstars/shared/laniakea';
 import { boardPlanets, statusOf, type BoardSort } from './planetStatus';
 import { MARK_COLOR, markOf } from './colors';
 import { statusText } from './waitText';
@@ -30,7 +30,8 @@ function Steps({ level }: { level: number }) {
 }
 
 // The ship's board: every planet whose lesson is done, with where it stands
-// and its countdown. A click makes it the target the arrow points to.
+// and its countdown. A click makes it the target the arrow points to. While
+// planets are ready to grow, its button opens the recap over them.
 export function ShipBoard({
   planets,
   titles,
@@ -38,6 +39,7 @@ export function ShipBoard({
   now,
   target,
   onTarget,
+  onGrow,
   onClose,
 }: {
   planets: LaniakeaPlanet[];
@@ -46,12 +48,16 @@ export function ShipBoard({
   now: number;
   target: string | null;
   onTarget: (slug: string | null) => void;
+  onGrow: () => void;
   onClose: () => void;
 }) {
   const { t } = useTranslation();
   const [sort, setSort] = useState<BoardSort>(savedSort);
   const listed = boardPlanets(planets, sort, now);
   const waiting = planets.length - listed.length;
+  // a recap takes so many planets; the rest wait for the next one
+  const ready = listed.filter((p) => statusOf(p, now) === 'recap').length;
+  const later = ready - RECAP_PLANETS;
 
   const pick = (next: BoardSort) => {
     setSort(next);
@@ -89,6 +95,19 @@ export function ShipBoard({
           </button>
         </div>
       </div>
+      {ready > 0 && (
+        <div className="px-3 pt-2.5">
+          <button type="button" className="lnk-btn lnk-btn-primary w-full" onClick={onGrow}>
+            <Sprout size={14} />
+            {t('laniakea.board.grow', { count: Math.min(ready, RECAP_PLANETS) })}
+          </button>
+          {later > 0 && (
+            <p className="m-0 mt-1.5 text-[11px] lnk-dim text-center">
+              {t('laniakea.board.growLater', { count: later })}
+            </p>
+          )}
+        </div>
+      )}
       {listed.length > 0 && !target && (
         <p className="m-0 px-3 pt-2.5 text-[12px] font-semibold lnk-accent">
           {t('laniakea.board.pick')}

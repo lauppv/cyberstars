@@ -30,6 +30,13 @@ describe('statusOf', () => {
     expect(statusOf(planet({ level: 8 }), NOW)).toBe('forever');
   });
 
+  it('holds a planet after a failed practice only until it is ready to grow', () => {
+    const held = { level: 2, retryAt: at(60_000) };
+    expect(statusOf(planet({ ...held, nextRecapAt: at(1000) }), NOW)).toBe('retry');
+    expect(statusOf(planet({ ...held, nextRecapAt: at(-1) }), NOW)).toBe('recap');
+    expect(statusOf(planet({ level: 8, retryAt: at(60_000) }), NOW)).toBe('retry');
+  });
+
   it('tells which planets are the student’s and which can be flown to now', () => {
     expect(isOwned(planet({ level: 1 }))).toBe(true);
     expect(isOwned(planet())).toBe(false);
