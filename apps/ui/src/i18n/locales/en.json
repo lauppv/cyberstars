@@ -1256,11 +1256,7 @@
       "outTitle": "Not this time",
       "outBody": "Your ship took 5 hits and pulls back. Nothing is lost: try again in 5 minutes.",
       "conqueredTitle": "Planet conquered",
-      "conqueredBody": "It's yours now. Pass its recap and it grows: the first one opens in {{wait}}.",
-      "recapTitle": "The planet grew",
-      "recapBody": "Step {{level}} of {{total}}. A new station now orbits it. It can grow again in {{wait}}.",
-      "foreverTitle": "Yours for good",
-      "foreverBody": "You passed every recap, so {{planet}} is yours forever. Achievement unlocked: keeper of {{planet}}.",
+      "conqueredBody": "It's yours now. In {{wait}} it is ready to grow: a recap asks two questions about it, and two right answers grow it.",
       "practiceTitle": "Practice done",
       "practiceBody": "Well done. Practice doesn't grow the planet: it can grow again in {{wait}}.",
       "practiceForeverBody": "Well done. This planet is already yours for good."

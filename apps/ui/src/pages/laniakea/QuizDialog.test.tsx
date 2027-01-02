@@ -156,23 +156,7 @@ describe('QuizDialog', () => {
         planet: testPlanet({ level: 1, nextRecapAt: new Date(NOW + 86400_000).toISOString() }),
       }),
       'Planet conquered',
-      'the first one opens in 1d 0h.',
-    ],
-    [
-      'a recap',
-      reply({
-        status: 'passed',
-        leveledUp: true,
-        planet: testPlanet({ level: 3, nextRecapAt: new Date(NOW + 4 * 86400_000).toISOString() }),
-      }),
-      'The planet grew',
-      'Step 3 of 8. A new station now orbits it. It can grow again in 4d 0h.',
-    ],
-    [
-      'the last recap',
-      reply({ status: 'passed', leveledUp: true, planet: testPlanet({ level: 8 }) }),
-      'Yours for good',
-      'Achievement unlocked: keeper of Print.',
+      'In 1d 0h it is ready to grow: a recap asks two questions about it',
     ],
     [
       'practice',

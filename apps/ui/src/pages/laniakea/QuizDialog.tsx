@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Award, Check, Rocket, Shield, X } from 'lucide-react';
+import { Check, Rocket, Shield, X } from 'lucide-react';
 import {
   FOREVER_LEVEL,
   QUIZ_OUT,
@@ -469,20 +469,12 @@ function Outcome({
   const wait = planet.nextRecapAt ? formatWait(t, Date.parse(planet.nextRecapAt) - now) : '';
   let heading: string;
   let body: string;
-  let forever = false;
   if (result.status === 'failed') {
     heading = t('laniakea.quiz.outTitle');
     body = t('laniakea.quiz.outBody');
-  } else if (result.leveledUp && planet.level >= FOREVER_LEVEL) {
-    forever = true;
-    heading = t('laniakea.quiz.foreverTitle');
-    body = t('laniakea.quiz.foreverBody', { planet: title });
-  } else if (result.leveledUp && planet.level === 1) {
+  } else if (result.leveledUp) {
     heading = t('laniakea.quiz.conqueredTitle');
     body = t('laniakea.quiz.conqueredBody', { wait });
-  } else if (result.leveledUp) {
-    heading = t('laniakea.quiz.recapTitle');
-    body = t('laniakea.quiz.recapBody', { level: planet.level, total: FOREVER_LEVEL, wait });
   } else {
     heading = t('laniakea.quiz.practiceTitle');
     body =
@@ -492,8 +484,7 @@ function Outcome({
   }
   return (
     <div className="mt-5" role="status">
-      {forever && <Award size={36} className="lnk-gold mb-2" />}
-      <h3 className={`m-0 text-[20px] font-bold ${forever ? 'lnk-gold' : ''}`}>{heading}</h3>
+      <h3 className="m-0 text-[20px] font-bold">{heading}</h3>
       <p className="mt-2 mb-0 text-[14px] leading-relaxed lnk-dim">{body}</p>
       <p className="mt-3 mb-0 text-[12px] lnk-dim">{t('laniakea.quiz.score', { right, wrong })}</p>
     </div>

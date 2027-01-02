@@ -1305,11 +1305,7 @@
       "outTitle": "Nu de data asta",
       "outBody": "Nava ta a încasat 5 lovituri și se retrage. Nu ai pierdut nimic: încearcă din nou peste 5 minute.",
       "conqueredTitle": "Planetă cucerită",
-      "conqueredBody": "E a ta acum. Treci recapitularea și crește: prima se deschide peste {{wait}}.",
-      "recapTitle": "Planeta a crescut",
-      "recapBody": "Treapta {{level}} din {{total}}. O nouă stație o orbitează acum. Poate crește din nou peste {{wait}}.",
-      "foreverTitle": "A ta pentru totdeauna",
-      "foreverBody": "Ai trecut toate recapitulările, așa că planeta {{planet}} e a ta pentru totdeauna. Realizare deblocată: păzitorul planetei {{planet}}.",
+      "conqueredBody": "E a ta acum. Peste {{wait}} e gata să crească: la recapitulare primești două întrebări despre ea, iar cu două răspunsuri corecte crește.",
       "practiceTitle": "Exercițiu încheiat",
       "practiceBody": "Bravo. Exercițiul nu crește planeta: poate crește din nou peste {{wait}}.",
       "practiceForeverBody": "Bravo. Planeta e deja a ta pentru totdeauna."
