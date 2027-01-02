@@ -1,0 +1,18 @@
+{
+  "slug": "sputnik-the-first-artificial-satellite",
+  "cat": "space",
+  "year": "1957",
+  "title": "Sputnik: the beep that started the Space Age",
+  "excerpt": "In 1957, a small metal ball circled the Earth and beeped. Two listeners in America learned something big from it.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/sputnik-1.webp",
+    "alt": "A life-size model of Sputnik 1 in a space museum in Saint Petersburg",
+    "credit": "Andrey Butko",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "30% 40%"
+  },
+  "fullText": "A metal ball, about 58 centimeters wide. Four long antennas. Inside, mostly batteries and a radio. It did not look like much. But on October 4, 1957, it started the Space Age.\n\nThe Soviet Union launched it that day. Its name was Sputnik 1. It was the first artificial satellite, which means the first object made by people to circle the Earth. It weighed about 84 kilograms.\n\nThe Soviets had planned a bigger satellite, full of science. But that work was late. So Sergei Korolev, who led their space work, had a much simpler one built. It went up on an R-7, a rocket first made to carry weapons very far.\n\nSputnik went around the Earth about once every 96 minutes. As it flew, it sent a signal: beep, beep, beep. Radio fans around the world could hear it. Looking up was harder. The little ball was very hard to see. What people saw with their own eyes was mostly a big part of the rocket, which circled the Earth too.\n\nMany Americans were shocked. Their rival was first in space. The next year, the United States created NASA.\n\nTwo scientists at a Johns Hopkins University lab, William Guier and George Weiffenbach, also listened. They noticed that the sound of the signal changed as the satellite passed. This is the Doppler effect. You know it from an ambulance: the siren sounds higher when it comes and lower when it goes.\n\nFrom those changes, they worked out the path of Sputnik. Then came the opposite question. If you know where a satellite is, can you use its signal to find where you are? The answer was yes. The lab went on to build Transit, the first satellite system for navigation, which means finding your way. It helped United States Navy submarines know where they were, long before the GPS of today.\n\nOne month after the first launch, the Soviets sent up Sputnik 2, with a dog called Laika inside. Sputnik 1 itself did not last long. Its batteries died after about three weeks. In January 1958, it fell back into the air around the Earth and burned up.\n\nThe word sputnik is Russian. It means satellite, and also travel companion. When a map on a phone shows where you are, it uses other, newer companions in the sky."
+}
