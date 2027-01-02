@@ -1,0 +1,256 @@
+{
+  "questions": [
+    {
+      "id": "cl-what",
+      "text": "What is a class?",
+      "options": [
+        "A list of many objects",
+        "A file with Python code",
+        "A plan for a kind of thing",
+        "A value that never changes"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cl-make",
+      "text": "The class `Ship` exists. Which line makes a new ship?",
+      "options": ["hope = Ship()", "hope = class Ship", "Ship = hope()", "hope = new(Ship)"],
+      "answer": 0
+    },
+    {
+      "id": "cl-attribute",
+      "text": "What is an attribute?",
+      "options": [
+        "The name of a class",
+        "A function that makes objects",
+        "The place of an object in a list",
+        "A value kept on an object"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "cl-set",
+      "text": "Which line gives the object `hope` a speed of 12?",
+      "options": ["hope.speed = 12", "hope[\"speed\"] = 12", "speed.hope = 12", "hope(speed) = 12"],
+      "answer": 0
+    },
+    {
+      "id": "cl-pass",
+      "text": "What does `pass` mean in a class?",
+      "options": [
+        "Skip this whole class",
+        "Nothing here yet",
+        "The class is finished and closed",
+        "Go on to the next object"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "cl-type",
+      "text": "What does this print?",
+      "code": "class Ship:\n    pass\n\nhope = Ship()\nprint(type(hope))",
+      "options": ["Ship", "<class '__main__.Ship'>", "<class 'dict'>", "hope"],
+      "answer": 1
+    },
+    {
+      "id": "cl-missing",
+      "text": "The object never got a crew. What happens?",
+      "code": "class Ship:\n    pass\n\nhope = Ship()\nhope.name = \"Hope\"\nprint(hope.crew)",
+      "options": ["None", "0", "crew", "AttributeError"],
+      "answer": 3
+    },
+    {
+      "id": "cl-many",
+      "text": "How many objects can we make from one class?",
+      "options": ["Only one", "As many as we want", "One for each attribute", "Two at most"],
+      "answer": 1
+    },
+    {
+      "id": "cl-capital",
+      "text": "How do we write the name of a class, by habit?",
+      "options": [
+        "With small letters, like ship",
+        "In quotes, like \"ship\"",
+        "With a capital first letter, like Ship",
+        "With a number, like ship1"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cl-other",
+      "text": "We change `swift.speed`. What happens to `hope.speed`, if both come from `Ship`?",
+      "options": [
+        "It changes to the same value",
+        "It goes back to zero",
+        "It stays the same",
+        "It is deleted from the object"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "cl-list",
+      "text": "What does this print?",
+      "code": "class Ship:\n    pass\n\nhope = Ship()\nhope.speed = 12\nswift = Ship()\nswift.speed = 30\nfleet = [hope, swift]\nprint(fleet[1].speed)",
+      "options": ["12", "42", "2", "30"],
+      "answer": 3
+    },
+    {
+      "id": "cl-vs-dict",
+      "text": "A dictionary has `ship[\"speed\"]`. How do we read the same from an object?",
+      "options": ["ship.speed", "ship(speed)", "ship->speed", "speed.ship"],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "cl-two",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}}.{{k}} = {{y}}\n{{b}}.{{k}} += {{z}}\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        { "C": "Ship", "a": "hope", "b": "swift", "k": "speed", "x": 12, "y": 30, "z": 5 },
+        { "C": "Robot", "a": "rob", "b": "bip", "k": "energy", "x": 80, "y": 50, "z": 20 },
+        { "C": "Planet", "a": "mars", "b": "earth", "k": "moons", "x": 2, "y": 1, "z": 3 },
+        { "C": "Book", "a": "first", "b": "second", "k": "pages", "x": 90, "y": 200, "z": 10 }
+      ],
+      "mistakes": [
+        ["{{a}}.{{k}}, {{b}}.{{k}}", "{{b}}.{{k}}, {{a}}.{{k}}"],
+        ["+= {{z}}", "= {{z}}"],
+        ["{{b}}.{{k}} += {{z}}", "{{a}}.{{k}} += {{z}}"]
+      ]
+    },
+    {
+      "id": "cl-alias",
+      "kind": "prints",
+      "text": "The two names stand for one object. What does this print?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}} = {{a}}\n{{b}}.{{k}} = {{y}}\nprint({{a}}.{{k}})",
+      "values": [
+        { "C": "Lamp", "a": "first", "b": "second", "k": "light", "x": 3, "y": 7 },
+        { "C": "Dog", "a": "rex", "b": "dog", "k": "age", "x": 4, "y": 5 },
+        { "C": "Cup", "a": "cup", "b": "item", "k": "size", "x": "\"small\"", "y": "\"big\"" }
+      ],
+      "mistakes": [
+        ["{{b}} = {{a}}", "{{b}} = {{C}}()"],
+        ["print({{a}}.{{k}})", "print({{x}}, {{y}})"],
+        ["print({{a}}.{{k}})", "print({{x}} + {{y}})"]
+      ]
+    },
+    {
+      "id": "cl-fleet",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "class {{C}}:\n    pass\n\ndef make(name, value):\n    item = {{C}}()\n    item.name = name\n    item.{{k}} = value\n    return item\n\nitems = [{{x}}]\nresult = [i.name for i in items if i.{{k}} > {{t}}]",
+      "values": [
+        {
+          "C": "Ship",
+          "k": "speed",
+          "x": "make(\"Hope\", 12), make(\"Swift\", 30), make(\"Vega\", 21)",
+          "t": 20
+        },
+        {
+          "C": "Room",
+          "k": "seats",
+          "x": "make(\"lab\", 4), make(\"gym\", 40), make(\"bar\", 15)",
+          "t": 10
+        },
+        {
+          "C": "Planet",
+          "k": "moons",
+          "x": "make(\"Mars\", 2), make(\"Venus\", 0), make(\"Pluto\", 5)",
+          "t": 1
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["> {{t}}", "< {{t}}"],
+        ["i.name for", "i.{{k}} for"],
+        [" if i.{{k}} > {{t}}", ""]
+      ]
+    },
+    {
+      "id": "cl-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{a}}.{{k}} = {{x}}\nprint({{e}})",
+      "values": [
+        { "C": "Ship", "a": "hope", "k": "speed", "x": 12, "e": "hope.name" },
+        { "C": "Robot", "a": "rob", "k": "name", "x": "\"Rob\"", "e": "rob.name + 1" },
+        { "C": "Lamp", "a": "first", "k": "light", "x": 5, "e": "light" },
+        { "C": "Book", "a": "first", "k": "pages", "x": "[3, 8]", "e": "first.pages[2]" }
+      ],
+      "wrong": ["AttributeError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "cl-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    pass\n\n___\n{{a}}.{{k}} = {{x}}\nprint({{a}}.{{k}} + 1)",
+      "values": [
+        { "C": "Ship", "c": "ship", "a": "hope", "k": "speed", "x": 40 },
+        { "C": "Dog", "c": "dog", "a": "rex", "k": "age", "x": 6 },
+        { "C": "Planet", "c": "planet", "a": "earth", "k": "moons", "x": 1 }
+      ],
+      "answer": "{{a}} = {{C}}()",
+      "wrong": ["{{a}} = {{c}}()", "{{C}} = {{a}}()", "{{a}} = class({{C}})"]
+    },
+    {
+      "id": "cl-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    pass\n\ndef make(value):\n    {{v}} = {{C}}()\n    {{v}}.{{k}} = value\n    return ___\n\nprint(make({{x}}).{{k}})",
+      "values": [
+        { "C": "Ship", "v": "ship", "k": "speed", "x": 25 },
+        { "C": "Cup", "v": "cup", "k": "size", "x": "\"big\"" },
+        { "C": "Dog", "v": "dog", "k": "age", "x": 3 }
+      ],
+      "answer": "{{v}}",
+      "wrong": ["{{C}}", "value", "{{v}}.{{k}}"]
+    },
+    {
+      "id": "cl-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{C}}:\n    pass\n\ndef make(name, {{k}}):\n    item = {{C}}()\n    item.name = name\n    item.{{k}} = {{k}}\n    return item\n\n{{a}} = make({{x}})\nprint({{a}}.name, {{a}}.{{k}})",
+      "values": [
+        { "C": "Ship", "k": "speed", "a": "swift", "x": "\"Swift\", 30" },
+        { "C": "Book", "k": "pages", "a": "first", "x": "\"Dune\", 412" },
+        { "C": "Room", "k": "seats", "a": "gym", "x": "\"gym\", 50" }
+      ],
+      "bug": ["item.{{k}} = {{k}}", "item.{{k}} = name"]
+    },
+    {
+      "id": "cl-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}}.{{k}} = {{y}}\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        { "C": "Robot", "a": "rob", "b": "bip", "k": "energy", "x": 40, "y": 10 },
+        { "C": "Ship", "a": "hope", "b": "swift", "k": "crew", "x": 3, "y": 9 },
+        { "C": "Lamp", "a": "first", "b": "second", "k": "light", "x": "\"red\"", "y": "\"blue\"" }
+      ],
+      "mistakes": [
+        ["{{b}} = {{C}}()", "{{b}} = {{a}}"],
+        ["{{b}}.{{k}} = {{y}}", "{{a}}.{{k}} = {{y}}"],
+        ["print({{a}}.{{k}}, {{b}}.{{k}})", "print({{b}}.{{k}}, {{a}}.{{k}})"]
+      ]
+    },
+    {
+      "id": "cl-is",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    pass\n\n{{a}} = {{C}}()\n{{a}}.{{k}} = {{x}}\n{{b}} = {{m}}\n{{b}}.{{k}} = {{x}}\nprint({{a}} is {{b}}, {{a}}.{{k}} == {{b}}.{{k}})",
+      "values": [
+        { "C": "Cup", "a": "old", "b": "new", "k": "size", "x": 3, "m": "Cup()" },
+        { "C": "Ship", "a": "hope", "b": "ship", "k": "speed", "x": 15, "m": "hope" }
+      ],
+      "mistakes": [
+        [" is ", " is not "],
+        [" == ", " != "],
+        [
+          "{{a}} is {{b}}, {{a}}.{{k}} == {{b}}.{{k}}",
+          "{{a}} is not {{b}}, {{a}}.{{k}} != {{b}}.{{k}}"
+        ]
+      ]
+    }
+  ]
+}

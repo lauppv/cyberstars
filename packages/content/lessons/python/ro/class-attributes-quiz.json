@@ -1,0 +1,282 @@
+{
+  "questions": [
+    {
+      "id": "ca-what",
+      "text": "Ce e un atribut al clasei?",
+      "options": [
+        "O valoare ținută de clasa însăși",
+        "O valoare pe care o are un singur obiect",
+        "O metodă fără self",
+        "Numele clasei"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ca-where",
+      "text": "Unde scriem un atribut al clasei?",
+      "options": [
+        "În __init__, cu self",
+        "Deasupra clasei",
+        "Între paranteze, când facem un obiect",
+        "În clasă, în afara metodelor"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ca-read",
+      "text": "Obiectul nu are `viteza_maxima` a lui. Unde caută Python după aceea?",
+      "options": [
+        "În celelalte obiecte",
+        "În variabilele programului",
+        "În clasa lui",
+        "Nicăieri: e eroare"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ca-everyone",
+      "text": "Care linie schimbă viteza maximă pentru toate navele?",
+      "options": [
+        "speranta.viteza_maxima = 80",
+        "Nava.viteza_maxima = 80",
+        "self.viteza_maxima = 80",
+        "viteza_maxima = 80"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ca-one",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    viteza_maxima = 100\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.viteza_maxima = 50\nprint(speranta.viteza_maxima, fulger.viteza_maxima)",
+      "options": ["50 50", "100 100", "100 50", "50 100"],
+      "answer": 3
+    },
+    {
+      "id": "ca-count",
+      "text": "Fiecare navă nouă trebuie să adauge 1 la numărătoarea clasei. Care linie merge în `__init__`?",
+      "options": ["Nava.facute += 1", "self.facute = 1", "facute += 1", "Nava.facute = 1"],
+      "answer": 0
+    },
+    {
+      "id": "ca-list-trap",
+      "text": "O listă e atribut al clasei. O navă adaugă ceva în ea. Cine vede elementul nou?",
+      "options": [
+        "Doar nava aceea",
+        "Toate navele",
+        "Doar navele făcute mai târziu",
+        "Nimeni, până afișăm clasa"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ca-own-list",
+      "text": "Fiecare navă are nevoie de lista ei de marfă. Ce scriem?",
+      "options": [
+        "cargo = [] în clasă, deasupra metodelor",
+        "Ship.cargo = [] în __init__",
+        "self.cargo = [] în __init__",
+        "cargo = [] după clasă"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ca-good",
+      "text": "Care se potrivește cel mai bine ca atribut al clasei?",
+      "options": [
+        "Numele unei nave",
+        "Combustibilul rămas într-o navă",
+        "Numărul de nave făcute până acum",
+        "Căpitanul unei nave"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ca-two-made",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    facute = 0\n\n    def __init__(self, nume):\n        self.nume = nume\n        Nava.facute += 1\n\nNava(\"Speranta\")\nNava(\"Fulger\")\nprint(Nava.facute)",
+      "options": ["1", "2", "0", "3"],
+      "answer": 1
+    },
+    {
+      "id": "ca-no-object",
+      "text": "Nu am făcut încă niciun obiect. Ce afișează?",
+      "code": "class Masina:\n    roti = 4\n\nprint(Masina.roti)",
+      "options": ["0", "None", "AttributeError", "4"],
+      "answer": 3
+    },
+    {
+      "id": "ca-hides",
+      "text": "După `speranta.viteza_maxima = 50`, ce are `speranta`?",
+      "options": [
+        "Un atribut al ei, care îl ascunde pe cel al clasei",
+        "Același atribut ca și clasa, acum 50",
+        "Două valori într-un singur atribut",
+        "O eroare, fiindcă îl are deja clasa"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "ca-counter",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    {{k}} = {{s}}\n\n    def __init__(self, nume):\n        self.nume = nume\n        {{C}}.{{k}} += {{a}}\n\nfor nume in [{{x}}]:\n    {{C}}(nume)\nprint({{C}}.{{k}})",
+      "values": [
+        { "C": "Nava", "k": "facute", "s": 10, "a": 1, "x": "\"Speranta\", \"Fulger\"" },
+        { "C": "Bilet", "k": "vandute", "s": 5, "a": 2, "x": "\"Ada\", \"Kai\", \"Mia\"" },
+        { "C": "Robot", "k": "energie", "s": 100, "a": 20, "x": "\"Bip\", \"Rob\"" },
+        { "C": "Elev", "k": "numar", "s": 8, "a": 1, "x": "\"Ken\", \"Ida\", \"Lea\"" }
+      ],
+      "mistakes": [
+        ["{{C}}.{{k}} += {{a}}", "{{C}}.{{k}} = {{a}}"],
+        ["{{C}}.{{k}} += {{a}}", "self.{{k}} = {{a}}"],
+        ["    {{k}} = {{s}}", "    {{k}} = 0"]
+      ]
+    },
+    {
+      "id": "ca-hide",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    {{k}} = {{x}}\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{y}}\nprint({{a}}.{{k}}, {{b}}.{{k}}, {{C}}.{{k}})",
+      "values": [
+        { "C": "Robot", "k": "energie", "x": 80, "y": 30, "a": "rob", "b": "bip" },
+        { "C": "Camera", "k": "locuri", "x": 20, "y": 45, "a": "sala", "b": "laborator" },
+        { "C": "Lampa", "k": "lumina", "x": 5, "y": 9, "a": "una", "b": "doua" }
+      ],
+      "mistakes": [
+        ["{{a}}.{{k}} = {{y}}", "{{C}}.{{k}} = {{y}}"],
+        ["{{a}}.{{k}} = {{y}}\n", ""],
+        ["{{a}}.{{k}} = {{y}}", "{{b}}.{{k}} = {{y}}"]
+      ]
+    },
+    {
+      "id": "ca-shared",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{C}}:\n    {{k}} = []\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}}.append({{x}})\n{{b}}.{{k}}.append({{y}})\nrezultat = {{b}}.{{k}}",
+      "values": [
+        {
+          "C": "Nava",
+          "k": "marfa",
+          "a": "speranta",
+          "b": "fulger",
+          "x": "\"apa\"",
+          "y": "\"mancare\""
+        },
+        {
+          "C": "Echipa",
+          "k": "membri",
+          "a": "rosii",
+          "b": "albastri",
+          "x": "\"Ada\"",
+          "y": "\"Kai\""
+        },
+        {
+          "C": "Ghiozdan",
+          "k": "lucruri",
+          "a": "al_meu",
+          "b": "al_tau",
+          "x": "\"funie\"",
+          "y": "\"harta\""
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["    {{k}} = []", "    def __init__(self):\n        self.{{k}} = []"],
+        ["{{b}}.{{k}}.append({{y}})\n", ""],
+        ["rezultat = {{b}}.{{k}}", "rezultat = [{{y}}, {{x}}]"]
+      ]
+    },
+    {
+      "id": "ca-later",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    {{k}} = {{x}}\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}} = {{y}}\n{{C}}.{{k}} = {{z}}\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        {
+          "C": "Nava",
+          "k": "viteza_maxima",
+          "x": 100,
+          "y": 50,
+          "z": 80,
+          "a": "speranta",
+          "b": "fulger"
+        },
+        { "C": "Bilet", "k": "pret", "x": 10, "y": 5, "z": 12, "a": "primul", "b": "al_doilea" },
+        { "C": "Elev", "k": "vieti", "x": 3, "y": 9, "z": 4, "a": "una", "b": "doua" }
+      ],
+      "mistakes": [
+        ["{{a}}.{{k}} = {{y}}\n", ""],
+        ["{{C}}.{{k}} = {{z}}\n", ""],
+        ["print({{a}}.{{k}}, {{b}}.{{k}})", "print({{b}}.{{k}}, {{a}}.{{k}})"]
+      ]
+    },
+    {
+      "id": "ca-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    {{k}} = 0\n\n    def __init__(self):\n        ___.{{k}} += 1\n\nfor i in range({{n}}):\n    {{C}}()\nprint({{C}}.{{k}})",
+      "values": [
+        { "C": "Nava", "c": "nava", "k": "facute", "n": 4 },
+        { "C": "Carte", "c": "carte", "k": "total", "n": 6 },
+        { "C": "Bilet", "c": "bilet", "k": "vandute", "n": 3 }
+      ],
+      "answer": "{{C}}",
+      "wrong": ["self", "{{c}}", "{{k}}"]
+    },
+    {
+      "id": "ca-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    ___\n\n    def __init__(self, nume):\n        self.nume = nume\n\nprint({{C}}(\"{{x}}\").nume, {{C}}.{{k}})",
+      "values": [
+        { "C": "Masina", "k": "roti", "v": 4, "x": "Vega" },
+        { "C": "Camera", "k": "locuri", "v": 12, "x": "laborator" },
+        { "C": "Robot", "k": "energie", "v": 100, "x": "Bip" }
+      ],
+      "answer": "{{k}} = {{v}}",
+      "wrong": ["self.{{k}} = {{v}}", "{{C}}.{{k}} = {{v}}", "def {{k}} = {{v}}"]
+    },
+    {
+      "id": "ca-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{C}}:\n    {{k}} = 0\n\n    def __init__(self, nume):\n        self.nume = nume\n        {{C}}.{{k}} += 1\n\nprimul = {{C}}(\"{{x}}\")\nal_doilea = {{C}}(\"{{y}}\")\nprint(primul.nume, al_doilea.nume)\nprint({{C}}.{{k}})",
+      "values": [
+        { "C": "Nava", "k": "facute", "x": "Speranta", "y": "Fulger" },
+        { "C": "Carte", "k": "total", "x": "Dune", "y": "Emma" },
+        { "C": "Elev", "k": "numar", "x": "Mia", "y": "Ken" }
+      ],
+      "bug": ["{{C}}.{{k}} += 1", "self.{{k}} += 1"]
+    },
+    {
+      "id": "ca-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{C}}:\n    {{k}} = {{v}}\n\n    def __init__(self, nume):\n        self.nume = nume\n\n    def arata(self):\n        print({{k}})\n\n{{e}}",
+      "values": [
+        { "C": "Nava", "k": "viteza_maxima", "v": 100, "e": "Nava(\"Speranta\").arata()" },
+        { "C": "Robot", "k": "energie", "v": 50, "e": "print(Robot.nume)" },
+        { "C": "Camera", "k": "locuri", "v": 8, "e": "print(Camera().locuri)" }
+      ],
+      "wrong": ["NameError", "AttributeError", "TypeError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ca-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{C}}:\n    def __init__(self):\n        self.{{k}} = []\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}}.append({{x}})\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        { "C": "Ghiozdan", "k": "lucruri", "a": "al_meu", "b": "al_tau", "x": "\"harta\"" },
+        { "C": "Echipa", "k": "membri", "a": "rosii", "b": "albastri", "x": "\"Lea\"" },
+        { "C": "Nava", "k": "marfa", "a": "speranta", "b": "fulger", "x": "\"apa\"" }
+      ],
+      "mistakes": [
+        ["    def __init__(self):\n        self.{{k}} = []", "    {{k}} = []"],
+        ["self.{{k}} = []", "{{k}} = []"],
+        ["{{b}} = {{C}}()", "{{b}} = {{a}}"]
+      ]
+    }
+  ]
+}

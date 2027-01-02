@@ -1,0 +1,333 @@
+{
+  "questions": [
+    {
+      "id": "st-what",
+      "text": "What is `__str__` for?",
+      "options": [
+        "It turns the attributes into strings",
+        "It says how the object looks as text",
+        "It gives the object a name",
+        "It saves the object to a text file on the disk"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "st-without",
+      "text": "The class has no `__str__`. What does `print(mars)` show?",
+      "options": [
+        "Its class and its place in memory",
+        "All its attributes, one on each line",
+        "Nothing at all",
+        "An AttributeError"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-return",
+      "text": "What must `__str__` give back?",
+      "options": ["A list of strings", "A string", "The object itself", "Nothing, it must print"],
+      "answer": 1
+    },
+    {
+      "id": "st-who",
+      "text": "Who calls `__str__`?",
+      "options": [
+        "We do, with mars.__str__()",
+        "Nobody, it runs when the class is made",
+        "Python, when the object has to become text",
+        "The __init__ of the class"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "st-params",
+      "text": "Which line starts the method?",
+      "options": [
+        "def __str__():",
+        "def __str__(self):",
+        "def str(self):",
+        "def __str__(self, text):"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "st-fstring",
+      "text": "The class has `__str__`. Where else is it used, besides `print()`?",
+      "options": [
+        "In len(), range() and input()",
+        "In __init__ only",
+        "Nowhere else",
+        "In str() and in f-strings"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "st-print-inside",
+      "text": "Here `__str__` prints and returns nothing. What does `print(Ship())` do?",
+      "code": "class Ship:\n    def __str__(self):\n        print(\"ship\")",
+      "options": [
+        "Shows ship once and goes on",
+        "Shows ship two times",
+        "Shows ship, then stops with a TypeError",
+        "Shows nothing"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "st-list",
+      "text": "We print a list of planets that have `__str__`. What do we see?",
+      "options": [
+        "The texts from __str__",
+        "Only the first planet",
+        "Memory addresses",
+        "The number of planets"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "st-join",
+      "text": "How do we show a list of planets with their own texts?",
+      "options": [
+        "\", \".join(str(p) for p in planets)",
+        "\", \".join(planets)",
+        "str(planets)",
+        "print(planets, \", \")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "st-simple",
+      "text": "What does this print?",
+      "code": "class Planet:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return self.name + \"!\"\n\nmars = Planet(\"Mars\")\nprint(mars)",
+      "options": ["Mars", "name!", "mars!", "Mars!"],
+      "answer": 3
+    },
+    {
+      "id": "st-len",
+      "text": "The text is a string like any other. What does this print?",
+      "code": "class Planet:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return f\"<{self.name}>\"\n\nprint(len(str(Planet(\"Venus\"))))",
+      "options": ["7", "4", "1", "3"],
+      "answer": 0
+    },
+    {
+      "id": "st-number",
+      "text": "`self.moons` is 2. Which line is right for `__str__`?",
+      "options": [
+        "return self.moons",
+        "return \"self.moons\" + 2",
+        "print(self.moons)",
+        "return str(self.moons)"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "st-format",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    def __init__(self, name, {{k}}):\n        self.name = name\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{{f}}\"\n\n{{o}} = {{C}}({{x}})\nprint({{o}})",
+      "values": [
+        {
+          "C": "Planet",
+          "k": "moons",
+          "o": "mars",
+          "x": "\"Mars\", 2",
+          "f": "{self.name}: {self.moons}",
+          "g": "{self.moons}: {self.name}",
+          "h": "name: moons"
+        },
+        {
+          "C": "Ship",
+          "k": "speed",
+          "o": "hope",
+          "x": "\"Hope\", 12",
+          "f": "{self.name} ({self.speed})",
+          "g": "{self.name} {self.speed}",
+          "h": "{self.speed} ({self.name})"
+        },
+        {
+          "C": "Book",
+          "k": "pages",
+          "o": "book",
+          "x": "\"Dune\", 412",
+          "f": "{self.pages} - {self.name}",
+          "g": "{self.name} - {self.pages}",
+          "h": "pages - name"
+        },
+        {
+          "C": "Room",
+          "k": "seats",
+          "o": "lab",
+          "x": "\"lab\", 4",
+          "f": "{self.name}, {self.seats * 2}",
+          "g": "{self.name}, {self.seats}",
+          "h": "{self.seats * 2}, {self.name}"
+        }
+      ],
+      "mistakes": [
+        ["\"{{f}}\"", "\"{{g}}\""],
+        ["\"{{f}}\"", "\"{{h}}\""],
+        ["print({{o}})", "print({{o}}.name)"]
+      ]
+    },
+    {
+      "id": "st-if",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "class {{C}}:\n    def __init__(self, name, {{k}}):\n        self.name = name\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        if self.{{k}} == 0:\n            return self.name + \" {{u}}\"\n        return self.name + \" {{v}}\"\n\nprint({{C}}({{a}}))\nprint({{C}}({{b}}))",
+      "values": [
+        {
+          "C": "Crate",
+          "k": "weight",
+          "u": "empty",
+          "v": "full",
+          "a": "\"food\", 30",
+          "b": "\"water\", 0"
+        },
+        {
+          "C": "Ticket",
+          "k": "price",
+          "u": "free",
+          "v": "paid",
+          "a": "\"Ada\", 0",
+          "b": "\"Kai\", 15"
+        },
+        {
+          "C": "Robot",
+          "k": "energy",
+          "u": "asleep",
+          "v": "ready",
+          "a": "\"Bip\", 70",
+          "b": "\"Rob\", 0"
+        }
+      ],
+      "mistakes": [
+        ["== 0", "!= 0"],
+        ["if self.{{k}} == 0:", "if self.{{k}} >= 0:"],
+        ["if self.{{k}} == 0:", "if self.{{k}} < 0:"]
+      ]
+    },
+    {
+      "id": "st-upper",
+      "kind": "holds",
+      "text": "What is in `text` at the end?",
+      "code": "class {{C}}:\n    def __init__(self, name, {{k}}):\n        self.name = name\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{self.name} {self.{{k}}}\"\n\n{{o}} = {{C}}({{x}})\ntext = str({{o}}).upper()",
+      "values": [
+        { "C": "Player", "k": "level", "o": "first", "x": "\"Mia\", 3" },
+        { "C": "City", "k": "people", "o": "city", "x": "\"Cluj\", 900" },
+        { "C": "Dog", "k": "age", "o": "rex", "x": "\"Rex\", 5" }
+      ],
+      "variable": "text",
+      "mistakes": [
+        [".upper()", ""],
+        ["str({{o}}).upper()", "{{o}}.name.upper()"],
+        [".upper()", ".lower()"]
+      ]
+    },
+    {
+      "id": "st-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "class {{C}}:\n    def __init__(self, name, {{k}}):\n        self.name = name\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return {{r}}\n\n{{o}} = {{C}}({{x}})\nprint({{e}})",
+      "values": [
+        {
+          "C": "Planet",
+          "k": "moons",
+          "r": "self.moons",
+          "o": "earth",
+          "x": "\"Earth\", 1",
+          "e": "earth"
+        },
+        {
+          "C": "Ship",
+          "k": "speed",
+          "r": "self.name",
+          "o": "hope",
+          "x": "\"Hope\", 12",
+          "e": "hope.upper()"
+        },
+        { "C": "Book", "k": "pages", "r": "name", "o": "book", "x": "\"Dune\", 412", "e": "book" },
+        {
+          "C": "Room",
+          "k": "seats",
+          "r": "self.name",
+          "o": "gym",
+          "x": "\"gym\", 40",
+          "e": "str(gym)[9]"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "st-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"{{w}} \" + self.name\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Planet", "w": "planet", "x": "\"Venus\"" },
+        { "C": "Ship", "w": "ship", "x": "\"Swift\"" },
+        { "C": "City", "w": "city", "x": "\"Oslo\"" }
+      ],
+      "answer": "__str__",
+      "wrong": ["str", "_str_", "__print__"]
+    },
+    {
+      "id": "st-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class {{C}}:\n    def __init__(self, name, {{k}}):\n        self.name = name\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        ___\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Menu", "k": "price", "x": "\"pizza\", 30" },
+        { "C": "Player", "k": "level", "x": "\"Ida\", 8" },
+        { "C": "Crate", "k": "weight", "x": "\"food\", 25" }
+      ],
+      "answer": "return f\"{self.name} {self.{{k}}}\"",
+      "wrong": [
+        "print(f\"{self.name} {self.{{k}}}\")",
+        "return f\"{name} {{{k}}}\"",
+        "return self.name, self.{{k}}"
+      ]
+    },
+    {
+      "id": "st-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "class {{C}}:\n    def __init__(self, name, {{k}}):\n        self.name = name\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{self.name}: {self.{{k}}}\"\n\nitems = [{{x}}]\nprint(\" | \".join(str(i) for i in items))",
+      "values": [
+        { "C": "Ship", "k": "speed", "x": "Ship(\"Hope\", 12), Ship(\"Swift\", 30)" },
+        { "C": "Room", "k": "seats", "x": "Room(\"lab\", 6), Room(\"gym\", 50)" },
+        { "C": "Planet", "k": "moons", "x": "Planet(\"Mars\", 2), Planet(\"Venus\", 0)" }
+      ],
+      "bug": ["{self.{{k}}}\"", "{self.name}\""]
+    },
+    {
+      "id": "st-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "class {{C}}:\n    def __init__(self, {{k}}):\n        self.{{k}} = {{k}}\n\n    def __str__(self):\n        return f\"{self.{{k}}} {{u}}\"\n\nprint({{C}}({{x}}))",
+      "values": [
+        { "C": "Ticket", "k": "price", "u": "lei", "x": 20 },
+        { "C": "Ship", "k": "speed", "u": "km", "x": 900 },
+        { "C": "Crate", "k": "weight", "u": "kg", "x": 35 }
+      ],
+      "mistakes": [
+        ["return f\"{self.{{k}}} {{u}}\"", "print(f\"{self.{{k}}} {{u}}\")"],
+        ["return f\"{self.{{k}}} {{u}}\"", "return self.{{k}}"],
+        ["def __str__(self)", "def __str__()"]
+      ]
+    },
+    {
+      "id": "st-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "class Tag:\n    def __init__(self, name):\n        self.name = name\n\n    def __str__(self):\n        return f\"<{self.name[0]}:{len(self.name)}>\"\n\nprint(Tag(input()))",
+      "values": [
+        { "a": "moon", "b": "star", "c": "sun", "d": "orbit" },
+        { "a": "sun", "b": "star", "c": "moon", "d": "orbit" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

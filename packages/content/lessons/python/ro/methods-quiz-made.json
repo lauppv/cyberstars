@@ -1,0 +1,255 @@
+{
+  "note": "Made by npm run make:quiz from the templates in methods-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "me-adds-1f4015",
+      "text": "Ce afișează?",
+      "code": "class Scor:\n    def __init__(self, puncte):\n        self.puncte = puncte\n\n    def adauga(self, n):\n        self.puncte += n\n\nscor = Scor(10)\nscor.adauga(5)\nscor.adauga(20)\nprint(scor.puncte)",
+      "options": ["35", "20", "12", "15"],
+      "answer": 0
+    },
+    {
+      "id": "me-adds-da9e5b",
+      "text": "Ce afișează?",
+      "code": "class Banca:\n    def __init__(self, monede):\n        self.monede = monede\n\n    def adauga(self, n):\n        self.monede += n\n\nbanca = Banca(100)\nbanca.adauga(30)\nbanca.adauga(7)\nprint(banca.monede)",
+      "options": ["137", "7", "102", "130"],
+      "answer": 0
+    },
+    {
+      "id": "me-adds-18d9b6",
+      "text": "Ce afișează?",
+      "code": "class Rezervor:\n    def __init__(self, combustibil):\n        self.combustibil = combustibil\n\n    def adauga(self, n):\n        self.combustibil += n\n\nrezervor = Rezervor(40)\nrezervor.adauga(12)\nrezervor.adauga(3)\nprint(rezervor.combustibil)",
+      "options": ["55", "3", "42", "52"],
+      "answer": 0
+    },
+    {
+      "id": "me-adds-845525",
+      "text": "Ce afișează?",
+      "code": "class Lampa:\n    def __init__(self, lumina):\n        self.lumina = lumina\n\n    def adauga(self, n):\n        self.lumina += n\n\nlampa = Lampa(2)\nlampa.adauga(5)\nlampa.adauga(6)\nprint(lampa.lumina)",
+      "options": ["13", "6", "4", "7"],
+      "answer": 0
+    },
+    {
+      "id": "me-pay-babd89",
+      "text": "Ce afișează?",
+      "code": "class Rezervor:\n    def __init__(self, combustibil):\n        self.combustibil = combustibil\n\n    def consuma(self, n):\n        if n > self.combustibil:\n            return False\n        self.combustibil -= n\n        return True\n\nrezervor = Rezervor(50)\nprint(rezervor.consuma(20), rezervor.combustibil)",
+      "options": ["True 30", "False 50", "True 50", "False 30"],
+      "answer": 0
+    },
+    {
+      "id": "me-pay-378e6b",
+      "text": "Ce afișează?",
+      "code": "class Portofel:\n    def __init__(self, bani):\n        self.bani = bani\n\n    def consuma(self, n):\n        if n > self.bani:\n            return False\n        self.bani -= n\n        return True\n\nportofel = Portofel(12)\nprint(portofel.consuma(15), portofel.bani)",
+      "options": ["False 12", "True -3", "True 12", "False 0"],
+      "answer": 0
+    },
+    {
+      "id": "me-pay-cc5cf4",
+      "text": "Ce afișează?",
+      "code": "class Baterie:\n    def __init__(self, nivel):\n        self.nivel = nivel\n\n    def consuma(self, n):\n        if n > self.nivel:\n            return False\n        self.nivel -= n\n        return True\n\nbaterie = Baterie(90)\nprint(baterie.consuma(35), baterie.nivel)",
+      "options": ["True 55", "False 90", "True 90", "False 55"],
+      "answer": 0
+    },
+    {
+      "id": "me-both-f0cb55",
+      "text": "Ce conține `result` la final?",
+      "code": "class Portofel:\n    def __init__(self, bani):\n        self.bani = bani\n\n    def adauga(self, n):\n        self.bani += n\n\nprimul = Portofel(10)\nal_doilea = Portofel(3)\nprimul.adauga(5)\nrezultat = [primul.bani, al_doilea.bani]",
+      "options": ["[15, 3]", "[10, 8]", "[10, 3]", "[15, 8]"],
+      "answer": 0
+    },
+    {
+      "id": "me-both-dc9033",
+      "text": "Ce conține `result` la final?",
+      "code": "class Robot:\n    def __init__(self, energie):\n        self.energie = energie\n\n    def adauga(self, n):\n        self.energie += n\n\nprimul = Robot(60)\nal_doilea = Robot(20)\nprimul.adauga(15)\nrezultat = [primul.energie, al_doilea.energie]",
+      "options": ["[75, 20]", "[60, 35]", "[60, 20]", "[75, 35]"],
+      "answer": 0
+    },
+    {
+      "id": "me-both-6b5598",
+      "text": "Ce conține `result` la final?",
+      "code": "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\n    def adauga(self, n):\n        self.viteza += n\n\nprimul = Nava(7)\nal_doilea = Nava(9)\nprimul.adauga(4)\nrezultat = [primul.viteza, al_doilea.viteza]",
+      "options": ["[11, 9]", "[7, 13]", "[7, 9]", "[11, 13]"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-c6c48f",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Robot:\n    def __init__(self, energie):\n        self.energie = energie\n\n    def mergi(self):\n        self.energie -= 1\n\nrob = Robot(50)\nrob.gateste()",
+      "options": ["AttributeError", "TypeError", "NameError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-738294",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Numarator:\n    def __init__(self, numar):\n        self.numar = numar\n\n    def adauga(n):\n        print(n)\n\nclickuri = Numarator(0)\nclickuri.adauga(2)",
+      "options": ["TypeError", "AttributeError", "NameError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-dce001",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Cutie:\n    def __init__(self, marime):\n        self.marime = marime\n\n    def dublu(self):\n        print(marime * 2)\n\ncutie = Cutie(8)\ncutie.dublu()",
+      "options": ["NameError", "AttributeError", "TypeError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-9c0f53",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Excursie:\n    def __init__(self, km):\n        self.km = km\n\n    def media(self, ore):\n        print(self.km / ore)\n\nexcursie = Excursie(120)\nexcursie.media(0)",
+      "options": ["ZeroDivisionError", "AttributeError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-4dd05b",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Cutie:\n    def __init__(self, marime):\n        self.marime = marime\n\n    def dublu(self):\n        return ___ * 2\n\ncutie = Cutie(7)\nprint(cutie.dublu())",
+      "output": "14",
+      "options": ["self.marime", "marime", "self", "marime.self"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-3fc5fe",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Portofel:\n    def __init__(self, bani):\n        self.bani = bani\n\n    def dublu(self):\n        return ___ * 2\n\nportofel = Portofel(15)\nprint(portofel.dublu())",
+      "output": "30",
+      "options": ["self.bani", "bani", "self", "bani.self"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-a35728",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Planta:\n    def __init__(self, inaltime):\n        self.inaltime = inaltime\n\n    def dublu(self):\n        return ___ * 2\n\nplanta = Planta(30)\nprint(planta.dublu())",
+      "output": "60",
+      "options": ["self.inaltime", "inaltime", "self", "inaltime.self"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-line-8f776c",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Echipa:\n    def __init__(self):\n        self.membri = []\n\n    def adauga(self, membru):\n        ___\n\nechipa = Echipa()\nechipa.adauga(\"Ada\")\nprint(echipa.membri)",
+      "output": "['Ada']",
+      "options": [
+        "self.membri.append(membru)",
+        "membri.append(membru)",
+        "self.append(membru)",
+        "self.membri = membru"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-line-8abea4",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    def __init__(self):\n        self.marfa = []\n\n    def incarca(self, obiect):\n        ___\n\nsperanta = Nava()\nsperanta.incarca(\"apa\")\nprint(speranta.marfa)",
+      "output": "['apa']",
+      "options": [
+        "self.marfa.append(obiect)",
+        "marfa.append(obiect)",
+        "self.append(obiect)",
+        "self.marfa = obiect"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-line-90cde5",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Lista:\n    def __init__(self):\n        self.sarcini = []\n\n    def adauga(self, sarcina):\n        ___\n\nprimul = Lista()\nprimul.adauga(\"gateste\")\nprint(primul.sarcini)",
+      "output": "['gateste']",
+      "options": [
+        "self.sarcini.append(sarcina)",
+        "sarcini.append(sarcina)",
+        "self.append(sarcina)",
+        "self.sarcini = sarcina"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-bad-d2fbf0",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Baterie:\n    def __init__(self, nivel):\n        self.nivel = nivel\n\n    def consuma(self, n):\n        self.nivel = n\n\nbaterie = Baterie(100)\nbaterie.consuma(30)\nbaterie.consuma(25)\nprint(baterie.nivel)",
+      "output": "45",
+      "options": [
+        "self.nivel = n",
+        "self.nivel = nivel",
+        "class Baterie:",
+        "def consuma(self, n):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-bad-513404",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Rezervor:\n    def __init__(self, combustibil):\n        self.combustibil = combustibil\n\n    def consuma(self, n):\n        self.combustibil = n\n\nrezervor = Rezervor(60)\nrezervor.consuma(10)\nrezervor.consuma(15)\nprint(rezervor.combustibil)",
+      "output": "35",
+      "options": [
+        "self.combustibil = n",
+        "self.combustibil = combustibil",
+        "class Rezervor:",
+        "def consuma(self, n):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-bad-bf1bfa",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Portofel:\n    def __init__(self, bani):\n        self.bani = bani\n\n    def consuma(self, n):\n        self.bani = n\n\nportofel = Portofel(45)\nportofel.consuma(5)\nportofel.consuma(12)\nprint(portofel.bani)",
+      "output": "28",
+      "options": [
+        "self.bani = n",
+        "self.bani = bani",
+        "class Portofel:",
+        "portofel = Portofel(45)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-which-23001e",
+      "text": "Care program afișează asta?",
+      "output": "12",
+      "options": [
+        "class Scor:\n    def __init__(self):\n        self.puncte = 0\n\n    def adauga(self, n):\n        self.puncte += n\n\n    def adauga_dublu(self, n):\n        self.adauga(n)\n        self.adauga(n)\n\nscor = Scor()\nscor.adauga_dublu(6)\nprint(scor.puncte)",
+        "class Scor:\n    def __init__(self):\n        self.puncte = 0\n\n    def adauga(self, n):\n        self.puncte += n\n\n    def adauga_dublu(self, n):\n        adauga(n)\n        adauga(n)\n\nscor = Scor()\nscor.adauga_dublu(6)\nprint(scor.puncte)",
+        "class Scor:\n    def __init__(self):\n        self.puncte = 0\n\n    def adauga(self, n):\n        self.puncte += n\n\n    def adauga_dublu(self, n):\n        self.adauga(n)\n\nscor = Scor()\nscor.adauga_dublu(6)\nprint(scor.puncte)",
+        "class Scor:\n    def __init__(self):\n        self.puncte = 0\n\n    def adauga(self, n):\n        self.puncte += n\n\n    def adauga_dublu(n):\n        self.adauga(n)\n        self.adauga(n)\n\nscor = Scor()\nscor.adauga_dublu(6)\nprint(scor.puncte)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-which-d25c2d",
+      "text": "Care program afișează asta?",
+      "output": "50",
+      "options": [
+        "class Banca:\n    def __init__(self):\n        self.monede = 0\n\n    def adauga(self, n):\n        self.monede += n\n\n    def adauga_dublu(self, n):\n        self.adauga(n)\n        self.adauga(n)\n\nbanca = Banca()\nbanca.adauga_dublu(25)\nprint(banca.monede)",
+        "class Banca:\n    def __init__(self):\n        self.monede = 0\n\n    def adauga(self, n):\n        self.monede += n\n\n    def adauga_dublu(self, n):\n        adauga(n)\n        adauga(n)\n\nbanca = Banca()\nbanca.adauga_dublu(25)\nprint(banca.monede)",
+        "class Banca:\n    def __init__(self):\n        self.monede = 0\n\n    def adauga(self, n):\n        self.monede += n\n\n    def adauga_dublu(self, n):\n        self.adauga(n)\n\nbanca = Banca()\nbanca.adauga_dublu(25)\nprint(banca.monede)",
+        "class Banca:\n    def __init__(self):\n        self.monede = 0\n\n    def adauga(self, n):\n        self.monede += n\n\n    def adauga_dublu(n):\n        self.adauga(n)\n        self.adauga(n)\n\nbanca = Banca()\nbanca.adauga_dublu(25)\nprint(banca.monede)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-which-18552f",
+      "text": "Care program afișează asta?",
+      "output": "6",
+      "options": [
+        "class Numarator:\n    def __init__(self):\n        self.numar = 0\n\n    def adauga(self, n):\n        self.numar += n\n\n    def adauga_dublu(self, n):\n        self.adauga(n)\n        self.adauga(n)\n\nclickuri = Numarator()\nclickuri.adauga_dublu(3)\nprint(clickuri.numar)",
+        "class Numarator:\n    def __init__(self):\n        self.numar = 0\n\n    def adauga(self, n):\n        self.numar += n\n\n    def adauga_dublu(self, n):\n        adauga(n)\n        adauga(n)\n\nclickuri = Numarator()\nclickuri.adauga_dublu(3)\nprint(clickuri.numar)",
+        "class Numarator:\n    def __init__(self):\n        self.numar = 0\n\n    def adauga(self, n):\n        self.numar += n\n\n    def adauga_dublu(self, n):\n        self.adauga(n)\n\nclickuri = Numarator()\nclickuri.adauga_dublu(3)\nprint(clickuri.numar)",
+        "class Numarator:\n    def __init__(self):\n        self.numar = 0\n\n    def adauga(self, n):\n        self.numar += n\n\n    def adauga_dublu(n):\n        self.adauga(n)\n        self.adauga(n)\n\nclickuri = Numarator()\nclickuri.adauga_dublu(3)\nprint(clickuri.numar)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-grow-fb6633",
+      "text": "Metoda schimbă obiectul și returnează valoarea nouă. Ce afișează?",
+      "code": "class Planta:\n    def __init__(self, inaltime):\n        self.inaltime = inaltime\n\n    def creste(self):\n        self.inaltime *= 2\n        return self.inaltime\n\nplanta = Planta(5)\nprint(planta.creste(), planta.creste())",
+      "options": ["10 20", "10 10", "5 10", "5 5"],
+      "answer": 0
+    },
+    {
+      "id": "me-grow-161c14",
+      "text": "Metoda schimbă obiectul și returnează valoarea nouă. Ce afișează?",
+      "code": "class Planta:\n    def __init__(self, inaltime):\n        self.inaltime = inaltime\n\n    def creste(self):\n        self.inaltime += 3\n        return self.inaltime\n\nplanta = Planta(10)\nprint(planta.creste(), planta.creste())",
+      "options": ["13 16", "13 13", "10 13", "10 10"],
+      "answer": 0
+    }
+  ]
+}

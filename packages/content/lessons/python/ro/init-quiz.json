@@ -1,0 +1,337 @@
+{
+  "questions": [
+    {
+      "id": "in-when",
+      "text": "Când rulează Python `__init__`?",
+      "options": [
+        "O dată, când pornește programul",
+        "Doar când o apelăm noi",
+        "Când e afișat un obiect",
+        "De fiecare dată când e făcut un obiect nou"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "in-self",
+      "text": "Ce e `self` în `__init__`?",
+      "options": ["Clasa", "Obiectul nou", "Prima valoare pe care o dăm", "Numele programului"],
+      "answer": 1
+    },
+    {
+      "id": "in-who",
+      "text": "Cine dă valoarea pentru `self`?",
+      "options": [
+        "O dă Python",
+        "O dăm noi, ca prima valoare",
+        "O dăm noi, ca ultima valoare",
+        "Nimeni, self rămâne gol"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-call",
+      "text": "Clasa începe cu `def __init__(self, nume, viteza):`. Care linie face o navă?",
+      "options": [
+        "Nava(self, \"Speranta\", 12)",
+        "Nava(\"Speranta\", 12)",
+        "Nava.nume(\"Speranta\", 12)",
+        "Nava(\"Speranta\")(12)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "in-line",
+      "text": "Ce face `self.nume = nume`?",
+      "options": [
+        "Schimbă numele clasei",
+        "Verifică dacă cele două nume sunt egale",
+        "Afișează numele",
+        "Pune valoarea pe obiect"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "in-forgot",
+      "text": "Clasa cere un nume și o viteză. Ce face această linie?",
+      "code": "speranta = Nava(\"Speranta\")",
+      "options": [
+        "Face o navă care are viteza 0",
+        "Face o navă cu viteza None",
+        "Îi cere persoanei viteza",
+        "Se oprește cu TypeError"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "in-by-name",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    def __init__(self, nume, viteza):\n        self.nume = nume\n        self.viteza = viteza\n\nnava = Nava(viteza=5, nume=\"Bob\")\nprint(nava.nume, nava.viteza)",
+      "options": ["Bob 5", "5 Bob", "Bob Bob", "nume viteza"],
+      "answer": 0
+    },
+    {
+      "id": "in-underscores",
+      "text": "Cum se scrie funcția specială?",
+      "options": ["_init_", "init()", "__init__", "__init"],
+      "answer": 2
+    },
+    {
+      "id": "in-list",
+      "text": "Fiecare navă nouă are nevoie de o listă goală de marfă. Care linie merge în `__init__`?",
+      "options": ["self.marfa = []", "marfa = []", "self = []", "marfa.self = []"],
+      "answer": 0
+    },
+    {
+      "id": "in-default",
+      "text": "Linia este `def __init__(self, nume, viteza=10):`. Ce dă `Nava(\"Speranta\").viteza`?",
+      "options": ["0", "None", "10", "Speranta"],
+      "answer": 2
+    },
+    {
+      "id": "in-work",
+      "text": "Clasa calculează un atribut nou. Ce afișează?",
+      "code": "class Nava:\n    def __init__(self, viteza):\n        self.repede = viteza > 20\n\nprint(Nava(30).repede)",
+      "options": ["False", "True", "30", "20"],
+      "answer": 1
+    },
+    {
+      "id": "in-why",
+      "text": "De ce e `__init__` mai bun decât să setăm de mână fiecare atribut, mai târziu?",
+      "options": [
+        "Atributele nu se mai pot schimba niciodată",
+        "Obiectele ocupă mai puțină memorie",
+        "Niciun obiect nu rămâne fără un atribut",
+        "Clasa nu mai are nevoie de nume"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "in-args",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}={{d}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n\n{{o}} = {{C}}({{r}})\nprint({{o}}.{{p}}, {{o}}.{{q}})",
+      "values": [
+        {
+          "C": "Nava",
+          "p": "nume",
+          "q": "viteza",
+          "d": 10,
+          "o": "speranta",
+          "r": "\"Speranta\"",
+          "m": "\"Speranta\", None",
+          "n": "10, \"Speranta\"",
+          "k": "\"Speranta\""
+        },
+        {
+          "C": "Camera",
+          "p": "locuri",
+          "q": "etaj",
+          "d": 1,
+          "o": "laborator",
+          "r": "4, 2",
+          "m": "4, 1",
+          "n": "2, 4",
+          "k": "2, 1"
+        },
+        {
+          "C": "Robot",
+          "p": "energie",
+          "q": "nivel",
+          "d": 5,
+          "o": "rob",
+          "r": "nivel=3, energie=80",
+          "m": "3, 80",
+          "n": "80, 5",
+          "k": "3, 5"
+        },
+        {
+          "C": "Excursie",
+          "p": "zile",
+          "q": "locuri",
+          "d": 20,
+          "o": "excursie",
+          "r": "7",
+          "m": "20, 7",
+          "n": "7, 7",
+          "k": "7, 0"
+        }
+      ],
+      "mistakes": [
+        ["{{o}}.{{p}}, {{o}}.{{q}}", "{{m}}"],
+        ["{{o}}.{{p}}, {{o}}.{{q}}", "{{n}}"],
+        ["{{o}}.{{p}}, {{o}}.{{q}}", "{{k}}"]
+      ]
+    },
+    {
+      "id": "in-work-out",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{t}} = {{p}} * {{q}}\n\n{{o}} = {{C}}({{x}}, {{y}})\nrezultat = {{o}}.{{t}}",
+      "values": [
+        { "C": "Cutie", "p": "latime", "q": "inaltime", "t": "arie", "o": "cutie", "x": 6, "y": 4 },
+        {
+          "C": "Comanda",
+          "p": "pret",
+          "q": "numar",
+          "t": "total",
+          "o": "comanda",
+          "x": 15,
+          "y": 3
+        },
+        { "C": "Excursie", "p": "zile", "q": "ore", "t": "total", "o": "excursie", "x": 5, "y": 8 }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["{{p}} * {{q}}", "{{p}} + {{q}}"],
+        ["{{p}} * {{q}}", "{{p}}"],
+        ["{{p}} * {{q}}", "{{q}}"]
+      ]
+    },
+    {
+      "id": "in-lists",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "class {{C}}:\n    def __init__(self):\n        self.{{k}} = []\n\n{{a}} = {{C}}()\n{{b}} = {{C}}()\n{{a}}.{{k}}.append({{x}})\n{{b}}.{{k}}.append({{y}})\nprint({{a}}.{{k}}, {{b}}.{{k}})",
+      "values": [
+        {
+          "C": "Nava",
+          "k": "marfa",
+          "a": "speranta",
+          "b": "fulger",
+          "x": "\"apa\"",
+          "y": "\"mancare\""
+        },
+        {
+          "C": "Echipa",
+          "k": "membri",
+          "a": "rosii",
+          "b": "albastri",
+          "x": "\"Ada\"",
+          "y": "\"Kai\""
+        },
+        {
+          "C": "Ghiozdan",
+          "k": "lucruri",
+          "a": "al_meu",
+          "b": "al_tau",
+          "x": "\"funie\"",
+          "y": "\"harta\""
+        }
+      ],
+      "mistakes": [
+        ["{{b}} = {{C}}()", "{{b}} = {{a}}"],
+        ["{{a}}.{{k}}, {{b}}.{{k}}", "{{b}}.{{k}}, {{a}}.{{k}}"],
+        ["{{b}}.{{k}}.append", "{{a}}.{{k}}.append"]
+      ]
+    },
+    {
+      "id": "in-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{q}}):\n        self.nume = nume\n        {{l}}\n\n{{o}} = {{C}}({{x}})\nprint({{e}})",
+      "values": [
+        {
+          "C": "Nava",
+          "q": "viteza",
+          "l": "self.viteza = viteza",
+          "o": "speranta",
+          "x": "\"Speranta\"",
+          "e": "speranta.viteza"
+        },
+        {
+          "C": "Robot",
+          "q": "energie",
+          "l": "energie = energie",
+          "o": "rob",
+          "x": "\"Rob\", 40",
+          "e": "rob.energie"
+        },
+        {
+          "C": "Camera",
+          "q": "locuri",
+          "l": "self.locuri = locuri",
+          "o": "laborator",
+          "x": "\"laborator\", 4",
+          "e": "locuri"
+        },
+        {
+          "C": "Planeta",
+          "q": "luni",
+          "l": "self.luni = int(luni)",
+          "o": "marte",
+          "x": "\"Mars\", \"zece\"",
+          "e": "marte.luni"
+        }
+      ],
+      "wrong": ["TypeError", "AttributeError", "NameError", "ValueError", "IndexError"]
+    },
+    {
+      "id": "in-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def ___(self, {{p}}):\n        self.{{p}} = {{p}}\n\nprint({{C}}({{x}}).{{p}})",
+      "values": [
+        { "C": "Nava", "p": "viteza", "x": 12 },
+        { "C": "Carte", "p": "pagini", "x": 300 },
+        { "C": "Camera", "p": "nume", "x": "\"laborator\"" }
+      ],
+      "answer": "__init__",
+      "wrong": ["init", "_init_", "__start__"]
+    },
+    {
+      "id": "in-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, nume, {{q}}):\n        self.nume = nume\n        ___\n\n{{o}} = {{C}}({{x}})\nprint({{o}}.nume, {{o}}.{{q}})",
+      "values": [
+        { "C": "Nava", "q": "viteza", "o": "fulger", "x": "\"Fulger\", 30" },
+        { "C": "Elev", "q": "nivel", "o": "primul", "x": "\"Mia\", 4" },
+        { "C": "Planeta", "q": "luni", "o": "marte", "x": "\"Mars\", 2" }
+      ],
+      "answer": "self.{{q}} = {{q}}",
+      "wrong": ["{{q}} = {{q}}", "{{q}} = self.{{q}}", "self = {{q}}"]
+    },
+    {
+      "id": "in-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}, {{q}}):\n        self.{{p}} = {{p}}\n        self.{{q}} = {{q}}\n        self.total = {{p}} * {{q}}\n\n{{o}} = {{C}}({{x}}, {{y}})\nprint({{o}}.{{p}}, {{o}}.{{q}}, {{o}}.total)",
+      "values": [
+        { "C": "Comanda", "p": "pret", "q": "numar", "o": "comanda", "x": 9, "y": 4 },
+        { "C": "Bilet", "p": "pret", "q": "locuri", "o": "bilet", "x": 25, "y": 3 },
+        { "C": "Carte", "p": "pagini", "q": "numar", "o": "carte", "x": 120, "y": 5 }
+      ],
+      "bug": ["{{p}} * {{q}}", "{{p}} + {{q}}"]
+    },
+    {
+      "id": "in-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "class {{C}}:\n    def __init__(self, {{p}}):\n        self.{{p}} = {{p}}\n\n{{o}} = {{C}}({{x}})\nprint({{o}}.{{p}})",
+      "values": [
+        { "C": "Nava", "p": "echipaj", "o": "speranta", "x": 6 },
+        { "C": "Cutie", "p": "marime", "o": "cutie", "x": 45 },
+        { "C": "Robot", "p": "nume", "o": "primul", "x": "\"Bip\"" }
+      ],
+      "mistakes": [
+        ["(self, {{p}})", "({{p}})"],
+        ["self.{{p}} = {{p}}", "{{p}} = {{p}}"],
+        ["{{C}}({{x}})", "{{C}}()"]
+      ]
+    },
+    {
+      "id": "in-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "class Ecuson:\n    def __init__(self, nume):\n        self.cod = nume[0] + str(len(nume))\n\necuson = Ecuson(input())\nprint(ecuson.cod)",
+      "values": [
+        { "a": "orbita", "b": "cometa", "c": "luna", "d": "planeta" },
+        { "a": "stele", "b": "stea", "c": "planeta", "d": "luna" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

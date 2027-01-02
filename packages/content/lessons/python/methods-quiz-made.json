@@ -1,0 +1,240 @@
+{
+  "note": "Made by npm run make:quiz from the templates in methods-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "me-adds-1f4015",
+      "text": "What does this print?",
+      "code": "class Score:\n    def __init__(self, points):\n        self.points = points\n\n    def add(self, n):\n        self.points += n\n\nscore = Score(10)\nscore.add(5)\nscore.add(20)\nprint(score.points)",
+      "options": ["35", "20", "12", "15"],
+      "answer": 0
+    },
+    {
+      "id": "me-adds-da9e5b",
+      "text": "What does this print?",
+      "code": "class Bank:\n    def __init__(self, coins):\n        self.coins = coins\n\n    def add(self, n):\n        self.coins += n\n\nbank = Bank(100)\nbank.add(30)\nbank.add(7)\nprint(bank.coins)",
+      "options": ["137", "7", "102", "130"],
+      "answer": 0
+    },
+    {
+      "id": "me-adds-18d9b6",
+      "text": "What does this print?",
+      "code": "class Tank:\n    def __init__(self, fuel):\n        self.fuel = fuel\n\n    def add(self, n):\n        self.fuel += n\n\ntank = Tank(40)\ntank.add(12)\ntank.add(3)\nprint(tank.fuel)",
+      "options": ["55", "3", "42", "52"],
+      "answer": 0
+    },
+    {
+      "id": "me-adds-845525",
+      "text": "What does this print?",
+      "code": "class Lamp:\n    def __init__(self, light):\n        self.light = light\n\n    def add(self, n):\n        self.light += n\n\nlamp = Lamp(2)\nlamp.add(5)\nlamp.add(6)\nprint(lamp.light)",
+      "options": ["13", "6", "4", "7"],
+      "answer": 0
+    },
+    {
+      "id": "me-pay-babd89",
+      "text": "What does this print?",
+      "code": "class Tank:\n    def __init__(self, fuel):\n        self.fuel = fuel\n\n    def use(self, n):\n        if n > self.fuel:\n            return False\n        self.fuel -= n\n        return True\n\ntank = Tank(50)\nprint(tank.use(20), tank.fuel)",
+      "options": ["True 30", "False 50", "True 50", "False 30"],
+      "answer": 0
+    },
+    {
+      "id": "me-pay-378e6b",
+      "text": "What does this print?",
+      "code": "class Wallet:\n    def __init__(self, money):\n        self.money = money\n\n    def use(self, n):\n        if n > self.money:\n            return False\n        self.money -= n\n        return True\n\nwallet = Wallet(12)\nprint(wallet.use(15), wallet.money)",
+      "options": ["False 12", "True -3", "True 12", "False 0"],
+      "answer": 0
+    },
+    {
+      "id": "me-pay-cc5cf4",
+      "text": "What does this print?",
+      "code": "class Battery:\n    def __init__(self, level):\n        self.level = level\n\n    def use(self, n):\n        if n > self.level:\n            return False\n        self.level -= n\n        return True\n\nbattery = Battery(90)\nprint(battery.use(35), battery.level)",
+      "options": ["True 55", "False 90", "True 90", "False 55"],
+      "answer": 0
+    },
+    {
+      "id": "me-both-f0cb55",
+      "text": "What is in `result` at the end?",
+      "code": "class Wallet:\n    def __init__(self, money):\n        self.money = money\n\n    def add(self, n):\n        self.money += n\n\nfirst = Wallet(10)\nsecond = Wallet(3)\nfirst.add(5)\nresult = [first.money, second.money]",
+      "options": ["[15, 3]", "[10, 8]", "[10, 3]", "[15, 8]"],
+      "answer": 0
+    },
+    {
+      "id": "me-both-dc9033",
+      "text": "What is in `result` at the end?",
+      "code": "class Robot:\n    def __init__(self, energy):\n        self.energy = energy\n\n    def add(self, n):\n        self.energy += n\n\nfirst = Robot(60)\nsecond = Robot(20)\nfirst.add(15)\nresult = [first.energy, second.energy]",
+      "options": ["[75, 20]", "[60, 35]", "[60, 20]", "[75, 35]"],
+      "answer": 0
+    },
+    {
+      "id": "me-both-6b5598",
+      "text": "What is in `result` at the end?",
+      "code": "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\n    def add(self, n):\n        self.speed += n\n\nfirst = Ship(7)\nsecond = Ship(9)\nfirst.add(4)\nresult = [first.speed, second.speed]",
+      "options": ["[11, 9]", "[7, 13]", "[7, 9]", "[11, 13]"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-c6c48f",
+      "text": "Which error stops this program?",
+      "code": "class Robot:\n    def __init__(self, energy):\n        self.energy = energy\n\n    def walk(self):\n        self.energy -= 1\n\nrob = Robot(50)\nrob.cook()",
+      "options": ["AttributeError", "TypeError", "NameError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-738294",
+      "text": "Which error stops this program?",
+      "code": "class Counter:\n    def __init__(self, count):\n        self.count = count\n\n    def add(n):\n        print(n)\n\nclicks = Counter(0)\nclicks.add(2)",
+      "options": ["TypeError", "AttributeError", "NameError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-dce001",
+      "text": "Which error stops this program?",
+      "code": "class Box:\n    def __init__(self, size):\n        self.size = size\n\n    def double(self):\n        print(size * 2)\n\nbox = Box(8)\nbox.double()",
+      "options": ["NameError", "AttributeError", "TypeError", "ZeroDivisionError"],
+      "answer": 0
+    },
+    {
+      "id": "me-error-9c0f53",
+      "text": "Which error stops this program?",
+      "code": "class Trip:\n    def __init__(self, km):\n        self.km = km\n\n    def average(self, hours):\n        print(self.km / hours)\n\ntrip = Trip(120)\ntrip.average(0)",
+      "options": ["ZeroDivisionError", "AttributeError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-4dd05b",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Box:\n    def __init__(self, size):\n        self.size = size\n\n    def double(self):\n        return ___ * 2\n\nbox = Box(7)\nprint(box.double())",
+      "output": "14",
+      "options": ["self.size", "size", "self", "size.self"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-3fc5fe",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Wallet:\n    def __init__(self, money):\n        self.money = money\n\n    def double(self):\n        return ___ * 2\n\nwallet = Wallet(15)\nprint(wallet.double())",
+      "output": "30",
+      "options": ["self.money", "money", "self", "money.self"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-a35728",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Plant:\n    def __init__(self, height):\n        self.height = height\n\n    def double(self):\n        return ___ * 2\n\nplant = Plant(30)\nprint(plant.double())",
+      "output": "60",
+      "options": ["self.height", "height", "self", "height.self"],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-line-8f776c",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Team:\n    def __init__(self):\n        self.members = []\n\n    def add(self, member):\n        ___\n\nteam = Team()\nteam.add(\"Ada\")\nprint(team.members)",
+      "output": "['Ada']",
+      "options": [
+        "self.members.append(member)",
+        "members.append(member)",
+        "self.append(member)",
+        "self.members = member"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-line-8abea4",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Ship:\n    def __init__(self):\n        self.cargo = []\n\n    def load(self, item):\n        ___\n\nhope = Ship()\nhope.load(\"water\")\nprint(hope.cargo)",
+      "output": "['water']",
+      "options": [
+        "self.cargo.append(item)",
+        "cargo.append(item)",
+        "self.append(item)",
+        "self.cargo = item"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-gap-line-90cde5",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class List:\n    def __init__(self):\n        self.tasks = []\n\n    def add(self, task):\n        ___\n\nfirst = List()\nfirst.add(\"cook\")\nprint(first.tasks)",
+      "output": "['cook']",
+      "options": [
+        "self.tasks.append(task)",
+        "tasks.append(task)",
+        "self.append(task)",
+        "self.tasks = task"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-bad-d2fbf0",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Battery:\n    def __init__(self, level):\n        self.level = level\n\n    def use(self, n):\n        self.level = n\n\nbattery = Battery(100)\nbattery.use(30)\nbattery.use(25)\nprint(battery.level)",
+      "output": "45",
+      "options": ["self.level = n", "self.level = level", "class Battery:", "def use(self, n):"],
+      "answer": 0
+    },
+    {
+      "id": "me-bad-513404",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Tank:\n    def __init__(self, fuel):\n        self.fuel = fuel\n\n    def use(self, n):\n        self.fuel = n\n\ntank = Tank(60)\ntank.use(10)\ntank.use(15)\nprint(tank.fuel)",
+      "output": "35",
+      "options": ["self.fuel = n", "self.fuel = fuel", "class Tank:", "def use(self, n):"],
+      "answer": 0
+    },
+    {
+      "id": "me-bad-bf1bfa",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Wallet:\n    def __init__(self, money):\n        self.money = money\n\n    def use(self, n):\n        self.money = n\n\nwallet = Wallet(45)\nwallet.use(5)\nwallet.use(12)\nprint(wallet.money)",
+      "output": "28",
+      "options": ["self.money = n", "self.money = money", "class Wallet:", "wallet = Wallet(45)"],
+      "answer": 0
+    },
+    {
+      "id": "me-which-23001e",
+      "text": "Which program shows this?",
+      "output": "12",
+      "options": [
+        "class Score:\n    def __init__(self):\n        self.points = 0\n\n    def add(self, n):\n        self.points += n\n\n    def add_twice(self, n):\n        self.add(n)\n        self.add(n)\n\nscore = Score()\nscore.add_twice(6)\nprint(score.points)",
+        "class Score:\n    def __init__(self):\n        self.points = 0\n\n    def add(self, n):\n        self.points += n\n\n    def add_twice(self, n):\n        add(n)\n        add(n)\n\nscore = Score()\nscore.add_twice(6)\nprint(score.points)",
+        "class Score:\n    def __init__(self):\n        self.points = 0\n\n    def add(self, n):\n        self.points += n\n\n    def add_twice(self, n):\n        self.add(n)\n\nscore = Score()\nscore.add_twice(6)\nprint(score.points)",
+        "class Score:\n    def __init__(self):\n        self.points = 0\n\n    def add(self, n):\n        self.points += n\n\n    def add_twice(n):\n        self.add(n)\n        self.add(n)\n\nscore = Score()\nscore.add_twice(6)\nprint(score.points)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-which-d25c2d",
+      "text": "Which program shows this?",
+      "output": "50",
+      "options": [
+        "class Bank:\n    def __init__(self):\n        self.coins = 0\n\n    def add(self, n):\n        self.coins += n\n\n    def add_twice(self, n):\n        self.add(n)\n        self.add(n)\n\nbank = Bank()\nbank.add_twice(25)\nprint(bank.coins)",
+        "class Bank:\n    def __init__(self):\n        self.coins = 0\n\n    def add(self, n):\n        self.coins += n\n\n    def add_twice(self, n):\n        add(n)\n        add(n)\n\nbank = Bank()\nbank.add_twice(25)\nprint(bank.coins)",
+        "class Bank:\n    def __init__(self):\n        self.coins = 0\n\n    def add(self, n):\n        self.coins += n\n\n    def add_twice(self, n):\n        self.add(n)\n\nbank = Bank()\nbank.add_twice(25)\nprint(bank.coins)",
+        "class Bank:\n    def __init__(self):\n        self.coins = 0\n\n    def add(self, n):\n        self.coins += n\n\n    def add_twice(n):\n        self.add(n)\n        self.add(n)\n\nbank = Bank()\nbank.add_twice(25)\nprint(bank.coins)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-which-18552f",
+      "text": "Which program shows this?",
+      "output": "6",
+      "options": [
+        "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self, n):\n        self.count += n\n\n    def add_twice(self, n):\n        self.add(n)\n        self.add(n)\n\nclicks = Counter()\nclicks.add_twice(3)\nprint(clicks.count)",
+        "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self, n):\n        self.count += n\n\n    def add_twice(self, n):\n        add(n)\n        add(n)\n\nclicks = Counter()\nclicks.add_twice(3)\nprint(clicks.count)",
+        "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self, n):\n        self.count += n\n\n    def add_twice(self, n):\n        self.add(n)\n\nclicks = Counter()\nclicks.add_twice(3)\nprint(clicks.count)",
+        "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def add(self, n):\n        self.count += n\n\n    def add_twice(n):\n        self.add(n)\n        self.add(n)\n\nclicks = Counter()\nclicks.add_twice(3)\nprint(clicks.count)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "me-grow-fb6633",
+      "text": "The method changes the object and gives back the new value. What does this print?",
+      "code": "class Plant:\n    def __init__(self, height):\n        self.height = height\n\n    def grow(self):\n        self.height *= 2\n        return self.height\n\nplant = Plant(5)\nprint(plant.grow(), plant.grow())",
+      "options": ["10 20", "10 10", "5 10", "5 5"],
+      "answer": 0
+    },
+    {
+      "id": "me-grow-161c14",
+      "text": "The method changes the object and gives back the new value. What does this print?",
+      "code": "class Plant:\n    def __init__(self, height):\n        self.height = height\n\n    def grow(self):\n        self.height += 3\n        return self.height\n\nplant = Plant(10)\nprint(plant.grow(), plant.grow())",
+      "options": ["13 16", "13 13", "10 13", "10 10"],
+      "answer": 0
+    }
+  ]
+}

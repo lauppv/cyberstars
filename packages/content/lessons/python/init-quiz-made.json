@@ -1,0 +1,257 @@
+{
+  "note": "Made by npm run make:quiz from the templates in init-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "in-args-d81cfa",
+      "text": "What does this print?",
+      "code": "class Ship:\n    def __init__(self, name, speed=10):\n        self.name = name\n        self.speed = speed\n\nhope = Ship(\"Hope\")\nprint(hope.name, hope.speed)",
+      "options": ["Hope 10", "Hope None", "10 Hope", "Hope"],
+      "answer": 0
+    },
+    {
+      "id": "in-args-dc8592",
+      "text": "What does this print?",
+      "code": "class Room:\n    def __init__(self, seats, floor=1):\n        self.seats = seats\n        self.floor = floor\n\nlab = Room(4, 2)\nprint(lab.seats, lab.floor)",
+      "options": ["4 2", "4 1", "2 4", "2 1"],
+      "answer": 0
+    },
+    {
+      "id": "in-args-67f1d7",
+      "text": "What does this print?",
+      "code": "class Robot:\n    def __init__(self, energy, level=5):\n        self.energy = energy\n        self.level = level\n\nrob = Robot(level=3, energy=80)\nprint(rob.energy, rob.level)",
+      "options": ["80 3", "3 80", "80 5", "3 5"],
+      "answer": 0
+    },
+    {
+      "id": "in-args-aa9067",
+      "text": "What does this print?",
+      "code": "class Trip:\n    def __init__(self, days, seats=20):\n        self.days = days\n        self.seats = seats\n\ntrip = Trip(7)\nprint(trip.days, trip.seats)",
+      "options": ["7 20", "20 7", "7 7", "7 0"],
+      "answer": 0
+    },
+    {
+      "id": "in-work-out-7ca00b",
+      "text": "What is in `result` at the end?",
+      "code": "class Box:\n    def __init__(self, width, height):\n        self.area = width * height\n\nbox = Box(6, 4)\nresult = box.area",
+      "options": ["24", "10", "6", "4"],
+      "answer": 0
+    },
+    {
+      "id": "in-work-out-24c617",
+      "text": "What is in `result` at the end?",
+      "code": "class Order:\n    def __init__(self, price, count):\n        self.total = price * count\n\norder = Order(15, 3)\nresult = order.total",
+      "options": ["45", "18", "15", "3"],
+      "answer": 0
+    },
+    {
+      "id": "in-work-out-127102",
+      "text": "What is in `result` at the end?",
+      "code": "class Trip:\n    def __init__(self, days, hours):\n        self.total = days * hours\n\ntrip = Trip(5, 8)\nresult = trip.total",
+      "options": ["40", "13", "5", "8"],
+      "answer": 0
+    },
+    {
+      "id": "in-lists-60caed",
+      "text": "What does this print?",
+      "code": "class Ship:\n    def __init__(self):\n        self.cargo = []\n\nhope = Ship()\nswift = Ship()\nhope.cargo.append(\"water\")\nswift.cargo.append(\"food\")\nprint(hope.cargo, swift.cargo)",
+      "options": [
+        "['water'] ['food']",
+        "['water', 'food'] ['water', 'food']",
+        "['food'] ['water']",
+        "['water', 'food'] []"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-lists-a7af38",
+      "text": "What does this print?",
+      "code": "class Team:\n    def __init__(self):\n        self.members = []\n\nred = Team()\nblue = Team()\nred.members.append(\"Ada\")\nblue.members.append(\"Kai\")\nprint(red.members, blue.members)",
+      "options": [
+        "['Ada'] ['Kai']",
+        "['Ada', 'Kai'] ['Ada', 'Kai']",
+        "['Kai'] ['Ada']",
+        "['Ada', 'Kai'] []"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-lists-656caa",
+      "text": "What does this print?",
+      "code": "class Bag:\n    def __init__(self):\n        self.items = []\n\nmine = Bag()\nyours = Bag()\nmine.items.append(\"rope\")\nyours.items.append(\"map\")\nprint(mine.items, yours.items)",
+      "options": [
+        "['rope'] ['map']",
+        "['rope', 'map'] ['rope', 'map']",
+        "['map'] ['rope']",
+        "['rope', 'map'] []"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-error-3e5b31",
+      "text": "Which error stops this program?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        self.speed = speed\n\nhope = Ship(\"Hope\")\nprint(hope.speed)",
+      "options": ["TypeError", "AttributeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "in-error-247197",
+      "text": "Which error stops this program?",
+      "code": "class Robot:\n    def __init__(self, name, energy):\n        self.name = name\n        energy = energy\n\nrob = Robot(\"Rob\", 40)\nprint(rob.energy)",
+      "options": ["AttributeError", "TypeError", "NameError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "in-error-056189",
+      "text": "Which error stops this program?",
+      "code": "class Room:\n    def __init__(self, name, seats):\n        self.name = name\n        self.seats = seats\n\nlab = Room(\"lab\", 4)\nprint(seats)",
+      "options": ["NameError", "TypeError", "AttributeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "in-error-af46b0",
+      "text": "Which error stops this program?",
+      "code": "class Planet:\n    def __init__(self, name, moons):\n        self.name = name\n        self.moons = int(moons)\n\nmars = Planet(\"Mars\", \"ten\")\nprint(mars.moons)",
+      "options": ["ValueError", "TypeError", "AttributeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-739bdf",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Ship:\n    def ___(self, speed):\n        self.speed = speed\n\nprint(Ship(12).speed)",
+      "output": "12",
+      "options": ["__init__", "init", "_init_", "__start__"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-eac50e",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Book:\n    def ___(self, pages):\n        self.pages = pages\n\nprint(Book(300).pages)",
+      "output": "300",
+      "options": ["__init__", "init", "_init_", "__start__"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-fc00bc",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "class Room:\n    def ___(self, name):\n        self.name = name\n\nprint(Room(\"lab\").name)",
+      "output": "lab",
+      "options": ["__init__", "init", "_init_", "__start__"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-line-28c902",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        ___\n\nswift = Ship(\"Swift\", 30)\nprint(swift.name, swift.speed)",
+      "output": "Swift 30",
+      "options": ["self.speed = speed", "speed = speed", "speed = self.speed", "self = speed"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-line-bb195a",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Player:\n    def __init__(self, name, level):\n        self.name = name\n        ___\n\nfirst = Player(\"Mia\", 4)\nprint(first.name, first.level)",
+      "output": "Mia 4",
+      "options": ["self.level = level", "level = level", "level = self.level", "self = level"],
+      "answer": 0
+    },
+    {
+      "id": "in-gap-line-bd0070",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "class Planet:\n    def __init__(self, name, moons):\n        self.name = name\n        ___\n\nmars = Planet(\"Mars\", 2)\nprint(mars.name, mars.moons)",
+      "output": "Mars 2",
+      "options": ["self.moons = moons", "moons = moons", "moons = self.moons", "self = moons"],
+      "answer": 0
+    },
+    {
+      "id": "in-bad-4c282b",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Order:\n    def __init__(self, price, count):\n        self.price = price\n        self.count = count\n        self.total = price + count\n\norder = Order(9, 4)\nprint(order.price, order.count, order.total)",
+      "output": "9 4 36",
+      "options": [
+        "self.total = price + count",
+        "self.count = count",
+        "order = Order(9, 4)",
+        "print(order.price, order.count, order.total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-bad-c63e8d",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Ticket:\n    def __init__(self, price, seats):\n        self.price = price\n        self.seats = seats\n        self.total = price + seats\n\nticket = Ticket(25, 3)\nprint(ticket.price, ticket.seats, ticket.total)",
+      "output": "25 3 75",
+      "options": [
+        "self.total = price + seats",
+        "self.seats = seats",
+        "ticket = Ticket(25, 3)",
+        "print(ticket.price, ticket.seats, ticket.total)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-bad-a75c5d",
+      "text": "Which line stops this program from printing this?",
+      "code": "class Book:\n    def __init__(self, pages, count):\n        self.pages = pages\n        self.count = count\n        self.total = pages + count\n\nbook = Book(120, 5)\nprint(book.pages, book.count, book.total)",
+      "output": "120 5 600",
+      "options": [
+        "self.total = pages + count",
+        "self.count = count",
+        "self.pages = pages",
+        "book = Book(120, 5)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-which-5b8945",
+      "text": "Which program shows this?",
+      "output": "6",
+      "options": [
+        "class Ship:\n    def __init__(self, crew):\n        self.crew = crew\n\nhope = Ship(6)\nprint(hope.crew)",
+        "class Ship:\n    def __init__(crew):\n        self.crew = crew\n\nhope = Ship(6)\nprint(hope.crew)",
+        "class Ship:\n    def __init__(self, crew):\n        crew = crew\n\nhope = Ship(6)\nprint(hope.crew)",
+        "class Ship:\n    def __init__(self, crew):\n        self.crew = crew\n\nhope = Ship()\nprint(hope.crew)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-which-861291",
+      "text": "Which program shows this?",
+      "output": "45",
+      "options": [
+        "class Box:\n    def __init__(self, size):\n        self.size = size\n\nbox = Box(45)\nprint(box.size)",
+        "class Box:\n    def __init__(size):\n        self.size = size\n\nbox = Box(45)\nprint(box.size)",
+        "class Box:\n    def __init__(self, size):\n        size = size\n\nbox = Box(45)\nprint(box.size)",
+        "class Box:\n    def __init__(self, size):\n        self.size = size\n\nbox = Box()\nprint(box.size)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-which-6b924b",
+      "text": "Which program shows this?",
+      "output": "Bip",
+      "options": [
+        "class Robot:\n    def __init__(self, name):\n        self.name = name\n\nfirst = Robot(\"Bip\")\nprint(first.name)",
+        "class Robot:\n    def __init__(name):\n        self.name = name\n\nfirst = Robot(\"Bip\")\nprint(first.name)",
+        "class Robot:\n    def __init__(self, name):\n        name = name\n\nfirst = Robot(\"Bip\")\nprint(first.name)",
+        "class Robot:\n    def __init__(self, name):\n        self.name = name\n\nfirst = Robot()\nprint(first.name)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "in-input-695799",
+      "text": "What did the user type?",
+      "code": "class Badge:\n    def __init__(self, name):\n        self.code = name[0] + str(len(name))\n\nbadge = Badge(input())\nprint(badge.code)",
+      "output": "o5",
+      "options": ["orbit", "comet", "moon", "planet"],
+      "answer": 0
+    },
+    {
+      "id": "in-input-98365b",
+      "text": "What did the user type?",
+      "code": "class Badge:\n    def __init__(self, name):\n        self.code = name[0] + str(len(name))\n\nbadge = Badge(input())\nprint(badge.code)",
+      "output": "s5",
+      "options": ["stars", "star", "planet", "moon"],
+      "answer": 0
+    }
+  ]
+}

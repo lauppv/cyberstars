@@ -1,0 +1,250 @@
+{
+  "note": "Made by npm run make:quiz from the templates in classes-objects-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "cl-two-17da63",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    pass\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.viteza = 12\nfulger.viteza = 30\nfulger.viteza += 5\nprint(speranta.viteza, fulger.viteza)",
+      "options": ["12 35", "35 12", "12 5", "17 30"],
+      "answer": 0
+    },
+    {
+      "id": "cl-two-bafede",
+      "text": "Ce afișează?",
+      "code": "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energie = 80\nbip.energie = 50\nbip.energie += 20\nprint(rob.energie, bip.energie)",
+      "options": ["80 70", "70 80", "80 20", "100 50"],
+      "answer": 0
+    },
+    {
+      "id": "cl-two-cb2754",
+      "text": "Ce afișează?",
+      "code": "class Planeta:\n    pass\n\nmarte = Planeta()\nterra = Planeta()\nmarte.luni = 2\nterra.luni = 1\nterra.luni += 3\nprint(marte.luni, terra.luni)",
+      "options": ["2 4", "4 2", "2 3", "5 1"],
+      "answer": 0
+    },
+    {
+      "id": "cl-two-ba6626",
+      "text": "Ce afișează?",
+      "code": "class Carte:\n    pass\n\nprima = Carte()\na_doua = Carte()\nprima.pagini = 90\na_doua.pagini = 200\na_doua.pagini += 10\nprint(prima.pagini, a_doua.pagini)",
+      "options": ["90 210", "210 90", "90 10", "100 200"],
+      "answer": 0
+    },
+    {
+      "id": "cl-alias-747b98",
+      "text": "Cele două nume sunt ale aceluiași obiect. Ce afișează?",
+      "code": "class Lampa:\n    pass\n\nprima = Lampa()\nprima.lumina = 3\na_doua = prima\na_doua.lumina = 7\nprint(prima.lumina)",
+      "options": ["7", "3", "3 7", "10"],
+      "answer": 0
+    },
+    {
+      "id": "cl-alias-ef8f22",
+      "text": "Cele două nume sunt ale aceluiași obiect. Ce afișează?",
+      "code": "class Caine:\n    pass\n\nrex = Caine()\nrex.varsta = 4\ncaine = rex\ncaine.varsta = 5\nprint(rex.varsta)",
+      "options": ["5", "4", "4 5", "9"],
+      "answer": 0
+    },
+    {
+      "id": "cl-alias-b09eba",
+      "text": "Cele două nume sunt ale aceluiași obiect. Ce afișează?",
+      "code": "class Cana:\n    pass\n\ncana = Cana()\ncana.marime = \"mica\"\nobiect = cana\nobiect.marime = \"mare\"\nprint(cana.marime)",
+      "options": ["mare", "mica", "mica mare", "micamare"],
+      "answer": 0
+    },
+    {
+      "id": "cl-fleet-4c2c03",
+      "text": "Ce conține `result` la final?",
+      "code": "class Nava:\n    pass\n\ndef fa(nume, valoare):\n    obiect = Nava()\n    obiect.nume = nume\n    obiect.viteza = valoare\n    return obiect\n\nobiecte = [fa(\"Speranta\", 12), fa(\"Fulger\", 30), fa(\"Vega\", 21)]\nrezultat = [i.nume for i in obiecte if i.viteza > 20]",
+      "options": [
+        "['Fulger', 'Vega']",
+        "['Speranta']",
+        "[30, 21]",
+        "['Speranta', 'Fulger', 'Vega']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-fleet-be52e8",
+      "text": "Ce conține `result` la final?",
+      "code": "class Camera:\n    pass\n\ndef fa(nume, valoare):\n    obiect = Camera()\n    obiect.nume = nume\n    obiect.locuri = valoare\n    return obiect\n\nobiecte = [fa(\"laborator\", 4), fa(\"sala\", 40), fa(\"bar\", 15)]\nrezultat = [i.nume for i in obiecte if i.locuri > 10]",
+      "options": ["['sala', 'bar']", "['laborator']", "[40, 15]", "['laborator', 'sala', 'bar']"],
+      "answer": 0
+    },
+    {
+      "id": "cl-fleet-ebfd7e",
+      "text": "Ce conține `result` la final?",
+      "code": "class Planeta:\n    pass\n\ndef fa(nume, valoare):\n    obiect = Planeta()\n    obiect.nume = nume\n    obiect.luni = valoare\n    return obiect\n\nobiecte = [fa(\"Mars\", 2), fa(\"Venus\", 0), fa(\"Pluto\", 5)]\nrezultat = [i.nume for i in obiecte if i.luni > 1]",
+      "options": ["['Mars', 'Pluto']", "['Venus']", "[2, 5]", "['Mars', 'Venus', 'Pluto']"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-89498a",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Nava:\n    pass\n\nsperanta = Nava()\nsperanta.viteza = 12\nprint(speranta.nume)",
+      "options": ["AttributeError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-c39058",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Robot:\n    pass\n\nrob = Robot()\nrob.nume = \"Rob\"\nprint(rob.nume + 1)",
+      "options": ["TypeError", "AttributeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-ac3678",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Lampa:\n    pass\n\nprima = Lampa()\nprima.lumina = 5\nprint(lumina)",
+      "options": ["NameError", "AttributeError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-error-c60dde",
+      "text": "Ce eroare oprește acest program?",
+      "code": "class Carte:\n    pass\n\nprima = Carte()\nprima.pagini = [3, 8]\nprint(prima.pagini[2])",
+      "options": ["IndexError", "AttributeError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-line-ed487c",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    pass\n\n___\nsperanta.viteza = 40\nprint(speranta.viteza + 1)",
+      "output": "41",
+      "options": [
+        "speranta = Nava()",
+        "speranta = nava()",
+        "Nava = speranta()",
+        "speranta = class(Nava)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-line-651553",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Caine:\n    pass\n\n___\nrex.varsta = 6\nprint(rex.varsta + 1)",
+      "output": "7",
+      "options": ["rex = Caine()", "rex = caine()", "Caine = rex()", "rex = class(Caine)"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-line-8e89e3",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "class Planeta:\n    pass\n\n___\nterra.luni = 1\nprint(terra.luni + 1)",
+      "output": "2",
+      "options": [
+        "terra = Planeta()",
+        "terra = planet()",
+        "Planeta = terra()",
+        "terra = class(Planeta)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-71c136",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Nava:\n    pass\n\ndef fa(valoare):\n    nava = Nava()\n    nava.viteza = valoare\n    return ___\n\nprint(fa(25).viteza)",
+      "output": "25",
+      "options": ["nava", "Nava", "valoare", "nava.viteza"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-461765",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Cana:\n    pass\n\ndef fa(valoare):\n    cana = Cana()\n    cana.marime = valoare\n    return ___\n\nprint(fa(\"mare\").marime)",
+      "output": "mare",
+      "options": ["cana", "Cana", "valoare", "cana.marime"],
+      "answer": 0
+    },
+    {
+      "id": "cl-gap-05f5fe",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "class Caine:\n    pass\n\ndef fa(valoare):\n    caine = Caine()\n    caine.varsta = valoare\n    return ___\n\nprint(fa(3).varsta)",
+      "output": "3",
+      "options": ["caine", "Caine", "valoare", "caine.varsta"],
+      "answer": 0
+    },
+    {
+      "id": "cl-bad-a80676",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Nava:\n    pass\n\ndef fa(nume, viteza):\n    obiect = Nava()\n    obiect.nume = nume\n    obiect.viteza = nume\n    return obiect\n\nfulger = fa(\"Fulger\", 30)\nprint(fulger.nume, fulger.viteza)",
+      "output": "Fulger 30",
+      "options": [
+        "obiect.viteza = nume",
+        "obiect.nume = nume",
+        "return obiect",
+        "fulger = fa(\"Fulger\", 30)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-bad-de68e7",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Carte:\n    pass\n\ndef fa(nume, pagini):\n    obiect = Carte()\n    obiect.nume = nume\n    obiect.pagini = nume\n    return obiect\n\nprima = fa(\"Dune\", 412)\nprint(prima.nume, prima.pagini)",
+      "output": "Dune 412",
+      "options": ["obiect.pagini = nume", "obiect.nume = nume", "obiect = Carte()", "pass"],
+      "answer": 0
+    },
+    {
+      "id": "cl-bad-7b74b2",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "class Camera:\n    pass\n\ndef fa(nume, locuri):\n    obiect = Camera()\n    obiect.nume = nume\n    obiect.locuri = nume\n    return obiect\n\nsala = fa(\"sala\", 50)\nprint(sala.nume, sala.locuri)",
+      "output": "sala 50",
+      "options": [
+        "obiect.locuri = nume",
+        "obiect.nume = nume",
+        "obiect = Camera()",
+        "return obiect"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-which-19e2ca",
+      "text": "Care program afișează asta?",
+      "output": "40 10",
+      "options": [
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energie = 40\nbip.energie = 10\nprint(rob.energie, bip.energie)",
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = rob\nrob.energie = 40\nbip.energie = 10\nprint(rob.energie, bip.energie)",
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energie = 40\nrob.energie = 10\nprint(rob.energie, bip.energie)",
+        "class Robot:\n    pass\n\nrob = Robot()\nbip = Robot()\nrob.energie = 40\nbip.energie = 10\nprint(bip.energie, rob.energie)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-which-c8f77b",
+      "text": "Care program afișează asta?",
+      "output": "3 9",
+      "options": [
+        "class Nava:\n    pass\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.echipaj = 3\nfulger.echipaj = 9\nprint(speranta.echipaj, fulger.echipaj)",
+        "class Nava:\n    pass\n\nsperanta = Nava()\nfulger = speranta\nsperanta.echipaj = 3\nfulger.echipaj = 9\nprint(speranta.echipaj, fulger.echipaj)",
+        "class Nava:\n    pass\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.echipaj = 3\nsperanta.echipaj = 9\nprint(speranta.echipaj, fulger.echipaj)",
+        "class Nava:\n    pass\n\nsperanta = Nava()\nfulger = Nava()\nsperanta.echipaj = 3\nfulger.echipaj = 9\nprint(fulger.echipaj, speranta.echipaj)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-which-0f75eb",
+      "text": "Care program afișează asta?",
+      "output": "rosie albastra",
+      "options": [
+        "class Lampa:\n    pass\n\nprima = Lampa()\na_doua = Lampa()\nprima.lumina = \"rosie\"\na_doua.lumina = \"albastra\"\nprint(prima.lumina, a_doua.lumina)",
+        "class Lampa:\n    pass\n\nprima = Lampa()\na_doua = prima\nprima.lumina = \"rosie\"\na_doua.lumina = \"albastra\"\nprint(prima.lumina, a_doua.lumina)",
+        "class Lampa:\n    pass\n\nprima = Lampa()\na_doua = Lampa()\nprima.lumina = \"rosie\"\nprima.lumina = \"albastra\"\nprint(prima.lumina, a_doua.lumina)",
+        "class Lampa:\n    pass\n\nprima = Lampa()\na_doua = Lampa()\nprima.lumina = \"rosie\"\na_doua.lumina = \"albastra\"\nprint(a_doua.lumina, prima.lumina)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "cl-is-d4dea2",
+      "text": "Ce afișează?",
+      "code": "class Cana:\n    pass\n\nvechi = Cana()\nvechi.marime = 3\nnou = Cana()\nnou.marime = 3\nprint(vechi is nou, vechi.marime == nou.marime)",
+      "options": ["False True", "True True", "False False", "True False"],
+      "answer": 0
+    },
+    {
+      "id": "cl-is-36072b",
+      "text": "Ce afișează?",
+      "code": "class Nava:\n    pass\n\nsperanta = Nava()\nsperanta.viteza = 15\nnava = speranta\nnava.viteza = 15\nprint(speranta is nava, speranta.viteza == nava.viteza)",
+      "options": ["True True", "False True", "True False", "False False"],
+      "answer": 0
+    }
+  ]
+}
