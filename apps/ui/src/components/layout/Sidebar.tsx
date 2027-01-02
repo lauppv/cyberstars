@@ -85,7 +85,7 @@ function NavItem({
   to: string;
   icon: LucideIcon;
   label: string;
-  // A small mark at the end of the row, such as Beta
+  // A small mark at the end of the row, such as New
   tag?: ReactNode;
   badge?: number;
   // A few words under the label, such as what still opens it: at the end of
@@ -167,7 +167,6 @@ function LaniakeaItem({ badge, onNavigate }: { badge: number; onNavigate: () => 
       to="/laniakea"
       icon={Orbit}
       label={t('nav.laniakea')}
-      tag={<Tag hint={t('laniakea.betaHint')}>{t('common.beta')}</Tag>}
       note={!isLoading && left > 0 ? t('sidebar.laniakeaLeft', { count: left }) : undefined}
       badge={badge}
       onNavigate={onNavigate}
@@ -192,21 +191,13 @@ function LockedItem({ icon: Icon, label }: { icon: LucideIcon; label: string }) 
   );
 }
 
-// Beta and Coming soon share one look, at the end of the row (New has its own)
-function Tag({ hint, children }: { hint?: string; children: ReactNode }) {
-  return (
-    <span
-      title={hint}
-      className="ml-auto text-[10px] px-1.5 py-px rounded border border-[var(--border)]"
-    >
-      {children}
-    </span>
-  );
-}
-
 function ComingSoonTag() {
   const { t } = useTranslation();
-  return <Tag>{t('common.comingSoon')}</Tag>;
+  return (
+    <span className="ml-auto text-[10px] px-1.5 py-px rounded border border-[var(--border)]">
+      {t('common.comingSoon')}
+    </span>
+  );
 }
 
 // What just launched, in the yellow of every New (constants/newMarks.ts)

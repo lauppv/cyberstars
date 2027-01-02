@@ -1296,8 +1296,7 @@
       "name": "First steps",
       "covers_one": "Lesson 1",
       "covers_other": "Lessons 1–{{count}}"
-    },
-    "betaHint": "Still being built: questions for every lesson and more courses are on the way"
+    }
   },
   "code": {
     "run": "▶ Run",

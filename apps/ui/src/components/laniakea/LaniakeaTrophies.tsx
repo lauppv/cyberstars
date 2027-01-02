@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Award } from 'lucide-react';
 import { FOREVER_LEVEL, rankOf, type LaniakeaState } from '@cyberstars/shared/laniakea';
 import { getLaniakea } from '../../services/laniakeaService';
-import { BetaBadge } from '../ui/BetaBadge';
 import { usePlanetNames } from './usePlanetNames';
 
 // Laniakea on the student's own profile: their rank, how many planets they
@@ -32,9 +31,7 @@ export function LaniakeaTrophies() {
 
   return (
     <div className="py-5 border-b border-[var(--border)]">
-      <h2 className="section-label mb-3.5 flex items-center gap-2">
-        {t('nav.laniakea')} <BetaBadge hint={t('laniakea.betaHint')} />
-      </h2>
+      <h2 className="section-label mb-3.5">{t('nav.laniakea')}</h2>
       <div className="grid grid-cols-3 gap-2.5">
         <div className="py-3 text-center rounded-[var(--radius-sm)] border border-[var(--border)]">
           <div className="px-1 text-[16px] leading-[30px] font-bold truncate">

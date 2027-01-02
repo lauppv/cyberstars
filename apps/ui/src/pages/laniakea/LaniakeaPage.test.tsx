@@ -131,7 +131,7 @@ describe('LaniakeaPage', () => {
       screen.getByText(/^The first 6 lessons make one planet, First steps/),
     ).toBeInTheDocument();
     expect(screen.getByText('5 of 6 done')).toBeInTheDocument();
-    expect(screen.getByText('Beta')).toBeInTheDocument();
+    expect(screen.queryByText('Beta')).toBeNull();
     const next = screen.getByRole('link', { name: 'Continue with Python' });
     expect(next).toHaveAttribute('href', '/lesson/python/variables-int');
     fireEvent.click(next);
