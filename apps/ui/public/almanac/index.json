@@ -1847,5 +1847,21 @@
       "license": "Public domain",
       "focus": "40% 65%"
     }
+  },
+  {
+    "slug": "the-first-youtube-video-me-at-the-zoo",
+    "cat": "internet",
+    "year": "2005",
+    "title": "Me at the zoo: the first video on YouTube",
+    "excerpt": "It lasts 19 seconds and shows a young man with elephants. In 2026, a London museum took it in.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/san-diego-zoo-elephants.webp",
+      "alt": "Two elephants at the San Diego Zoo in 2013, years after the video was filmed there",
+      "credit": "Kong of Lasers",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephants_at_the_San_Diego_Zoo_3_.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]

@@ -1847,5 +1847,21 @@
       "license": "Domeniu public",
       "focus": "40% 65%"
     }
+  },
+  {
+    "slug": "the-first-youtube-video-me-at-the-zoo",
+    "cat": "internet",
+    "year": "2005",
+    "title": "Me at the zoo: primul video de pe YouTube",
+    "excerpt": "Durează 19 secunde și arată un tânăr lângă niște elefanți. În 2026, un muzeu din Londra l-a primit.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/san-diego-zoo-elephants.webp",
+      "alt": "Doi elefanți la grădina zoologică din San Diego în 2013, la ani după filmarea videoclipului",
+      "credit": "Kong of Lasers",
+      "source": "https://commons.wikimedia.org/wiki/File:Elephants_at_the_San_Diego_Zoo_3_.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]
