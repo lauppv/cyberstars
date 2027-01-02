@@ -148,6 +148,18 @@ export function afterPass(
   return { level, passedAt, leveledUp: false };
 }
 
+// Where the recap leaves a planet whose questions were all answered right: a
+// step up, or null when it has no recap open.
+export function afterRecap(
+  level: number,
+  passedAt: Date | null,
+  now: Date,
+  day = DAY_MS,
+): { level: number; passedAt: Date } | null {
+  const opens = nextRecapAt(level, passedAt, day);
+  return opens && opens <= now ? { level: level + 1, passedAt: now } : null;
+}
+
 export function quizMode(level: number, passedAt: Date | null, now: Date, day = DAY_MS): QuizMode {
   if (level < 1) return 'conquer';
   if (level >= FOREVER_LEVEL) return 'practice';
@@ -177,25 +189,25 @@ export function planetView(
   };
 }
 
-function questionOf(spec: QuizSpec, id: string) {
+export function questionOf(spec: QuizSpec, id: string) {
   return spec.questions.find((q) => q.id === id);
 }
 
 // How the test asks its question at `index`, `q` as the student reads it: the
 // way it was drawn with, unless the question can no longer be asked so.
-function formAt(quiz: StoredQuiz, index: number, q: PoolQuestion): QuizForm {
+export function formAt(quiz: StoredQuiz, index: number, q: PoolQuestion): QuizForm {
   const form = quiz.forms?.[index] ?? 'choose';
   return formsOf(q).includes(form) ? form : 'choose';
 }
 
 // The question at `index` in the language the test is read in.
-function shownAt(quiz: StoredQuiz, index: number, spec: QuizSpec, shown: QuizSpec) {
+export function shownAt(quiz: StoredQuiz, index: number, spec: QuizSpec, shown: QuizSpec) {
   return questionOf(shown, quiz.ids[index]) ?? questionOf(spec, quiz.ids[index])!;
 }
 
 // The right reply to the test's question at `index`, given as `reply` is, and
 // whether `reply` is it.
-function answerOf(
+export function answerOf(
   quiz: StoredQuiz,
   index: number,
   reply: QuizReply,
@@ -218,15 +230,30 @@ function answerOf(
 
 // A reply that fits the question at `index`: an option's place, a line's
 // place in the code, or a text.
-function fits(quiz: StoredQuiz, index: number, reply: QuizReply, q: PoolQuestion): boolean {
+export function fits(quiz: StoredQuiz, index: number, reply: QuizReply, q: PoolQuestion): boolean {
   const form = formAt(quiz, index, q);
   if (form === 'type') return typeof reply === 'string';
   const count = form === 'click-line' ? q.code!.split('\n').length : q.options.length;
   return typeof reply === 'number' && Number.isInteger(reply) && reply >= 0 && reply < count;
 }
 
-// The test as the student sees it: each question in the test's language, asked
-// as drawn, its options shuffled as drawn, and the answers so far.
+// The test's question at `index` as the student sees it: in the test's
+// language, asked as drawn, its options shuffled as drawn.
+export function questionView(
+  quiz: StoredQuiz,
+  index: number,
+  spec: QuizSpec,
+  shown: QuizSpec,
+): QuizQuestion {
+  const q = shownAt(quiz, index, spec, shown);
+  const base = { text: q.text, code: q.code, output: q.output };
+  const form = formAt(quiz, index, q);
+  if (form === 'type') return { ...base, form, typed: typedAnswer(q)! };
+  if (form === 'click-line') return { ...base, form };
+  return { ...base, form, options: quiz.orders[index].map((k) => q.options[k]) };
+}
+
+// The test as the student sees it: its questions and the answers so far.
 function quizView(
   slug: string,
   mode: QuizMode,
@@ -237,14 +264,7 @@ function quizView(
   return {
     slug,
     mode,
-    questions: quiz.ids.map((_, i): QuizQuestion => {
-      const q = shownAt(quiz, i, spec, shown);
-      const base = { text: q.text, code: q.code, output: q.output };
-      const form = formAt(quiz, i, q);
-      if (form === 'type') return { ...base, form, typed: typedAnswer(q)! };
-      if (form === 'click-line') return { ...base, form };
-      return { ...base, form, options: quiz.orders[i].map((k) => q.options[k]) };
-    }),
+    questions: quiz.ids.map((_, i) => questionView(quiz, i, spec, shown)),
     answers: quiz.answers.map((reply, i) => answerOf(quiz, i, reply, spec, shown)),
   };
 }
@@ -257,7 +277,7 @@ function liveQuiz(row: PlanetRow, spec: QuizSpec, now: Date): StoredQuiz | null 
   return quiz.ids.every((id) => questionOf(spec, id)) ? quiz : null;
 }
 
-async function completedLessons(userId: number): Promise<Set<string>> {
+export async function completedLessons(userId: number): Promise<Set<string>> {
   const rows = await progressRepo.getByCourse(userId, LANIAKEA_COURSE);
   return new Set(rows.filter((r) => r.completed).map((r) => r.lessonSlug));
 }
@@ -267,7 +287,7 @@ function lessonsDone(slug: string, done: Set<string>): boolean {
   return PLANETS.get(slug)!.every((lesson) => done.has(lesson));
 }
 
-function unlocked(done: Set<string>): boolean {
+export function unlocked(done: Set<string>): boolean {
   return FIRST_STEPS.every((lesson) => done.has(lesson));
 }
 
@@ -298,9 +318,27 @@ export async function getState(userId: number, now = new Date()): Promise<Laniak
   };
 }
 
+// How a test asks the questions drawn for it, each given in English and as
+// the student reads it: `from`, the places of the drawn questions in the order
+// they are asked, mixing the ways of asking, and for each question asked, the
+// way it is asked and its options' order.
+export function askQuestions(drawn: { q: PoolQuestion; shown: PoolQuestion }[]): {
+  from: number[];
+  forms: QuizForm[];
+  orders: number[][];
+} {
+  const forms = assignForms(drawn.map(({ q, shown }) => formsOf(q, shown)));
+  const from = spreadForms(forms);
+  return {
+    from,
+    forms: from.map((i) => forms[i]),
+    orders: from.map((i) => shuffle(drawn[i].q.options.map((_, k) => k))),
+  };
+}
+
 // The lesson's questions, the English ones holding the ids and right answers
 // every language shares.
-function questionsFor(slug: string): QuizSpec {
+export function questionsFor(slug: string): QuizSpec {
   const spec = PLANETS.has(slug) ? loadQuiz(slug, 'en') : null;
   if (!spec) throw new AppError(404, 'This planet has no questions yet');
   return spec;
@@ -336,18 +374,17 @@ export async function startQuiz(
     }
     const shown = loadQuiz(slug, lang) ?? spec;
     const drawn = drawQuestions(spec.questions, row.seen, QUIZ_LENGTH);
-    const ways = drawn.ids.map((id) => {
-      const q = questionOf(spec, id)!;
-      return formsOf(q, questionOf(shown, id) ?? q);
-    });
-    const forms = assignForms(ways);
-    const order = spreadForms(forms);
-    const ids = order.map((i) => drawn.ids[i]);
+    const asked = askQuestions(
+      drawn.ids.map((id) => {
+        const q = questionOf(spec, id)!;
+        return { q, shown: questionOf(shown, id) ?? q };
+      }),
+    );
     const quiz: StoredQuiz = {
-      ids,
-      orders: ids.map((id) => shuffle(questionOf(spec, id)!.options.map((_, k) => k))),
+      ids: asked.from.map((i) => drawn.ids[i]),
+      orders: asked.orders,
       answers: [],
-      forms: order.map((i) => forms[i]),
+      forms: asked.forms,
       lang,
     };
     return {
