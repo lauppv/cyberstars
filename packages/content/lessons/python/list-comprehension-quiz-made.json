@@ -6,28 +6,32 @@
       "text": "What does this print?",
       "code": "nums = [3, 5, 8]\ndoubled = [n * 2 for n in nums]\nprint(doubled)",
       "options": ["[6, 10, 16]", "[5, 7, 10]", "[3, 5, 8, 3, 5, 8]", "[3, 5, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-double-5893b1",
       "text": "What does this print?",
       "code": "prices = [4, 10, 7]\ntripled = [p * 3 for p in prices]\nprint(tripled)",
       "options": ["[12, 30, 21]", "[7, 13, 10]", "[4, 10, 7, 4, 10, 7, 4, 10, 7]", "[4, 10, 7]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-filter-d30fd9",
       "text": "What does this print?",
       "code": "temps = [18, 30, 33, 25, 31]\nhot = [t for t in temps if t > 30]\nprint(hot)",
       "options": ["[33, 31]", "[30, 33, 31]", "[18, 25]", "[False, False, True, False, True]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-filter-77d6fe",
       "text": "What does this print?",
       "code": "speeds = [120, 90, 100, 140]\nfast = [s for s in speeds if s > 100]\nprint(fast)",
       "options": ["[120, 140]", "[120, 100, 140]", "[90]", "[True, False, False, True]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-upper-2e16dc",
@@ -39,7 +43,8 @@
         "['T', 'L', 'P']",
         "['tommy', 'Lance', 'phil']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-upper-99cd4b",
@@ -51,84 +56,96 @@
         "['R', 'O', 'R']",
         "['rome', 'Oslo', 'riga']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-even-391b2d",
       "text": "What does this print?",
       "code": "nums = [4, 7, 10, 3, 8]\nevens = [n for n in nums if n % 2 == 0]\nprint(evens)",
       "options": ["[4, 10, 8]", "[7, 3]", "[0, 0, 0]", "[4, 7, 10, 3, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-even-ddc4db",
       "text": "What does this print?",
       "code": "seats = [1, 6, 9, 12]\nodds = [s for s in seats if s % 2 == 1]\nprint(odds)",
       "options": ["[1, 9]", "[6, 12]", "[1, 1]", "[1, 6, 9, 12]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-both-bbdd57",
       "text": "What does this print?",
       "code": "prices = [10, 25, 5, 40]\ndoubled = [p * 2 for p in prices if p > 20]\nprint(doubled)",
       "options": ["[50, 80]", "[20, 50, 10, 80]", "[25, 40]", "[20, 10]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-both-a445b3",
       "text": "What does this print?",
       "code": "scores = [3, 8, 6, 9]\npoints = [s * 10 for s in scores if s > 5]\nprint(points)",
       "options": ["[80, 60, 90]", "[30, 80, 60, 90]", "[8, 6, 9]", "[30]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-both-101d79",
       "text": "What does this print?",
       "code": "boxes = [12, 4, 7]\ntripled = [b * 3 for b in boxes if b > 6]\nprint(tripled)",
       "options": ["[36, 21]", "[36, 12, 21]", "[12, 7]", "[12]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-len-1aa4cd",
       "text": "What does this print?",
       "code": "words = [\"sun\", \"moon\", \"planet\"]\nsizes = [len(w) for w in words]\nprint(sizes)",
       "options": ["[3, 4, 6]", "['sun', 'moon', 'planet']", "[3, 3, 3]", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-len-a3a957",
       "text": "What does this print?",
       "code": "names = [\"Tommy\", \"Ken\", \"Cortez\", \"Lance\"]\nlengths = [len(n) for n in names]\nprint(lengths)",
       "options": ["[5, 3, 6, 5]", "['Tommy', 'Ken', 'Cortez', 'Lance']", "[4, 4, 4, 4]", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-len-650cb1",
       "text": "What does this print?",
       "code": "cities = [\"Rome\", \"Oslo\", \"Berlin\"]\nletters = [len(c) for c in cities]\nprint(letters)",
       "options": ["[4, 4, 6]", "['Rome', 'Oslo', 'Berlin']", "[3, 3, 3]", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-count-3c015b",
       "text": "What does this print?",
       "code": "scores = [85, 42, 50, 67, 38, 91]\npassed = [s for s in scores if s >= 50]\nprint(len(passed))",
       "options": ["4", "3", "[85, 50, 67, 91]", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-count-66069f",
       "text": "What does this print?",
       "code": "temps = [30, 18, 25, 30, 12]\nwarm = [t for t in temps if t >= 25]\nprint(len(warm))",
       "options": ["3", "2", "[30, 25, 30]", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-count-bb928a",
       "text": "What does this print?",
       "code": "ages = [17, 18, 30, 12, 18, 65]\nadults = [a for a in ages if a >= 18]\nprint(len(adults))",
       "options": ["4", "2", "[18, 30, 18, 65]", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-first-7e3535",
@@ -140,7 +157,8 @@
         "['o', 'a', 'e']",
         "['Tommy', 'Lance', 'Ken']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-first-07ccb3",
@@ -152,7 +170,8 @@
         "['a', 'a', 'e', 'a']",
         "['Mars', 'Earth', 'Venus', 'Saturn']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-first-c39265",
@@ -164,7 +183,8 @@
         "['e', 'r', 'l']",
         "['red', 'green', 'blue']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-which-filter-26f2e0",
@@ -176,7 +196,8 @@
         "scores = [85, 42, 50, 91]\npassed = [s >= 50 for s in scores]\nfor s in passed:\n    print(s)",
         "scores = [85, 42, 50, 91]\npassed = [s for s in scores if s >= 50]\nfor s in scores:\n    print(s)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-which-filter-76d196",
@@ -188,7 +209,8 @@
         "readings = [75, 30, 95, 88]\nhigh = [r >= 88 for r in readings]\nfor r in high:\n    print(r)",
         "readings = [75, 30, 95, 88]\nhigh = [r for r in readings if r >= 88]\nfor r in readings:\n    print(r)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-which-filter-934dd2",
@@ -200,7 +222,8 @@
         "temps = [21, 30, 18, 25]\nwarm = [t >= 21 for t in temps]\nfor t in warm:\n    print(t)",
         "temps = [21, 30, 18, 25]\nwarm = [t for t in temps if t >= 21]\nfor t in temps:\n    print(t)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-which-filter-e3c661",
@@ -212,7 +235,8 @@
         "ages = [17, 18, 40]\nadults = [a >= 18 for a in ages]\nfor a in adults:\n    print(a)",
         "ages = [17, 18, 40]\nadults = [a for a in ages if a >= 18]\nfor a in ages:\n    print(a)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-which-suffix-211a19",
@@ -224,7 +248,8 @@
         "words = [\"sun\", \"moon\"]\nloud = words + [\"!\"]\nprint(loud)",
         "words = [\"sun\", \"moon\"]\nloud = [w for w in words]\nprint(loud)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-which-suffix-9682d3",
@@ -236,7 +261,8 @@
         "names = [\"Ida\", \"Rex\", \"Kai\"]\ncalls = names + [\"?\"]\nprint(calls)",
         "names = [\"Ida\", \"Rex\", \"Kai\"]\ncalls = [n for n in names]\nprint(calls)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-which-suffix-ce0810",
@@ -248,7 +274,8 @@
         "files = [\"notes\", \"plan\"]\nfull = files + [\".txt\"]\nprint(full)",
         "files = [\"notes\", \"plan\"]\nfull = [f for f in files]\nprint(full)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-which-suffix-e93b2b",
@@ -260,7 +287,8 @@
         "planets = [\"Mars\", \"Venus\"]\nbases = planets + [\" base\"]\nprint(bases)",
         "planets = [\"Mars\", \"Venus\"]\nbases = [p for p in planets]\nprint(bases)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-filter-fbbb28",
@@ -273,7 +301,8 @@
         "high = [r for r in readings if r < 80]",
         "high = [r for r in readings]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-filter-78c7c5",
@@ -286,7 +315,8 @@
         "hot = [t for t in temps if t < 30]",
         "hot = [t for t in temps]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-filter-d1fc8e",
@@ -299,7 +329,8 @@
         "pricey = [p for p in prices if p < 20]",
         "pricey = [p for p in prices]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-filter-47f46b",
@@ -312,7 +343,8 @@
         "hard = [l for l in levels if l < 6]",
         "hard = [l for l in levels]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-upper-7d6075",
@@ -325,7 +357,8 @@
         "loud = [names.upper() for n in names]",
         "loud = [n for n in names]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-upper-926a72",
@@ -338,7 +371,8 @@
         "signs = [cities.upper() for c in cities]",
         "signs = [c for c in cities]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-upper-febdfa",
@@ -351,7 +385,8 @@
         "calls = [crew.upper() for m in crew]",
         "calls = [m for m in crew]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-upper-9df0cd",
@@ -364,7 +399,8 @@
         "labels = [planets.upper() for p in planets]",
         "labels = [p for p in planets]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-gap-times-86e34d",
@@ -377,7 +413,8 @@
         "doubled = nums * 2",
         "doubled = [n + 2 for n in nums]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-gap-times-c12b44",
@@ -390,7 +427,8 @@
         "tripled = prices * 3",
         "tripled = [p + 3 for p in prices]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-gap-times-51b750",
@@ -403,7 +441,8 @@
         "big = scores * 10",
         "big = [s + 10 for s in scores]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-gap-times-0538d3",
@@ -416,7 +455,8 @@
         "stacks = boxes * 4",
         "stacks = [b + 4 for b in boxes]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lc-val-cond-cbb0db",
@@ -424,7 +464,8 @@
       "code": "scores = [85, 42, 50, 67]\npassed = [s for s in scores if s ___ 50]\nprint(passed)",
       "output": "[85, 50, 67]",
       "options": [">=", ">", "<", "<="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-cond-1637e1",
@@ -432,7 +473,8 @@
       "code": "temps = [30, 18, 25, 30]\nhot = [t for t in temps if t ___ 25]\nprint(hot)",
       "output": "[30, 30]",
       "options": [">", ">=", "<", "<="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-cond-bc3b4c",
@@ -440,7 +482,8 @@
       "code": "ages = [17, 18, 30]\nkids = [a for a in ages if a ___ 18]\nprint(kids)",
       "output": "[17]",
       "options": ["<", ">", ">=", "<="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-cond-c5b397",
@@ -448,7 +491,8 @@
       "code": "prices = [5, 12, 9, 12]\ncheap = [p for p in prices if p ___ 9]\nprint(cheap)",
       "output": "[5, 9]",
       "options": ["<=", ">", ">=", "<"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-expr-91ed24",
@@ -456,7 +500,8 @@
       "code": "nums = [2, 5, 7]\ndoubled = [___ for n in nums]\nprint(doubled)",
       "output": "[4, 10, 14]",
       "options": ["n * 2", "n + 2", "n", "nums * 2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-expr-a7778f",
@@ -464,7 +509,8 @@
       "code": "prices = [4, 10]\ntripled = [___ for p in prices]\nprint(tripled)",
       "output": "[12, 30]",
       "options": ["p * 3", "p + 3", "p", "prices * 3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-expr-2c4988",
@@ -472,7 +518,8 @@
       "code": "scores = [1, 6, 3]\nbig = [___ for s in scores]\nprint(big)",
       "output": "[10, 60, 30]",
       "options": ["s * 10", "s + 10", "s", "scores * 10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-expr-b8583a",
@@ -480,7 +527,8 @@
       "code": "lives = [3, 5]\nbonus = [___ for l in lives]\nprint(bonus)",
       "output": "[12, 20]",
       "options": ["l * 4", "l + 4", "l", "lives * 4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-mod-5d7c93",
@@ -488,7 +536,8 @@
       "code": "nums = [1, 4, 7, 10]\nevens = [n for n in nums if n % 2 == ___]\nprint(evens)",
       "output": "[4, 10]",
       "options": ["0", "1", "2", "n"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-mod-17e4a6",
@@ -496,7 +545,8 @@
       "code": "seats = [1, 2, 5, 8]\nodds = [s for s in seats if s % 2 == ___]\nprint(odds)",
       "output": "[1, 5]",
       "options": ["1", "0", "2", "s"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-mod-e75843",
@@ -504,7 +554,8 @@
       "code": "ids = [3, 1, 6]\nevens = [i for i in ids if i % 2 == ___]\nprint(evens)",
       "output": "[6]",
       "options": ["0", "1", "2", "i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-val-mod-f85d36",
@@ -512,7 +563,8 @@
       "code": "floors = [1, 9, 12, 4]\nodds = [f for f in floors if f % 2 == ___]\nprint(odds)",
       "output": "[1, 9]",
       "options": ["1", "0", "2", "f"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lc-bad-cond-c6829e",

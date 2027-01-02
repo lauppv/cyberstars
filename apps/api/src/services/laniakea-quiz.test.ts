@@ -52,6 +52,20 @@ describe('parseQuiz', () => {
     expect(spec.questions[1].output).toBeNull();
   });
 
+  it("keeps the orders of a program's lines a made question holds", () => {
+    const spec = parseQuiz({
+      questions: [question(1, { orders: ['012', '102'] }), ...pool(10).slice(1)],
+    });
+    expect(spec.questions[0].orders).toEqual(['012', '102']);
+    expect('orders' in spec.questions[1]).toBe(false);
+  });
+
+  it.each([[[]], ['012'], [['012', 12]], [['0-1']]])('refuses orders that are %j', (orders) => {
+    expect(() => parseQuiz({ questions: [question(1, { orders }), ...pool(10).slice(1)] })).toThrow(
+      "q1 has orders that aren't lines' places",
+    );
+  });
+
   it('counts the questions of every file toward a test, a file of templates having none', () => {
     const made = pool(12).slice(2);
     expect(parseQuiz({ templates: [] }, { questions: made }).questions).toHaveLength(10);

@@ -6,35 +6,40 @@
       "text": "Utilizatorul a tastat 14, deci `varsta` ține ce a returnat input(). Ce afișează?",
       "code": "varsta = \"14\"\nanul_urmator = int(varsta) + 1\nprint(anul_urmator)",
       "options": ["15", "141", "14", "anul_urmator"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-plus-b42f3d",
       "text": "Utilizatorul a tastat 60, deci `varsta` ține ce a returnat input(). Ce afișează?",
       "code": "varsta = \"60\"\nanul_urmator = int(varsta) + 1\nprint(anul_urmator)",
       "options": ["61", "601", "60", "anul_urmator"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-plus-cd101b",
       "text": "Utilizatorul a tastat 7, deci `scor` ține ce a returnat input(). Ce afișează?",
       "code": "scor = \"7\"\ntotal = int(scor) + 3\nprint(total)",
       "options": ["10", "73", "7", "total"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-plus-a1838b",
       "text": "Utilizatorul a tastat 9, deci `nivel` ține ce a returnat input(). Ce afișează?",
       "code": "nivel = \"9\"\nnivel_urmator = int(nivel) + 1\nprint(nivel_urmator)",
       "options": ["10", "91", "9", "nivel_urmator"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-plus-529343",
       "text": "Utilizatorul a tastat 40, deci `combustibil` ține ce a returnat input(). Ce afișează?",
       "code": "combustibil = \"40\"\ntotal = int(combustibil) + 10\nprint(total)",
       "options": ["50", "4010", "40", "total"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-two-0b8700",
@@ -69,28 +74,32 @@
       "text": "Utilizatorul a tastat 3, deci `n` ține ce a returnat input(). Ce afișează?",
       "code": "n = \"3\"\ntotal = 0\nfor i in range(1, int(n) + 1):\n    total = total + i\nprint(total)",
       "options": ["6", "3", "1\n3\n6", "7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "in-sum-ceeaaf",
       "text": "Utilizatorul a tastat 4, deci `n` ține ce a returnat input(). Ce afișează?",
       "code": "n = \"4\"\ntotal = 0\nfor i in range(1, int(n) + 1):\n    total = total + i\nprint(total)",
       "options": ["10", "6", "1\n3\n6\n10", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "in-sum-cb9462",
       "text": "Utilizatorul a tastat 5, deci `zile` ține ce a returnat input(). Ce afișează?",
       "code": "zile = \"5\"\ntotal = 0\nfor i in range(1, int(zile) + 1):\n    total = total + i\nprint(total)",
       "options": ["15", "10", "1\n3\n6\n10\n15", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "in-sum-549a10",
       "text": "Utilizatorul a tastat 10, deci `ture` ține ce a returnat input(). Ce afișează?",
       "code": "ture = \"10\"\ntotal = 0\nfor i in range(1, int(ture) + 1):\n    total = total + i\nprint(total)",
       "options": ["55", "45", "1\n3\n6\n10\n15\n21\n28\n36\n45\n55", "10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "in-crew-1f8630",
@@ -102,7 +111,8 @@
         "Bun venit la bord, Cortez! Ai 60. Anul viitor vei avea 60 + 1.",
         "Bun venit la bord, {nume}! Ai {varsta}. Anul viitor vei avea {varsta + 1}."
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-crew-08abee",
@@ -114,7 +124,8 @@
         "Bun venit la bord, Zoe! Ai 12. Anul viitor vei avea 12 + 1.",
         "Bun venit la bord, {nume}! Ai {varsta}. Anul viitor vei avea {varsta + 1}."
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-crew-73b75e",
@@ -126,7 +137,8 @@
         "Bun venit la bord, Lance! Ai 35. Anul viitor vei avea 35 + 1.",
         "Bun venit la bord, {nume}! Ai {varsta}. Anul viitor vei avea {varsta + 1}."
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-crew-ac9daa",
@@ -138,7 +150,8 @@
         "Bun venit la bord, Ada! Ai 17. Anul viitor vei avea 17 + 1.",
         "Bun venit la bord, {nume}! Ai {varsta}. Anul viitor vei avea {varsta + 1}."
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-crew-99e209",
@@ -150,70 +163,80 @@
         "Bun venit la bord, Kai! Ai 99. Anul viitor vei avea 99 + 1.",
         "Bun venit la bord, {nume}! Ai {varsta}. Anul viitor vei avea {varsta + 1}."
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-if-fba150",
       "text": "Utilizatorul a tastat 18, deci `varsta` ține ce a returnat input(). Ce afișează?",
       "code": "varsta = \"18\"\nvarsta = int(varsta)\nif varsta >= 18:\n    print(\"Poti vota\")\nelse:\n    print(\"Inca nu\")",
       "options": ["Poti vota", "Inca nu", "True", "18"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "in-if-44530c",
       "text": "Utilizatorul a tastat 12, deci `varsta` ține ce a returnat input(). Ce afișează?",
       "code": "varsta = \"12\"\nvarsta = int(varsta)\nif varsta >= 18:\n    print(\"Poti vota\")\nelse:\n    print(\"Inca nu\")",
       "options": ["Inca nu", "Poti vota", "False", "12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "in-if-39220c",
       "text": "Utilizatorul a tastat 50, deci `scor` ține ce a returnat input(). Ce afișează?",
       "code": "scor = \"50\"\nscor = int(scor)\nif scor >= 50:\n    print(\"Trecut\")\nelse:\n    print(\"Picat\")",
       "options": ["Trecut", "Picat", "True", "50"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "in-if-8b3f5b",
       "text": "Utilizatorul a tastat 49, deci `scor` ține ce a returnat input(). Ce afișează?",
       "code": "scor = \"49\"\nscor = int(scor)\nif scor >= 50:\n    print(\"Trecut\")\nelse:\n    print(\"Picat\")",
       "options": ["Picat", "Trecut", "False", "49"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "in-if-9927e0",
       "text": "Utilizatorul a tastat 300, deci `combustibil` ține ce a returnat input(). Ce afișează?",
       "code": "combustibil = \"300\"\ncombustibil = int(combustibil)\nif combustibil >= 200:\n    print(\"Gata de lansare\")\nelse:\n    print(\"Alimenteaza intai\")",
       "options": ["Gata de lansare", "Alimenteaza intai", "True", "300"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "in-count-dc07d8",
       "text": "Utilizatorul a tastat 3, deci `ture` ține ce a returnat input(). Ce afișează?",
       "code": "ture = \"3\"\nfor i in range(1, int(ture) + 1):\n    print(i)",
       "options": ["1\n2\n3", "1\n2", "0\n1\n2\n3", "3\n3\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-count-36452b",
       "text": "Utilizatorul a tastat 4, deci `stele` ține ce a returnat input(). Ce afișează?",
       "code": "stele = \"4\"\nfor i in range(1, int(stele) + 1):\n    print(i)",
       "options": ["1\n2\n3\n4", "1\n2\n3", "0\n1\n2\n3\n4", "4\n4\n4\n4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-count-0c37b5",
       "text": "Utilizatorul a tastat 5, deci `n` ține ce a returnat input(). Ce afișează?",
       "code": "n = \"5\"\nfor i in range(1, int(n) + 1):\n    print(i)",
       "options": ["1\n2\n3\n4\n5", "1\n2\n3\n4", "0\n1\n2\n3\n4\n5", "5\n5\n5\n5\n5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-count-4e0edc",
       "text": "Utilizatorul a tastat 2, deci `n` ține ce a returnat input(). Ce afișează?",
       "code": "n = \"2\"\nfor i in range(1, int(n) + 1):\n    print(i)",
       "options": ["1\n2", "1", "0\n1\n2", "2\n2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-ticket-95ca97",
@@ -249,7 +272,8 @@
       "code": "varsta = \"14\"\nanul_urmator = ___(varsta) + 1\nprint(anul_urmator)",
       "output": "15",
       "options": ["int", "float", "input", "print"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-int-2ff2e3",
@@ -257,7 +281,8 @@
       "code": "varsta = \"33\"\nanul_urmator = ___(varsta) + 1\nprint(anul_urmator)",
       "output": "34",
       "options": ["int", "float", "input", "print"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-int-9a9325",
@@ -265,7 +290,8 @@
       "code": "scor = \"8\"\ntotal = ___(scor) + 2\nprint(total)",
       "output": "10",
       "options": ["int", "float", "input", "print"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-int-dca080",
@@ -273,7 +299,8 @@
       "code": "bilete = \"3\"\ntotal = ___(bilete) + 4\nprint(total)",
       "output": "7",
       "options": ["int", "float", "input", "print"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-int-60fd4f",
@@ -281,7 +308,8 @@
       "code": "nivel = \"41\"\nnivel_urmator = ___(nivel) + 1\nprint(nivel_urmator)",
       "output": "42",
       "options": ["int", "float", "input", "print"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-float-db39d1",
@@ -326,7 +354,8 @@
         "varsta = float(varsta)",
         "varsta = input(varsta)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-store-2402a1",
@@ -339,7 +368,8 @@
         "varsta = float(varsta)",
         "varsta = input(varsta)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-store-653997",
@@ -347,7 +377,8 @@
       "code": "scor = \"20\"\n___\nprint(scor + 5)",
       "output": "25",
       "options": ["scor = int(scor)", "int(scor)", "scor = float(scor)", "scor = input(scor)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-store-4c4553",
@@ -360,7 +391,8 @@
         "combustibil = float(combustibil)",
         "combustibil = input(combustibil)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-store-f97c4a",
@@ -373,7 +405,8 @@
         "vieti = float(vieti)",
         "vieti = input(vieti)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "in-gap-crew-443df3",
@@ -386,7 +419,8 @@
         "varsta = float(varsta)",
         "varsta = int(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-gap-crew-05ba63",
@@ -399,7 +433,8 @@
         "varsta = float(varsta)",
         "varsta = int(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-gap-crew-32bd94",
@@ -412,7 +447,8 @@
         "varsta = float(varsta)",
         "varsta = int(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-gap-crew-788d0b",
@@ -425,7 +461,8 @@
         "varsta = float(varsta)",
         "varsta = int(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023", "1203"]
     },
     {
       "id": "in-bad-store-250f8b",

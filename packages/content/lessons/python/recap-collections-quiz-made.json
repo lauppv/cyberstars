@@ -63,21 +63,24 @@
       "text": "What does this print?",
       "code": "words = [\"sun\", \"moon\", \"planet\", \"star\"]\ncount = 0\nfor w in words:\n    if len(w) > 4:\n        count = count + 1\nprint(count)",
       "options": ["1", "3", "6", "0\n0\n1\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "col-long-37ae08",
       "text": "What does this print?",
       "code": "names = [\"Tommy\", \"Ken\", \"Cortez\", \"Lance\", \"Phil\"]\nlong = 0\nfor w in names:\n    if len(w) > 4:\n        long = long + 1\nprint(long)",
       "options": ["3", "4", "16", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "col-find-c75014",
       "text": "What does this print?",
       "code": "sectors = [\"A1\", \"B4\", \"C7\", \"D2\"]\nfor s in sectors:\n    if s == \"C7\":\n        print(\"Signal found!\")\n        break\n    print(s)",
       "options": ["A1\nB4\nSignal found!", "A1\nB4\nSignal found!\nD2", "Signal found!", "A1\nB4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "col-find-3f0e13",
@@ -89,21 +92,24 @@
         "Captain on board",
         "Lance\nPhil"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "col-initials-ca0fbb",
       "text": "What does this print?",
       "code": "words = [\"Never\", \"Ever\", \"Stop\"]\ncode = \"\"\nfor w in words:\n    code = code + w[0]\nprint(code)",
       "options": ["NES", "NeverEverStop", "SEN", "evt"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "col-initials-e0b17e",
       "text": "What does this print?",
       "code": "crew = [\"Tommy\", \"Victor\", \"Lance\", \"Ken\"]\nteam = \"\"\nfor w in crew:\n    team = team + w[0]\nprint(team)",
       "options": ["TVLK", "TommyVictorLanceKen", "KLVT", "oiae"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "col-replace-2525f6",
@@ -115,7 +121,8 @@
         "['empty', 'con-eggs', 'empty', 'con-jam']",
         "['milk', 'empty', 'bread', 'con-jam']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-replace-e89aba",
@@ -127,7 +134,8 @@
         "['free', 'x', 'free', 'x']",
         "['Ida', 'free', 'Rex', 'x']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-sum-stop-9a020b",
@@ -221,7 +229,8 @@
       "code": "items = [\"milk\", \"con-eggs\", \"bread\", \"jam\"]\nfor item in items:\n    if item[0:4] == \"con-\":\n        ___\n    print(item)",
       "output": "milk\nbread\njam",
       "options": ["continue", "break", "print(item)", "print(\"con-\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-continue-f8dcb9",
@@ -229,7 +238,8 @@
       "code": "files = [\"plan\", \"old-map\", \"notes\", \"old-log\", \"photo\"]\nfor f in files:\n    if f[0:4] == \"old-\":\n        ___\n    print(f)",
       "output": "plan\nnotes\nphoto",
       "options": ["continue", "break", "print(f)", "print(\"old-\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-continue-5f36ca",
@@ -237,7 +247,8 @@
       "code": "codes = [\"a1\", \"x2\", \"b3\"]\nfor c in codes:\n    if c[0:1] == \"x\":\n        ___\n    print(c)",
       "output": "a1\nb3",
       "options": ["continue", "break", "print(c)", "print(\"x\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-continue-37fa1a",
@@ -245,7 +256,8 @@
       "code": "names = [\"Ida\", \"Dr. Rex\", \"Kai\"]\nfor n in names:\n    if n[0:3] == \"Dr.\":\n        ___\n    print(n)",
       "output": "Ida\nKai",
       "options": ["continue", "break", "print(n)", "print(\"Dr.\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-append-d6b1e2",
@@ -290,7 +302,8 @@
         "name = name.lower()",
         "name = name[0].upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "col-gap-upper-e3504b",
@@ -303,7 +316,8 @@
         "city = city.lower()",
         "city = city[0].upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "col-gap-upper-dd35cd",
@@ -316,7 +330,8 @@
         "alert = alert.lower()",
         "alert = alert[0].upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "col-gap-start-2cdee6",
@@ -324,7 +339,8 @@
       "code": "items = [\"milk\", \"con-eggs\", \"jam\"]\nfor item in items:\n    if item[0:___] == \"con-\":\n        continue\n    print(item)",
       "output": "milk\njam",
       "options": ["4", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-start-afa316",
@@ -332,7 +348,8 @@
       "code": "files = [\"old-map\", \"plan\", \"old-log\"]\nfor f in files:\n    if f[0:___] == \"old-\":\n        continue\n    print(f)",
       "output": "plan",
       "options": ["4", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-start-784142",
@@ -340,7 +357,8 @@
       "code": "names = [\"Dr. Ida\", \"Rex\", \"Kai\"]\nfor n in names:\n    if n[0:___] == \"Dr.\":\n        continue\n    print(n)",
       "output": "Rex\nKai",
       "options": ["3", "1", "2", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-start-456e84",
@@ -348,7 +366,8 @@
       "code": "codes = [\"ab12\", \"xy34\", \"ab56\"]\nfor c in codes:\n    if c[0:___] == \"ab\":\n        continue\n    print(c)",
       "output": "xy34",
       "options": ["2", "1", "3", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-index-f1ddbf",

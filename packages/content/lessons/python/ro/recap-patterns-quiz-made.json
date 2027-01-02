@@ -48,28 +48,32 @@
       "text": "Ce afișează?",
       "code": "jurnal = \"scan sonda scan start\"\ncuvinte = jurnal.split(\" \")\nprint(sorted(set(cuvinte)))",
       "options": ["['scan', 'sonda', 'start']", "['scan', 'scan', 'sonda', 'start']", "3", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rp-unique-9905d6",
       "text": "Ce afișează?",
       "code": "jurnal = \"sus jos sus\"\ncuvinte = jurnal.split(\" \")\nprint(sorted(set(cuvinte)))",
       "options": ["['jos', 'sus']", "['jos', 'sus', 'sus']", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rp-total-len-3f8ccf",
       "text": "Ce afișează?",
       "code": "jurnal = \"scan port ping\"\ntotal = 0\nfor w in jurnal.split(\" \"):\n    total += len(w)\nprint(total)",
       "options": ["12", "4", "3", "14"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "rp-total-len-ac0dc4",
       "text": "Ce afișează?",
       "code": "jurnal = \"hai mai sus\"\ntotal = 0\nfor w in jurnal.split(\" \"):\n    total += len(w)\nprint(total)",
       "options": ["9", "3", "11", "33"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "rp-report-581b48",
@@ -112,42 +116,48 @@
       "text": "Ce afișează?",
       "code": "cuvinte = \"da sonda nu radar scan\".split(\" \")\ncontor = 0\nfor w in cuvinte:\n    if len(w) > 3:\n        contor += 1\nprint(contor)",
       "options": ["3", "14", "2", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rp-count-long-3a1ba8",
       "text": "Ce afișează?",
       "code": "cuvinte = \"a bb ccc dddd eeeee\".split(\" \")\ncontor = 0\nfor w in cuvinte:\n    if len(w) > 2:\n        contor += 1\nprint(contor)",
       "options": ["3", "4", "12", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rp-count-long-4b3897",
       "text": "Ce afișează?",
       "code": "cuvinte = \"orbita ion cometa sol\".split(\" \")\ncontor = 0\nfor w in cuvinte:\n    if len(w) > 3:\n        contor += 1\nprint(contor)",
       "options": ["2", "4", "12", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rp-flag-ad2ce2",
       "text": "Ce afișează?",
       "code": "cuvinte = \"da nu sa\".split(\" \")\ntoate_scurte = True\nfor w in cuvinte:\n    if len(w) > 2:\n        toate_scurte = False\nprint(toate_scurte, w)",
       "options": ["True sa", "False sa", "True ['da', 'nu', 'sa']", "True 2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023415", "102345"]
     },
     {
       "id": "rp-flag-313365",
       "text": "Ce afișează?",
       "code": "cuvinte = \"scan pas sonda\".split(\" \")\ntoate_scurte = True\nfor w in cuvinte:\n    if len(w) > 4:\n        toate_scurte = False\nprint(toate_scurte, w)",
       "options": ["False sonda", "True sonda", "False ['scan', 'pas', 'sonda']", "False 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "rp-flag-d512cc",
       "text": "Ce afișează?",
       "code": "cuvinte = \"ion sol orbita\".split(\" \")\ntoate_scurte = True\nfor w in cuvinte:\n    if len(w) > 3:\n        toate_scurte = False\nprint(toate_scurte, w)",
       "options": ["False orbita", "True orbita", "False ['ion', 'sol', 'orbita']", "False 6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "rp-which-f21e5f",

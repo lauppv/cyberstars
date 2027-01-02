@@ -5,11 +5,13 @@ import { completeLessons, resetDB } from '../helpers/db.js';
 import { signupViaAPI } from '../helpers/auth.js';
 
 interface Question {
-  form: 'choose' | 'type' | 'click-line';
+  form: 'choose' | 'type' | 'click-line' | 'order' | 'true-false';
   text: string;
   code: string | null;
   output: string | null;
   options?: string[];
+  // an order question's lines, shuffled
+  lines?: string[];
 }
 
 // The scene draws without a GPU in the browser job, so the ship flies slowly
@@ -23,19 +25,33 @@ function keyOf(q: Pick<Question, 'text' | 'code' | 'output'>): string {
   return JSON.stringify([q.text, q.code ?? null, q.output ?? null]);
 }
 
+const byText = (lines: string[]) => JSON.stringify([...lines].sort());
+
 // The right answer of every question of a planet, by what the page shows of it,
-// from the files the server draws its questions from
-function rightAnswers(slug: string): Map<string, string> {
+// from the files the server draws its questions from: the right option, by the
+// question; the lines of each whole program in order, by the same lines sorted;
+// and every program with what it prints
+function rightAnswers(slug: string) {
   const right = new Map<string, string>();
+  const programs = new Map<string, string[]>();
+  const printed = new Set<string>();
   for (const file of [`${slug}-quiz.json`, `${slug}-quiz-made.json`]) {
     const full = path.join(QUIZ_DIR, file);
     if (!fs.existsSync(full)) continue;
     const { questions } = JSON.parse(fs.readFileSync(full, 'utf8')) as {
-      questions: (Question & { options: string[]; answer: number })[];
+      questions: (Question & { options: string[]; answer: number; orders?: string[] })[];
     };
-    for (const q of questions) right.set(keyOf(q), q.options[q.answer]);
+    for (const q of questions) {
+      const answer = q.options[q.answer];
+      right.set(keyOf(q), answer);
+      const program = q.code === undefined ? answer : q.code!.replace('___', () => answer);
+      const lines = program.split('\n').filter((line) => line.trim() !== '');
+      const output = q.output ?? answer;
+      if (q.orders) programs.set(byText(lines) + output, lines);
+      printed.add(JSON.stringify([program, output]));
+    }
   }
-  return right;
+  return { right, programs, printed };
 }
 
 // A student with the first `done` Python lessons completed, on the game's page
@@ -83,9 +99,28 @@ async function takeTest(page: Page, slug: string, right: (index: number) => bool
   await expect(dialog.getByText('Your ship')).toBeVisible();
   for (let i = 0; ; i++) {
     const q = questions[i];
-    const answer = answers.get(keyOf(q));
+    const answer =
+      q.form === 'order' || q.form === 'true-false' ? 'its own way' : answers.right.get(keyOf(q));
     expect(answer, `question ${i + 1} is in ${slug}'s files`).toBeDefined();
-    if (q.form === 'type') {
+    if (q.form === 'order') {
+      const program = answers.programs.get(byText(q.lines!) + q.output);
+      expect(program, `the lines of question ${i + 1} are in ${slug}'s files`).toBeDefined();
+      // The order shown is never right, so a wrong answer leaves it. A right one
+      // gives each place, from the top, the line it takes
+      const lines = [...q.lines!];
+      for (let at = 0; right(i) && at < lines.length; at++) {
+        const from = lines.indexOf(program![at], at);
+        if (from === at) continue;
+        await dialog.locator('.lnk-lines .lnk-line').nth(from).click();
+        await dialog.locator('.lnk-lines .lnk-line').nth(at).click();
+        lines.splice(at, 0, ...lines.splice(from, 1));
+      }
+      await dialog.getByRole('button', { name: 'Check' }).click();
+    } else if (q.form === 'true-false') {
+      const holds = answers.printed.has(JSON.stringify([q.code, q.output]));
+      const name = holds === right(i) ? 'True' : 'False';
+      await dialog.getByRole('button', { name, exact: true }).click();
+    } else if (q.form === 'type') {
       await dialog.locator('.lnk-typed-field').fill(right(i) ? answer! : `not ${answer}`);
       await dialog.getByRole('button', { name: 'Check' }).click();
     } else if (q.form === 'click-line') {

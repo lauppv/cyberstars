@@ -369,7 +369,8 @@
       "code": "a = 6\nb = 3\nprint(a + b)\nprint(a - b)\n___\nprint(a / b)",
       "output": "9\n3\n18\n2.0",
       "options": ["print(a * b)", "print(a ** b)", "print(a // b)", "print(a * a)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "op-gap-panel-1bbc69",
@@ -377,7 +378,8 @@
       "code": "a = 8\nb = 2\nprint(a + b)\nprint(a - b)\n___\nprint(a / b)",
       "output": "10\n6\n16\n4.0",
       "options": ["print(a * b)", "print(a ** b)", "print(a // b)", "print(a * a)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "op-gap-panel-f14961",
@@ -385,7 +387,8 @@
       "code": "a = 10\nb = 4\nprint(a + b)\nprint(a - b)\n___\nprint(a / b)",
       "output": "14\n6\n40\n2.5",
       "options": ["print(a * b)", "print(a ** b)", "print(a // b)", "print(a * a)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "op-gap-panel-1b1100",
@@ -393,7 +396,8 @@
       "code": "a = 9\nb = 3\nprint(a + b)\nprint(a - b)\n___\nprint(a / b)",
       "output": "12\n6\n27\n3.0",
       "options": ["print(a * b)", "print(a ** b)", "print(a // b)", "print(a * a)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "op-bad-div-368f0f",

@@ -6,63 +6,72 @@
       "text": "What does this print?",
       "code": "signals = [\"A1\", \"B2\", \"A1\", \"C3\", \"B2\", \"A1\"]\nprint(len(signals))\nprint(len(set(signals)))",
       "options": ["6\n3", "6\n6", "3\n6", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-dedupe-b6c306",
       "text": "What does this print?",
       "code": "names = [\"Tommy\", \"Lance\", \"Tommy\", \"Phil\"]\nprint(len(names))\nprint(len(set(names)))",
       "options": ["4\n3", "4\n4", "3\n4", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-dedupe-e7daf1",
       "text": "What does this print?",
       "code": "colors = [\"red\", \"red\", \"blue\", \"red\", \"green\", \"blue\", \"red\"]\nprint(len(colors))\nprint(len(set(colors)))",
       "options": ["7\n3", "7\n7", "3\n7", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-add-3420ef",
       "text": "What does this print?",
       "code": "crew = {\"Tommy\", \"Lance\", \"Phil\"}\ncrew.add(\"Lance\")\ncrew.add(\"Ken\")\nprint(len(crew))",
       "options": ["4", "5", "3", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "0231"]
     },
     {
       "id": "st-add-b6380b",
       "text": "What does this print?",
       "code": "weapons = {\"bat\", \"pistol\", \"knife\"}\nweapons.add(\"bat\")\nweapons.add(\"shotgun\")\nprint(len(weapons))",
       "options": ["4", "5", "3", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "0231"]
     },
     {
       "id": "st-add-a739ea",
       "text": "What does this print?",
       "code": "stamps = {\"Mars\", \"Venus\", \"Earth\", \"Pluto\"}\nstamps.add(\"Pluto\")\nstamps.add(\"Titan\")\nprint(len(stamps))",
       "options": ["5", "6", "4", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "0231"]
     },
     {
       "id": "st-remove-838964",
       "text": "What does this print?",
       "code": "weapons = {\"bat\", \"pistol\", \"knife\"}\nweapons.remove(\"bat\")\nprint(\"bat\" in weapons)\nprint(len(weapons))",
       "options": ["False\n2", "True\n3", "True\n2", "2\nFalse"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-remove-6048a9",
       "text": "What does this print?",
       "code": "crew = {\"Tommy\", \"Lance\", \"Phil\", \"Ken\"}\ncrew.remove(\"Phil\")\nprint(\"Phil\" in crew)\nprint(len(crew))",
       "options": ["False\n3", "True\n4", "True\n3", "3\nFalse"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-remove-7f1f1c",
       "text": "What does this print?",
       "code": "guests = {\"Ida\", \"Rex\"}\nguests.remove(\"Rex\")\nprint(\"Rex\" in guests)\nprint(len(guests))",
       "options": ["False\n1", "True\n2", "True\n1", "1\nFalse"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-check-c2cecb",
@@ -74,7 +83,8 @@
         "Diaz is banned!",
         "Tommy is welcome\nDiaz is welcome\nLance is welcome"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-check-2208b5",
@@ -86,7 +96,8 @@
         "B2 is broken\nD4 is broken",
         "A1 works\nB2 works\nC3 works\nD4 works"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-check-a07245",
@@ -98,7 +109,8 @@
         "Mars is full",
         "Mars has room\nVenus has room"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-repeats-a2dd78",
@@ -143,21 +155,24 @@
       "text": "What does this print?",
       "code": "team_a = set([\"A1\", \"B2\", \"C3\", \"F6\"])\nteam_b = set([\"B2\", \"D4\"])\nprint(len(team_a & team_b))\nprint(len(team_a - team_b))\nprint(len(team_a | team_b))\nprint(len(team_a ^ team_b))",
       "options": ["1\n3\n5\n4", "5\n3\n5\n4", "1\n1\n5\n4", "1\n3\n5\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-log-2b9c24",
       "text": "What does this print?",
       "code": "crew = set([\"Tommy\", \"Lance\", \"Cortez\"])\nengineers = set([\"Lance\", \"Phil\"])\nprint(len(crew & engineers))\nprint(len(crew - engineers))\nprint(len(crew | engineers))\nprint(len(crew ^ engineers))",
       "options": ["1\n2\n4\n3", "4\n2\n4\n3", "1\n1\n4\n3", "1\n2\n4\n2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-log-46bf87",
       "text": "What does this print?",
       "code": "codes_a = set([\"X1\", \"Y2\", \"Z3\", \"W4\"])\ncodes_b = set([\"Y2\", \"Q5\"])\nprint(len(codes_a & codes_b))\nprint(len(codes_a - codes_b))\nprint(len(codes_a | codes_b))\nprint(len(codes_a ^ codes_b))",
       "options": ["1\n3\n5\n4", "5\n3\n5\n4", "1\n1\n5\n4", "1\n3\n5\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-which-check-6e607b",
@@ -169,7 +184,8 @@
         "banned = {\"Sonny\", \"Diaz\"}\nfor p in [\"Diaz\", \"Tommy\"]:\n    if p == banned:\n        print(f\"{p}: stop\")\n    else:\n        print(f\"{p}: go\")",
         "banned = set()\nfor p in [\"Diaz\", \"Tommy\"]:\n    if p in banned:\n        print(f\"{p}: stop\")\n    else:\n        print(f\"{p}: go\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-check-ee802c",
@@ -181,7 +197,8 @@
         "closed = {\"B\", \"C\"}\nfor gate in [\"A\", \"C\"]:\n    if gate == closed:\n        print(f\"{gate}: closed\")\n    else:\n        print(f\"{gate}: open\")",
         "closed = set()\nfor gate in [\"A\", \"C\"]:\n    if gate in closed:\n        print(f\"{gate}: closed\")\n    else:\n        print(f\"{gate}: open\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-check-79fe97",
@@ -193,7 +210,8 @@
         "done = {\"wash\", \"cook\"}\nfor job in [\"cook\", \"shop\", \"wash\"]:\n    if job == done:\n        print(f\"{job}: done\")\n    else:\n        print(f\"{job}: to do\")",
         "done = set()\nfor job in [\"cook\", \"shop\", \"wash\"]:\n    if job in done:\n        print(f\"{job}: done\")\n    else:\n        print(f\"{job}: to do\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-check-e2c99d",
@@ -205,7 +223,8 @@
         "lost = {\"Io\"}\nfor moon in [\"Europa\", \"Io\"]:\n    if moon == lost:\n        print(f\"{moon}: no signal\")\n    else:\n        print(f\"{moon}: signal\")",
         "lost = set()\nfor moon in [\"Europa\", \"Io\"]:\n    if moon in lost:\n        print(f\"{moon}: no signal\")\n    else:\n        print(f\"{moon}: signal\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-add-543cb8",
@@ -217,7 +236,8 @@
         "crew = {\"Tommy\", \"Lance\", \"Phil\"}\ncrew.append(\"Ken\")\nprint(len(crew))",
         "crew = {\"Tommy\", \"Lance\", \"Phil\"}\ncrew.remove(\"Lance\")\nprint(len(crew))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-96beee",
@@ -229,7 +249,8 @@
         "weapons = {\"bat\", \"pistol\"}\nweapons.append(\"knife\")\nprint(len(weapons))",
         "weapons = {\"bat\", \"pistol\"}\nweapons.remove(\"bat\")\nprint(len(weapons))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-63abea",
@@ -241,7 +262,8 @@
         "stamps = {\"Mars\", \"Venus\", \"Earth\", \"Pluto\"}\nstamps.append(\"Titan\")\nprint(len(stamps))",
         "stamps = {\"Mars\", \"Venus\", \"Earth\", \"Pluto\"}\nstamps.remove(\"Earth\")\nprint(len(stamps))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-ee7eb1",
@@ -253,7 +275,8 @@
         "codes = {\"A1\", \"B2\", \"C3\", \"D4\", \"E5\"}\ncodes.append(\"F6\")\nprint(len(codes))",
         "codes = {\"A1\", \"B2\", \"C3\", \"D4\", \"E5\"}\ncodes.remove(\"C3\")\nprint(len(codes))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-7ebf10",
@@ -265,7 +288,8 @@
         "badges = {\"gold\"}\nbadges.append(\"bronze\")\nprint(len(badges))",
         "badges = {\"gold\"}\nbadges.remove(\"gold\")\nprint(len(badges))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-add-066693",
@@ -278,7 +302,8 @@
         "crew.add(\"Lance\")",
         "crew = {\"Phil\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-add-45b7f3",
@@ -291,7 +316,8 @@
         "weapons.add(\"bat\")",
         "weapons = {\"shotgun\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-add-5c6749",
@@ -304,7 +330,8 @@
         "stamps.add(\"Mars\")",
         "stamps = {\"Venus\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-add-992173",
@@ -317,7 +344,8 @@
         "codes.add(\"C3\")",
         "codes = {\"E5\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-unique-e0a0fb",
@@ -330,7 +358,8 @@
         "unique = [signals]",
         "unique = set()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-unique-2fb76d",
@@ -338,7 +367,8 @@
       "code": "names = [\"Tommy\", \"Lance\", \"Tommy\"]\n___\nprint(f\"Unique: {len(unique)}\")",
       "output": "Unique: 2",
       "options": ["unique = set(names)", "unique = names", "unique = [names]", "unique = set()"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-unique-d1fe44",
@@ -346,7 +376,8 @@
       "code": "colors = [\"red\", \"blue\", \"red\", \"green\", \"blue\"]\n___\nprint(f\"Unique: {len(unique)}\")",
       "output": "Unique: 3",
       "options": ["unique = set(colors)", "unique = colors", "unique = [colors]", "unique = set()"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-unique-7aada2",
@@ -354,7 +385,8 @@
       "code": "rolls = [5, 5, 2, 5, 1, 2, 6, 5]\n___\nprint(f\"Unique: {len(unique)}\")",
       "output": "Unique: 4",
       "options": ["unique = set(rolls)", "unique = rolls", "unique = [rolls]", "unique = set()"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-remove-bbd85f",
@@ -367,7 +399,8 @@
         "del weapons[0]",
         "weapons.remove(\"pistol\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-remove-b57571",
@@ -380,7 +413,8 @@
         "del crew[0]",
         "crew.remove(\"Tommy\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-remove-315c7e",
@@ -393,7 +427,8 @@
         "del guests[0]",
         "guests.remove(\"Rex\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-remove-cacdca",
@@ -406,7 +441,8 @@
         "del moons[0]",
         "moons.remove(\"Io\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-val-in-51928b",
@@ -414,7 +450,8 @@
       "code": "banned = {\"Sonny\", \"Gonzalez\", \"Mendez\"}\nplayer = ___\nif player in banned:\n    print(\"Stop\")\nelse:\n    print(\"Welcome\")",
       "output": "Stop",
       "options": ["\"Mendez\"", "\"Tommy\"", "\"Diaz\"", "\"banned\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-in-64866e",
@@ -422,7 +459,8 @@
       "code": "broken = {\"B2\", \"D4\"}\ncode = ___\nif code in broken:\n    print(\"Repair\")\nelse:\n    print(\"All good\")",
       "output": "Repair",
       "options": ["\"D4\"", "\"A1\"", "\"C3\"", "\"broken\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-in-cbf613",
@@ -430,7 +468,8 @@
       "code": "full = {\"Mars\", \"Venus\"}\nplanet = ___\nif planet in full:\n    print(\"No room\")\nelse:\n    print(\"Land here\")",
       "output": "No room",
       "options": ["\"Venus\"", "\"Earth\"", "\"Pluto\"", "\"full\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-in-d24003",
@@ -438,7 +477,8 @@
       "code": "sold = {\"tea\", \"cake\"}\nitem = ___\nif item in sold:\n    print(\"Sold out\")\nelse:\n    print(\"In stock\")",
       "output": "Sold out",
       "options": ["\"tea\"", "\"milk\"", "\"jam\"", "\"sold\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-add-870e7a",
@@ -446,7 +486,8 @@
       "code": "crew = {\"Tommy\", \"Lance\", \"Phil\"}\ncrew.add(___)\nprint(len(crew))",
       "output": "4",
       "options": ["\"Ken\"", "\"Tommy\"", "\"Lance\"", "\"Phil\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-val-add-584ad3",
@@ -454,7 +495,8 @@
       "code": "weapons = {\"bat\", \"pistol\", \"knife\"}\nweapons.add(___)\nprint(len(weapons))",
       "output": "4",
       "options": ["\"shotgun\"", "\"bat\"", "\"pistol\"", "\"knife\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-val-add-354f5d",
@@ -462,7 +504,8 @@
       "code": "codes = {\"A1\", \"B2\", \"C3\", \"D4\"}\ncodes.add(___)\nprint(len(codes))",
       "output": "5",
       "options": ["\"E5\"", "\"A1\"", "\"C3\"", "\"D4\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-val-add-5ca0ad",
@@ -470,7 +513,8 @@
       "code": "stamps = {\"Mars\", \"Venus\", \"Earth\"}\nstamps.add(___)\nprint(len(stamps))",
       "output": "4",
       "options": ["\"Titan\"", "\"Mars\"", "\"Venus\"", "\"Earth\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-bad-append-26492e",

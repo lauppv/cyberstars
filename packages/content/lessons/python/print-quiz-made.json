@@ -57,7 +57,8 @@
       "code": "print(\"Ready\")\n___\nprint(\"Go\")",
       "output": "Ready\nSet\nGo",
       "options": ["print(\"Set\")", "print(Set)", "print(\"Go\")", "\"Set\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-line-62a0d5",
@@ -65,7 +66,8 @@
       "code": "print(\"One\")\n___\nprint(\"Three\")",
       "output": "One\nTwo\nThree",
       "options": ["print(\"Two\")", "print(Two)", "print(\"Three\")", "\"Two\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-line-cb16db",
@@ -73,7 +75,8 @@
       "code": "print(\"Red\")\n___\nprint(\"Blue\")",
       "output": "Red\nGreen\nBlue",
       "options": ["print(\"Green\")", "print(Green)", "print(\"Blue\")", "\"Green\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-value-ce9eed",
@@ -130,14 +133,16 @@
         "Wake up\nEat breakfast\nBrush teeth",
         "Brush teeth\nEat breakfast"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "three-lines-5dc3b6",
       "text": "What does this program show?",
       "code": "print(\"3\")\nprint(\"2\")\nprint(\"1\")",
       "options": ["3\n2\n1", "2\n3\n1", "3\n1\n2", "2\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "three-lines-1fea6d",
@@ -149,7 +154,8 @@
         "Red\nGreen\nYellow",
         "Yellow\nGreen"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "one-line-5d104e",
@@ -242,7 +248,8 @@
         "print \"Python\"",
         "print(\"Who's there?\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-last-fee320",
@@ -255,7 +262,8 @@
         "print \"Wednesday\"",
         "print(\"Tuesday\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-last-742254",
@@ -263,7 +271,8 @@
       "code": "print(\"Start\")\nprint(\"Middle\")\n___",
       "output": "Start\nMiddle\nEnd",
       "options": ["print(\"End\")", "print(End)", "print \"End\"", "print(\"Middle\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bad-quote-78eb33",
@@ -325,14 +334,16 @@
       "text": "What does this print?",
       "code": "Kent = \"Booooo\"\nname = Kent\nprint(name)",
       "options": ["Booooo", "Kent", "name", "Kent Booooo"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "var-kent-fbc119",
       "text": "What does this print?",
       "code": "Lance = \"Hello there\"\nname = Lance\nprint(name)",
       "options": ["Hello there", "Lance", "name", "Lance Hello there"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "var-again-1d0c78",
@@ -354,7 +365,8 @@
       "code": "name = \"Shadow\"\nprint(name)\n___\nprint(name)",
       "output": "Shadow\nJess",
       "options": ["name = \"Jess\"", "name = Jess", "print(\"Jess\")", "\"Jess\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "var-swap-1df4ca",
@@ -362,35 +374,40 @@
       "code": "name = \"Lance\"\nprint(name)\n___\nprint(name)",
       "output": "Lance\nPaul",
       "options": ["name = \"Paul\"", "name = Paul", "print(\"Paul\")", "\"Paul\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "int-sum-97a50f",
       "text": "What does this print?",
       "code": "a = 2\nb = 6\nc = a + b\nprint(c)",
       "options": ["8", "c", "a + b", "26"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "int-sum-ad12ed",
       "text": "What does this print?",
       "code": "a = 10\nb = 5\nc = a + b\nprint(c)",
       "options": ["15", "c", "a + b", "105"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "int-plus-one-f56b08",
       "text": "What does this print?",
       "code": "n = 10\nn = n + 1\nprint(n)",
       "options": ["11", "10", "n + 1", "n"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "int-plus-one-1951a8",
       "text": "What does this print?",
       "code": "n = 4\nn = n + 1\nprint(n)",
       "options": ["5", "4", "n + 1", "n"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "int-first-71489c",
@@ -530,7 +547,8 @@
         "guild = \"guild\"",
         "\"CyberStars\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "card-gap-652bbc",
@@ -538,7 +556,8 @@
       "code": "name = \"Ida\"\nlevel = 7\n___\nprint(f\"{name} is level {level} in {guild}\")",
       "output": "Ida is level 7 in Rockets",
       "options": ["guild = \"Rockets\"", "guild = Rockets", "guild = \"guild\"", "\"Rockets\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "card-gap-65c4f2",
@@ -546,21 +565,24 @@
       "code": "name = \"Ben\"\nlevel = 12\n___\nprint(f\"{name} is level {level} in {guild}\")",
       "output": "Ben is level 12 in Pirates",
       "options": ["guild = \"Pirates\"", "guild = Pirates", "guild = \"guild\"", "\"Pirates\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "comment-skip-325928",
       "text": "What does this print?",
       "code": "a = 1\na = a + 2\n# a = a + 3\nprint(a)",
       "options": ["3", "6", "1", "a"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132", "0213", "2013"]
     },
     {
       "id": "comment-skip-cc722f",
       "text": "What does this print?",
       "code": "a = 5\na = a + 10\n# a = a + 100\nprint(a)",
       "options": ["15", "115", "5", "a"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132", "0213", "2013"]
     },
     {
       "id": "comment-which-27149b",

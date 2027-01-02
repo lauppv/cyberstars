@@ -41,21 +41,24 @@
       "text": "What does this print?",
       "code": "age = 20\nhas_license = True\nif age >= 18 and has_license:\n    print(\"You can drive\")\nelse:\n    print(\"No driving yet\")",
       "options": ["You can drive", "No driving yet", "You can drive\nNo driving yet", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-and-d9c4aa",
       "text": "What does this print?",
       "code": "age = 16\nhas_license = True\nif age >= 18 and has_license:\n    print(\"You can drive\")\nelse:\n    print(\"No driving yet\")",
       "options": ["No driving yet", "You can drive", "You can drive\nNo driving yet", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-and-a02724",
       "text": "What does this print?",
       "code": "age = 20\nhas_license = False\nif age >= 18 and has_license:\n    print(\"You can drive\")\nelse:\n    print(\"No driving yet\")",
       "options": ["No driving yet", "You can drive", "You can drive\nNo driving yet", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-and-be9b4a",
@@ -67,7 +70,8 @@
         "The door opens\nThe door stays shut",
         "True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-and-0503fd",
@@ -79,7 +83,8 @@
         "The door opens\nThe door stays shut",
         "False"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-and-4db432",
@@ -91,21 +96,24 @@
         "The door opens\nThe door stays shut",
         "False"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-and-2177ea",
       "text": "What does this print?",
       "code": "fuel = 80\nengine_ok = True\nif fuel >= 50 and engine_ok:\n    print(\"Ready to launch\")\nelse:\n    print(\"Launch on hold\")",
       "options": ["Ready to launch", "Launch on hold", "Ready to launch\nLaunch on hold", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-and-32e8f5",
       "text": "What does this print?",
       "code": "fuel = 30\nengine_ok = False\nif fuel >= 50 and engine_ok:\n    print(\"Ready to launch\")\nelse:\n    print(\"Launch on hold\")",
       "options": ["Launch on hold", "Ready to launch", "Ready to launch\nLaunch on hold", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-or-470edf",
@@ -117,7 +125,8 @@
         "Welcome to the club\nAccess denied",
         "True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-or-2d406d",
@@ -129,7 +138,8 @@
         "Welcome to the club\nAccess denied",
         "False"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-or-2a9f8c",
@@ -141,28 +151,32 @@
         "Welcome to the club\nAccess denied",
         "True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-or-9d3af9",
       "text": "What does this print?",
       "code": "is_admin = False\nis_owner = False\nif is_admin or is_owner:\n    print(\"You can edit\")\nelse:\n    print(\"Read only\")",
       "options": ["Read only", "You can edit", "You can edit\nRead only", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-or-f9fc59",
       "text": "What does this print?",
       "code": "is_admin = False\nis_owner = True\nif is_admin or is_owner:\n    print(\"You can edit\")\nelse:\n    print(\"Read only\")",
       "options": ["You can edit", "Read only", "You can edit\nRead only", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-or-22da04",
       "text": "What does this print?",
       "code": "has_map = True\nhas_guide = True\nif has_map or has_guide:\n    print(\"You find the way\")\nelse:\n    print(\"You are lost\")",
       "options": ["You find the way", "You are lost", "You find the way\nYou are lost", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-not-436bea",
@@ -174,7 +188,8 @@
         "Please log in first\nWelcome back",
         "True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-not-576396",
@@ -186,21 +201,24 @@
         "Please log in first\nWelcome back",
         "False"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-not-cdc008",
       "text": "What does this print?",
       "code": "door_locked = True\nif not door_locked:\n    print(\"Come in\")\nelse:\n    print(\"Find the key\")",
       "options": ["Find the key", "Come in", "Come in\nFind the key", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-not-970249",
       "text": "What does this print?",
       "code": "door_locked = False\nif not door_locked:\n    print(\"Come in\")\nelse:\n    print(\"Find the key\")",
       "options": ["Come in", "Find the key", "Come in\nFind the key", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-flag-dbf6f4",
@@ -241,7 +259,8 @@
       "code": "has_ticket = True\nhas_id = False\nif has_ticket ___ has_id:\n    print(\"Board the ship\")\nelse:\n    print(\"Stay at the gate\")",
       "output": "Stay at the gate",
       "options": ["and", "or", "AND", "&&"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-gap-op-070571",
@@ -249,7 +268,8 @@
       "code": "has_ticket = False\nhas_id = True\nif has_ticket ___ has_id:\n    print(\"Board the ship\")\nelse:\n    print(\"Stay at the gate\")",
       "output": "Stay at the gate",
       "options": ["and", "or", "AND", "&&"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-gap-op-02f754",
@@ -257,7 +277,8 @@
       "code": "is_vip = False\nhas_invitation = True\nif is_vip ___ has_invitation:\n    print(\"Welcome to the club\")\nelse:\n    print(\"Access denied\")",
       "output": "Welcome to the club",
       "options": ["or", "and", "OR", "||"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-gap-op-12f245",
@@ -265,7 +286,8 @@
       "code": "is_weekend = True\nis_holiday = False\nif is_weekend ___ is_holiday:\n    print(\"No school today\")\nelse:\n    print(\"School day\")",
       "output": "No school today",
       "options": ["or", "and", "OR", "||"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-gap-op-ed4fa7",
@@ -273,7 +295,8 @@
       "code": "has_fuel = True\nhas_pilot = False\nif has_fuel ___ has_pilot:\n    print(\"Take off\")\nelse:\n    print(\"Stay on the ground\")",
       "output": "Stay on the ground",
       "options": ["and", "or", "AND", "&&"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-gap-op-b01de6",
@@ -281,7 +304,8 @@
       "code": "is_cold = False\nis_windy = True\nif is_cold ___ is_windy:\n    print(\"Wear a jacket\")\nelse:\n    print(\"A t-shirt is fine\")",
       "output": "Wear a jacket",
       "options": ["or", "and", "OR", "||"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-gap-bool-cc902e",
@@ -289,7 +313,8 @@
       "code": "is_online = ___\nif is_online:\n    print(\"Online\")\nelse:\n    print(\"Offline\")",
       "output": "Online",
       "options": ["True", "False", "true", "false"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-gap-bool-55fe2c",
@@ -297,7 +322,8 @@
       "code": "has_key = ___\nif has_key:\n    print(\"Door open\")\nelse:\n    print(\"Door locked\")",
       "output": "Door locked",
       "options": ["False", "True", "false", "\"False\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-gap-bool-aa34c0",
@@ -305,7 +331,8 @@
       "code": "game_over = ___\nif game_over:\n    print(\"Game over\")\nelse:\n    print(\"Keep playing\")",
       "output": "Keep playing",
       "options": ["False", "True", "false", "\"False\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-gap-bool-d6507f",
@@ -313,7 +340,8 @@
       "code": "shield_on = ___\nif shield_on:\n    print(\"Shield up\")\nelse:\n    print(\"Shield down\")",
       "output": "Shield up",
       "options": ["True", "False", "true", "false"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bo-gap-print-780df0",
@@ -389,7 +417,8 @@
         "if age >= 18 and not has_license:",
         "if age >= 18 and has_license"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-gap-if-2d9831",
@@ -402,7 +431,8 @@
         "if age >= 18 and not has_license:",
         "if age >= 18 and has_license"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-gap-if-196677",
@@ -415,7 +445,8 @@
         "if level < 5 and has_key:",
         "if level >= 5 and has_key"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-gap-if-84ea0c",
@@ -428,7 +459,8 @@
         "if fuel >= 50 and not engine_ok:",
         "if fuel >= 50 and engine_ok"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-which-op-4c5822",
@@ -440,7 +472,8 @@
         "has_ticket = True\nhas_id = True\nif has_ticket and has_id:\n    print(\"Board the ship\")\nelse:\n    print(\"Stay at the gate\")",
         "has_ticket = True\nhas_id = False\nif has_ticket and has_id:\n    print(\"Stay at the gate\")\nelse:\n    print(\"Board the ship\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-which-op-f95482",
@@ -452,7 +485,8 @@
         "is_vip = False\nhas_invitation = False\nif is_vip or has_invitation:\n    print(\"Welcome to the club\")\nelse:\n    print(\"Access denied\")",
         "is_vip = False\nhas_invitation = True\nif is_vip or has_invitation:\n    print(\"Access denied\")\nelse:\n    print(\"Welcome to the club\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-which-op-301811",
@@ -464,7 +498,8 @@
         "has_fuel = True\nhas_pilot = True\nif has_fuel and has_pilot:\n    print(\"Take off\")\nelse:\n    print(\"Stay on the ground\")",
         "has_fuel = False\nhas_pilot = True\nif has_fuel and has_pilot:\n    print(\"Stay on the ground\")\nelse:\n    print(\"Take off\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-which-op-203f11",
@@ -476,7 +511,8 @@
         "is_weekend = False\nis_holiday = False\nif is_weekend or is_holiday:\n    print(\"No school today\")\nelse:\n    print(\"School day\")",
         "is_weekend = False\nis_holiday = True\nif is_weekend or is_holiday:\n    print(\"School day\")\nelse:\n    print(\"No school today\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-which-op-3cec62",
@@ -488,7 +524,8 @@
         "is_admin = False\nis_owner = False\nif is_admin or is_owner:\n    print(\"You can edit\")\nelse:\n    print(\"Read only\")",
         "is_admin = True\nis_owner = False\nif is_admin or is_owner:\n    print(\"Read only\")\nelse:\n    print(\"You can edit\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "bo-which-op-4a61a7",
@@ -500,7 +537,8 @@
         "is_cold = True\nis_windy = True\nif is_cold and is_windy:\n    print(\"Wear a jacket\")\nelse:\n    print(\"A t-shirt is fine\")",
         "is_cold = True\nis_windy = False\nif is_cold and is_windy:\n    print(\"A t-shirt is fine\")\nelse:\n    print(\"Wear a jacket\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bo-which-print-da7b7b",

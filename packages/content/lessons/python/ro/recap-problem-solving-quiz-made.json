@@ -63,7 +63,8 @@
         "pornitestenavigatiedesistemul",
         "tinrop etse eitagivan ed lumetsis"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-reverse-words-eb3263",
@@ -75,21 +76,24 @@
         "urmatorsectorulscaneaza",
         "rotamru lurotces azaenacs"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-filter-bf1a2d",
       "text": "Ce afișează?",
       "code": "citiri = [45, 82, 96, 38, 91]\namplificate = [min(r + 5, 100) for r in citiri if r >= 50]\nprint(amplificate)\nprint(len(amplificate))",
       "options": ["[87, 100, 96]\n3", "[87, 101, 96]\n3", "[50, 43]\n2", "[100, 101, 100]\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-filter-ec3271",
       "text": "Ce afișează?",
       "code": "citiri = [70, 20, 99, 60]\namplificate = [min(r + 10, 100) for r in citiri if r >= 60]\nprint(amplificate)\nprint(len(amplificate))",
       "options": ["[80, 100, 70]\n3", "[80, 100]\n2", "[80, 109, 70]\n3", "[30]\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-pairs-2ba469",
@@ -139,7 +143,8 @@
         "text = \"Cod 7B!\"\nrezultat = \"\"\nfor caracter in text:\n    if not caracter.isalpha():\n        rezultat += caracter.lower()\nprint(rezultat)",
         "text = \"Cod 7B!\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.islower():\n        rezultat += caracter.lower()\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-951620",
@@ -151,7 +156,8 @@
         "text = \"R2 D2\"\nrezultat = \"\"\nfor caracter in text:\n    if not caracter.isalpha():\n        rezultat += caracter.lower()\nprint(rezultat)",
         "text = \"R2 D2\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.islower():\n        rezultat += caracter.lower()\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-cc5f9f",
@@ -163,7 +169,8 @@
         "text = \"Marte 3X\"\nrezultat = \"\"\nfor caracter in text:\n    if not caracter.isalpha():\n        rezultat += caracter.lower()\nprint(rezultat)",
         "text = \"Marte 3X\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.islower():\n        rezultat += caracter.lower()\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-a2e9d7",
@@ -175,7 +182,8 @@
         "text = \"Hai 5 Ok\"\nrezultat = \"\"\nfor caracter in text:\n    if not caracter.isalpha():\n        rezultat += caracter.lower()\nprint(rezultat)",
         "text = \"Hai 5 Ok\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.islower():\n        rezultat += caracter.lower()\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-da45b8",
@@ -187,7 +195,8 @@
         "text = \"Zona 51A\"\nrezultat = \"\"\nfor caracter in text:\n    if not caracter.isalpha():\n        rezultat += caracter.lower()\nprint(rezultat)",
         "text = \"Zona 51A\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.islower():\n        rezultat += caracter.lower()\nprint(rezultat)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-reverse-9ed6b7",
@@ -199,7 +208,8 @@
         "propozitie = \"alerta rosie acum\"\ncuvinte = propozitie.split(\" \")\nprint(\" \".join(cuvinte))",
         "propozitie = \"alerta rosie acum\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-ab7614",
@@ -211,7 +221,8 @@
         "propozitie = \"corpul navei e intact\"\ncuvinte = propozitie.split(\" \")\nprint(\" \".join(cuvinte))",
         "propozitie = \"corpul navei e intact\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-d97330",
@@ -223,7 +234,8 @@
         "propozitie = \"combustibil putin\"\ncuvinte = propozitie.split(\" \")\nprint(\" \".join(cuvinte))",
         "propozitie = \"combustibil putin\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-d5f413",
@@ -235,7 +247,8 @@
         "propozitie = \"andocare la poarta doi\"\ncuvinte = propozitie.split(\" \")\nprint(\" \".join(cuvinte))",
         "propozitie = \"andocare la poarta doi\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-98c0b9",
@@ -247,7 +260,8 @@
         "propozitie = \"radioul tace\"\ncuvinte = propozitie.split(\" \")\nprint(\" \".join(cuvinte))",
         "propozitie = \"radioul tace\"\ncuvinte = propozitie.split(\" \")\nprint(\"\".join(cuvinte[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-gap-move-5ef9d9",
@@ -300,7 +314,8 @@
         "return propozitie[::-1]",
         "return \"\".join(cuvinte[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-gap-join-0f1c05",
@@ -313,7 +328,8 @@
         "return propozitie[::-1]",
         "return \"\".join(cuvinte[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-gap-join-ef5ff0",
@@ -326,7 +342,8 @@
         "return propozitie[::-1]",
         "return \"\".join(cuvinte[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-gap-join-67e210",
@@ -339,7 +356,8 @@
         "return propozitie[::-1]",
         "return \"\".join(cuvinte[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-val-right-d164e7",
@@ -387,7 +405,8 @@
       "code": "text = \"R2D2 go\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.___():\n        rezultat += caracter\nprint(rezultat)",
       "output": "RDgo",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-val-method-b50dff",
@@ -395,7 +414,8 @@
       "code": "text = \"Area 51b\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.___():\n        rezultat += caracter\nprint(rezultat)",
       "output": "51",
       "options": ["isdigit", "isalpha", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-val-method-795cdc",
@@ -403,7 +423,8 @@
       "code": "text = \"Mars7x\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.___():\n        rezultat += caracter\nprint(rezultat)",
       "output": "arsx",
       "options": ["islower", "isalpha", "isdigit", "isupper"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-val-method-fad728",
@@ -411,7 +432,8 @@
       "code": "text = \"abC9De\"\nrezultat = \"\"\nfor caracter in text:\n    if caracter.___():\n        rezultat += caracter\nprint(rezultat)",
       "output": "CD",
       "options": ["isupper", "isalpha", "isdigit", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-bad-clean-f78f29",

@@ -6,21 +6,24 @@
       "text": "What does this print?",
       "code": "shield = 100\n\ndef boost():\n    shield = 200\n    print(shield)\n\nboost()\nprint(shield)",
       "options": ["200\n100", "100\n200", "100\n100", "200"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-local-4f67fe",
       "text": "What does this print?",
       "code": "health = 80\n\ndef heal():\n    health = 50\n    print(health)\n\nheal()\nprint(health)",
       "options": ["50\n80", "80\n50", "80\n80", "50"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-local-285d5d",
       "text": "What does this print?",
       "code": "fuel = 30\n\ndef refuel():\n    fuel = 90\n    print(fuel)\n\nrefuel()\nprint(fuel)",
       "options": ["90\n30", "30\n90", "30\n30", "90"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-read-a4e001",
@@ -32,7 +35,8 @@
         "Shield: {shield}\nShield: {shield}",
         "Shield: 40"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "120345"]
     },
     {
       "id": "sc-read-e502b5",
@@ -44,7 +48,8 @@
         "Health: {health}\nHealth: {health}",
         "Health: 65"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "120345"]
     },
     {
       "id": "sc-read-4b7bc1",
@@ -56,7 +61,8 @@
         "Fuel: {fuel}\nFuel: {fuel}",
         "Fuel: 75"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "120345"]
     },
     {
       "id": "sc-store-c16390",
@@ -159,7 +165,8 @@
         "def boost(level):\n    print(level * 2)\n\nshield = 100\nprint(f\"Before: {shield}\")\nshield = boost(shield)\nprint(f\"After: {shield}\")",
         "def boost(level):\n    level = level * 2\n\nshield = 100\nprint(f\"Before: {shield}\")\nshield = boost(shield)\nprint(f\"After: {shield}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "201345", "230145"]
     },
     {
       "id": "sc-which-store-3d5f26",
@@ -171,7 +178,8 @@
         "def heal(hp):\n    print(hp * 2)\n\nhealth = 40\nprint(f\"Before: {health}\")\nhealth = heal(health)\nprint(f\"After: {health}\")",
         "def heal(hp):\n    hp = hp * 2\n\nhealth = 40\nprint(f\"Before: {health}\")\nhealth = heal(health)\nprint(f\"After: {health}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "201345", "230145"]
     },
     {
       "id": "sc-which-store-b4b20e",
@@ -183,7 +191,8 @@
         "def refuel(tank):\n    print(tank * 2)\n\nfuel = 35\nprint(f\"Before: {fuel}\")\nfuel = refuel(fuel)\nprint(f\"After: {fuel}\")",
         "def refuel(tank):\n    tank = tank * 2\n\nfuel = 35\nprint(f\"Before: {fuel}\")\nfuel = refuel(fuel)\nprint(f\"After: {fuel}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "201345", "230145"]
     },
     {
       "id": "sc-which-store-25398a",
@@ -195,7 +204,8 @@
         "def reload(clip):\n    print(clip * 2)\n\nammo = 6\nprint(f\"Before: {ammo}\")\nammo = reload(ammo)\nprint(f\"After: {ammo}\")",
         "def reload(clip):\n    clip = clip * 2\n\nammo = 6\nprint(f\"Before: {ammo}\")\nammo = reload(ammo)\nprint(f\"After: {ammo}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "201345", "230145"]
     },
     {
       "id": "sc-which-local-1056e1",
@@ -207,7 +217,8 @@
         "x = 2\n\ndef f():\n    x = 2\n    print(f\"Inside: {x}\")\n\nf()\nprint(f\"Outside: {x}\")",
         "x = 1\n\ndef f():\n    x = 2\n    print(f\"Inside: {x}\")\n\nprint(f\"Outside: {x}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-which-local-42dd85",
@@ -219,7 +230,8 @@
         "speed = 90\n\ndef race():\n    speed = 90\n    print(f\"Inside: {speed}\")\n\nrace()\nprint(f\"Outside: {speed}\")",
         "speed = 60\n\ndef race():\n    speed = 90\n    print(f\"Inside: {speed}\")\n\nprint(f\"Outside: {speed}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-which-local-6384af",
@@ -231,7 +243,8 @@
         "level = 7\n\ndef cheat():\n    level = 7\n    print(f\"Inside: {level}\")\n\ncheat()\nprint(f\"Outside: {level}\")",
         "level = 3\n\ndef cheat():\n    level = 7\n    print(f\"Inside: {level}\")\n\nprint(f\"Outside: {level}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-which-local-fed3f1",
@@ -243,7 +256,8 @@
         "gold = 500\n\ndef dream():\n    gold = 500\n    print(f\"Inside: {gold}\")\n\ndream()\nprint(f\"Outside: {gold}\")",
         "gold = 15\n\ndef dream():\n    gold = 500\n    print(f\"Inside: {gold}\")\n\nprint(f\"Outside: {gold}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-gap-store-19c14f",
@@ -256,7 +270,8 @@
         "level = boost(shield)",
         "shield = level * 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-gap-store-1a9bf9",
@@ -264,7 +279,8 @@
       "code": "def triple(n):\n    return n * 3\n\ncoins = 7\n___\nprint(coins)",
       "output": "21",
       "options": ["coins = triple(coins)", "triple(coins)", "n = triple(coins)", "coins = n * 3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-gap-store-b5b638",
@@ -277,7 +293,8 @@
         "hp = double(health)",
         "health = hp * 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-gap-store-a79546",
@@ -290,7 +307,8 @@
         "size = scale(width)",
         "width = size * 10"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-gap-return-2ee10b",
@@ -298,7 +316,8 @@
       "code": "def take_damage(hp):\n    hp = hp - 10\n    ___\n\nhealth = 100\nhealth = take_damage(health)\nprint(health)",
       "output": "90",
       "options": ["return hp", "print(hp)", "return health", "health = hp"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "301245"]
     },
     {
       "id": "sc-gap-return-5fbf01",
@@ -306,7 +325,8 @@
       "code": "def add_points(pts):\n    pts = pts + 15\n    ___\n\nscore = 40\nscore = add_points(score)\nprint(score)",
       "output": "55",
       "options": ["return pts", "print(pts)", "return score", "score = pts"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "301245"]
     },
     {
       "id": "sc-gap-return-2ffadd",
@@ -314,7 +334,8 @@
       "code": "def burn(tank):\n    tank = tank - 25\n    ___\n\nfuel = 60\nfuel = burn(fuel)\nprint(fuel)",
       "output": "35",
       "options": ["return tank", "print(tank)", "return fuel", "fuel = tank"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "301245"]
     },
     {
       "id": "sc-gap-return-e04f90",
@@ -322,7 +343,8 @@
       "code": "def grow(size):\n    size = size * 3\n    ___\n\ncrowd = 9\ncrowd = grow(crowd)\nprint(crowd)",
       "output": "27",
       "options": ["return size", "print(size)", "return crowd", "crowd = size"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "301245"]
     },
     {
       "id": "sc-gap-def-002b56",
@@ -330,7 +352,8 @@
       "code": "___\n    return shield * 2\n\nprint(boost(100))",
       "output": "200",
       "options": ["def boost(shield):", "def boost():", "def shield(boost):", "def boost(100):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sc-gap-def-5ad3c5",
@@ -338,7 +361,8 @@
       "code": "___\n    return hp + 30\n\nprint(heal(45))",
       "output": "75",
       "options": ["def heal(hp):", "def heal():", "def hp(heal):", "def heal(45):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sc-gap-def-b49ccb",
@@ -346,7 +370,8 @@
       "code": "___\n    return money - 12\n\nprint(spend(50))",
       "output": "38",
       "options": ["def spend(money):", "def spend():", "def money(spend):", "def spend(50):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sc-gap-def-82be70",
@@ -354,7 +379,8 @@
       "code": "___\n    return loot / 4\n\nprint(split(10))",
       "output": "2.5",
       "options": ["def split(loot):", "def split():", "def loot(split):", "def split(10):"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sc-val-arg-16b916",
@@ -362,7 +388,8 @@
       "code": "def boost(level):\n    return level * 2\n\nshield = 100\nprint(boost(___))\nprint(shield)",
       "output": "200\n100",
       "options": ["shield", "level", "\"shield\"", "boost"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-arg-af1b5a",
@@ -370,7 +397,8 @@
       "code": "def double(n):\n    return n * 2\n\ncoins = 13\nprint(double(___))\nprint(coins)",
       "output": "26\n13",
       "options": ["coins", "n", "\"coins\"", "double"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-arg-ff71c2",
@@ -378,7 +406,8 @@
       "code": "def heal(hp):\n    return hp * 2\n\nhealth = 35\nprint(heal(___))\nprint(health)",
       "output": "70\n35",
       "options": ["health", "hp", "\"health\"", "heal"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-arg-6d1943",
@@ -386,7 +415,8 @@
       "code": "def twice(x):\n    return x * 2\n\nlaps = 4\nprint(twice(___))\nprint(laps)",
       "output": "8\n4",
       "options": ["laps", "x", "\"laps\"", "twice"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-store-029c3b",
@@ -394,7 +424,8 @@
       "code": "def heal(hp):\n    return hp + 20\n\nhealth = 60\n___ = heal(health)\nprint(health)",
       "output": "80",
       "options": ["health", "hp", "result", "heal"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-store-dadc9b",
@@ -402,7 +433,8 @@
       "code": "def refuel(tank):\n    return tank + 50\n\nfuel = 15\n___ = refuel(fuel)\nprint(fuel)",
       "output": "65",
       "options": ["fuel", "tank", "result", "refuel"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-store-2b9912",
@@ -410,7 +442,8 @@
       "code": "def reload(clip):\n    return clip + 6\n\nammo = 2\n___ = reload(ammo)\nprint(ammo)",
       "output": "8",
       "options": ["ammo", "clip", "result", "reload"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-store-18f7d1",
@@ -418,7 +451,8 @@
       "code": "def level_up(lv):\n    return lv + 1\n\nlevel = 9\n___ = level_up(level)\nprint(level)",
       "output": "10",
       "options": ["level", "lv", "result", "level_up"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "20134"]
     },
     {
       "id": "sc-val-ret-202538",
@@ -426,7 +460,8 @@
       "code": "total = 0\n\ndef times_ten(n):\n    total = n * 10\n    return ___\n\nprint(times_ten(7))\nprint(total)",
       "output": "70\n0",
       "options": ["total", "n", "0", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-val-ret-f921c9",
@@ -434,7 +469,8 @@
       "code": "fence = 1\n\ndef fence_for(side):\n    fence = side * 4\n    return ___\n\nprint(fence_for(4))\nprint(fence)",
       "output": "16\n1",
       "options": ["fence", "side", "1", "\"fence\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-val-ret-a373ab",
@@ -442,7 +478,8 @@
       "code": "cost = 5\n\ndef price_of(items):\n    cost = items * 3\n    return ___\n\nprint(price_of(8))\nprint(cost)",
       "output": "24\n5",
       "options": ["cost", "items", "5", "\"cost\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-val-ret-35c870",
@@ -450,7 +487,8 @@
       "code": "damage = 2\n\ndef hit(power):\n    damage = power * 5\n    return ___\n\nprint(hit(6))\nprint(damage)",
       "output": "30\n2",
       "options": ["damage", "power", "2", "\"damage\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "123045", "123405"]
     },
     {
       "id": "sc-bad-def-aac625",

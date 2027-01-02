@@ -11,7 +11,8 @@
         "Take a sweater\nA t-shirt is enough",
         "True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-branch-eea487",
@@ -23,56 +24,64 @@
         "Take a sweater\nA t-shirt is enough",
         "False"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-branch-b7a9a9",
       "text": "What does this print?",
       "code": "score = 50\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
       "options": ["Pass", "Fail", "Pass\nFail", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-branch-c0bca8",
       "text": "What does this print?",
       "code": "score = 49\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
       "options": ["Fail", "Pass", "Pass\nFail", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-branch-cc886f",
       "text": "What does this print?",
       "code": "fuel = 1000\nif fuel > 1000:\n    print(\"Danger\")\nelse:\n    print(\"Stable\")",
       "options": ["Stable", "Danger", "Danger\nStable", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-equal-86192f",
       "text": "What does this print?",
       "code": "stars = 3\nif stars == 3:\n    print(\"Full score\")\nelse:\n    print(\"Not yet\")",
       "options": ["Full score", "Not yet", "Full score\nNot yet", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-equal-583e93",
       "text": "What does this print?",
       "code": "lives = 0\nif lives == 0:\n    print(\"Game over\")\nelse:\n    print(\"Keep playing\")",
       "options": ["Game over", "Keep playing", "Game over\nKeep playing", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-equal-219b0a",
       "text": "What does this print?",
       "code": "lives = 3\nif lives == 0:\n    print(\"Game over\")\nelse:\n    print(\"Keep playing\")",
       "options": ["Keep playing", "Game over", "Game over\nKeep playing", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-equal-1f9621",
       "text": "What does this print?",
       "code": "code = 1111\nif code == 1234:\n    print(\"Door open\")\nelse:\n    print(\"Door locked\")",
       "options": ["Door locked", "Door open", "Door open\nDoor locked", "False"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-online-2cfab4",
@@ -84,7 +93,8 @@
         "Tommy is playing\nTommy is offline",
         "True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ie-online-f88f30",
@@ -96,14 +106,16 @@
         "Lance is playing\nLance is offline",
         "False"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ie-online-ddebee",
       "text": "What does this print?",
       "code": "user = \"Ida\"\nonline = True\nif online == True:\n    print(f\"{user} is playing\")\nelse:\n    print(f\"{user} is offline\")",
       "options": ["Ida is playing", "Ida is offline", "Ida is playing\nIda is offline", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ie-gap-op-84d0c7",
@@ -111,7 +123,8 @@
       "code": "temperature = 14\nif temperature ___ 15:\n    print(\"Take a sweater\")\nelse:\n    print(\"A t-shirt is enough\")",
       "output": "Take a sweater",
       "options": ["<", "=", ">", ">="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-op-eee204",
@@ -119,7 +132,8 @@
       "code": "score = 50\nif score ___ 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
       "output": "Pass",
       "options": [">=", "=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-op-7f1b3d",
@@ -127,7 +141,8 @@
       "code": "fuel = 1001\nif fuel ___ 1000:\n    print(\"Danger\")\nelse:\n    print(\"Stable\")",
       "output": "Danger",
       "options": [">", "=", "<", "<="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-op-45c5e5",
@@ -135,7 +150,8 @@
       "code": "age = 18\nif age ___ 18:\n    print(\"Not yet\")\nelse:\n    print(\"You can vote\")",
       "output": "You can vote",
       "options": ["<", "=", "<=", ">="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-op-0e5c2c",
@@ -143,7 +159,8 @@
       "code": "speed = 100\nif speed ___ 100:\n    print(\"Good speed\")\nelse:\n    print(\"Slow down\")",
       "output": "Good speed",
       "options": ["<=", "=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-op-96a66e",
@@ -151,7 +168,8 @@
       "code": "points = 75\nif points ___ 75:\n    print(\"New record\")\nelse:\n    print(\"Try again\")",
       "output": "New record",
       "options": ["==", "=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-bad-colon-9ea2fc",
@@ -296,7 +314,8 @@
         "score = 50\nif score < 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
         "score = 50\nif score >= 50:\n    print(\"Fail\")\nelse:\n    print(\"Pass\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-which-edge-f41afe",
@@ -308,7 +327,8 @@
         "age = 18\nif age < 18:\n    print(\"You can vote\")\nelse:\n    print(\"Not yet\")",
         "age = 18\nif age >= 18:\n    print(\"Not yet\")\nelse:\n    print(\"You can vote\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-which-edge-bb8288",
@@ -320,7 +340,8 @@
         "fuel = 1000\nif fuel < 1000:\n    print(\"Danger\")\nelse:\n    print(\"Stable\")",
         "fuel = 1000\nif fuel >= 1000:\n    print(\"Stable\")\nelse:\n    print(\"Danger\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-else-c17527",
@@ -328,7 +349,8 @@
       "code": "temperature = 20\nif temperature < 15:\n    print(\"Take a sweater\")\n___\n    print(\"A t-shirt is enough\")",
       "output": "A t-shirt is enough",
       "options": ["else:", "else", "if:", "else temperature < 15:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-else-0a552c",
@@ -336,7 +358,8 @@
       "code": "score = 80\nif score < 50:\n    print(\"Fail\")\n___\n    print(\"Pass\")",
       "output": "Pass",
       "options": ["else:", "else", "if:", "else score < 50:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-else-156f8a",
@@ -344,7 +367,8 @@
       "code": "speed = 120\nif speed < 100:\n    print(\"Good speed\")\n___\n    print(\"Slow down\")",
       "output": "Slow down",
       "options": ["else:", "else", "if:", "else speed < 100:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-gap-else-efd886",
@@ -352,28 +376,32 @@
       "code": "age = 30\nif age < 18:\n    print(\"Not yet\")\n___\n    print(\"You can vote\")",
       "output": "You can vote",
       "options": ["else:", "else", "if:", "else age < 18:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-two-ifs-f18980",
       "text": "What does this print?",
       "code": "x = 20\nif x > 10:\n    print(\"Warm\")\nif x > 15:\n    print(\"Hot\")",
       "options": ["Warm\nHot", "Warm", "Hot", "Warm\nWarm"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "03214"]
     },
     {
       "id": "ie-two-ifs-cf4377",
       "text": "What does this print?",
       "code": "x = 16\nif x > 10:\n    print(\"Warm\")\nif x > 15:\n    print(\"Hot\")",
       "options": ["Warm\nHot", "Warm", "Hot", "Warm\nWarm"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "03214"]
     },
     {
       "id": "ie-two-ifs-33eb45",
       "text": "What does this print?",
       "code": "x = 101\nif x > 50:\n    print(\"Fast\")\nif x > 100:\n    print(\"Too fast\")",
       "options": ["Fast\nToo fast", "Fast", "Too fast", "Fast\nFast"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "03214"]
     },
     {
       "id": "ie-reactor-e47eba",
@@ -385,7 +413,8 @@
         "Danger: reactor at 1200 degrees - shutting down\nReactor stable at 1200 degrees",
         "Reactor stable at 1200 degrees"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-reactor-516098",
@@ -397,7 +426,8 @@
         "Danger: reactor at 800 degrees - shutting down\nReactor stable at 800 degrees",
         "Danger: reactor at 800 degrees - shutting down"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-reactor-1439e3",
@@ -409,7 +439,8 @@
         "Reactor stable at {temperature} degrees",
         "Danger: reactor at 1000 degrees - shutting down\nReactor stable at 1000 degrees"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ie-condition-19c784",
@@ -444,21 +475,24 @@
       "text": "What does this print?",
       "code": "temperature = 990\ntemperature = temperature + 20\nif temperature > 1000:\n    print(\"Danger\")\nelse:\n    print(\"Stable\")",
       "options": ["Danger", "Stable", "1010", "Danger\nStable"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "025431"]
     },
     {
       "id": "ie-update-9d9df1",
       "text": "What does this print?",
       "code": "score = 45\nscore = score + 10\nif score > 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
       "options": ["Pass", "Fail", "55", "Pass\nFail"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "025431"]
     },
     {
       "id": "ie-update-fb6c86",
       "text": "What does this print?",
       "code": "points = 95\npoints = points + 10\nif points > 100:\n    print(\"New record\")\nelse:\n    print(\"Try again\")",
       "options": ["New record", "Try again", "105", "New record\nTry again"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "025431"]
     },
     {
       "id": "ie-no-else-ef55a3",
@@ -470,14 +504,16 @@
         "Slow down\nSlow down",
         "Slow down\nDrive on\nSlow down"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ie-no-else-65e1e5",
       "text": "What does this print?",
       "code": "speed = 80\nif speed > 100:\n    print(\"Slow down\")\nprint(\"Drive on\")",
       "options": ["Drive on", "Slow down\nDrive on", "Slow down", "Drive on\nSlow down"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0312", "3012"]
     },
     {
       "id": "ie-no-else-257792",
@@ -489,7 +525,8 @@
         "New record\nNew record",
         "New record\nGame over\nNew record"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ie-bad-true-a70919",

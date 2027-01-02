@@ -62,7 +62,8 @@
       "code": "print(\"Pe locuri\")\n___\nprint(\"Start\")",
       "output": "Pe locuri\nFiti gata\nStart",
       "options": ["print(\"Fiti gata\")", "print(Fiti gata)", "print(\"Start\")", "\"Fiti gata\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-line-62a0d5",
@@ -70,7 +71,8 @@
       "code": "print(\"Unu\")\n___\nprint(\"Trei\")",
       "output": "Unu\nDoi\nTrei",
       "options": ["print(\"Doi\")", "print(Doi)", "print(\"Trei\")", "\"Doi\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-line-cb16db",
@@ -78,7 +80,8 @@
       "code": "print(\"Rosu\")\n___\nprint(\"Albastru\")",
       "output": "Rosu\nVerde\nAlbastru",
       "options": ["print(\"Verde\")", "print(Verde)", "print(\"Albastru\")", "\"Verde\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-value-ce9eed",
@@ -140,14 +143,16 @@
         "Trezirea\nMicul dejun\nSpalatul pe dinti",
         "Spalatul pe dinti\nMicul dejun"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "three-lines-5dc3b6",
       "text": "Ce afișează programul?",
       "code": "print(\"3\")\nprint(\"2\")\nprint(\"1\")",
       "options": ["3\n2\n1", "2\n3\n1", "3\n1\n2", "2\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "three-lines-1fea6d",
@@ -159,7 +164,8 @@
         "Rosu\nVerde\nGalben",
         "Galben\nVerde"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "one-line-5d104e",
@@ -247,7 +253,8 @@
       "code": "print(\"Cioc cioc\")\nprint(\"Cine e?\")\n___",
       "output": "Cioc cioc\nCine e?\nPython",
       "options": ["print(\"Python\")", "print(Python)", "print \"Python\"", "print(\"Cine e?\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-last-fee320",
@@ -260,7 +267,8 @@
         "print \"Miercuri\"",
         "print(\"Marti\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gap-last-742254",
@@ -268,7 +276,8 @@
       "code": "print(\"Inceput\")\nprint(\"Mijloc\")\n___",
       "output": "Inceput\nMijloc\nSfarsit",
       "options": ["print(\"Sfarsit\")", "print(Sfarsit)", "print \"Sfarsit\"", "print(\"Mijloc\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bad-quote-78eb33",
@@ -335,14 +344,16 @@
       "text": "Ce afișează?",
       "code": "Kent = \"Booooo\"\nnume = Kent\nprint(nume)",
       "options": ["Booooo", "Kent", "nume", "Kent Booooo"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "var-kent-fbc119",
       "text": "Ce afișează?",
       "code": "Lance = \"Salutare\"\nnume = Lance\nprint(nume)",
       "options": ["Salutare", "Lance", "nume", "Lance Salutare"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "var-again-1d0c78",
@@ -364,7 +375,8 @@
       "code": "nume = \"Shadow\"\nprint(nume)\n___\nprint(nume)",
       "output": "Shadow\nJess",
       "options": ["nume = \"Jess\"", "nume = Jess", "print(\"Jess\")", "\"Jess\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "var-swap-1df4ca",
@@ -372,35 +384,40 @@
       "code": "nume = \"Lance\"\nprint(nume)\n___\nprint(nume)",
       "output": "Lance\nPaul",
       "options": ["nume = \"Paul\"", "nume = Paul", "print(\"Paul\")", "\"Paul\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "int-sum-97a50f",
       "text": "Ce afișează?",
       "code": "a = 2\nb = 6\nc = a + b\nprint(c)",
       "options": ["8", "c", "a + b", "26"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "int-sum-ad12ed",
       "text": "Ce afișează?",
       "code": "a = 10\nb = 5\nc = a + b\nprint(c)",
       "options": ["15", "c", "a + b", "105"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "int-plus-one-f56b08",
       "text": "Ce afișează?",
       "code": "n = 10\nn = n + 1\nprint(n)",
       "options": ["11", "10", "n + 1", "n"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "int-plus-one-1951a8",
       "text": "Ce afișează?",
       "code": "n = 4\nn = n + 1\nprint(n)",
       "options": ["5", "4", "n + 1", "n"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "int-first-71489c",
@@ -540,7 +557,8 @@
         "breasla = \"breasla\"",
         "\"CyberStars\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "card-gap-652bbc",
@@ -553,7 +571,8 @@
         "breasla = \"breasla\"",
         "\"Rachetele\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "card-gap-65c4f2",
@@ -566,21 +585,24 @@
         "breasla = \"breasla\"",
         "\"Piratii\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "comment-skip-325928",
       "text": "Ce afișează?",
       "code": "a = 1\na = a + 2\n# a = a + 3\nprint(a)",
       "options": ["3", "6", "1", "a"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132", "0213", "2013"]
     },
     {
       "id": "comment-skip-cc722f",
       "text": "Ce afișează?",
       "code": "a = 5\na = a + 10\n# a = a + 100\nprint(a)",
       "options": ["15", "115", "5", "a"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132", "0213", "2013"]
     },
     {
       "id": "comment-which-27149b",

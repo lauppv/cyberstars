@@ -11,14 +11,16 @@
         "0\n1\n2\n3\n4",
         "0\n1\n2\n3\n4\n5\n6\n7\n8\n9"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-break-38bb7a",
       "text": "What does this print?",
       "code": "for i in range(1, 8):\n    if i == 5:\n        break\n    print(i)",
       "options": ["1\n2\n3\n4", "1\n2\n3\n4\n6\n7", "1\n2\n3\n4\n5", "1\n2\n3\n4\n5\n6\n7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-break-84108a",
@@ -30,56 +32,64 @@
         "3\n4\n5\n6",
         "3\n4\n5\n6\n7\n8\n9\n10\n11"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-continue-78bfc7",
       "text": "What does this print?",
       "code": "for i in range(0, 6):\n    if i == 3:\n        continue\n    print(i)",
       "options": ["0\n1\n2\n4\n5", "0\n1\n2", "0\n1\n2\n3\n4\n5", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-continue-3d1480",
       "text": "What does this print?",
       "code": "for i in range(1, 7):\n    if i == 2:\n        continue\n    print(i)",
       "options": ["1\n3\n4\n5\n6", "1", "1\n2\n3\n4\n5\n6", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-continue-f6ff85",
       "text": "What does this print?",
       "code": "for i in range(4, 9):\n    if i == 6:\n        continue\n    print(i)",
       "options": ["4\n5\n7\n8", "4\n5", "4\n5\n6\n7\n8", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-even-82c218",
       "text": "What does this print?",
       "code": "for i in range(0, 9):\n    if i % 2 != 0:\n        continue\n    print(i)",
       "options": ["0\n2\n4\n6\n8", "1\n3\n5\n7", "0", "0\n1\n2\n3\n4\n5\n6\n7\n8"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-even-3f1b36",
       "text": "What does this print?",
       "code": "for i in range(2, 11):\n    if i % 2 != 0:\n        continue\n    print(i)",
       "options": ["2\n4\n6\n8\n10", "3\n5\n7\n9", "2", "2\n3\n4\n5\n6\n7\n8\n9\n10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-even-7c086a",
       "text": "What does this print?",
       "code": "for i in range(1, 10):\n    if i % 2 == 0:\n        continue\n    print(i)",
       "options": ["1\n3\n5\n7\n9", "2\n4\n6\n8", "1", "1\n2\n3\n4\n5\n6\n7\n8\n9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-even-14aa21",
       "text": "What does this print?",
       "code": "for i in range(3, 12):\n    if i % 2 == 0:\n        continue\n    print(i)",
       "options": ["3\n5\n7\n9\n11", "4\n6\n8\n10", "3", "3\n4\n5\n6\n7\n8\n9\n10\n11"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-scan-b012ea",
@@ -91,7 +101,8 @@
         "Scanning sector 1...\nScanning sector 2...\nSignal found in sector 3!\nScanning sector 4...\nScanning sector 5...\nScanning sector 6...",
         "Signal found in sector 1!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bc-scan-06ed37",
@@ -103,7 +114,8 @@
         "Checking planet 1...\nChecking planet 2...\nChecking planet 3...\nBase found on planet 4!\nChecking planet 5...",
         "Base found on planet 1!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bc-scan-457740",
@@ -115,7 +127,8 @@
         "Searching room 1...\nKey found in room 2!\nSearching room 3...\nSearching room 4...\nSearching room 5...\nSearching room 6...\nSearching room 7...",
         "Key found in room 1!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bc-while-true-63d805",
@@ -174,42 +187,48 @@
       "text": "What does this print?",
       "code": "total = 0\nfor i in range(1, 10):\n    if i == 4:\n        break\n    total = total + i\nprint(total)",
       "options": ["6", "41", "45", "1\n3\n6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bc-sum-3c6cd5",
       "text": "What does this print?",
       "code": "points = 0\nfor i in range(1, 8):\n    if i == 5:\n        break\n    points = points + i\nprint(points)",
       "options": ["10", "23", "28", "1\n3\n6\n10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bc-sum-9fcbb6",
       "text": "What does this print?",
       "code": "energy = 0\nfor i in range(1, 7):\n    if i == 3:\n        break\n    energy = energy + i\nprint(energy)",
       "options": ["3", "18", "21", "1\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bc-sum-634337",
       "text": "What does this print?",
       "code": "score = 0\nfor i in range(1, 12):\n    if i == 6:\n        break\n    score = score + i\nprint(score)",
       "options": ["15", "60", "66", "1\n3\n6\n10\n15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bc-count-5b4e04",
       "text": "What does this print?",
       "code": "count = 0\nfor i in range(2, 10):\n    if i == 4:\n        continue\n    count = count + 1\nprint(count)",
       "options": ["7", "2", "8", "9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bc-count-020d02",
       "text": "What does this print?",
       "code": "count = 0\nfor i in range(5, 12):\n    if i == 7:\n        continue\n    count = count + 1\nprint(count)",
       "options": ["6", "2", "7", "11"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bc-which-break-e0fdc8",
@@ -221,7 +240,8 @@
         "for i in range(1, 8):\n    if i == 5:\n        break\n    print(i)",
         "for i in range(0, 8):\n    if i == 4:\n        break\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-which-break-c5220f",
@@ -233,7 +253,8 @@
         "for i in range(1, 6):\n    if i == 4:\n        break\n    print(i)",
         "for i in range(0, 6):\n    if i == 3:\n        break\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-which-break-ec9f9f",
@@ -245,7 +266,8 @@
         "for i in range(1, 9):\n    if i == 6:\n        break\n    print(i)",
         "for i in range(0, 9):\n    if i == 5:\n        break\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-which-break-3500fa",
@@ -257,7 +279,8 @@
         "for i in range(1, 7):\n    if i == 3:\n        break\n    print(i)",
         "for i in range(0, 7):\n    if i == 2:\n        break\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-which-continue-2adfb7",
@@ -269,7 +292,8 @@
         "for i in range(1, 6):\n    if i != 3:\n        continue\n    print(i)",
         "for i in range(1, 5):\n    if i == 3:\n        continue\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-which-continue-fac11b",
@@ -281,7 +305,8 @@
         "for i in range(1, 7):\n    if i != 4:\n        continue\n    print(i)",
         "for i in range(1, 6):\n    if i == 4:\n        continue\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-which-continue-72f687",
@@ -293,7 +318,8 @@
         "for i in range(1, 5):\n    if i != 2:\n        continue\n    print(i)",
         "for i in range(1, 4):\n    if i == 2:\n        continue\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-which-continue-1dcf57",
@@ -305,7 +331,8 @@
         "for i in range(1, 8):\n    if i != 6:\n        continue\n    print(i)",
         "for i in range(1, 7):\n    if i == 6:\n        continue\n    print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-kw-89fb96",
@@ -313,7 +340,8 @@
       "code": "for i in range(0, 8):\n    if i == 4:\n        ___\n    print(i)",
       "output": "0\n1\n2\n3",
       "options": ["break", "continue", "stop", "skip"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-kw-9e61c9",
@@ -321,7 +349,8 @@
       "code": "for i in range(1, 7):\n    if i == 3:\n        ___\n    print(i)",
       "output": "1\n2\n4\n5\n6",
       "options": ["continue", "break", "stop", "skip"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-kw-3381ed",
@@ -329,7 +358,8 @@
       "code": "for i in range(2, 9):\n    if i == 6:\n        ___\n    print(i)",
       "output": "2\n3\n4\n5",
       "options": ["break", "continue", "stop", "skip"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-kw-34e738",
@@ -337,7 +367,8 @@
       "code": "for i in range(0, 6):\n    if i == 2:\n        ___\n    print(i)",
       "output": "0\n1\n3\n4\n5",
       "options": ["continue", "break", "stop", "skip"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-kw-29315e",
@@ -345,7 +376,8 @@
       "code": "for i in range(3, 9):\n    if i == 5:\n        ___\n    print(i)",
       "output": "3\n4\n6\n7\n8",
       "options": ["continue", "break", "stop", "skip"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-scan-f1b39e",
@@ -353,7 +385,8 @@
       "code": "for sector in range(1, 6):\n    if sector == 4:\n        print(f\"Signal found in sector {sector}!\")\n        ___\n    print(f\"Scanning sector {sector}...\")",
       "output": "Scanning sector 1...\nScanning sector 2...\nScanning sector 3...\nSignal found in sector 4!",
       "options": ["break", "continue", "sector = 6", "sector = 0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bc-gap-scan-b5d4f7",
@@ -361,7 +394,8 @@
       "code": "for planet in range(1, 7):\n    if planet == 2:\n        print(f\"Base found on planet {planet}!\")\n        ___\n    print(f\"Checking planet {planet}...\")",
       "output": "Checking planet 1...\nBase found on planet 2!",
       "options": ["break", "continue", "planet = 7", "planet = 0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bc-gap-scan-847d6e",
@@ -369,7 +403,8 @@
       "code": "for room in range(1, 5):\n    if room == 3:\n        print(f\"Key found in room {room}!\")\n        ___\n    print(f\"Searching room {room}...\")",
       "output": "Searching room 1...\nSearching room 2...\nKey found in room 3!",
       "options": ["break", "continue", "room = 5", "room = 0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bc-gap-while-25bb81",
@@ -401,7 +436,8 @@
       "code": "for i in range(1, 10):\n    if i == ___:\n        break\n    print(i)",
       "output": "1\n2\n3",
       "options": ["4", "3", "5", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-stop-7e8ed4",
@@ -409,7 +445,8 @@
       "code": "for i in range(1, 10):\n    if i == ___:\n        break\n    print(i)",
       "output": "1\n2\n3\n4\n5",
       "options": ["6", "5", "7", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-stop-6b857c",
@@ -417,7 +454,8 @@
       "code": "for i in range(1, 10):\n    if i == ___:\n        break\n    print(i)",
       "output": "1\n2",
       "options": ["3", "2", "4", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-stop-2520fb",
@@ -425,7 +463,8 @@
       "code": "for i in range(1, 10):\n    if i == ___:\n        break\n    print(i)",
       "output": "1\n2\n3\n4\n5\n6",
       "options": ["7", "6", "8", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-skip-3e5102",
@@ -433,7 +472,8 @@
       "code": "for i in range(0, 6):\n    if i == ___:\n        continue\n    print(i)",
       "output": "0\n1\n3\n4\n5",
       "options": ["2", "1", "3", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-skip-b767ae",
@@ -441,7 +481,8 @@
       "code": "for i in range(1, 7):\n    if i == ___:\n        continue\n    print(i)",
       "output": "1\n2\n3\n4\n6",
       "options": ["5", "4", "6", "7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-skip-c3e89d",
@@ -449,7 +490,8 @@
       "code": "for i in range(3, 8):\n    if i == ___:\n        continue\n    print(i)",
       "output": "3\n5\n6\n7",
       "options": ["4", "3", "5", "8"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-op-e72f0d",
@@ -457,7 +499,8 @@
       "code": "for i in range(0, 9):\n    if i % 2 ___ 0:\n        continue\n    print(i)",
       "output": "0\n2\n4\n6\n8",
       "options": ["!=", "==", "<", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-op-9854ef",
@@ -465,7 +508,8 @@
       "code": "for i in range(1, 10):\n    if i % 2 ___ 0:\n        continue\n    print(i)",
       "output": "1\n3\n5\n7\n9",
       "options": ["==", "!=", "<", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-gap-op-850449",
@@ -473,7 +517,8 @@
       "code": "for i in range(2, 9):\n    if i % 2 ___ 0:\n        continue\n    print(i)",
       "output": "2\n4\n6\n8",
       "options": ["!=", "==", "<", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bc-bad-break-271aab",

@@ -63,21 +63,24 @@
       "text": "Ce afișează?",
       "code": "cuvinte = [\"cer\", \"luna\", \"planeta\", \"stea\"]\ncontor = 0\nfor w in cuvinte:\n    if len(w) > 4:\n        contor = contor + 1\nprint(contor)",
       "options": ["1", "3", "7", "0\n0\n1\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "col-long-37ae08",
       "text": "Ce afișează?",
       "code": "nume = [\"Tommy\", \"Ken\", \"Cortez\", \"Lance\", \"Phil\"]\nlungi = 0\nfor w in nume:\n    if len(w) > 4:\n        lungi = lungi + 1\nprint(lungi)",
       "options": ["3", "4", "16", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "col-find-c75014",
       "text": "Ce afișează?",
       "code": "sectoare = [\"A1\", \"B4\", \"C7\", \"D2\"]\nfor s in sectoare:\n    if s == \"C7\":\n        print(\"Semnal gasit!\")\n        break\n    print(s)",
       "options": ["A1\nB4\nSemnal gasit!", "A1\nB4\nSemnal gasit!\nD2", "Semnal gasit!", "A1\nB4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "col-find-3f0e13",
@@ -89,21 +92,24 @@
         "Capitanul e la bord",
         "Lance\nPhil"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "col-initials-ca0fbb",
       "text": "Ce afișează?",
       "code": "cuvinte = [\"Nu\", \"Uita\", \"Stelele\"]\ncod = \"\"\nfor w in cuvinte:\n    cod = cod + w[0]\nprint(cod)",
       "options": ["NUS", "NuUitaStelele", "SUN", "uit"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "col-initials-e0b17e",
       "text": "Ce afișează?",
       "code": "echipaj = [\"Tommy\", \"Victor\", \"Lance\", \"Ken\"]\nechipa = \"\"\nfor w in echipaj:\n    echipa = echipa + w[0]\nprint(echipa)",
       "options": ["TVLK", "TommyVictorLanceKen", "KLVT", "oiae"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "col-replace-2525f6",
@@ -115,7 +121,8 @@
         "['gol', 'con-oua', 'gol', 'con-gem']",
         "['lapte', 'gol', 'paine', 'con-gem']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-replace-e89aba",
@@ -127,7 +134,8 @@
         "['liber', 'x', 'liber', 'x']",
         "['Ida', 'liber', 'Rex', 'x']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-sum-stop-9a020b",
@@ -221,7 +229,8 @@
       "code": "elemente = [\"lapte\", \"con-oua\", \"paine\", \"gem\"]\nfor element in elemente:\n    if element[0:4] == \"con-\":\n        ___\n    print(element)",
       "output": "lapte\npaine\ngem",
       "options": ["continue", "break", "print(element)", "print(\"con-\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-continue-f8dcb9",
@@ -229,7 +238,8 @@
       "code": "fisiere = [\"plan\", \"vechi-harta\", \"note\", \"vechi-log\", \"poza\"]\nfor f in fisiere:\n    if f[0:5] == \"vechi\":\n        ___\n    print(f)",
       "output": "plan\nnote\npoza",
       "options": ["continue", "break", "print(f)", "print(\"vechi\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-continue-5f36ca",
@@ -237,7 +247,8 @@
       "code": "coduri = [\"a1\", \"x2\", \"b3\"]\nfor c in coduri:\n    if c[0:1] == \"x\":\n        ___\n    print(c)",
       "output": "a1\nb3",
       "options": ["continue", "break", "print(c)", "print(\"x\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-continue-37fa1a",
@@ -245,7 +256,8 @@
       "code": "nume = [\"Ida\", \"Dr. Rex\", \"Kai\"]\nfor n in nume:\n    if n[0:3] == \"Dr.\":\n        ___\n    print(n)",
       "output": "Ida\nKai",
       "options": ["continue", "break", "print(n)", "print(\"Dr.\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-append-d6b1e2",
@@ -295,7 +307,8 @@
         "nume = nume.lower()",
         "nume = nume[0].upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "col-gap-upper-e3504b",
@@ -308,7 +321,8 @@
         "oras = oras.lower()",
         "oras = oras[0].upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "col-gap-upper-dd35cd",
@@ -321,7 +335,8 @@
         "alerta = alerta.lower()",
         "alerta = alerta[0].upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "col-gap-start-2cdee6",
@@ -329,7 +344,8 @@
       "code": "elemente = [\"lapte\", \"con-oua\", \"gem\"]\nfor element in elemente:\n    if element[0:___] == \"con-\":\n        continue\n    print(element)",
       "output": "lapte\ngem",
       "options": ["4", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-start-afa316",
@@ -337,7 +353,8 @@
       "code": "fisiere = [\"vechi-harta\", \"plan\", \"vechi-log\"]\nfor f in fisiere:\n    if f[0:___] == \"vechi\":\n        continue\n    print(f)",
       "output": "plan",
       "options": ["5", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-start-784142",
@@ -345,7 +362,8 @@
       "code": "nume = [\"Dr. Ida\", \"Rex\", \"Kai\"]\nfor n in nume:\n    if n[0:___] == \"Dr.\":\n        continue\n    print(n)",
       "output": "Rex\nKai",
       "options": ["3", "1", "2", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-start-456e84",
@@ -353,7 +371,8 @@
       "code": "coduri = [\"ab12\", \"xy34\", \"ab56\"]\nfor c in coduri:\n    if c[0:___] == \"ab\":\n        continue\n    print(c)",
       "output": "xy34",
       "options": ["2", "1", "3", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "col-gap-index-f1ddbf",

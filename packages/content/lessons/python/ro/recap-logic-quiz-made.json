@@ -283,49 +283,56 @@
       "text": "Ce afișează?",
       "code": "total = 0\nfor nivel in range(30, 80, 10):\n    if nivel < 50:\n        continue\n    total = total + nivel\nprint(total)",
       "options": ["180", "0", "130", "50\n110\n180"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-731795",
       "text": "Ce afișează?",
       "code": "total = 0\nfor nivel in range(40, 101, 10):\n    if nivel < 50:\n        continue\n    total = total + nivel\nprint(total)",
       "options": ["450", "0", "400", "50\n110\n180\n260\n350\n450"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-75eaab",
       "text": "Ce afișează?",
       "code": "total = 0\nfor nivel in range(20, 61, 10):\n    if nivel < 50:\n        continue\n    total = total + nivel\nprint(total)",
       "options": ["110", "0", "60", "50\n110"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-795e59",
       "text": "Ce afișează?",
       "code": "total = 0\nfor nivel in range(50, 91, 10):\n    if nivel < 50:\n        continue\n    total = total + nivel\nprint(total)",
       "options": ["350", "300", "50\n110\n180\n260\n350", "90"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014235"]
     },
     {
       "id": "rl-sum-d06f59",
       "text": "Ce afișează?",
       "code": "total = 0\nfor nivel in range(10, 71, 10):\n    if nivel < 50:\n        continue\n    total = total + nivel\nprint(total)",
       "options": ["180", "0", "130", "50\n110\n180"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-8125ac",
       "text": "Ce afișează?",
       "code": "total = 0\nfor nivel in range(30, 111, 10):\n    if nivel < 50:\n        continue\n    total = total + nivel\nprint(total)",
       "options": ["560", "0", "510", "50\n110\n180\n260\n350\n450\n560"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-sum-554345",
       "text": "Ce afișează?",
       "code": "total = 0\nfor nivel in range(20, 91, 10):\n    if nivel < 50:\n        continue\n    total = total + nivel\nprint(total)",
       "options": ["350", "0", "300", "50\n110\n180\n260\n350"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rl-which-reading-25853e",
@@ -453,7 +460,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 3:\n        print(f\"Semnal in sectorul {sector}\")\n        ___\n    print(f\"Sectorul {sector} liber\")",
       "output": "Sectorul 1 liber\nSectorul 2 liber\nSemnal in sectorul 3",
       "options": ["break", "continue", "sector = 10", "print(f\"Sectorul {sector} liber\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-bc03f3",
@@ -461,7 +469,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 5:\n        print(f\"Semnal in sectorul {sector}\")\n        ___\n    print(f\"Sectorul {sector} liber\")",
       "output": "Sectorul 1 liber\nSectorul 2 liber\nSectorul 3 liber\nSectorul 4 liber\nSemnal in sectorul 5",
       "options": ["break", "continue", "sector = 10", "print(f\"Sectorul {sector} liber\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-3dd7ee",
@@ -469,7 +478,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 2:\n        print(f\"Semnal in sectorul {sector}\")\n        ___\n    print(f\"Sectorul {sector} liber\")",
       "output": "Sectorul 1 liber\nSemnal in sectorul 2",
       "options": ["break", "continue", "sector = 10", "print(f\"Sectorul {sector} liber\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-127bb5",
@@ -477,7 +487,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 7:\n        print(f\"Semnal in sectorul {sector}\")\n        ___\n    print(f\"Sectorul {sector} liber\")",
       "output": "Sectorul 1 liber\nSectorul 2 liber\nSectorul 3 liber\nSectorul 4 liber\nSectorul 5 liber\nSectorul 6 liber\nSemnal in sectorul 7",
       "options": ["break", "continue", "sector = 10", "print(f\"Sectorul {sector} liber\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-break-2e77dc",
@@ -485,7 +496,8 @@
       "code": "for sector in range(1, 10):\n    if sector == 4:\n        print(f\"Semnal in sectorul {sector}\")\n        ___\n    print(f\"Sectorul {sector} liber\")",
       "output": "Sectorul 1 liber\nSectorul 2 liber\nSectorul 3 liber\nSemnal in sectorul 4",
       "options": ["break", "continue", "sector = 10", "print(f\"Sectorul {sector} liber\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rl-gap-flag-385ddf",

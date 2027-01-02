@@ -6,56 +6,64 @@
       "text": "Ce afișează?",
       "code": "numere = [3, 8, 12, 5, 6]\ncontor = 0\nfor n in numere:\n    if n % 2 == 0:\n        contor += 1\nprint(f\"Pare: {contor}\")",
       "options": ["Pare: 3", "Pare: 2", "Pare: 26", "Pare: 4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-even-3e467e",
       "text": "Ce afișează?",
       "code": "scoruri = [10, 7, 4, 9]\ncontor = 0\nfor n in scoruri:\n    if n % 2 == 0:\n        contor += 1\nprint(f\"Pare: {contor}\")",
       "options": ["Pare: 2", "Pare: 14", "Pare: 3", "Pare: 1\nPare: 1\nPare: 2\nPare: 2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-above-1d9a5e",
       "text": "Ce afișează?",
       "code": "citiri = [42, 75, 100, 30, 88]\npeste = 0\nfor c in citiri:\n    if c > 75:\n        peste += 1\nprint(peste)",
       "options": ["2", "3", "1", "188"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-above-ff074e",
       "text": "Ce afișează?",
       "code": "temperaturi = [12, 30, 25, 30, 8]\npeste = 0\nfor c in temperaturi:\n    if c > 25:\n        peste += 1\nprint(peste)",
       "options": ["2", "3", "1", "60"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-upper-25d747",
       "text": "Ce afișează?",
       "code": "nume = \"Tommy Vercetti\"\nmajuscule = 0\nfor caracter in nume:\n    if caracter.isupper():\n        majuscule += 1\nprint(f\"Majuscule: {majuscule}\")",
       "options": ["Majuscule: 2", "Majuscule: 11", "Majuscule: 13", "Majuscule: 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-upper-fd6e6d",
       "text": "Ce afișează?",
       "code": "cod = \"NASA Baza 7\"\nmajuscule = 0\nfor caracter in cod:\n    if caracter.isupper():\n        majuscule += 1\nprint(f\"Majuscule: {majuscule}\")",
       "options": ["Majuscule: 5", "Majuscule: 3", "Majuscule: 8", "Majuscule: 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-digits-b2cf56",
       "text": "Ce afișează?",
       "code": "cod = \"R2D2\"\ncifre = 0\nfor caracter in cod:\n    if caracter.isdigit():\n        cifre += 1\nprint(cifre)",
       "options": ["2", "1", "3", "0\n1\n1\n2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-digits-a81e02",
       "text": "Ce afișează?",
       "code": "cod = \"Agent 47\"\ncifre = 0\nfor caracter in cod:\n    if caracter.isdigit():\n        cifre += 1\nprint(cifre)",
       "options": ["2", "5", "1", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-multi-9b307a",
@@ -110,28 +118,32 @@
       "text": "Ce afișează?",
       "code": "combustibil = 10\ncombustibil += 5\ncombustibil -= 3\ncombustibil *= 2\nprint(combustibil)",
       "options": ["24", "4", "-6", "14"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134"]
     },
     {
       "id": "pc-shortcut-b6434c",
       "text": "Ce afișează?",
       "code": "scor = 7\nscor += 3\nscor -= 4\nscor *= 2\nprint(scor)",
       "options": ["12", "-2", "-8", "8"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134"]
     },
     {
       "id": "pc-long-fe3547",
       "text": "Ce afișează?",
       "code": "cuvinte = [\"Vice\", \"City\", \"Stories\", \"Ocean\"]\nlungi = 0\nfor w in cuvinte:\n    if len(w) > 4:\n        lungi += 1\nprint(f\"Cuvinte lungi: {lungi}\")",
       "options": ["Cuvinte lungi: 2", "Cuvinte lungi: 4", "Cuvinte lungi: 12", "Cuvinte lungi: 3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-long-f8152c",
       "text": "Ce afișează?",
       "code": "nume = [\"Tommy\", \"Lance\", \"Ken\", \"Cortez\"]\nlungi = 0\nfor w in nume:\n    if len(w) > 5:\n        lungi += 1\nprint(f\"Cuvinte lungi: {lungi}\")",
       "options": ["Cuvinte lungi: 1", "Cuvinte lungi: 3", "Cuvinte lungi: 6", "Cuvinte lungi: 2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-match-a94bd5",
@@ -143,7 +155,8 @@
         "echipaj = [\"Tommy\", \"Lance\", \"Tommy\", \"Ken\", \"Tommy\"]\ncontor = 0\nfor x in echipaj:\n    if x == \"Tommy\":\n        contor = 1\nprint(f\"Tommy: {contor}\")",
         "echipaj = [\"Tommy\", \"Lance\", \"Tommy\", \"Ken\", \"Tommy\"]\ncontor = 1\nfor x in echipaj:\n    if x == \"Tommy\":\n        contor += 1\nprint(f\"Tommy: {contor}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-match-f832a5",
@@ -155,7 +168,8 @@
         "jurnal = [\"ok\", \"eroare\", \"ok\", \"eroare\", \"ok\", \"ok\"]\ncontor = 0\nfor x in jurnal:\n    if x == \"eroare\":\n        contor = 1\nprint(f\"eroare: {contor}\")",
         "jurnal = [\"ok\", \"eroare\", \"ok\", \"eroare\", \"ok\", \"ok\"]\ncontor = 1\nfor x in jurnal:\n    if x == \"eroare\":\n        contor += 1\nprint(f\"eroare: {contor}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-match-dc3fb2",
@@ -167,7 +181,8 @@
         "voturi = [\"da\", \"nu\", \"da\", \"da\"]\ncontor = 0\nfor x in voturi:\n    if x == \"da\":\n        contor = 1\nprint(f\"da: {contor}\")",
         "voturi = [\"da\", \"nu\", \"da\", \"da\"]\ncontor = 1\nfor x in voturi:\n    if x == \"da\":\n        contor += 1\nprint(f\"da: {contor}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-match-260319",
@@ -179,7 +194,8 @@
         "culori = [\"rosu\", \"albastru\", \"rosu\", \"verde\", \"rosu\", \"rosu\"]\ncontor = 0\nfor x in culori:\n    if x == \"rosu\":\n        contor = 1\nprint(f\"rosu: {contor}\")",
         "culori = [\"rosu\", \"albastru\", \"rosu\", \"verde\", \"rosu\", \"rosu\"]\ncontor = 1\nfor x in culori:\n    if x == \"rosu\":\n        contor += 1\nprint(f\"rosu: {contor}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-lower-398ea9",
@@ -191,7 +207,8 @@
         "nume = \"Tommy\"\nminuscule = 0\nfor caracter in nume:\n    if caracter.isalpha():\n        minuscule += 1\nprint(minuscule)",
         "nume = \"Tommy\"\nminuscule = 0\nfor caracter in nume:\n    if caracter.islower():\n        minuscule = 1\nprint(minuscule)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-lower-9296b2",
@@ -203,7 +220,8 @@
         "oras = \"Vice City\"\nminuscule = 0\nfor caracter in oras:\n    if caracter.isalpha():\n        minuscule += 1\nprint(minuscule)",
         "oras = \"Vice City\"\nminuscule = 0\nfor caracter in oras:\n    if caracter.islower():\n        minuscule = 1\nprint(minuscule)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-lower-314388",
@@ -215,7 +233,8 @@
         "echipaj = \"Lance Vance\"\nminuscule = 0\nfor caracter in echipaj:\n    if caracter.isalpha():\n        minuscule += 1\nprint(minuscule)",
         "echipaj = \"Lance Vance\"\nminuscule = 0\nfor caracter in echipaj:\n    if caracter.islower():\n        minuscule = 1\nprint(minuscule)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-which-lower-c1eef0",
@@ -227,7 +246,8 @@
         "pilot = \"Phil Cassidy\"\nminuscule = 0\nfor caracter in pilot:\n    if caracter.isalpha():\n        minuscule += 1\nprint(minuscule)",
         "pilot = \"Phil Cassidy\"\nminuscule = 0\nfor caracter in pilot:\n    if caracter.islower():\n        minuscule = 1\nprint(minuscule)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-increase-de3757",
@@ -235,7 +255,8 @@
       "code": "scoruri = [80, 95, 40, 70, 88]\ncontor = 0\nfor n in scoruri:\n    if n > 75:\n        ___\nprint(f\"Peste 75: {contor}\")",
       "output": "Peste 75: 3",
       "options": ["contor += 1", "contor = 1", "contor += n", "contor -= 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-increase-84fb81",
@@ -243,7 +264,8 @@
       "code": "citiri = [42, 75, 100, 30, 88]\ncontor = 0\nfor n in citiri:\n    if n > 50:\n        ___\nprint(f\"Peste 50: {contor}\")",
       "output": "Peste 50: 3",
       "options": ["contor += 1", "contor = 1", "contor += n", "contor -= 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-increase-52bb0e",
@@ -251,7 +273,8 @@
       "code": "temperaturi = [12, 30, 25, 31]\ncontor = 0\nfor n in temperaturi:\n    if n > 28:\n        ___\nprint(f\"Peste 28: {contor}\")",
       "output": "Peste 28: 2",
       "options": ["contor += 1", "contor = 1", "contor += n", "contor -= 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-increase-988435",
@@ -259,7 +282,8 @@
       "code": "viteze = [60, 120, 90, 150, 95]\ncontor = 0\nfor n in viteze:\n    if n > 70:\n        ___\nprint(f\"Peste 70: {contor}\")",
       "output": "Peste 70: 4",
       "options": ["contor += 1", "contor = 1", "contor += n", "contor -= 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-init-b61cdd",
@@ -267,7 +291,8 @@
       "code": "nume = \"Tommy Vercetti\"\n___\nfor caracter in nume:\n    if caracter.isupper():\n        majuscule += 1\nprint(majuscule)",
       "output": "2",
       "options": ["majuscule = 0", "majuscule = 1", "majuscule = len(nume)", "majuscule = \"0\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-init-b3ee4f",
@@ -275,7 +300,8 @@
       "code": "cod = \"NASA Baza\"\n___\nfor caracter in cod:\n    if caracter.isupper():\n        majuscule += 1\nprint(majuscule)",
       "output": "5",
       "options": ["majuscule = 0", "majuscule = 1", "majuscule = len(cod)", "majuscule = \"0\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-init-7617ff",
@@ -283,7 +309,8 @@
       "code": "oras = \"Vice City\"\n___\nfor caracter in oras:\n    if caracter.isupper():\n        majuscule += 1\nprint(majuscule)",
       "output": "2",
       "options": ["majuscule = 0", "majuscule = 1", "majuscule = len(oras)", "majuscule = \"0\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-init-a9d756",
@@ -291,7 +318,8 @@
       "code": "nava = \"USS Orbit\"\n___\nfor caracter in nava:\n    if caracter.isupper():\n        majuscule += 1\nprint(majuscule)",
       "output": "4",
       "options": ["majuscule = 0", "majuscule = 1", "majuscule = len(nava)", "majuscule = \"0\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-check-12f7a5",
@@ -304,7 +332,8 @@
         "if caracter.isupper():",
         "if caracter == \" \":"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-check-700e54",
@@ -317,7 +346,8 @@
         "if caracter.isupper():",
         "if caracter == \" \":"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-check-eba623",
@@ -330,7 +360,8 @@
         "if caracter.isupper():",
         "if caracter.islower():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-gap-check-6f8d45",
@@ -343,7 +374,8 @@
         "if caracter.isupper():",
         "if caracter == \" \":"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-method-0bb8ff",
@@ -351,7 +383,8 @@
       "code": "nume = \"Tommy Vercetti 1986\"\ncontor = 0\nfor caracter in nume:\n    if caracter.___():\n        contor += 1\nprint(contor)",
       "output": "2",
       "options": ["isupper", "islower", "isdigit", "isalpha"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-method-c963a0",
@@ -359,7 +392,8 @@
       "code": "cod = \"Agent 47\"\ncontor = 0\nfor caracter in cod:\n    if caracter.___():\n        contor += 1\nprint(contor)",
       "output": "2",
       "options": ["isdigit", "isupper", "islower", "isalpha"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-method-f62441",
@@ -367,7 +401,8 @@
       "code": "oras = \"Vice City\"\ncontor = 0\nfor caracter in oras:\n    if caracter.___():\n        contor += 1\nprint(contor)",
       "output": "6",
       "options": ["islower", "isupper", "isdigit", "isalpha"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-method-597049",
@@ -375,7 +410,8 @@
       "code": "droizi = \"R2D2 si C3PO\"\ncontor = 0\nfor caracter in droizi:\n    if caracter.___():\n        contor += 1\nprint(contor)",
       "output": "7",
       "options": ["isalpha", "isupper", "islower", "isdigit"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-compare-1ed7a1",
@@ -383,7 +419,8 @@
       "code": "citiri = [42, 50, 75, 50, 30]\ncontor = 0\nfor c in citiri:\n    if c ___ 50:\n        contor += 1\nprint(contor)",
       "output": "3",
       "options": [">=", ">", "<", "<="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-compare-13c2a5",
@@ -391,7 +428,8 @@
       "code": "niveluri = [100, 120, 99, 100, 130]\ncontor = 0\nfor c in niveluri:\n    if c ___ 100:\n        contor += 1\nprint(contor)",
       "output": "1",
       "options": ["<", ">", ">=", "<="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-compare-ef7e60",
@@ -399,7 +437,8 @@
       "code": "scoruri = [60, 40, 60, 80]\ncontor = 0\nfor c in scoruri:\n    if c ___ 60:\n        contor += 1\nprint(contor)",
       "output": "1",
       "options": [">", ">=", "<=", "=="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-compare-c9370a",
@@ -407,7 +446,8 @@
       "code": "varste = [5, 9, 12, 9, 3]\ncontor = 0\nfor c in varste:\n    if c ___ 9:\n        contor += 1\nprint(contor)",
       "output": "4",
       "options": ["<=", ">", ">=", "<"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-step-2afba1",
@@ -415,7 +455,8 @@
       "code": "numere = [4, 7, 10, 2]\npare = 0\nfor n in numere:\n    if n % 2 == 0:\n        pare ___ 1\nprint(pare)",
       "output": "3",
       "options": ["+=", "-=", "=", "*="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-step-8a6fc8",
@@ -423,7 +464,8 @@
       "code": "scoruri = [1, 3, 6, 8, 12]\nnumar_pare = 0\nfor n in scoruri:\n    if n % 2 == 0:\n        numar_pare ___ 1\nprint(numar_pare)",
       "output": "3",
       "options": ["+=", "-=", "=", "*="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-step-b9905d",
@@ -431,7 +473,8 @@
       "code": "niveluri = [2, 4, 6, 8]\ngasite = 0\nfor n in niveluri:\n    if n % 2 == 0:\n        gasite ___ 1\nprint(gasite)",
       "output": "4",
       "options": ["+=", "-=", "=", "*="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-val-step-7e5ef2",
@@ -439,7 +482,8 @@
       "code": "varste = [11, 20, 35, 40, 50]\nvarste_pare = 0\nfor n in varste:\n    if n % 2 == 0:\n        varste_pare ___ 1\nprint(varste_pare)",
       "output": "3",
       "options": ["+=", "-=", "=", "*="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pc-bad-start-f4c36f",

@@ -18,7 +18,9 @@ import { PLANET_LIST } from './laniakea-planets.js';
 //   { "questions": [{ "id": "q1", "text": "...", "code": "...", "output": "...", "options": [4], "answer": 0 }],
 //     "templates": [...] }
 //
-// `code` and `output` are optional and `answer` is the right option's place. An
+// `code` and `output` are optional and `answer` is the right option's place. A
+// made question about a short program may hold `orders`, the orders of the
+// program's lines that print the same (laniakea-templates.ts). An
 // id names one question for good, since the server remembers which ones a
 // student has seen: a question that changes its meaning gets a new id. The
 // Romanian file has the same questions, in the same order, with the same ids and
@@ -39,6 +41,7 @@ export interface QuizQuestionSpec {
   output: string | null;
   options: string[];
   answer: number;
+  orders?: string[];
 }
 
 // A question of a lesson's pool: as its file holds it, the template that made
@@ -56,6 +59,8 @@ export interface QuizSpec {
 const QUIZ_SUFFIX = '-quiz.json';
 const MADE_SUFFIX = '-quiz-made.json';
 export const QUIZ_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// An order of a program's lines, each by its place in the program: "0213"
+const LINE_ORDER = /^\d+$/;
 
 function text(value: unknown, where: string): string {
   if (typeof value !== 'string' || value.trim() === '') throw new Error(`${where} has no text`);
@@ -118,6 +123,17 @@ export function parseQuiz(quiz: unknown, made: unknown = {}): QuizSpec {
       throw new Error(`${q.id} has code that isn't text`);
     }
     if (q.output !== undefined) text(q.output, `${q.id} output`);
+    const orders = q.orders;
+    if (
+      orders !== undefined &&
+      !(
+        Array.isArray(orders) &&
+        orders.length > 0 &&
+        orders.every((o) => typeof o === 'string' && LINE_ORDER.test(o))
+      )
+    ) {
+      throw new Error(`${q.id} has orders that aren't lines' places`);
+    }
     return {
       id: q.id,
       text: text(q.text, q.id),
@@ -125,6 +141,7 @@ export function parseQuiz(quiz: unknown, made: unknown = {}): QuizSpec {
       output: (q.output as string | undefined) ?? null,
       options: options as string[],
       answer: q.answer as number,
+      ...(orders !== undefined && { orders: orders as string[] }),
       template: i < hand.length ? q.id : templateOf(q.id),
       kind: i < hand.length ? null : (kinds.get(templateOf(q.id)) ?? null),
     };

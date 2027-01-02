@@ -380,7 +380,8 @@
       "code": "pret = 10\nreducere = 5\ntaxa = 2\ntotal = pret - reducere + taxa\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 7 EUR",
       "options": ["total", "pret", "reducere", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-201e33",
@@ -388,7 +389,8 @@
       "code": "pret = 10\nreducere = 3\ntaxa = 2\ntotal = pret - reducere + taxa\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 9 EUR",
       "options": ["total", "pret", "reducere", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-c61c6c",
@@ -396,7 +398,8 @@
       "code": "pret = 10\nreducere = 4\ntaxa = 2\ntotal = pret - reducere + taxa\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 8 EUR",
       "options": ["total", "pret", "reducere", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-fb9466",
@@ -404,7 +407,8 @@
       "code": "pret = 10\nreducere = 10\ntaxa = 2\ntotal = pret - reducere + taxa\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 2 EUR",
       "options": ["total", "pret", "reducere", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-var-d897fb",
@@ -412,7 +416,8 @@
       "code": "pret = 10\nreducere = 0\ntaxa = 2\ntotal = pret - reducere + taxa\nprint(f\"Total: {___} EUR\")",
       "output": "Total: 12 EUR",
       "options": ["total", "pret", "reducere", "\"total\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134", "10234", "12034", "20134", "21034"]
     },
     {
       "id": "rc-gap-bool-4a3d51",
@@ -420,7 +425,8 @@
       "code": "pret = 10\neste_3d = ___\ntotal = pret - 5\nif este_3d == True:\n    total = total + 2\nprint(f\"Total: {total} EUR\")",
       "output": "Total: 7 EUR",
       "options": ["True", "False", "\"True\"", "true"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345", "102345"]
     },
     {
       "id": "rc-gap-bool-201e33",
@@ -428,7 +434,8 @@
       "code": "pret = 10\neste_3d = ___\ntotal = pret - 3\nif este_3d == True:\n    total = total + 2\nprint(f\"Total: {total} EUR\")",
       "output": "Total: 9 EUR",
       "options": ["True", "False", "\"True\"", "true"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345", "102345"]
     },
     {
       "id": "rc-gap-bool-d897fb",
@@ -436,7 +443,8 @@
       "code": "pret = 10\neste_3d = ___\ntotal = pret - 0\nif este_3d == True:\n    total = total + 2\nprint(f\"Total: {total} EUR\")",
       "output": "Total: 12 EUR",
       "options": ["True", "False", "\"True\"", "true"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345", "102345"]
     },
     {
       "id": "rc-gap-total-be35fa",

@@ -20,14 +20,16 @@
       "text": "What does this print?",
       "code": "player = (\"Tommy\", 100, \"Vice City\")\nname, health, city = player\nprint(health)",
       "options": ["100", "Tommy", "('Tommy', 100, 'Vice City')", "Vice City"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-unpack-f7a09b",
       "text": "What does this print?",
       "code": "release = (2002, 10, 29)\nyear, month, day = release\nprint(month)",
       "options": ["10", "2002", "(2002, 10, 29)", "29"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-loop-9cf816",
@@ -39,7 +41,8 @@
         "3\n3\n3",
         "Shrek\nShrek\nShrek"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-loop-47077f",
@@ -51,28 +54,32 @@
         "4\n4\n4\n4",
         "Mon\nMon\nMon\nMon"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-sum-565c0e",
       "text": "What does this print?",
       "code": "prices = (4, 6, 5)\nbill = 0\nfor p in prices:\n    bill = bill + p\nprint(bill)",
       "options": ["15", "5", "3", "4\n10\n15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-sum-73a5d7",
       "text": "What does this print?",
       "code": "scores = (7, 3, 9, 1)\ntotal = 0\nfor s in scores:\n    total = total + s\nprint(total)",
       "options": ["20", "1", "4", "7\n10\n19\n20"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-sum-a9c32e",
       "text": "What does this print?",
       "code": "steps = (1200, 800)\nwalked = 0\nfor s in steps:\n    walked = walked + s\nprint(walked)",
       "options": ["2000", "800", "2", "1200\n2000"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-chart-77caff",
@@ -84,7 +91,8 @@
         "{name}: {planets} planets\n{name}: {planets} planets\n{name}: {planets} planets",
         "Vega: 5 planets"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-chart-2e26d1",
@@ -96,7 +104,8 @@
         "{name} is {age}\n{name} is {age}",
         "Lance is 30"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-chart-6d30e2",
@@ -108,7 +117,8 @@
         "{model} - {speed} km/h\n{model} - {speed} km/h\n{model} - {speed} km/h",
         "Stinger - 210 km/h"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-total-871538",
@@ -120,21 +130,24 @@
         "Total planets: 3",
         "Total planets: 8\nTotal planets: 11\nTotal planets: 16"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "tp-total-f1b987",
       "text": "What does this print?",
       "code": "cart = [(\"bread\", 3), (\"milk\", 2), (\"cheese\", 10)]\nbill = 0\nfor item in cart:\n    name, price = item\n    bill = bill + price\nprint(f\"Bill: {bill}\")",
       "options": ["Bill: 15", "Bill: 10", "Bill: 3", "Bill: 3\nBill: 5\nBill: 15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "tp-total-6f434b",
       "text": "What does this print?",
       "code": "runs = [(\"Mon\", 5), (\"Wed\", 7)]\ndistance = 0\nfor run in runs:\n    day, km = run\n    distance = distance + km\nprint(f\"Km: {distance}\")",
       "options": ["Km: 12", "Km: 7", "Km: 2", "Km: 5\nKm: 12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "tp-nested-0e3adb",
@@ -167,7 +180,8 @@
         "player = (\"Tommy\", 100, \"Vice City\")\nname, health, city = player\nprint(name)\nprint(city)",
         "player = (\"Tommy\", 100, \"Vice City\")\nname, health, city = player\nprint(player)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-unpack-662765",
@@ -179,7 +193,8 @@
         "birthday = (1951, 7, 15)\nyear, month, day = birthday\nprint(year)\nprint(day)",
         "birthday = (1951, 7, 15)\nyear, month, day = birthday\nprint(birthday)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-unpack-7c6a4c",
@@ -191,7 +206,8 @@
         "star = (\"Vega\", 25, 5)\nname, distance, planets = star\nprint(name)\nprint(planets)",
         "star = (\"Vega\", 25, 5)\nname, distance, planets = star\nprint(star)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-unpack-246851",
@@ -203,7 +219,8 @@
         "car = (\"Infernus\", \"white\", 240)\nmodel, color, speed = car\nprint(model)\nprint(speed)",
         "car = (\"Infernus\", \"white\", 240)\nmodel, color, speed = car\nprint(car)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-c1dc0f",
@@ -215,7 +232,8 @@
         "systems = [(\"Sol\", 8), (\"Alpha\", 3), (\"Vega\", 5)]\nfor system in systems:\n    name, planets = system\n    print(system)",
         "systems = [(\"Sol\", 8), (\"Alpha\", 3), (\"Vega\", 5)]\nfor system in systems:\n    name, planets = system\nprint(name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-1fc428",
@@ -227,7 +245,8 @@
         "crew = [(\"Tommy\", 35), (\"Lance\", 30)]\nfor member in crew:\n    name, age = member\n    print(member)",
         "crew = [(\"Tommy\", 35), (\"Lance\", 30)]\nfor member in crew:\n    name, age = member\nprint(name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-bde51b",
@@ -239,7 +258,8 @@
         "cars = [(\"Cheetah\", 230), (\"Sabre\", 180), (\"Stinger\", 210)]\nfor car in cars:\n    model, speed = car\n    print(car)",
         "cars = [(\"Cheetah\", 230), (\"Sabre\", 180), (\"Stinger\", 210)]\nfor car in cars:\n    model, speed = car\nprint(model)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-which-loop-d9d103",
@@ -251,7 +271,8 @@
         "pets = [(\"Rex\", 4), (\"Polly\", 2)]\nfor pet in pets:\n    name, legs = pet\n    print(pet)",
         "pets = [(\"Rex\", 4), (\"Polly\", 2)]\nfor pet in pets:\n    name, legs = pet\nprint(name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-12db72",
@@ -259,7 +280,8 @@
       "code": "point = (3, 8)\n___\nprint(x)\nprint(y)",
       "output": "3\n8",
       "options": ["x, y = point", "y, x = point", "x = point", "point = x, y"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-92a3fb",
@@ -272,7 +294,8 @@
         "name = player",
         "player = name, health"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-dcecf5",
@@ -280,7 +303,8 @@
       "code": "trip = (\"Rome\", \"Oslo\")\n___\nprint(start)\nprint(end)",
       "output": "Rome\nOslo",
       "options": ["start, end = trip", "end, start = trip", "start = trip", "trip = start, end"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-unpack-1eee62",
@@ -293,7 +317,8 @@
         "name = score",
         "score = name, points"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-add-5cf08e",
@@ -301,7 +326,8 @@
       "code": "prices = (4, 6, 5)\nbill = 0\nfor p in prices:\n    ___\nprint(bill)",
       "output": "15",
       "options": ["bill = bill + p", "bill = p", "bill = bill + 1", "p = bill + p"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-add-e29ecc",
@@ -309,7 +335,8 @@
       "code": "scores = (7, 3, 9, 1)\ntotal = 0\nfor s in scores:\n    ___\nprint(total)",
       "output": "20",
       "options": ["total = total + s", "total = s", "total = total + 1", "s = total + s"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-add-0865d4",
@@ -317,7 +344,8 @@
       "code": "laps = (12, 15)\ntime = 0\nfor lap in laps:\n    ___\nprint(time)",
       "output": "27",
       "options": ["time = time + lap", "time = lap", "time = time + 1", "lap = time + lap"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-add-36aa49",
@@ -325,7 +353,8 @@
       "code": "crates = (2, 5, 8)\nweight = 0\nfor c in crates:\n    ___\nprint(weight)",
       "output": "15",
       "options": ["weight = weight + c", "weight = c", "weight = weight + 1", "c = weight + c"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "tp-gap-loop-24ebd6",
@@ -338,7 +367,8 @@
         "name = system",
         "system = name, planets"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-loop-ce5ddf",
@@ -351,7 +381,8 @@
         "name = member",
         "member = name, age"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-loop-dbf9a2",
@@ -359,7 +390,8 @@
       "code": "cars = [(\"Cheetah\", 230), (\"Sabre\", 180)]\nfor car in cars:\n    ___\n    print(f\"{model} - {speed} km/h\")",
       "output": "Cheetah - 230 km/h\nSabre - 180 km/h",
       "options": ["model, speed = car", "speed, model = car", "model = car", "car = model, speed"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-loop-e6255c",
@@ -367,7 +399,8 @@
       "code": "pets = [(\"Rex\", 4), (\"Polly\", 2), (\"Nemo\", 0)]\nfor pet in pets:\n    ___\n    print(f\"{name} has {legs} legs\")",
       "output": "Rex has 4 legs\nPolly has 2 legs\nNemo has 0 legs",
       "options": ["name, legs = pet", "legs, name = pet", "name = pet", "pet = name, legs"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "tp-gap-index-60d916",
@@ -407,7 +440,8 @@
       "code": "heroes = (\"Shrek\", \"Fiona\", \"Donkey\")\nfor i in range(___):\n    print(heroes[i])",
       "output": "Shrek\nFiona\nDonkey",
       "options": ["len(heroes)", "len(heroes) - 1", "len(heroes) + 1", "heroes"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-gap-range-8ec0cc",
@@ -415,7 +449,8 @@
       "code": "levels = (5, 10, 15, 20)\nfor i in range(___):\n    print(levels[i])",
       "output": "5\n10\n15\n20",
       "options": ["len(levels)", "len(levels) - 1", "len(levels) + 1", "levels"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-gap-range-3bfeb5",
@@ -423,7 +458,8 @@
       "code": "crew = (\"Tommy\", \"Lance\")\nfor i in range(___):\n    print(crew[i])",
       "output": "Tommy\nLance",
       "options": ["len(crew)", "len(crew) - 1", "len(crew) + 1", "crew"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-gap-range-b7fa6c",
@@ -431,7 +467,8 @@
       "code": "days = (\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\")\nfor i in range(___):\n    print(days[i])",
       "output": "Mon\nTue\nWed\nThu\nFri",
       "options": ["len(days)", "len(days) - 1", "len(days) + 1", "days"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "tp-bad-unpack-700dc0",

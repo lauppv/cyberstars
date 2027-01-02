@@ -6,63 +6,72 @@
       "text": "Ce afișează?",
       "code": "semnale = [\"A1\", \"B2\", \"A1\", \"C3\", \"B2\", \"A1\"]\nprint(len(semnale))\nprint(len(set(semnale)))",
       "options": ["6\n3", "6\n6", "3\n6", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-dedupe-b6c306",
       "text": "Ce afișează?",
       "code": "nume = [\"Tommy\", \"Lance\", \"Tommy\", \"Phil\"]\nprint(len(nume))\nprint(len(set(nume)))",
       "options": ["4\n3", "4\n4", "3\n4", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-dedupe-e7daf1",
       "text": "Ce afișează?",
       "code": "culori = [\"rosu\", \"rosu\", \"albastru\", \"rosu\", \"verde\", \"albastru\", \"rosu\"]\nprint(len(culori))\nprint(len(set(culori)))",
       "options": ["7\n3", "7\n7", "3\n7", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-add-3420ef",
       "text": "Ce afișează?",
       "code": "echipaj = {\"Tommy\", \"Lance\", \"Phil\"}\nechipaj.add(\"Lance\")\nechipaj.add(\"Ken\")\nprint(len(echipaj))",
       "options": ["4", "5", "3", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "0231"]
     },
     {
       "id": "st-add-b6380b",
       "text": "Ce afișează?",
       "code": "arme = {\"bata\", \"pistol\", \"cutit\"}\narme.add(\"bata\")\narme.add(\"pusca\")\nprint(len(arme))",
       "options": ["4", "5", "3", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "0231"]
     },
     {
       "id": "st-add-a739ea",
       "text": "Ce afișează?",
       "code": "stampile = {\"Marte\", \"Venus\", \"Terra\", \"Pluto\"}\nstampile.add(\"Pluto\")\nstampile.add(\"Titan\")\nprint(len(stampile))",
       "options": ["5", "6", "4", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "0231"]
     },
     {
       "id": "st-remove-838964",
       "text": "Ce afișează?",
       "code": "arme = {\"bata\", \"pistol\", \"cutit\"}\narme.remove(\"bata\")\nprint(\"bata\" in arme)\nprint(len(arme))",
       "options": ["False\n2", "True\n3", "True\n2", "2\nFalse"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-remove-6048a9",
       "text": "Ce afișează?",
       "code": "echipaj = {\"Tommy\", \"Lance\", \"Phil\", \"Ken\"}\nechipaj.remove(\"Phil\")\nprint(\"Phil\" in echipaj)\nprint(len(echipaj))",
       "options": ["False\n3", "True\n4", "True\n3", "3\nFalse"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-remove-7f1f1c",
       "text": "Ce afișează?",
       "code": "oaspeti = {\"Ida\", \"Rex\"}\noaspeti.remove(\"Rex\")\nprint(\"Rex\" in oaspeti)\nprint(len(oaspeti))",
       "options": ["False\n1", "True\n2", "True\n1", "1\nFalse"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-check-c2cecb",
@@ -74,7 +83,8 @@
         "Diaz este interzis!",
         "Tommy este binevenit\nDiaz este binevenit\nLance este binevenit"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-check-2208b5",
@@ -86,7 +96,8 @@
         "B2 e stricat\nD4 e stricat",
         "A1 merge\nB2 merge\nC3 merge\nD4 merge"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-check-a07245",
@@ -98,7 +109,8 @@
         "Marte e plina",
         "Marte are loc\nVenus are loc"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-repeats-a2dd78",
@@ -148,21 +160,24 @@
       "text": "Ce afișează?",
       "code": "echipa_1 = set([\"A1\", \"B2\", \"C3\", \"F6\"])\nechipa_2 = set([\"B2\", \"D4\"])\nprint(len(echipa_1 & echipa_2))\nprint(len(echipa_1 - echipa_2))\nprint(len(echipa_1 | echipa_2))\nprint(len(echipa_1 ^ echipa_2))",
       "options": ["1\n3\n5\n4", "5\n3\n5\n4", "1\n1\n5\n4", "1\n3\n5\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-log-2b9c24",
       "text": "Ce afișează?",
       "code": "echipaj = set([\"Tommy\", \"Lance\", \"Cortez\"])\ningineri = set([\"Lance\", \"Phil\"])\nprint(len(echipaj & ingineri))\nprint(len(echipaj - ingineri))\nprint(len(echipaj | ingineri))\nprint(len(echipaj ^ ingineri))",
       "options": ["1\n2\n4\n3", "4\n2\n4\n3", "1\n1\n4\n3", "1\n2\n4\n2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-log-46bf87",
       "text": "Ce afișează?",
       "code": "coduri_a = set([\"X1\", \"Y2\", \"Z3\", \"W4\"])\ncoduri_b = set([\"Y2\", \"Q5\"])\nprint(len(coduri_a & coduri_b))\nprint(len(coduri_a - coduri_b))\nprint(len(coduri_a | coduri_b))\nprint(len(coduri_a ^ coduri_b))",
       "options": ["1\n3\n5\n4", "5\n3\n5\n4", "1\n1\n5\n4", "1\n3\n5\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-which-check-6e607b",
@@ -174,7 +189,8 @@
         "interzisi = {\"Sonny\", \"Diaz\"}\nfor p in [\"Diaz\", \"Tommy\"]:\n    if p == interzisi:\n        print(f\"{p}: stop\")\n    else:\n        print(f\"{p}: trece\")",
         "interzisi = set()\nfor p in [\"Diaz\", \"Tommy\"]:\n    if p in interzisi:\n        print(f\"{p}: stop\")\n    else:\n        print(f\"{p}: trece\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-check-ee802c",
@@ -186,7 +202,8 @@
         "inchise = {\"B\", \"C\"}\nfor poarta in [\"A\", \"C\"]:\n    if poarta == inchise:\n        print(f\"{poarta}: inchisa\")\n    else:\n        print(f\"{poarta}: deschisa\")",
         "inchise = set()\nfor poarta in [\"A\", \"C\"]:\n    if poarta in inchise:\n        print(f\"{poarta}: inchisa\")\n    else:\n        print(f\"{poarta}: deschisa\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-check-79fe97",
@@ -198,7 +215,8 @@
         "facute = {\"spalat\", \"gatit\"}\nfor treaba in [\"gatit\", \"cumparaturi\", \"spalat\"]:\n    if treaba == facute:\n        print(f\"{treaba}: gata\")\n    else:\n        print(f\"{treaba}: de facut\")",
         "facute = set()\nfor treaba in [\"gatit\", \"cumparaturi\", \"spalat\"]:\n    if treaba in facute:\n        print(f\"{treaba}: gata\")\n    else:\n        print(f\"{treaba}: de facut\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-check-e2c99d",
@@ -210,7 +228,8 @@
         "pierdute = {\"Io\"}\nfor luna in [\"Europa\", \"Io\"]:\n    if luna == pierdute:\n        print(f\"{luna}: fara semnal\")\n    else:\n        print(f\"{luna}: semnal\")",
         "pierdute = set()\nfor luna in [\"Europa\", \"Io\"]:\n    if luna in pierdute:\n        print(f\"{luna}: fara semnal\")\n    else:\n        print(f\"{luna}: semnal\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "st-which-add-543cb8",
@@ -222,7 +241,8 @@
         "echipaj = {\"Tommy\", \"Lance\", \"Phil\"}\nechipaj.append(\"Ken\")\nprint(len(echipaj))",
         "echipaj = {\"Tommy\", \"Lance\", \"Phil\"}\nechipaj.remove(\"Lance\")\nprint(len(echipaj))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-96beee",
@@ -234,7 +254,8 @@
         "arme = {\"bata\", \"pistol\"}\narme.append(\"cutit\")\nprint(len(arme))",
         "arme = {\"bata\", \"pistol\"}\narme.remove(\"bata\")\nprint(len(arme))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-63abea",
@@ -246,7 +267,8 @@
         "stampile = {\"Marte\", \"Venus\", \"Terra\", \"Pluto\"}\nstampile.append(\"Titan\")\nprint(len(stampile))",
         "stampile = {\"Marte\", \"Venus\", \"Terra\", \"Pluto\"}\nstampile.remove(\"Terra\")\nprint(len(stampile))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-ee7eb1",
@@ -258,7 +280,8 @@
         "coduri = {\"A1\", \"B2\", \"C3\", \"D4\", \"E5\"}\ncoduri.append(\"F6\")\nprint(len(coduri))",
         "coduri = {\"A1\", \"B2\", \"C3\", \"D4\", \"E5\"}\ncoduri.remove(\"C3\")\nprint(len(coduri))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-which-add-7ebf10",
@@ -270,7 +293,8 @@
         "medalii = {\"aur\"}\nmedalii.append(\"bronz\")\nprint(len(medalii))",
         "medalii = {\"aur\"}\nmedalii.remove(\"aur\")\nprint(len(medalii))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-add-066693",
@@ -283,7 +307,8 @@
         "echipaj.add(\"Lance\")",
         "echipaj = {\"Phil\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-add-45b7f3",
@@ -296,7 +321,8 @@
         "arme.add(\"bata\")",
         "arme = {\"pusca\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-add-5c6749",
@@ -309,7 +335,8 @@
         "stampile.add(\"Marte\")",
         "stampile = {\"Venus\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-add-992173",
@@ -322,7 +349,8 @@
         "coduri.add(\"C3\")",
         "coduri = {\"E5\"}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-unique-e0a0fb",
@@ -330,7 +358,8 @@
       "code": "semnale = [\"A1\", \"B2\", \"A1\", \"C3\", \"B2\", \"A1\"]\n___\nprint(f\"Unice: {len(unice)}\")",
       "output": "Unice: 3",
       "options": ["unice = set(semnale)", "unice = semnale", "unice = [semnale]", "unice = set()"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-unique-2fb76d",
@@ -338,7 +367,8 @@
       "code": "nume = [\"Tommy\", \"Lance\", \"Tommy\"]\n___\nprint(f\"Unice: {len(unice)}\")",
       "output": "Unice: 2",
       "options": ["unice = set(nume)", "unice = nume", "unice = [nume]", "unice = set()"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-unique-d1fe44",
@@ -346,7 +376,8 @@
       "code": "culori = [\"rosu\", \"albastru\", \"rosu\", \"verde\", \"albastru\"]\n___\nprint(f\"Unice: {len(unice)}\")",
       "output": "Unice: 3",
       "options": ["unice = set(culori)", "unice = culori", "unice = [culori]", "unice = set()"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-unique-7aada2",
@@ -354,7 +385,8 @@
       "code": "zaruri = [5, 5, 2, 5, 1, 2, 6, 5]\n___\nprint(f\"Unice: {len(unice)}\")",
       "output": "Unice: 4",
       "options": ["unice = set(zaruri)", "unice = zaruri", "unice = [zaruri]", "unice = set()"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-gap-remove-bbd85f",
@@ -367,7 +399,8 @@
         "del arme[0]",
         "arme.remove(\"pistol\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-remove-b57571",
@@ -380,7 +413,8 @@
         "del echipaj[0]",
         "echipaj.remove(\"Tommy\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-remove-315c7e",
@@ -393,7 +427,8 @@
         "del oaspeti[0]",
         "oaspeti.remove(\"Rex\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-gap-remove-cacdca",
@@ -406,7 +441,8 @@
         "del luni[0]",
         "luni.remove(\"Io\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "st-val-in-51928b",
@@ -414,7 +450,8 @@
       "code": "interzisi = {\"Sonny\", \"Gonzalez\", \"Mendez\"}\njucator = ___\nif jucator in interzisi:\n    print(\"Stop\")\nelse:\n    print(\"Bun venit\")",
       "output": "Stop",
       "options": ["\"Mendez\"", "\"Tommy\"", "\"Diaz\"", "\"interzisi\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-in-64866e",
@@ -422,7 +459,8 @@
       "code": "stricate = {\"B2\", \"D4\"}\ncod = ___\nif cod in stricate:\n    print(\"De reparat\")\nelse:\n    print(\"Totul e bine\")",
       "output": "De reparat",
       "options": ["\"D4\"", "\"A1\"", "\"C3\"", "\"stricate\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-in-cbf613",
@@ -430,7 +468,8 @@
       "code": "pline = {\"Marte\", \"Venus\"}\nplaneta = ___\nif planeta in pline:\n    print(\"Nu e loc\")\nelse:\n    print(\"Aterizeaza aici\")",
       "output": "Nu e loc",
       "options": ["\"Venus\"", "\"Terra\"", "\"Pluto\"", "\"pline\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-in-d24003",
@@ -438,7 +477,8 @@
       "code": "vandute = {\"ceai\", \"tort\"}\nprodus = ___\nif produs in vandute:\n    print(\"Stoc epuizat\")\nelse:\n    print(\"Pe stoc\")",
       "output": "Stoc epuizat",
       "options": ["\"ceai\"", "\"lapte\"", "\"gem\"", "\"vandute\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "st-val-add-870e7a",
@@ -446,7 +486,8 @@
       "code": "echipaj = {\"Tommy\", \"Lance\", \"Phil\"}\nechipaj.add(___)\nprint(len(echipaj))",
       "output": "4",
       "options": ["\"Ken\"", "\"Tommy\"", "\"Lance\"", "\"Phil\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-val-add-584ad3",
@@ -454,7 +495,8 @@
       "code": "arme = {\"bata\", \"pistol\", \"cutit\"}\narme.add(___)\nprint(len(arme))",
       "output": "4",
       "options": ["\"pusca\"", "\"bata\"", "\"pistol\"", "\"cutit\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-val-add-354f5d",
@@ -462,7 +504,8 @@
       "code": "coduri = {\"A1\", \"B2\", \"C3\", \"D4\"}\ncoduri.add(___)\nprint(len(coduri))",
       "output": "5",
       "options": ["\"E5\"", "\"A1\"", "\"C3\"", "\"D4\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-val-add-5ca0ad",
@@ -470,7 +513,8 @@
       "code": "stampile = {\"Marte\", \"Venus\", \"Terra\"}\nstampile.add(___)\nprint(len(stampile))",
       "output": "4",
       "options": ["\"Titan\"", "\"Marte\"", "\"Venus\"", "\"Terra\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "st-bad-append-26492e",

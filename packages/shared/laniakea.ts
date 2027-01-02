@@ -129,9 +129,12 @@ export const QUIZ_OUT = quizOut(QUIZ_LENGTH);
 export const QUIZ_SAME_TEXT = 2;
 
 // The ways a question can be asked: picking one of its four options, typing
-// the answer, or clicking the line of the code the question asks for. A test
-// mixes them, as far as its questions allow.
-export type QuizForm = 'choose' | 'type' | 'click-line';
+// the answer, clicking the line of the code the question asks for, putting a
+// program's lines in order, or saying whether a program prints what is shown.
+// A test mixes them, as far as its questions allow. The page names these when
+// it opens a test, so a page from before a way existed is never asked that way.
+export const QUIZ_FORMS = ['choose', 'type', 'click-line', 'order', 'true-false'] as const;
+export type QuizForm = (typeof QUIZ_FORMS)[number];
 
 // What a typed answer is: what the code prints, the value a variable holds at
 // the end, or the name of the error that stops the code.
@@ -205,16 +208,21 @@ interface QuizQuestionBase {
 }
 
 // A question as the test asks it: with its options, in the order shown, which
-// is shuffled for each test; to be answered by typing; or by clicking a line of
-// its code.
+// is shuffled for each test; to be answered by typing; by clicking a line of
+// its code; by putting `lines`, a program's lines shuffled for each test, in
+// the order that prints `output`; or by saying whether `code` prints exactly
+// `output`, which it does in about half the tests that ask it so.
 export type QuizQuestion =
   | (QuizQuestionBase & { form: 'choose'; options: string[] })
   | (QuizQuestionBase & { form: 'type'; typed: TypedAnswer })
-  | (QuizQuestionBase & { form: 'click-line' });
+  | (QuizQuestionBase & { form: 'click-line' })
+  | (QuizQuestionBase & { form: 'order'; lines: string[] })
+  | (QuizQuestionBase & { form: 'true-false' });
 
 // What the student gives for a question: the place of the option or of the
-// code's line picked, as shown, or the text typed.
-export type QuizReply = number | string;
+// code's line picked, as shown, the text typed, the places of the shown lines
+// in the order they were put, or true or false.
+export type QuizReply = number | string | number[] | boolean;
 
 export interface QuizAnswer {
   reply: QuizReply;

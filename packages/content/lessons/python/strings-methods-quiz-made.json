@@ -62,28 +62,32 @@
       "text": "What does this print?",
       "code": "call = \"Mayday\"\ncall = call.upper()\nprint(call)",
       "options": ["MAYDAY", "Mayday", "mayday", "call"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-upper-kept-690943",
       "text": "What does this print?",
       "code": "tag = \"VIP Guest\"\ntag = tag.lower()\nprint(tag)",
       "options": ["vip guest", "VIP Guest", "VIP GUEST", "tag"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-upper-kept-52211b",
       "text": "What does this print?",
       "code": "signal = \"Code Red\"\nsignal = signal.upper()\nprint(signal)",
       "options": ["CODE RED", "Code Red", "code red", "signal"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-upper-kept-b0e825",
       "text": "What does this print?",
       "code": "alert = \"HULL Breach\"\nalert = alert.lower()\nprint(alert)",
       "options": ["hull breach", "HULL Breach", "HULL BREACH", "alert"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-index-00f82d",
@@ -227,7 +231,8 @@
         "name = \"sonny\"\nname = name.lower()\nprint(name)",
         "name = \"sonny\"\nname = name.upper()\nprint(\"name\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-which-upper-b3b7ae",
@@ -239,7 +244,8 @@
         "call = \"mayday\"\ncall = call.lower()\nprint(call)",
         "call = \"mayday\"\ncall = call.upper()\nprint(\"call\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-which-upper-b1fa3c",
@@ -251,7 +257,8 @@
         "planet = \"neptune\"\nplanet = planet.lower()\nprint(planet)",
         "planet = \"neptune\"\nplanet = planet.upper()\nprint(\"planet\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-which-upper-2685a7",
@@ -263,7 +270,8 @@
         "team = \"red five\"\nteam = team.lower()\nprint(team)",
         "team = \"red five\"\nteam = team.upper()\nprint(\"team\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-index-5b9532",
@@ -372,7 +380,8 @@
         "name == name.upper()",
         "name = upper(name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-09c4db",
@@ -385,7 +394,8 @@
         "call == call.lower()",
         "call = lower(call)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-4ed618",
@@ -398,7 +408,8 @@
         "pilot == pilot.upper()",
         "pilot = upper(pilot)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-7903ce",
@@ -406,7 +417,8 @@
       "code": "tag = \"VIP\"\n___\nprint(tag)",
       "output": "vip",
       "options": ["tag = tag.lower()", "tag.lower()", "tag == tag.lower()", "tag = lower(tag)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-2570cc",
@@ -419,7 +431,8 @@
         "planet == planet.upper()",
         "planet = upper(planet)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-concat-addea2",
@@ -432,7 +445,8 @@
         "full_name = \"first_name last_name\"",
         "full_name = last_name + \" \" + first_name"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-106516",
@@ -445,7 +459,8 @@
         "full_name = \"first_name last_name\"",
         "full_name = last_name + \" \" + first_name"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-8f8b7c",
@@ -458,7 +473,8 @@
         "full_name = \"first_name last_name\"",
         "full_name = last_name + \" \" + first_name"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-bac74c",
@@ -471,7 +487,8 @@
         "label = \"ship model\"",
         "label = model + \" \" + ship"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-1878d1",
@@ -484,7 +501,8 @@
         "place = \"city zone\"",
         "place = zone + \" \" + city"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-bad-method-cae8dc",

@@ -11,7 +11,8 @@
         "[]\n[82]\n[82, 67]\n[82, 67, 91]\n[82, 67, 91]",
         "[45, 38]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-comp-ab4d32",
@@ -25,7 +26,8 @@
       "text": "Ce afișează?",
       "code": "scoruri = [45, 82, 67]\ncu_bonus = []\nfor s in scoruri:\n    cu_bonus.append(s + 5)\nprint(cu_bonus)",
       "options": ["[50, 87, 72]", "[5, 5, 5]", "[225, 410, 335]", "[45, 82, 67]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "ft-cap-f16e4a",
@@ -46,14 +48,16 @@
       "text": "Ce afișează?",
       "code": "jucatori = [\n    {\"nume\": \"Tommy\", \"scor\": 95},\n    {\"nume\": \"Lance\", \"scor\": 42},\n    {\"nume\": \"Cortez\", \"scor\": 88}\n]\nprint([p[\"nume\"] for p in jucatori if p[\"scor\"] >= 50])",
       "options": ["['Tommy', 'Cortez']", "[95, 88]", "['Lance']", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345"]
     },
     {
       "id": "ft-dicts-f8eba4",
       "text": "Ce afișează?",
       "code": "jucatori = [\n    {\"nume\": \"Phil\", \"scor\": 71},\n    {\"nume\": \"Sonny\", \"scor\": 33},\n    {\"nume\": \"Ken\", \"scor\": 60}\n]\nprint([p[\"nume\"] for p in jucatori if p[\"scor\"] >= 60])",
       "options": ["['Phil', 'Ken']", "[71, 60]", "['Sonny']", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "021345"]
     },
     {
       "id": "ft-avg-a42b61",
@@ -112,7 +116,8 @@
         "scoruri = [30, 70, 50, 90]\npromovate = []\nfor s in scoruri:\n    if s >= 50:\n    promovate.append(s)\nprint(promovate)",
         "scoruri = [30, 70, 50, 90]\npromovate = []\nfor s in scoruri:\n    if s >= 50:\n        promovate.append(s)\n    print(promovate)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-8a8955",
@@ -124,7 +129,8 @@
         "scoruri = [8, 3, 6, 9]\npromovate = []\nfor s in scoruri:\n    if s >= 6:\n    promovate.append(s)\nprint(promovate)",
         "scoruri = [8, 3, 6, 9]\npromovate = []\nfor s in scoruri:\n    if s >= 6:\n        promovate.append(s)\n    print(promovate)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-a4bb3b",
@@ -136,7 +142,8 @@
         "scoruri = [100, 20, 45, 60]\npromovate = []\nfor s in scoruri:\n    if s >= 45:\n    promovate.append(s)\nprint(promovate)",
         "scoruri = [100, 20, 45, 60]\npromovate = []\nfor s in scoruri:\n    if s >= 45:\n        promovate.append(s)\n    print(promovate)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-a65a9e",
@@ -148,7 +155,8 @@
         "scoruri = [70, 35, 70, 10]\npromovate = []\nfor s in scoruri:\n    if s >= 35:\n    promovate.append(s)\nprint(promovate)",
         "scoruri = [70, 35, 70, 10]\npromovate = []\nfor s in scoruri:\n    if s >= 35:\n        promovate.append(s)\n    print(promovate)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-which-b099d4",
@@ -160,7 +168,8 @@
         "scoruri = [1, 5, 2, 4]\npromovate = []\nfor s in scoruri:\n    if s >= 2:\n    promovate.append(s)\nprint(promovate)",
         "scoruri = [1, 5, 2, 4]\npromovate = []\nfor s in scoruri:\n    if s >= 2:\n        promovate.append(s)\n    print(promovate)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-b0ff0a",
@@ -173,7 +182,8 @@
         "promovate = [s]",
         "promovate.append(50)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-1974d4",
@@ -186,7 +196,8 @@
         "promovate = [s]",
         "promovate.append(60)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-8ff404",
@@ -199,7 +210,8 @@
         "promovate = [s]",
         "promovate.append(40)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-c0d49a",
@@ -212,7 +224,8 @@
         "promovate = [s]",
         "promovate.append(7)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-append-cdd673",
@@ -225,7 +238,8 @@
         "promovate = [s]",
         "promovate.append(50)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ft-gap-cond-3738c5",

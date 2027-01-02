@@ -1,7 +1,8 @@
 // Makes Laniakea's questions from the templates in each lesson's quiz file
 // (laniakea-templates.ts): runs every program they need in the lessons' Python
-// image through quiz-runner.py, twice with other hash seeds so a program whose
-// output changes from run to run (a set printed) is caught, and writes the
+// image through quiz-runner.py, and the lines of each short program in every
+// order, twice with other hash seeds so a program whose output changes from run
+// to run (a set printed) is caught, and writes the
 // questions they make to <slug>-quiz-made.json and ro/<slug>-quiz-made.json.
 // With --check it writes nothing and fails when a file would change or a
 // template doesn't make its questions, naming the template and its values (CI).
@@ -25,13 +26,19 @@ import {
   planLesson,
   sameQuestions,
   type ProgramRun,
+  type PuzzleRun,
   type QuestionPlan,
 } from '../src/services/laniakea-templates.js';
 
 const RUNNER = path.join(import.meta.dirname, 'quiz-runner.py');
 const LANGS = ['en', 'ro'] as const;
 
-function runAll(programs: string[], seed: number): Promise<ProgramRun[]> {
+interface Runs {
+  runs: ProgramRun[];
+  puzzles: PuzzleRun[];
+}
+
+function runAll(programs: string[], puzzles: string[][], seed: number): Promise<Runs> {
   return new Promise((resolve, reject) => {
     const docker = spawn('docker', [
       'run',
@@ -55,7 +62,7 @@ function runAll(programs: string[], seed: number): Promise<ProgramRun[]> {
     docker.on('close', (code) =>
       code === 0 ? resolve(JSON.parse(out)) : reject(new Error(`docker exited ${code}: ${err}`)),
     );
-    docker.stdin.end(JSON.stringify(programs));
+    docker.stdin.end(JSON.stringify({ programs, puzzles }));
   });
 }
 
@@ -68,6 +75,7 @@ function stored(q: QuizQuestionSpec) {
     ...(q.output !== null && { output: q.output }),
     options: q.options,
     answer: q.answer,
+    ...(q.orders && { orders: q.orders }),
   };
 }
 
@@ -100,20 +108,33 @@ async function main() {
     }
   }
 
-  const programs = [
-    ...new Set(
-      lessons.flatMap((l) => LANGS.flatMap((lang) => l.plans[lang])).flatMap((p) => p.programs),
-    ),
+  const planned = lessons.flatMap((l) => LANGS.flatMap((lang) => l.plans[lang]));
+  const programs = [...new Set(planned.flatMap((p) => p.programs))];
+  // A puzzle's lines as one text, which names it
+  const puzzles = [
+    ...new Set(planned.flatMap((p) => (p.puzzle ? [JSON.stringify(p.puzzle)] : []))),
   ];
+  const none: Runs = { runs: [], puzzles: [] };
   const [first, second] =
-    programs.length > 0 ? await Promise.all([runAll(programs, 1), runAll(programs, 2)]) : [[], []];
+    programs.length > 0
+      ? await Promise.all(
+          [1, 2].map((seed) =>
+            runAll(
+              programs,
+              puzzles.map((lines) => JSON.parse(lines) as string[]),
+              seed,
+            ),
+          ),
+        )
+      : [none, none];
+  const changes = { ok: false, error: 'its output changes from run to run' } as const;
+  const same = <T>(a: T, b: T): T | typeof changes =>
+    JSON.stringify(a) === JSON.stringify(b) ? a : changes;
   const runs = new Map(
-    programs.map((p, i): [string, ProgramRun] => [
-      p,
-      JSON.stringify(first[i]) === JSON.stringify(second[i])
-        ? first[i]
-        : { ok: false, error: 'its output changes from run to run' },
-    ]),
+    programs.map((p, i): [string, ProgramRun] => [p, same(first.runs[i], second.runs[i])]),
+  );
+  const puzzleRuns = new Map(
+    puzzles.map((p, i): [string, PuzzleRun] => [p, same(first.puzzles[i], second.puzzles[i])]),
   );
 
   let made = 0;
@@ -123,7 +144,12 @@ async function main() {
       const questions: QuizQuestionSpec[] = [];
       for (const plan of plans[lang]) {
         try {
-          questions.push(plan.build(plan.programs.map((p) => runs.get(p)!)));
+          questions.push(
+            plan.build(
+              plan.programs.map((p) => runs.get(p)!),
+              plan.puzzle && puzzleRuns.get(JSON.stringify(plan.puzzle)),
+            ),
+          );
         } catch (e) {
           errors.push(`${where}: ${(e as Error).message}`);
         }

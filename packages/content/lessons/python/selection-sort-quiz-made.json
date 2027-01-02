@@ -58,21 +58,24 @@
       "text": "What does this print?",
       "code": "numbers = [12, 19, 15, 10, 11, 17]\nmin_index = 0\nfor j in range(1, len(numbers)):\n    if numbers[j] < numbers[min_index]:\n        min_index = j\nprint(min_index)",
       "options": ["3", "10", "1", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ss-min-index-8aaf72",
       "text": "What does this print?",
       "code": "numbers = [16, 17, 8, 12, 14]\nmin_index = 0\nfor j in range(1, len(numbers)):\n    if numbers[j] < numbers[min_index]:\n        min_index = j\nprint(min_index)",
       "options": ["2", "8", "1", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ss-min-index-2d7efa",
       "text": "What does this print?",
       "code": "numbers = [12, 15, 10, 11, 14]\nmin_index = 0\nfor j in range(1, len(numbers)):\n    if numbers[j] < numbers[min_index]:\n        min_index = j\nprint(min_index)",
       "options": ["2", "10", "1", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ss-first-swap-abb499",
@@ -142,28 +145,32 @@
       "text": "What does this print?",
       "code": "numbers = [3, 1, 2]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        comparisons += 1\nprint(comparisons)",
       "options": ["3", "9", "6", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ss-count-compares-2d711d",
       "text": "What does this print?",
       "code": "numbers = [4, 1, 3, 2]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        comparisons += 1\nprint(comparisons)",
       "options": ["6", "16", "10", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ss-count-compares-fa5b02",
       "text": "What does this print?",
       "code": "numbers = [5, 3, 8, 1, 2]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        comparisons += 1\nprint(comparisons)",
       "options": ["10", "25", "15", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ss-count-compares-99c223",
       "text": "What does this print?",
       "code": "numbers = [6, 5, 4, 3, 2, 1]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(i + 1, len(numbers)):\n        comparisons += 1\nprint(comparisons)",
       "options": ["15", "36", "21", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "ss-real-swaps-fa5b02",

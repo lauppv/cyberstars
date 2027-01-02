@@ -11,12 +11,15 @@ import {
   type QuizReply,
   type QuizView,
 } from '@cyberstars/shared/laniakea';
+import { ApiClientError } from '../../services/apiClient';
 import * as laniakeaService from '../../services/laniakeaService';
 import { formatWait } from './waitText';
 import { withCode } from './codeText';
 import { SendFeedback } from '../../components/support/SendFeedback';
 import { TypedAnswer } from './TypedAnswer';
 import { LineAnswer } from './LineAnswer';
+import { OrderAnswer } from './OrderAnswer';
+import { TrueFalseAnswer } from './TrueFalseAnswer';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
@@ -25,6 +28,12 @@ type Phase = 'loading' | 'failed' | 'asking' | 'done';
 // The question as the student saw it, for a report about it
 function asShown(question: QuizQuestion, answer: QuizAnswer): string {
   const lines = [question.text, question.code, question.output && `Output:\n${question.output}`];
+  if (question.form === 'order') {
+    const put = (order: unknown) =>
+      (Array.isArray(order) ? order : []).map((i: number) => question.lines[i]).join('\n');
+    lines[0] = 'Put the lines in order so that the program prints the output.';
+    lines.push(`Put in this order:\n${put(answer.reply)}`, `Right:\n${put(answer.right)}`);
+  }
   if (question.form === 'type') {
     lines.push(`Typed: ${answer.reply}`, `Right: ${answer.right}`);
   }
@@ -32,6 +41,10 @@ function asShown(question: QuizQuestion, answer: QuizAnswer): string {
     lines.push(
       `Clicked line ${Number(answer.reply) + 1}, the right one is ${Number(answer.right) + 1}`,
     );
+  }
+  if (question.form === 'true-false') {
+    lines[0] = 'True or false: the program prints exactly the output.';
+    lines.push(`Said: ${answer.reply}`, `Right: ${answer.right}`);
   }
   if (question.form === 'choose') {
     lines.push(
@@ -75,20 +88,21 @@ export function QuizDialog({
   const [result, setResult] = useState<QuizAnswerResult | null>(null);
   const card = useRef<HTMLDivElement>(null);
 
+  const take = useCallback((v: QuizView) => {
+    setView(v);
+    setAnswers(v.answers);
+    setShown(Math.min(v.answers.length, v.questions.length - 1));
+    setPhase('asking');
+  }, []);
   const open = useCallback(() => {
     laniakeaService
       .startQuiz(slug, lang)
-      .then((v) => {
-        setView(v);
-        setAnswers(v.answers);
-        setShown(Math.min(v.answers.length, v.questions.length - 1));
-        setPhase('asking');
-      })
+      .then(take)
       .catch((err: Error) => {
         setError(err.message);
         setPhase('failed');
       });
-  }, [slug, lang]);
+  }, [slug, lang, take]);
 
   useEffect(open, [open]);
   // The field of a question to type takes the keys at once; otherwise the card
@@ -96,7 +110,7 @@ export function QuizDialog({
   useEffect(() => {
     const field = card.current?.querySelector<HTMLElement>('.lnk-typed-field:not(:disabled)');
     (field ?? card.current)?.focus();
-  }, [phase, shown, answers.length]);
+  }, [phase, shown, answers.length, view]);
 
   const answered = answers[shown];
   const wrong = answers.filter((a) => !a.correct).length;
@@ -115,6 +129,20 @@ export function QuizDialog({
       .then((r) => {
         setAnswers((list) => [...list, { reply: r.reply, correct: r.correct, right: r.right }]);
         setResult(r);
+      })
+      .catch(async (err: Error) => {
+        // A tab from before this way of asking has the server ask the test's
+        // questions with their options, so the answer no longer fits: the test
+        // is read again and the question shows as it is asked now
+        if (err instanceof ApiClientError && err.status === 400) {
+          const again = await laniakeaService.startQuiz(slug, lang);
+          if (again.questions[shown]?.form !== view.questions[shown].form) {
+            take(again);
+            setError(t('laniakea.quiz.askedAnew'));
+            return;
+          }
+        }
+        setError(err.message);
       })
       .catch((err: Error) => setError(err.message))
       .finally(() => setPending(false));
@@ -260,7 +288,13 @@ export function QuizDialog({
             <div className="text-[12px] lnk-dim mb-2">
               {t('laniakea.quiz.question', { n: shown + 1, total: length })}
             </div>
-            <p className="lnk-question">{withCode(question.text)}</p>
+            <p className="lnk-question">
+              {question.form === 'order'
+                ? t('laniakea.quiz.orderPrompt')
+                : question.form === 'true-false'
+                  ? t('laniakea.quiz.trueFalsePrompt')
+                  : withCode(question.text)}
+            </p>
             {question.form === 'click-line' && question.code ? (
               <LineAnswer
                 key={shown}
@@ -274,9 +308,23 @@ export function QuizDialog({
             )}
             {question.output && (
               <>
-                <div className="lnk-label mb-1">{t('laniakea.quiz.output')}</div>
+                {question.form !== 'true-false' && (
+                  <div className="lnk-label mb-1">{t('laniakea.quiz.output')}</div>
+                )}
                 <pre className="lnk-code">{question.output}</pre>
               </>
+            )}
+            {question.form === 'order' && (
+              <OrderAnswer
+                key={shown}
+                lines={question.lines}
+                answer={answered}
+                pending={pending}
+                onReply={reply}
+              />
+            )}
+            {question.form === 'true-false' && (
+              <TrueFalseAnswer answer={answered} pending={pending} onReply={reply} />
             )}
             {question.form === 'choose' && (
               <ul className="lnk-options">

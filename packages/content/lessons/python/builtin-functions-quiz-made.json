@@ -11,7 +11,8 @@
         "Total: 4\nAverage: 1.0",
         "Total: 308\nAverage: 77"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-sorted-copy-743746",
@@ -23,7 +24,8 @@
         "[1, 2, 5, 8]\n[1, 2, 5, 8]",
         "[5, 2, 8, 1]\n[1, 2, 5, 8]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-sorted-copy-6810ee",
@@ -35,7 +37,8 @@
         "[7, 12, 30, 45]\n[7, 12, 30, 45]",
         "[30, 12, 45, 7]\n[7, 12, 30, 45]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-reverse-39f491",
@@ -66,7 +69,8 @@
         "1: Tommy\n2: Lance\n3: Cortez",
         "Tommy\nLance\nCortez"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-enum-2953b8",
@@ -78,7 +82,8 @@
         "1: Mars\n2: Venus\n3: Earth",
         "Mars\nVenus\nEarth"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-zip-3aa132",
@@ -90,7 +95,8 @@
         "Tommy: [88, 100, 47]\nBoris: [88, 100, 47]\nCara: [88, 100, 47]",
         "Tommy\nBoris\nCara"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bi-zip-4f45d8",
@@ -102,49 +108,56 @@
         "Lance: [95, 80, 70]\nPhil: [95, 80, 70]",
         "Lance\nPhil"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bi-anyall-c2a6f6",
       "text": "What does this print?",
       "code": "scores = [88, 100, 47, 73]\nprint(any(s == 100 for s in scores))\nprint(all(s >= 50 for s in scores))",
       "options": ["True\nFalse", "False\nFalse", "True\nTrue", "False\nTrue"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-anyall-964221",
       "text": "What does this print?",
       "code": "results = [60, 75, 90]\nprint(any(s == 100 for s in results))\nprint(all(s >= 50 for s in results))",
       "options": ["False\nTrue", "True\nFalse", "True\nTrue", "False\nFalse"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-abs-45b5ad",
       "text": "What does this print?",
       "code": "changes = [-3, 5, -8]\nprint(sum(changes))\nprint(sum([abs(n) for n in changes]))",
       "options": ["-6\n16", "-6\n-6", "-6\n6", "16"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-abs-2e444e",
       "text": "What does this print?",
       "code": "moves = [4, -6, 2, -1]\nprint(sum(moves))\nprint(sum([abs(n) for n in moves]))",
       "options": ["-1\n13", "-1\n-1", "-1\n1", "13"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-round-d69f1d",
       "text": "What does this print?",
       "code": "pi = 3.14159\nprint(round(pi))\nprint(round(pi, 2))",
       "options": ["3\n3.14", "3\n3", "3.14159\n3.14", "3\n3.1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-round-e28f86",
       "text": "What does this print?",
       "code": "ratio = 2.71828\nprint(round(ratio))\nprint(round(ratio, 3))",
       "options": ["3\n2.718", "3\n3", "2.71828\n2.718", "3\n2.7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-mission-cbbe27",
@@ -156,7 +169,8 @@
         "Sorted: [90, 85, 70]\nTotal: 3\nAverage: 81.7",
         "Sorted: [90, 85, 70]\nTotal: 245\nAverage: 82"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-mission-66e21f",
@@ -168,7 +182,8 @@
         "Sorted: [100, 88, 73, 47]\nTotal: 4\nAverage: 77.0",
         "Sorted: [100, 88, 73, 47]\nTotal: 308\nAverage: 77"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-which-sorted-1426ce",
@@ -180,7 +195,8 @@
         "numbers = [4, 9, 1, 7]\nprint(sorted(numbers))\nprint(sorted(numbers))",
         "numbers = [4, 9, 1, 7]\nprint(max(numbers))\nprint(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-which-sorted-fbbef1",
@@ -192,7 +208,8 @@
         "scores = [70, 95, 60]\nprint(sorted(scores))\nprint(sorted(scores))",
         "scores = [70, 95, 60]\nprint(max(scores))\nprint(scores)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-which-sorted-7140f6",
@@ -204,7 +221,8 @@
         "levels = [3, 1, 2]\nprint(sorted(levels))\nprint(sorted(levels))",
         "levels = [3, 1, 2]\nprint(max(levels))\nprint(levels)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-which-enum-3e180e",
@@ -216,7 +234,8 @@
         "crew = [\"Phil\", \"Tommy\", \"Lance\"]\nfor name, i in enumerate(crew):\n    print(i, name)",
         "crew = [\"Phil\", \"Tommy\", \"Lance\"]\nfor i, name in enumerate(crew):\n    print(name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-which-enum-91f6e6",
@@ -228,7 +247,8 @@
         "songs = [\"Intro\", \"Wave\", \"Flash\"]\nfor name, i in enumerate(songs):\n    print(i, name)",
         "songs = [\"Intro\", \"Wave\", \"Flash\"]\nfor i, name in enumerate(songs):\n    print(name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-which-enum-aa2e9a",
@@ -240,7 +260,8 @@
         "stations = [\"Alpha\", \"Beta\", \"Gamma\"]\nfor name, i in enumerate(stations):\n    print(i, name)",
         "stations = [\"Alpha\", \"Beta\", \"Gamma\"]\nfor i, name in enumerate(stations):\n    print(name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-gap-total-1bc020",
@@ -253,7 +274,8 @@
         "total = max(prices)",
         "total = sorted(prices)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-gap-total-4bfe2d",
@@ -266,7 +288,8 @@
         "total = max(points)",
         "total = sorted(points)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-gap-total-a4d00b",
@@ -279,7 +302,8 @@
         "total = max(fuel)",
         "total = sorted(fuel)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-gap-zip-20119d",
@@ -292,7 +316,8 @@
         "for name, score in zip(scores, crew):",
         "for name, score in zip(crew):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bi-gap-zip-ecea6d",
@@ -305,7 +330,8 @@
         "for name, score in zip(scores, crew):",
         "for name, score in zip(crew):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bi-gap-zip-dadb91",
@@ -318,7 +344,8 @@
         "for name, score in zip(scores, crew):",
         "for name, score in zip(crew):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bi-gap-sorted-31fcf7",
@@ -331,7 +358,8 @@
         "ranked = scores",
         "ranked = max(scores)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-gap-sorted-fe14ff",
@@ -344,7 +372,8 @@
         "ranked = times",
         "ranked = max(times)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-gap-sorted-a35b4b",
@@ -357,7 +386,8 @@
         "ranked = lives",
         "ranked = max(lives)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bi-val-func-44542c",
@@ -397,7 +427,8 @@
       "code": "scores = [88, 100, 47, 73]\nresult = ___(s >= 100 for s in scores)\nprint(result)",
       "output": "True",
       "options": ["any", "all", "sum", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-val-anyall-f80e53",
@@ -405,7 +436,8 @@
       "code": "tests = [60, 49, 75]\nresult = ___(s >= 50 for s in tests)\nprint(result)",
       "output": "False",
       "options": ["all", "any", "sum", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-val-anyall-4e413a",
@@ -413,7 +445,8 @@
       "code": "ages = [21, 16, 30]\nresult = ___(s >= 18 for s in ages)\nprint(result)",
       "output": "False",
       "options": ["all", "any", "sum", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "bi-val-round-5b9ac9",

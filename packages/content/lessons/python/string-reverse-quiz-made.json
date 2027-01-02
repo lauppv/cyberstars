@@ -6,35 +6,40 @@
       "text": "What does this print?",
       "code": "text = \"Tommy\"\nresult = \"\"\nfor char in text:\n    result = char + result\nprint(result)",
       "options": ["ymmoT", "Tommy", "T\noT\nmoT\nmmoT\nymmoT", "ymmoTTommy"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-dd036d",
       "text": "What does this print?",
       "code": "text = \"Orbit\"\nresult = \"\"\nfor char in text:\n    result = char + result\nprint(result)",
       "options": ["tibrO", "Orbit", "O\nrO\nbrO\nibrO\ntibrO", "tibrOOrbit"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-steps-ae26a3",
       "text": "What does this print?",
       "code": "text = \"Mars\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
       "options": ["M\naM\nraM\nsraM", "M\nMa\nMar\nMars", "sraM", "M\na\nr\ns"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-steps-c8faaa",
       "text": "What does this print?",
       "code": "text = \"Juno\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
       "options": ["J\nuJ\nnuJ\nonuJ", "J\nJu\nJun\nJuno", "onuJ", "J\nu\nn\no"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-acc-steps-01dff3",
       "text": "What does this print?",
       "code": "text = \"Vice\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
       "options": ["V\niV\nciV\neciV", "V\nVi\nVic\nVice", "eciV", "V\ni\nc\ne"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-slice-b06d4c",
@@ -62,35 +67,40 @@
       "text": "What does this print?",
       "code": "name = \"Tommy\"\nresult = \"\"\nfor i in range(len(name) - 1, -1, -1):\n    result += name[i]\nprint(result)",
       "options": ["ymmoT", "ymmo", "T", "Tommy"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-index-dd036d",
       "text": "What does this print?",
       "code": "name = \"Orbit\"\nresult = \"\"\nfor i in range(len(name) - 1, -1, -1):\n    result += name[i]\nprint(result)",
       "options": ["tibrO", "tibr", "O", "Orbit"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-index-e4ee51",
       "text": "What does this print?",
       "code": "name = \"Lance\"\nresult = \"\"\nfor i in range(len(name) - 1, -1, -1):\n    result += name[i]\nprint(result)",
       "options": ["ecnaL", "ecna", "L", "Lance"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-words-a26ec1",
       "text": "What does this print?",
       "code": "sentence = \"I love Vice City\"\nwords = sentence.split(\" \")\nprint(\" \".join(words[::-1]))",
       "options": ["City Vice love I", "I love Vice City", "ytiC eciV evol I", "CityViceloveI"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-words-c42b28",
       "text": "What does this print?",
       "code": "sentence = \"the ship is ready\"\nwords = sentence.split(\" \")\nprint(\" \".join(words[::-1]))",
       "options": ["ready is ship the", "the ship is ready", "ydaer si pihs eht", "readyisshipthe"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-words-ad41fc",
@@ -102,7 +112,8 @@
         "enilno lortnoc noissim",
         "onlinecontrolmission"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-acc-56c6a3",
@@ -114,7 +125,8 @@
         "text = \"Pioneer\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
         "text = \"Pioneer\"\nresult = \"\"\nfor char in text:\n    result = char\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-a5a7cd",
@@ -126,7 +138,8 @@
         "text = \"Apollo\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
         "text = \"Apollo\"\nresult = \"\"\nfor char in text:\n    result = char\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-8274d3",
@@ -138,7 +151,8 @@
         "text = \"Kent\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
         "text = \"Kent\"\nresult = \"\"\nfor char in text:\n    result = char\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-c47e21",
@@ -150,7 +164,8 @@
         "text = \"Victor\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
         "text = \"Victor\"\nresult = \"\"\nfor char in text:\n    result = char\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-acc-fdb89b",
@@ -162,7 +177,8 @@
         "text = \"planet\"\nresult = \"\"\nfor char in text:\n    result = char + result\n    print(result)",
         "text = \"planet\"\nresult = \"\"\nfor char in text:\n    result = char\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-which-words-b52133",
@@ -174,7 +190,8 @@
         "sentence = \"we fly at night\"\nwords = sentence.split(\" \")\nprint(sentence[::-1])",
         "sentence = \"we fly at night\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-fc5ed7",
@@ -186,7 +203,8 @@
         "sentence = \"the crew is awake\"\nwords = sentence.split(\" \")\nprint(sentence[::-1])",
         "sentence = \"the crew is awake\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-1ce446",
@@ -198,7 +216,8 @@
         "sentence = \"signal from Mars\"\nwords = sentence.split(\" \")\nprint(sentence[::-1])",
         "sentence = \"signal from Mars\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-5c7954",
@@ -210,7 +229,8 @@
         "sentence = \"the stars are bright\"\nwords = sentence.split(\" \")\nprint(sentence[::-1])",
         "sentence = \"the stars are bright\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-which-words-8192f6",
@@ -222,7 +242,8 @@
         "sentence = \"dock the ship now\"\nwords = sentence.split(\" \")\nprint(sentence[::-1])",
         "sentence = \"dock the ship now\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sr-gap-acc-6d10c6",
@@ -235,7 +256,8 @@
         "result = char",
         "result = text + result"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-f8ce4f",
@@ -248,7 +270,8 @@
         "result = char",
         "result = text + result"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-2a0837",
@@ -261,7 +284,8 @@
         "result = char",
         "result = text + result"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-a1cf97",
@@ -274,7 +298,8 @@
         "result = char",
         "result = text + result"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-acc-4ec4c8",
@@ -287,7 +312,8 @@
         "result = char",
         "result = text + result"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-join-506cf5",
@@ -335,7 +361,8 @@
       "code": "name = \"Tommy\"\nresult = \"\"\nfor i in range(len(name) - 1, ___, -1):\n    result += name[i]\nprint(result)",
       "output": "ymmoT",
       "options": ["-1", "0", "1", "len(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-e12585",
@@ -343,7 +370,8 @@
       "code": "name = \"Comet\"\nresult = \"\"\nfor i in range(len(name) - 1, ___, -1):\n    result += name[i]\nprint(result)",
       "output": "temoC",
       "options": ["-1", "0", "1", "len(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-b7eb2d",
@@ -351,7 +379,8 @@
       "code": "name = \"Lance\"\nresult = \"\"\nfor i in range(len(name) - 1, ___, -1):\n    result += name[i]\nprint(result)",
       "output": "ecnaL",
       "options": ["-1", "0", "1", "len(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-c57a18",
@@ -359,7 +388,8 @@
       "code": "name = \"Nova\"\nresult = \"\"\nfor i in range(len(name) - 1, ___, -1):\n    result += name[i]\nprint(result)",
       "output": "avoN",
       "options": ["-1", "0", "1", "len(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-stop-c9bf78",
@@ -367,7 +397,8 @@
       "code": "name = \"Phil\"\nresult = \"\"\nfor i in range(len(name) - 1, ___, -1):\n    result += name[i]\nprint(result)",
       "output": "lihP",
       "options": ["-1", "0", "1", "len(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "sr-gap-step-944a70",

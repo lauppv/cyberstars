@@ -39,7 +39,8 @@
         "{'Tommy': 42, 'Lance': 43, 'Cortez': 60}",
         "{'Tommy': 43, 'Lance': 35}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-set-7cd8ee",
@@ -51,7 +52,8 @@
         "{'Ida': 90, 'Ben': 95, 'Zoe': 88}",
         "{'Ida': 95, 'Ben': 75}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-set-7bb1f2",
@@ -63,7 +65,8 @@
         "{'Nova': 80, 'Orion': 100, 'Vega': 60}",
         "{'Nova': 100, 'Orion': 45}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-set-7c850a",
@@ -75,7 +78,8 @@
         "{'apples': 3, 'bread': 5, 'milk': 4}",
         "{'apples': 5, 'bread': 2}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "dc-del-aa8b24",
@@ -87,7 +91,8 @@
         "{'Tommy': 42, 'Lance': 0, 'Cortez': 60}",
         "{'Tommy': 42, 'Lance': 35, 'Cortez': 60}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-del-bce62d",
@@ -99,7 +104,8 @@
         "{'Ida': 90, 'Ben': 0, 'Zoe': 88}",
         "{'Ida': 90, 'Ben': 75, 'Zoe': 88}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-del-177f35",
@@ -111,7 +117,8 @@
         "{'bolts': 120, 'gears': 0, 'wires': 70}",
         "{'bolts': 120, 'gears': 35, 'wires': 70}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-del-2e7db7",
@@ -123,7 +130,8 @@
         "{'lab': 4, 'bridge': 0, 'dock': 7}",
         "{'lab': 4, 'bridge': 1, 'dock': 7}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-check-cf6576",
@@ -135,7 +143,8 @@
         "Not found\n35",
         "{'Tommy': 42, 'Lance': 35}\nNot found"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-check-8dc036",
@@ -147,7 +156,8 @@
         "90\nNo score",
         "No score\n{'Ida': 90, 'Ben': 75}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-check-6984f8",
@@ -159,7 +169,8 @@
         "No data\n45",
         "{'Nova': 80, 'Orion': 45}\nNo data"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-check-de0bc9",
@@ -171,35 +182,40 @@
         "2\nNot for sale",
         "Not for sale\n{'apples': 3, 'bread': 2}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "dc-grow-ee0ca1",
       "text": "What does this print?",
       "code": "fuel = {\"Nova\": 80, \"Orion\": 45}\nfuel[\"Orion\"] = fuel[\"Orion\"] + 30\nprint(fuel[\"Orion\"])",
       "options": ["75", "30", "110", "80"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-grow-1a9877",
       "text": "What does this print?",
       "code": "health = {\"Tommy\": 100, \"Lance\": 70}\nhealth[\"Lance\"] = health[\"Lance\"] - 25\nprint(health[\"Lance\"])",
       "options": ["45", "25", "75", "100"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-grow-042cb4",
       "text": "What does this print?",
       "code": "scores = {\"Ida\": 90, \"Ben\": 75}\nscores[\"Ben\"] = scores[\"Ben\"] + 10\nprint(scores[\"Ben\"])",
       "options": ["85", "10", "100", "90"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-grow-ec93b7",
       "text": "What does this print?",
       "code": "coins = {\"Kai\": 12, \"Mia\": 30}\ncoins[\"Mia\"] = coins[\"Mia\"] + 5\nprint(coins[\"Mia\"])",
       "options": ["35", "5", "17", "12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-list-e3539b",
@@ -287,7 +303,8 @@
         "crew = {\"Tommy\": 42, \"Lance\": 35}\nif 35 in crew:\n    print(\"Found Lance!\")\nelse:\n    print(\"No Lance\")",
         "crew = {\"Tommy\": 42, \"Lance\": 35}\nif \"Lance\" in crew\n    print(\"Found Lance!\")\nelse:\n    print(\"No Lance\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-which-in-0a4d58",
@@ -299,7 +316,8 @@
         "scores = {\"Ida\": 90, \"Ben\": 75}\nif 90 in scores:\n    print(\"Ida has a score\")\nelse:\n    print(\"Ida has no score\")",
         "scores = {\"Ida\": 90, \"Ben\": 75}\nif \"Ida\" in scores\n    print(\"Ida has a score\")\nelse:\n    print(\"Ida has no score\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-which-in-72edf3",
@@ -311,7 +329,8 @@
         "fuel = {\"Nova\": 80, \"Orion\": 45}\nif 45 in fuel:\n    print(\"Orion is ready\")\nelse:\n    print(\"Orion is missing\")",
         "fuel = {\"Nova\": 80, \"Orion\": 45}\nif \"Orion\" in fuel\n    print(\"Orion is ready\")\nelse:\n    print(\"Orion is missing\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-which-in-ccd68d",
@@ -323,7 +342,8 @@
         "prices = {\"apples\": 3, \"bread\": 2}\nif 2 in prices:\n    print(\"Bread is for sale\")\nelse:\n    print(\"No bread today\")",
         "prices = {\"apples\": 3, \"bread\": 2}\nif \"bread\" in prices\n    print(\"Bread is for sale\")\nelse:\n    print(\"No bread today\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-add-dfcdcf",
@@ -336,7 +356,8 @@
         "ages.append(35)",
         "ages[35] = \"Lance\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-445d24",
@@ -349,7 +370,8 @@
         "scores.append(75)",
         "scores[75] = \"Ben\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-55bd79",
@@ -362,7 +384,8 @@
         "fuel.append(60)",
         "fuel[60] = \"Vega\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-92eed3",
@@ -375,7 +398,8 @@
         "prices.append(4)",
         "prices[4] = \"milk\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-add-d1bde1",
@@ -388,7 +412,8 @@
         "stock.append(70)",
         "stock[70] = \"wires\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-73ebbd",
@@ -396,7 +421,8 @@
       "code": "ages = {\"Phil\": 50, \"Sonny\": 38, \"Ken\": 29}\n___\nprint(ages)",
       "output": "{'Phil': 50, 'Ken': 29}",
       "options": ["del ages[\"Sonny\"]", "del ages[1]", "ages[\"Sonny\"] = 0", "del ages"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-45fad6",
@@ -404,7 +430,8 @@
       "code": "levels = {\"Zoe\": 12, \"Kai\": 7, \"Ida\": 9}\n___\nprint(levels)",
       "output": "{'Zoe': 12, 'Ida': 9}",
       "options": ["del levels[\"Kai\"]", "del levels[1]", "levels[\"Kai\"] = 0", "del levels"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-baf2d8",
@@ -412,7 +439,8 @@
       "code": "lives = {\"Kai\": 3, \"Mia\": 1, \"Rex\": 5}\n___\nprint(lives)",
       "output": "{'Kai': 3, 'Rex': 5}",
       "options": ["del lives[\"Mia\"]", "del lives[1]", "lives[\"Mia\"] = 0", "del lives"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-f4a08a",
@@ -420,7 +448,8 @@
       "code": "prices = {\"apples\": 3, \"bread\": 2, \"milk\": 4}\n___\nprint(prices)",
       "output": "{'apples': 3, 'milk': 4}",
       "options": ["del prices[\"bread\"]", "del prices[1]", "prices[\"bread\"] = 0", "del prices"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-del-2a0e71",
@@ -428,7 +457,8 @@
       "code": "fuel = {\"Nova\": 80, \"Orion\": 45, \"Vega\": 60}\n___\nprint(fuel)",
       "output": "{'Nova': 80, 'Vega': 60}",
       "options": ["del fuel[\"Orion\"]", "del fuel[1]", "fuel[\"Orion\"] = 0", "del fuel"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dc-gap-key-8b2dcb",
@@ -476,7 +506,8 @@
       "code": "crew = {\"Tommy\": 42, \"Lance\": 35}\nif \"Lance\" ___ crew:\n    print(\"Found Lance!\")\nelse:\n    print(\"No Lance\")",
       "output": "Found Lance!",
       "options": ["in", "not in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-1dcaf5",
@@ -484,7 +515,8 @@
       "code": "crew = {\"name\": \"Tommy\", \"age\": 35}\nif \"rank\" ___ crew:\n    print(\"Rank: unknown\")\nelse:\n    print(\"Rank: known\")",
       "output": "Rank: unknown",
       "options": ["not in", "in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-0cd7b9",
@@ -492,7 +524,8 @@
       "code": "scores = {\"Ida\": 90, \"Ben\": 75}\nif \"Zoe\" ___ scores:\n    print(\"Zoe has no score\")\nelse:\n    print(\"Zoe has a score\")",
       "output": "Zoe has no score",
       "options": ["not in", "in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-a68cf0",
@@ -500,7 +533,8 @@
       "code": "fuel = {\"Nova\": 80, \"Orion\": 45}\nif \"Nova\" ___ fuel:\n    print(\"Nova is ready\")\nelse:\n    print(\"Nova is missing\")",
       "output": "Nova is ready",
       "options": ["in", "not in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-gap-in-d155fd",
@@ -508,7 +542,8 @@
       "code": "stock = {\"bolts\": 120, \"gears\": 35}\nif \"wires\" ___ stock:\n    print(\"Order wires\")\nelse:\n    print(\"Wires in stock\")",
       "output": "Order wires",
       "options": ["not in", "in", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "dc-bad-brackets-1e91c4",

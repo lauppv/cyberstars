@@ -20,14 +20,16 @@
       "text": "What does this print?",
       "code": "team = [(\"Tommy\", 85), (\"Lance\", 72), (\"Cortez\", 91), (\"Phil\", 60)]\nhigh = [score for name, score in team if score > 80]\nprint(high)",
       "options": ["[85, 91]", "['Tommy', 'Cortez']", "[85, 72, 91, 60]", "[72, 60]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-high-f64854",
       "text": "What does this print?",
       "code": "team = [(\"Ida\", 64), (\"Rex\", 70), (\"Kai\", 95), (\"Zoe\", 70)]\nhigh = [score for name, score in team if score > 65]\nprint(high)",
       "options": ["[70, 95, 70]", "['Rex', 'Kai', 'Zoe']", "[64, 70, 95, 70]", "[64]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-system-e960e1",
@@ -39,7 +41,8 @@
         "('Sol', 0, 8)",
         "Sol: 3 ly, 8 planets"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-system-a479ae",
@@ -51,49 +54,56 @@
         "('Alpha', 4, 3)",
         "Alpha: 3 ly, 3 planets"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-pairs-0e3051",
       "text": "What does this print?",
       "code": "count = 0\nfor a in range(1, 4):\n    for b in range(1, 4):\n        if a + b == 5:\n            count = count + 1\nprint(count)",
       "options": ["2", "1", "3", "7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rds-pairs-d8c59b",
       "text": "What does this print?",
       "code": "count = 0\nfor a in range(1, 5):\n    for b in range(1, 4):\n        if a + b == 6:\n            count = count + 1\nprint(count)",
       "options": ["2", "1", "3", "10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rds-rect-639762",
       "text": "What does this print?",
       "code": "for row in range(2):\n    for col in range(4):\n        print(\"#\", end=\"\")\n    print()",
       "options": ["####\n####", "#\n##", "#\n#\n#\n#\n#\n#\n#\n#", "#\n#\n#\n#\n\n#\n#\n#\n#"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-rect-6fecf7",
       "text": "What does this print?",
       "code": "for row in range(3):\n    for col in range(2):\n        print(\"*\", end=\"\")\n    print()",
       "options": ["**\n**\n**", "*\n**\n***", "*\n*\n*\n*\n*\n*", "*\n*\n\n*\n*\n\n*\n*"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-set-len-e10199",
       "text": "What does this print?",
       "code": "signals = [\"A1\", \"B2\", \"A1\", \"C3\", \"A1\"]\nunique = set(signals)\nprint(f\"Total: {len(signals)}\")\nprint(f\"Unique: {len(unique)}\")",
       "options": ["Total: 5\nUnique: 3", "Total: 5\nUnique: 5", "Unique: 3", "Total: 2\nUnique: 3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "rds-set-len-4ab945",
       "text": "What does this print?",
       "code": "signals = [\"X\", \"Y\", \"X\", \"Y\"]\nunique = set(signals)\nprint(f\"Total: {len(signals)}\")\nprint(f\"Unique: {len(unique)}\")",
       "options": ["Total: 4\nUnique: 2", "Total: 4\nUnique: 4", "Unique: 2", "Total: 2\nUnique: 2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213"]
     },
     {
       "id": "rds-remove-57a1c0",
@@ -105,7 +115,8 @@
         "False\nTrue\nFalse",
         "True\nFalse\nTrue"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134"]
     },
     {
       "id": "rds-remove-f7c680",
@@ -117,7 +128,8 @@
         "False\nFalse\nTrue",
         "False\nTrue\nFalse"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134"]
     },
     {
       "id": "rds-remove-d8fbe6",
@@ -129,28 +141,32 @@
         "True\nFalse\nFalse",
         "False\nTrue\nTrue"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02134"]
     },
     {
       "id": "rds-comp-350731",
       "text": "What does this print?",
       "code": "nums = [3, 8, 12, 5, 20]\nresult = [n * 2 for n in nums if n > 6]\nprint(result)",
       "options": ["[16, 24, 40]", "[6, 16, 24, 10, 40]", "[8, 12, 20]", "[]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-comp-adb414",
       "text": "What does this print?",
       "code": "nums = [1, 2, 3, 4, 5, 6]\nresult = [n * 10 for n in nums if n < 4]\nprint(result)",
       "options": ["[10, 20, 30]", "[10, 20, 30, 40, 50, 60]", "[1, 2, 3]", "[40]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-comp-eae61e",
       "text": "What does this print?",
       "code": "nums = [10, 25, 5, 40, 15]\nresult = [n + 1 for n in nums if n >= 15]\nprint(result)",
       "options": ["[26, 41, 16]", "[11, 26, 6, 41, 16]", "[25, 40, 15]", "[16]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-which-names-9db674",
@@ -162,7 +178,8 @@
         "team = [(\"Tommy\", 85), (\"Lance\", 50), (\"Cortez\", 40)]\nnames = [score for name, score in team if score >= 50]\nprint(names)",
         "team = [(\"Tommy\", 85), (\"Lance\", 50), (\"Cortez\", 40)]\nnames = [name for name, score in team if score > 50]\nprint(names)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-which-names-c59b47",
@@ -174,7 +191,8 @@
         "team = [(\"Ida\", 70), (\"Rex\", 90), (\"Kai\", 30)]\nnames = [score for name, score in team if score >= 70]\nprint(names)",
         "team = [(\"Ida\", 70), (\"Rex\", 90), (\"Kai\", 30)]\nnames = [name for name, score in team if score > 70]\nprint(names)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-which-names-11962b",
@@ -186,7 +204,8 @@
         "team = [(\"Mia\", 60), (\"Ben\", 45), (\"Zoe\", 99)]\nnames = [score for name, score in team if score >= 60]\nprint(names)",
         "team = [(\"Mia\", 60), (\"Ben\", 45), (\"Zoe\", 99)]\nnames = [name for name, score in team if score > 60]\nprint(names)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-which-break-d40dc0",
@@ -198,7 +217,8 @@
         "for i in range(1, 3):\n    for j in range(1, 4):\n        if j == 3:\n            break\n    print(i, j)",
         "for i in range(1, 3):\n    for j in range(1, 4):\n        if j == 3:\n            break\n        print(j, i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rds-which-break-c55252",
@@ -210,7 +230,8 @@
         "for i in range(1, 4):\n    for j in range(1, 3):\n        if j == 2:\n            break\n    print(i, j)",
         "for i in range(1, 4):\n    for j in range(1, 3):\n        if j == 2:\n            break\n        print(j, i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rds-which-break-ede24f",
@@ -222,7 +243,8 @@
         "for i in range(1, 3):\n    for j in range(1, 5):\n        if j == 4:\n            break\n    print(i, j)",
         "for i in range(1, 3):\n    for j in range(1, 3):\n        if j == 4:\n            break\n        print(i, j)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rds-gap-add-30971a",
@@ -230,7 +252,8 @@
       "code": "seen = set()\nfor name in [\"Tommy\", \"Lance\", \"Tommy\", \"Mira\"]:\n    ___\nprint(len(seen))",
       "output": "3",
       "options": ["seen.add(name)", "seen.append(name)", "seen = {name}", "print(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-add-c151b1",
@@ -238,7 +261,8 @@
       "code": "seen = set()\nfor name in [\"A1\", \"B2\", \"A1\", \"B2\", \"C3\"]:\n    ___\nprint(len(seen))",
       "output": "3",
       "options": ["seen.add(name)", "seen.append(name)", "seen = {name}", "print(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-add-6db865",
@@ -246,7 +270,8 @@
       "code": "seen = set()\nfor name in [\"Kai\", \"Kai\", \"Zoe\", \"Kai\"]:\n    ___\nprint(len(seen))",
       "output": "2",
       "options": ["seen.add(name)", "seen.append(name)", "seen = {name}", "print(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-add-b9d943",
@@ -254,7 +279,8 @@
       "code": "seen = set()\nfor name in [\"Rex\", \"Zoe\", \"Ida\", \"Zoe\", \"Rex\", \"Max\"]:\n    ___\nprint(len(seen))",
       "output": "4",
       "options": ["seen.add(name)", "seen.append(name)", "seen = {name}", "print(name)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-row-71a34f",
@@ -262,7 +288,8 @@
       "code": "for row in range(2):\n    for col in range(3):\n        print(col, end=\"\")\n    ___",
       "output": "012\n012",
       "options": ["print()", "print(col)", "continue", "print(row)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-row-166c1d",
@@ -270,7 +297,8 @@
       "code": "for row in range(3):\n    for col in range(2):\n        print(col, end=\"\")\n    ___",
       "output": "01\n01\n01",
       "options": ["print()", "print(col)", "continue", "print(row)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-row-9fd8f0",
@@ -278,7 +306,8 @@
       "code": "for row in range(2):\n    for col in range(4):\n        print(col, end=\"\")\n    ___",
       "output": "0123\n0123",
       "options": ["print()", "print(col)", "continue", "print(row)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-row-1c4b10",
@@ -286,7 +315,8 @@
       "code": "for row in range(3):\n    for col in range(4):\n        print(col, end=\"\")\n    ___",
       "output": "0123\n0123\n0123",
       "options": ["print()", "print(col)", "continue", "print(row)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rds-gap-unpack-b5a011",
@@ -299,7 +329,8 @@
         "name, planets = system",
         "planets = system"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-gap-unpack-59b3b5",
@@ -312,7 +343,8 @@
         "name, planets = system",
         "planets = system"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-gap-unpack-26cb67",
@@ -325,7 +357,8 @@
         "name, planets = system",
         "planets = system"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-gap-unpack-3a405f",
@@ -338,7 +371,8 @@
         "name, planets = system",
         "planets = system"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rds-val-index-f18211",
@@ -378,7 +412,8 @@
       "code": "count = 0\nfor i in range(___):\n    for j in range(4):\n        count = count + 1\nprint(count)",
       "output": "12",
       "options": ["3", "12", "4", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rds-val-range-03f822",
@@ -386,7 +421,8 @@
       "code": "count = 0\nfor i in range(___):\n    for j in range(5):\n        count = count + 1\nprint(count)",
       "output": "10",
       "options": ["2", "10", "5", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rds-val-range-f31e65",
@@ -394,7 +430,8 @@
       "code": "count = 0\nfor i in range(___):\n    for j in range(3):\n        count = count + 1\nprint(count)",
       "output": "12",
       "options": ["4", "12", "3", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rds-val-range-159ca5",
@@ -402,7 +439,8 @@
       "code": "count = 0\nfor i in range(___):\n    for j in range(2):\n        count = count + 1\nprint(count)",
       "output": "10",
       "options": ["5", "10", "2", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rds-bad-unpack-2a0205",

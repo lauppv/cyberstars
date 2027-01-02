@@ -11,7 +11,8 @@
         "Sharks plays for Ida\nSharks plays for Rex\nBears plays for Ida\nBears plays for Rex",
         "{player} plays for {team}\n{player} plays for {team}\n{player} plays for {team}\n{player} plays for {team}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "nl-pairs-9fbbe9",
@@ -23,7 +24,8 @@
         "Mon flies on Kai\nMon flies on Mia\nMon flies on Zoe\nTue flies on Kai\nTue flies on Mia\nTue flies on Zoe",
         "{pilot} flies on {day}\n{pilot} flies on {day}\n{pilot} flies on {day}\n{pilot} flies on {day}\n{pilot} flies on {day}\n{pilot} flies on {day}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "nl-pairs-2e47ca",
@@ -35,28 +37,32 @@
         "Mars lands on Nova\nMars lands on Comet\nVenus lands on Nova\nVenus lands on Comet",
         "{ship} lands on {planet}\n{ship} lands on {planet}\n{ship} lands on {planet}\n{ship} lands on {planet}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "nl-count-09dc32",
       "text": "What does this print?",
       "code": "count = 0\nfor i in range(3):\n    for j in range(4):\n        count = count + 1\nprint(count)",
       "options": ["12", "18", "4\n8\n12", "8"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-count-7d4ab2",
       "text": "What does this print?",
       "code": "rounds = 0\nfor i in range(2):\n    for j in range(5):\n        rounds = rounds + 1\nprint(rounds)",
       "options": ["10", "20", "5\n10", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-count-05ec4e",
       "text": "What does this print?",
       "code": "moves = 0\nfor i in range(4):\n    for j in range(6):\n        moves = moves + 1\nprint(moves)",
       "options": ["24", "60", "6\n12\n18\n24", "18"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-break-e58abf",
@@ -68,7 +74,8 @@
         "1 1\n1 2\n1 3\n1 4\n2 1\n2 2\n2 3\n2 4",
         "1 3\n2 3\n3 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-break-4bb619",
@@ -80,14 +87,16 @@
         "1 1\n1 2\n1 3\n1 4\n1 5\n2 1\n2 2\n2 3\n2 4\n2 5",
         "1 4\n2 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-break-d4652a",
       "text": "What does this print?",
       "code": "for i in range(1, 3):\n    for j in range(1, 5):\n        if j == 2:\n            break\n        print(f\"{i} {j}\")",
       "options": ["1 1\n2 1", "1 1\n1 3\n1 4\n2 1\n2 3\n2 4", "1 1\n1 2\n1 3\n1 4", "1 2\n2 2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-rect-5cf130",
@@ -99,7 +108,8 @@
         "#\n#\n#\n#\n#\n#\n#\n#\n#\n#",
         "##\n##"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-rect-62626c",
@@ -111,7 +121,8 @@
         "*\n*\n*\n*\n*\n*\n*\n*\n*\n*\n*\n*",
         "***\n***\n***"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-rect-368809",
@@ -123,14 +134,16 @@
         "=\n=\n=\n=\n=\n=\n=\n=",
         "====\n====\n====\n===="
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-triangle-9e7b70",
       "text": "What does this print?",
       "code": "for row in range(1, 4):\n    for star in range(row):\n        print(\"*\", end=\"\")\n    print()",
       "options": ["*\n**\n***", "****\n****\n****", "**\n***", "**\n***\n****"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-triangle-0de9a8",
@@ -142,14 +155,16 @@
         "##\n###\n####",
         "##\n###\n####\n#####"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-triangle-a97435",
       "text": "What does this print?",
       "code": "for row in range(1, 3):\n    for col in range(row):\n        print(\"o\", end=\"\")\n    print()",
       "options": ["o\noo", "ooo\nooo", "oo", "oo\nooo"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-match-c1896e",
@@ -161,14 +176,16 @@
         "Ida-Ida\nRex-Rex\nKai-Kai",
         "Ida-Kai\nRex-Kai\nKai-Kai"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "nl-match-0b45c1",
       "text": "What does this print?",
       "code": "colors = [\"red\", \"blue\"]\nfor a in colors:\n    for b in colors:\n        if a == b:\n            continue\n        print(f\"{a}-{b}\")",
       "options": ["red-blue\nblue-red", "blue-red", "red-red\nblue-blue", "red-blue\nblue-blue"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "nl-match-ee05b8",
@@ -180,7 +197,8 @@
         "A-A\nB-B\nC-C",
         "A-C\nB-C\nC-C"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "nl-match-c8d098",
@@ -192,7 +210,8 @@
         "Tommy-Tommy\nLance-Lance",
         "Tommy-Lance\nLance-Lance"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "nl-which-sep-dfc879",
@@ -204,7 +223,8 @@
         "for row in [\"A\", \"B\"]:\n    for seat in [\"1\", \"2\"]:\n        print(row + seat)\nprint(\"--\")",
         "for row in [\"A\", \"B\"]:\n    for seat in [\"1\", \"2\"]:\n        print(seat + row)\n    print(\"--\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-which-sep-5b9165",
@@ -216,7 +236,8 @@
         "for size in [\"S\", \"M\"]:\n    for code in [\"1\", \"2\", \"3\"]:\n        print(size + code)\nprint(\"***\")",
         "for size in [\"S\", \"M\"]:\n    for code in [\"1\", \"2\", \"3\"]:\n        print(code + size)\n    print(\"***\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-which-sep-fabec6",
@@ -228,7 +249,8 @@
         "for floor in [\"1\", \"2\", \"3\"]:\n    for room in [\"A\", \"B\"]:\n        print(floor + room)\nprint(\"----\")",
         "for floor in [\"1\", \"2\", \"3\"]:\n    for room in [\"A\", \"B\"]:\n        print(room + floor)\n    print(\"----\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-which-sep-aa89ce",
@@ -240,7 +262,8 @@
         "for team in [\"Red\", \"Blue\"]:\n    for num in [\"1\", \"2\"]:\n        print(team + num)\nprint(\"~~\")",
         "for team in [\"Red\", \"Blue\"]:\n    for num in [\"1\", \"2\"]:\n        print(num + team)\n    print(\"~~\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-which-end-8c71ef",
@@ -252,7 +275,8 @@
         "for row in range(2):\n    for col in range(4):\n        print(col, end=\"\")\n        print()",
         "for row in range(2):\n    for col in range(4):\n        print(row, end=\"\")\n    print()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-which-end-9bc094",
@@ -264,7 +288,8 @@
         "for row in range(3):\n    for col in range(3):\n        print(col, end=\"\")\n        print()",
         "for row in range(3):\n    for col in range(3):\n        print(row, end=\"\")\n    print()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-which-end-222b38",
@@ -276,7 +301,8 @@
         "for row in range(3):\n    for col in range(2):\n        print(col, end=\"\")\n        print()",
         "for row in range(3):\n    for col in range(2):\n        print(row, end=\"\")\n    print()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-which-end-0aef20",
@@ -288,7 +314,8 @@
         "for row in range(2):\n    for col in range(5):\n        print(col, end=\"\")\n        print()",
         "for row in range(2):\n    for col in range(5):\n        print(row, end=\"\")\n    print()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-gap-inner-aae54f",
@@ -301,7 +328,8 @@
         "for j in range(1, 3):",
         "for i in range(1, 4):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nl-gap-inner-5d71ac",
@@ -314,7 +342,8 @@
         "for j in range(1, 4):",
         "for i in range(1, 3):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nl-gap-inner-8d57e0",
@@ -327,7 +356,8 @@
         "for j in range(1, 4):",
         "for i in range(1, 5):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nl-gap-inner-9a172d",
@@ -340,7 +370,8 @@
         "for j in range(1, 3):",
         "for i in range(1, 4):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nl-gap-newline-4e11fd",
@@ -348,7 +379,8 @@
       "code": "for row in range(3):\n    for col in range(2):\n        print(\"#\", end=\"\")\n    ___",
       "output": "##\n##\n##",
       "options": ["print()", "print(\"#\")", "print(row)", "print(\"#\", end=\"\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-gap-newline-0e84eb",
@@ -356,7 +388,8 @@
       "code": "for row in range(2):\n    for star in range(4):\n        print(\"*\", end=\"\")\n    ___",
       "output": "****\n****",
       "options": ["print()", "print(\"*\")", "print(row)", "print(\"*\", end=\"\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-gap-newline-feb728",
@@ -364,7 +397,8 @@
       "code": "for row in range(4):\n    for col in range(3):\n        print(\"o\", end=\"\")\n    ___",
       "output": "ooo\nooo\nooo\nooo",
       "options": ["print()", "print(\"o\")", "print(row)", "print(\"o\", end=\"\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-gap-newline-244a6a",
@@ -372,7 +406,8 @@
       "code": "for row in range(2):\n    for col in range(6):\n        print(\"=\", end=\"\")\n    ___",
       "output": "======\n======",
       "options": ["print()", "print(\"=\")", "print(row)", "print(\"=\", end=\"\")"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-gap-break-a09879",
@@ -412,7 +447,8 @@
       "code": "for row in range(3):\n    for col in range(___):\n        print(\"*\", end=\"\")\n    print()",
       "output": "*****\n*****\n*****",
       "options": ["5", "3", "6", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-val-width-34d7bc",
@@ -420,7 +456,8 @@
       "code": "for row in range(2):\n    for col in range(___):\n        print(\"#\", end=\"\")\n    print()",
       "output": "####\n####",
       "options": ["4", "2", "5", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-val-width-a8063e",
@@ -428,7 +465,8 @@
       "code": "for row in range(4):\n    for col in range(___):\n        print(\"o\", end=\"\")\n    print()",
       "output": "oo\noo\noo\noo",
       "options": ["2", "4", "3", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-val-width-2e4555",
@@ -436,7 +474,8 @@
       "code": "for row in range(5):\n    for col in range(___):\n        print(\"=\", end=\"\")\n    print()",
       "output": "===\n===\n===\n===\n===",
       "options": ["3", "5", "4", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "nl-val-break-a2c07a",
@@ -444,7 +483,8 @@
       "code": "for i in range(1, 3):\n    for j in range(1, 5):\n        if j == ___:\n            break\n        print(f\"{i} {j}\")",
       "output": "1 1\n1 2\n2 1\n2 2",
       "options": ["3", "2", "4", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-val-break-7ffe2f",
@@ -452,7 +492,8 @@
       "code": "for i in range(1, 4):\n    for j in range(1, 5):\n        if j == ___:\n            break\n        print(f\"{i} {j}\")",
       "output": "1 1\n2 1\n3 1",
       "options": ["2", "3", "1", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-val-break-969363",
@@ -460,7 +501,8 @@
       "code": "for i in range(1, 3):\n    for j in range(1, 6):\n        if j == ___:\n            break\n        print(f\"{i} {j}\")",
       "output": "1 1\n1 2\n1 3\n2 1\n2 2\n2 3",
       "options": ["4", "3", "5", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-val-break-0b7a82",
@@ -468,7 +510,8 @@
       "code": "for i in range(1, 3):\n    for j in range(1, 4):\n        if j == ___:\n            break\n        print(f\"{i} {j}\")",
       "output": "1 1\n1 2\n2 1\n2 2",
       "options": ["3", "2", "1", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nl-bad-start-520ce1",

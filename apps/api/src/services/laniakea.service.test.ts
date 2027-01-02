@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type { QuizForm } from '@cyberstars/shared/laniakea';
 import type { CountedAnswer, PlanetRow, StoredQuiz } from '../repositories/laniakea.repository.js';
 
 const mockProgress = { getByCourse: vi.fn() };
@@ -845,10 +846,12 @@ describe('a planet that borrows its questions', () => {
 });
 
 describe('answerQuiz in other ways', () => {
-  const EN_KINDS = kinds('Question');
-  const RO_KINDS = kinds('Intrebarea');
+  let EN_KINDS = kinds('Question');
+  let RO_KINDS = kinds('Intrebarea');
 
   beforeEach(() => {
+    EN_KINDS = kinds('Question');
+    RO_KINDS = kinds('Intrebarea');
     mockQuiz.loadQuiz.mockImplementation((_slug: string, lang: string) =>
       lang === 'ro' ? RO_KINDS : EN_KINDS,
     );
@@ -935,6 +938,223 @@ describe('answerQuiz in other ways', () => {
     await expect(service.answerQuiz(4, 'print', 2, '1', NOW)).rejects.toMatchObject({
       statusCode: 400,
     });
+  });
+
+  // The pool's fourth question is a short program made with the orders of
+  // its lines: its first two lines can swap
+  const SUM = {
+    en: 'a = 2\nb = 3\ntotal = a + b\nprint(total)',
+    ro: 'a = 2\nb = 3\nsuma = a + b\nprint(suma)',
+  };
+  function puzzle(lang: 'en' | 'ro', shown = [3, 0, 2, 1]): void {
+    for (const [pool, code] of [
+      [EN_KINDS, SUM.en],
+      [RO_KINDS, SUM.ro],
+    ] as const) {
+      pool.questions[3] = {
+        ...pool.questions[3],
+        code,
+        options: ['5', '23', '6', '1'],
+        kind: 'prints',
+        orders: ['0123', '1023'],
+      } as (typeof pool.questions)[number];
+    }
+    asked(lang);
+    row.quiz!.forms![3] = 'order';
+    row.quiz!.orders = row.quiz!.orders.map((order, i) => (i === 3 ? shown : order));
+    row.quiz!.answers = ['x', 'x', 0];
+  }
+
+  it('shows a question put in order as its shuffled lines and what they print', async () => {
+    puzzle('ro');
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view.questions[3]).toEqual({
+      form: 'order',
+      text: 'Intrebarea 4?',
+      code: null,
+      output: '5',
+      lines: ['print(suma)', 'a = 2', 'suma = a + b', 'b = 3'],
+    });
+  });
+
+  it('takes every order of the lines that prints the same', async () => {
+    puzzle('en');
+    // The places of the shown lines: a, b, total, print
+    expect(await service.answerQuiz(4, 'print', 3, [1, 3, 2, 0], NOW)).toMatchObject({
+      correct: true,
+      right: [1, 3, 2, 0],
+    });
+    puzzle('en');
+    // b before a prints the same
+    expect(await service.answerQuiz(4, 'print', 3, [3, 1, 2, 0], NOW)).toMatchObject({
+      correct: true,
+      right: [3, 1, 2, 0],
+    });
+    expect(counted.map((c) => c.pick)).toEqual([null, null]);
+  });
+
+  it('shows the program as written after a wrong order, and keeps the reply', async () => {
+    puzzle('en');
+    expect(await service.answerQuiz(4, 'print', 3, [1, 3, 0, 2], NOW)).toMatchObject({
+      correct: false,
+      reply: [1, 3, 0, 2],
+      right: [1, 3, 2, 0],
+    });
+    expect(row.quiz!.answers[3]).toEqual([1, 3, 0, 2]);
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view.answers[3]).toEqual({ reply: [1, 3, 0, 2], correct: false, right: [1, 3, 2, 0] });
+  });
+
+  it('shows, of the orders that print the same, the one closest to a wrong order', async () => {
+    puzzle('en');
+    // b, a, print, total: only the last two are misplaced, since b may come first
+    expect(await service.answerQuiz(4, 'print', 3, [3, 1, 0, 2], NOW)).toMatchObject({
+      correct: false,
+      right: [3, 1, 2, 0],
+    });
+  });
+
+  it("refuses an order that isn't the shown lines' places, or no order at all", async () => {
+    for (const reply of [[0, 1, 2], [0, 1, 2, 2], [0, 1, 2, 4], 2, '0123']) {
+      puzzle('en');
+      await expect(service.answerQuiz(4, 'print', 3, reply, NOW)).rejects.toMatchObject({
+        statusCode: 400,
+      });
+    }
+  });
+
+  it('asks a puzzle with its options, as the file has them, once it has no orders', async () => {
+    puzzle('en', [4, 3, 0, 2, 1]);
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view.questions[3]).toMatchObject({ form: 'choose', options: ['5', '23', '6', '1'] });
+    expect(await service.answerQuiz(4, 'print', 3, 0, NOW)).toMatchObject({
+      correct: true,
+      right: 0,
+    });
+    expect(counted[0].pick).toBe(0);
+  });
+
+  it('draws a puzzle with its lines shuffled, and any other question with its options', async () => {
+    puzzle('en');
+    row = planet();
+    let orders = 0;
+    for (let i = 0; i < 40; i++) {
+      await service.startQuiz(4, 'print', 'en', NOW);
+      const quiz = written!.quiz as StoredQuiz;
+      const at = quiz.ids.indexOf('q4');
+      quiz.forms!.forEach((form, k) => {
+        expect([...quiz.orders[k]].sort()).toEqual([0, 1, 2, 3]);
+        if (form === 'order') expect(k).toBe(at);
+      });
+      if (at >= 0 && quiz.forms![at] === 'order') {
+        orders++;
+        expect(['0123', '1023']).not.toContain(quiz.orders[at].join(''));
+      }
+      row = planet();
+    }
+    expect(orders).toBeGreaterThan(0);
+  });
+
+  // The pool's first question, what a program prints, asked as true or false
+  // with the option the test put first
+  function claim(first: number): void {
+    asked('en');
+    row.quiz!.forms![0] = 'true-false';
+    const rest = [0, 1, 2, 3].filter((k) => k !== first);
+    row.quiz!.orders = row.quiz!.orders.map((order, i) => (i === 0 ? [first, ...rest] : order));
+  }
+
+  it('shows a true-or-false question as the program and one of its outputs', async () => {
+    claim(2);
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view.questions[0]).toEqual({
+      form: 'true-false',
+      text: 'Question 1?',
+      code: 'print("Hi")',
+      output: 'b',
+    });
+  });
+
+  it('is true when the output shown is the right option, false with any other', async () => {
+    claim(0);
+    expect(await service.answerQuiz(4, 'print', 0, true, NOW)).toMatchObject({
+      correct: true,
+      right: true,
+    });
+    claim(0);
+    expect(await service.answerQuiz(4, 'print', 0, false, NOW)).toMatchObject({
+      correct: false,
+      right: true,
+    });
+    claim(3);
+    expect(await service.answerQuiz(4, 'print', 0, false, NOW)).toMatchObject({
+      correct: true,
+      right: false,
+    });
+    expect(row.quiz!.answers).toEqual([false]);
+    expect(counted.map((c) => c.pick)).toEqual([null, null, null]);
+  });
+
+  it('names the planet a borrowed question is from, whatever way it is asked', async () => {
+    puzzle('en');
+    row.quiz!.forms![0] = 'true-false';
+    const borrow = (id: string) => `split-join/${id}`;
+    EN_KINDS.questions.forEach((q) => (q.id = borrow(q.id)));
+    row.quiz!.ids = row.quiz!.ids.map(borrow);
+
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+
+    const forms = view.questions.map((q) => q.form);
+    expect(forms.slice(0, 5)).toEqual(['true-false', 'type', 'click-line', 'order', 'choose']);
+    for (const q of view.questions) expect(q.owner).toBe('split-join');
+  });
+
+  it('refuses anything but true or false for it', async () => {
+    for (const reply of [0, 1, 'true', [0, 1, 2, 3]]) {
+      claim(0);
+      await expect(service.answerQuiz(4, 'print', 0, reply, NOW)).rejects.toMatchObject({
+        statusCode: 400,
+      });
+    }
+  });
+
+  it('asks a new test only in the ways the page knows', async () => {
+    for (let i = 0; i < 20; i++) {
+      row = planet();
+      const view = await service.startQuiz(4, 'print', 'en', NOW, ['type', 'soon']);
+      for (const q of view.questions) expect(['choose', 'type']).toContain(q.form);
+    }
+  });
+
+  it('asks what is left of a test going on with its options when the page knows no other way', async () => {
+    await service.startQuiz(4, 'print', 'en', NOW);
+    const forms = row.quiz!.ids.map((_, i): QuizForm => (i < 4 ? 'type' : 'choose'));
+    row = { ...row, quiz: { ...row.quiz!, forms, answers: ['x'] } };
+    const before = row.quiz!;
+
+    await service.startQuiz(4, 'print', 'en', NOW, ['choose', 'type']);
+    expect(row.quiz).toEqual(before);
+
+    const view = await service.startQuiz(4, 'print', 'en', NOW, ['choose']);
+    // The answered one stays as it was asked
+    expect(row.quiz!.forms).toEqual(['type', ...before.ids.slice(1).map(() => 'choose')]);
+    expect(row.quiz!.orders[0]).toEqual(before.orders[0]);
+    expect(row.quiz!.orders[5]).toEqual(before.orders[5]);
+    for (const order of row.quiz!.orders) expect([...order].sort()).toEqual([0, 1, 2, 3]);
+    expect(view.questions.slice(1).every((q) => q.form === 'choose')).toBe(true);
+    expect(row.quiz!.answers).toEqual(['x']);
+  });
+
+  it('asks at most one question of a drawn test as true or false', async () => {
+    let asks = 0;
+    for (let i = 0; i < 40; i++) {
+      row = planet();
+      const view = await service.startQuiz(4, 'print', 'en', NOW);
+      const n = view.questions.filter((q) => q.form === 'true-false').length;
+      expect(n).toBeLessThanOrEqual(Math.floor(view.questions.length / 5));
+      asks += n;
+    }
+    expect(asks).toBeGreaterThan(0);
   });
 
   it('asks a question with its options when it can no longer be asked the way it was drawn', async () => {
