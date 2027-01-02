@@ -1,0 +1,429 @@
+{
+  "questions": [
+    {
+      "id": "ka-what",
+      "text": "Ce e un argument cu nume?",
+      "options": [
+        "Un parametru cu valoare implicită",
+        "Prima valoare dintr-un apel",
+        "Un cuvânt pe care Python îl ține pentru el",
+        "O valoare dată împreună cu numele parametrului ei"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ka-any-order",
+      "text": "Ce afișează?",
+      "code": "def descrie(planeta, luni, inele):\n    print(planeta, luni, inele)\n\ndescrie(inele=True, planeta=\"Saturn\", luni=146)",
+      "options": ["True Saturn 146", "Saturn 146 True", "True 146 Saturn", "146 Saturn True"],
+      "answer": 1
+    },
+    {
+      "id": "ka-not-allowed",
+      "text": "Care apel se oprește cu SyntaxError?",
+      "code": "def descrie(planeta, luni, inele):\n    print(planeta, luni, inele)",
+      "options": [
+        "descrie(\"Marte\", 2, inele=False)",
+        "descrie(\"Marte\", inele=False, luni=2)",
+        "descrie(luni=2, inele=False, planeta=\"Marte\")",
+        "descrie(planeta=\"Marte\", 2, False)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ka-skip",
+      "text": "Ce afișează?",
+      "code": "def comanda(produs, bucati=1, rapid=False):\n    print(bucati, produs, rapid)\n\ncomanda(\"baterie\", rapid=True)",
+      "options": ["True baterie False", "1 baterie False", "1 baterie True", "baterie 1 True"],
+      "answer": 2
+    },
+    {
+      "id": "ka-why",
+      "text": "De ce să dăm un nume fiecărei valori dintr-un apel?",
+      "options": [
+        "Funcția rulează mai repede",
+        "Python cere nume pentru numere",
+        "Se citește mai ușor",
+        "Valorile se pot schimba apoi mai târziu"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ka-no-name",
+      "text": "Ce parametru primește `True` în acest apel?",
+      "code": "def comanda(produs, bucati=1, rapid=False):\n    print(bucati, produs, rapid)\n\ncomanda(\"cablu\", True)",
+      "options": ["rapid", "bucati", "produs", "Niciunul"],
+      "answer": 1
+    },
+    {
+      "id": "ka-first",
+      "text": "Un apel amestecă cele două feluri. Ce valori vin primele?",
+      "options": [
+        "Cele fără nume",
+        "Cele cu nume",
+        "Cele cu valoare implicită",
+        "Oricare: ordinea e liberă"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-same-call",
+      "text": "Care apel face la fel ca `scade(10, 3)`?",
+      "code": "def scade(a, b):\n    return a - b",
+      "options": ["scade(b=3, a=10)", "scade(b=10, a=3)", "scade(a=3, b=10)", "scade(3, b=10)"],
+      "answer": 0
+    },
+    {
+      "id": "ka-default-stays",
+      "text": "Apelăm `comanda(\"baterie\", rapid=True)`. Ce primește `bucati`?",
+      "code": "def comanda(produs, bucati=1, rapid=False):\n    print(bucati, produs, rapid)",
+      "options": ["Numărul 1", "Valoarea True", "Nimic: e o eroare", "String-ul \"baterie\""],
+      "answer": 0
+    },
+    {
+      "id": "ka-math",
+      "text": "Aici numele nu sunt în ordine. Care e rezultatul?",
+      "code": "def imparte(sus, jos):\n    return sus / jos\n\nprint(imparte(jos=2, sus=10))",
+      "options": ["0.2", "20.0", "2.0", "5.0"],
+      "answer": 3
+    },
+    {
+      "id": "ka-python-how",
+      "text": "Cu nume, cum știe Python unde merge fiecare valoare?",
+      "options": [
+        "Se ia după ordinea din apel",
+        "Verifică tipul fiecărei valori",
+        "Caută parametrul care are acel nume",
+        "Le pune în ordine alfabetică"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ka-only-size",
+      "text": "Vrem o cutie mare și numărul obișnuit de bucăți. Care apel face asta?",
+      "code": "def pune(produs, bucati=1, marime=\"mica\"):\n    print(produs, bucati, marime)",
+      "options": [
+        "pune(\"lampa\", \"mare\")",
+        "pune(\"lampa\", marime=\"mare\")",
+        "pune(\"lampa\", bucati=\"mare\")",
+        "pune(marime=\"mare\", \"lampa\")"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "ka-named",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}({{a}}, {{b}}):\n    print({{a}}, {{b}})\n\n{{f}}({{b}}={{y}}, {{a}}={{x}})",
+      "values": [
+        { "f": "saluta", "a": "cuvant", "b": "nume", "x": "\"salut\"", "y": "\"Ada\"" },
+        { "f": "rezerva", "a": "locuri", "b": "geam", "x": 2, "y": "True" },
+        { "f": "trimite", "a": "text", "b": "catre", "x": "\"pa\"", "y": "\"Alan\"" },
+        { "f": "vopseste", "a": "perete", "b": "culoare", "x": "\"stanga\"", "y": "\"verde\"" }
+      ],
+      "mistakes": [
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{y}}, {{x}}"],
+        ["print({{a}}, {{b}})", "print({{a}})"],
+        ["print({{a}}, {{b}})", "print({{b}})"]
+      ]
+    },
+    {
+      "id": "ka-defaults",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n{{f}}({{x}}, {{c}}={{y}})",
+      "values": [
+        {
+          "f": "comanda",
+          "a": "produs",
+          "b": "bucati",
+          "d": 1,
+          "c": "marime",
+          "e": "\"mica\"",
+          "x": "\"franghie\"",
+          "y": "\"mare\""
+        },
+        {
+          "f": "vopseste",
+          "a": "perete",
+          "b": "culoare",
+          "d": "\"alb\"",
+          "c": "straturi",
+          "e": 1,
+          "x": "\"sus\"",
+          "y": 3
+        },
+        {
+          "f": "rezerva",
+          "a": "nume",
+          "b": "locuri",
+          "d": 1,
+          "c": "geam",
+          "e": "False",
+          "x": "\"Mia\"",
+          "y": "True"
+        }
+      ],
+      "mistakes": [
+        ["{{x}}, {{c}}={{y}}", "{{x}}, {{y}}"],
+        ["{{x}}, {{c}}={{y}}", "{{x}}"],
+        ["print({{a}}, {{b}}, {{c}})", "print({{a}}, {{c}})"]
+      ]
+    },
+    {
+      "id": "ka-holds",
+      "kind": "holds",
+      "text": "Ce conține `result` la final?",
+      "code": "def {{f}}({{a}}, {{b}}{{d}}):\n    return {{e}}\n\nrezultat = {{f}}({{b}}={{y}}, {{a}}={{x}})",
+      "values": [
+        { "f": "scade", "a": "a", "b": "b", "d": "", "e": "a - b", "x": 9, "y": 4, "z": 5 },
+        {
+          "f": "putere",
+          "a": "baza",
+          "b": "ori",
+          "d": "=2",
+          "e": "baza ** ori",
+          "x": 2,
+          "y": 3,
+          "z": 4
+        },
+        {
+          "f": "distanta",
+          "a": "plecare",
+          "b": "sosire",
+          "d": "=100",
+          "e": "sosire - plecare",
+          "x": 20,
+          "y": 90,
+          "z": 50
+        },
+        {
+          "f": "imparte",
+          "a": "sus",
+          "b": "jos",
+          "d": "=1",
+          "e": "sus / jos",
+          "x": 12,
+          "y": 3,
+          "z": 6
+        }
+      ],
+      "variable": "rezultat",
+      "mistakes": [
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{y}}, {{x}}"],
+        ["{{b}}={{y}},", "{{b}}={{x}},"],
+        ["{{a}}={{x}})", "{{a}}={{z}})"]
+      ]
+    },
+    {
+      "id": "ka-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n{{f}}({{x}}, ___)",
+      "values": [
+        {
+          "f": "comanda",
+          "a": "produs",
+          "b": "bucati",
+          "d": 1,
+          "c": "marime",
+          "e": "\"mica\"",
+          "x": "\"cablu\"",
+          "y": "\"mare\""
+        },
+        {
+          "f": "vopseste",
+          "a": "perete",
+          "b": "culoare",
+          "d": "\"alb\"",
+          "c": "straturi",
+          "e": 1,
+          "x": "\"usa\"",
+          "y": 2
+        },
+        {
+          "f": "rezerva",
+          "a": "nume",
+          "b": "locuri",
+          "d": 1,
+          "c": "geam",
+          "e": "False",
+          "x": "\"Ken\"",
+          "y": "True"
+        },
+        {
+          "f": "trimite",
+          "a": "text",
+          "b": "catre",
+          "d": "\"Ada\"",
+          "c": "urgent",
+          "e": "False",
+          "x": "\"salut\"",
+          "y": "True"
+        }
+      ],
+      "answer": "{{c}}={{y}}",
+      "wrong": ["{{y}}", "{{b}}={{y}}", "{{a}}={{y}}"]
+    },
+    {
+      "id": "ka-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "def {{f}}({{a}}, {{b}}):\n    print({{e}})\n\n{{f}}({{b}}={{y}}, {{a}}={{x}})",
+      "values": [
+        { "f": "scade", "a": "a", "b": "b", "e": "a - b", "x": 10, "y": 3 },
+        {
+          "f": "descrie",
+          "a": "planeta",
+          "b": "luni",
+          "e": "planeta, luni",
+          "x": "\"Marte\"",
+          "y": 2
+        },
+        {
+          "f": "arie",
+          "a": "latime",
+          "b": "inaltime",
+          "e": "latime * 10 + inaltime",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "mistakes": [
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{y}}, {{x}}"],
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{a}}={{y}}, {{b}}={{x}}"],
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{x}}, {{a}}={{y}}"]
+      ]
+    },
+    {
+      "id": "ka-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n{{f}}({{x}})\n{{f}}({{y}}, {{c}}={{z}})",
+      "values": [
+        {
+          "f": "comanda",
+          "a": "produs",
+          "b": "bucati",
+          "d": 1,
+          "c": "marime",
+          "e": "\"mica\"",
+          "x": "\"cablu\"",
+          "y": "\"lampa\"",
+          "z": "\"mare\""
+        },
+        {
+          "f": "vopseste",
+          "a": "perete",
+          "b": "culoare",
+          "d": "\"alb\"",
+          "c": "straturi",
+          "e": 1,
+          "x": "\"stanga\"",
+          "y": "\"dreapta\"",
+          "z": 3
+        },
+        {
+          "f": "rezerva",
+          "a": "nume",
+          "b": "locuri",
+          "d": 1,
+          "c": "geam",
+          "e": "False",
+          "x": "\"Ada\"",
+          "y": "\"Mia\"",
+          "z": "True"
+        }
+      ],
+      "bug": ["{{f}}({{y}}, {{c}}={{z}})", "{{f}}({{y}}, {{z}})"]
+    },
+    {
+      "id": "ka-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def {{f}}({{a}}, {{b}}):\n    print({{e}})\n\n{{f}}({{call}})",
+      "values": [
+        {
+          "f": "descrie",
+          "a": "planeta",
+          "b": "luni",
+          "e": "planeta, luni",
+          "call": "planeta=\"Marte\", 2"
+        },
+        {
+          "f": "pret",
+          "a": "produs",
+          "b": "taxa",
+          "e": "produs + taxa",
+          "call": "taxa=5, produs=\"lampa\""
+        },
+        {
+          "f": "rezerva",
+          "a": "nume",
+          "b": "locuri",
+          "e": "nume, geam",
+          "call": "locuri=2, nume=\"Ada\""
+        }
+      ],
+      "wrong": ["SyntaxError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ka-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n___",
+      "values": [
+        {
+          "f": "comanda",
+          "a": "produs",
+          "b": "bucati",
+          "d": 1,
+          "c": "marime",
+          "e": "\"mica\"",
+          "x": "\"combustibil\"",
+          "y": "\"mare\"",
+          "z": 4
+        },
+        {
+          "f": "vopseste",
+          "a": "perete",
+          "b": "culoare",
+          "d": "\"alb\"",
+          "c": "straturi",
+          "e": 1,
+          "x": "\"jos\"",
+          "y": 2,
+          "z": "\"verde\""
+        },
+        {
+          "f": "rezerva",
+          "a": "nume",
+          "b": "locuri",
+          "d": 1,
+          "c": "geam",
+          "e": "False",
+          "x": "\"Cal\"",
+          "y": "True",
+          "z": 3
+        }
+      ],
+      "answer": "{{f}}({{x}}, {{c}}={{y}}, {{b}}={{z}})",
+      "wrong": [
+        "{{f}}({{x}}, {{y}}, {{z}})",
+        "{{f}}({{c}}={{y}}, {{b}}={{z}}, {{x}})",
+        "{{f}}({{x}}, {{b}}={{y}}, {{c}}={{z}})"
+      ]
+    },
+    {
+      "id": "ka-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def scade(a, b):\n    return a - b\n\nn = int(input())\nprint(scade(b=n, a={{k}}))",
+      "values": [{ "k": 10, "a": 3, "b": 7, "c": 13, "d": -3 }],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "note": "Made by npm run make:quiz from the templates in sorted-key-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "sk-basic-1fe1bf",
+      "text": "What does this print?",
+      "code": "numbers = [-9, 4, -1]\nprint(sorted(numbers, key=lambda n: n * n))",
+      "options": ["[-1, 4, -9]", "[-9, -1, 4]", "[-9, 4, -1]", "[4, -1, -9]"],
+      "answer": 0
+    },
+    {
+      "id": "sk-basic-ac5a1a",
+      "text": "What does this print?",
+      "code": "temps = [12, 37, 21]\nprint(sorted(temps, key=lambda t: t % 10))",
+      "options": ["[21, 12, 37]", "[12, 21, 37]", "[12, 37, 21]", "[37, 12, 21]"],
+      "answer": 0
+    },
+    {
+      "id": "sk-basic-26979b",
+      "text": "What does this print?",
+      "code": "codes = [\"b2\", \"c9\", \"a5\"]\nprint(sorted(codes, key=lambda c: c[1]))",
+      "options": [
+        "['b2', 'a5', 'c9']",
+        "['a5', 'b2', 'c9']",
+        "['b2', 'c9', 'a5']",
+        "['c9', 'a5', 'b2']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-dicts-5627e7",
+      "text": "What does this print?",
+      "code": "ships = [\n    {\"name\": \"Vega\", \"speed\": 12},\n    {\"name\": \"Apollo\", \"speed\": 30},\n    {\"name\": \"Hope\", \"speed\": 5},\n]\nfor x in sorted(ships, key=lambda s: s[\"speed\"]):\n    print(x[\"name\"])",
+      "options": [
+        "Hope\nVega\nApollo",
+        "Apollo\nHope\nVega",
+        "Apollo\nVega\nHope",
+        "Vega\nApollo\nHope"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-dicts-725b7f",
+      "text": "What does this print?",
+      "code": "crew = [\n    {\"name\": \"Mia\", \"age\": 41},\n    {\"name\": \"Ken\", \"age\": 29},\n    {\"name\": \"Ada\", \"age\": 36},\n]\nfor x in sorted(crew, key=lambda s: s[\"age\"]):\n    print(x[\"name\"])",
+      "options": ["Ken\nAda\nMia", "Ada\nKen\nMia", "Mia\nAda\nKen", "Mia\nKen\nAda"],
+      "answer": 0
+    },
+    {
+      "id": "sk-dicts-449de2",
+      "text": "What does this print?",
+      "code": "rooms = [\n    {\"name\": \"lab\", \"floor\": 3},\n    {\"name\": \"gym\", \"floor\": 1},\n    {\"name\": \"dock\", \"floor\": 2},\n]\nfor x in sorted(rooms, key=lambda s: s[\"floor\"]):\n    print(x[\"name\"])",
+      "options": ["gym\ndock\nlab", "dock\ngym\nlab", "lab\ndock\ngym", "lab\ngym\ndock"],
+      "answer": 0
+    },
+    {
+      "id": "sk-holds-e4e61f",
+      "text": "What is in `result` at the end?",
+      "code": "racers = [(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)]\nresult = racers[:]\nresult.sort(key=lambda n: n[1])",
+      "options": [
+        "[('Ben', 42), ('Ada', 47), ('Kai', 50)]",
+        "[('Ada', 47), ('Ben', 42), ('Kai', 50)]",
+        "[('Kai', 50), ('Ada', 47), ('Ben', 42), 0]",
+        "None"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-holds-9befb4",
+      "text": "What is in `result` at the end?",
+      "code": "numbers = [-5, 2, 3, -1]\nresult = numbers[:]\nresult.sort(key=lambda n: n * n)",
+      "options": ["[-1, 2, 3, -5]", "[-5, -1, 2, 3]", "[-5, 2, 3, -1, 0]", "None"],
+      "answer": 0
+    },
+    {
+      "id": "sk-holds-950bc8",
+      "text": "What is in `result` at the end?",
+      "code": "teams = [(\"red\", 3), (\"blue\", 9), (\"green\", 1)]\nresult = teams[:]\nresult.sort(key=lambda n: n[1], reverse=True)",
+      "options": [
+        "[('blue', 9), ('red', 3), ('green', 1)]",
+        "[('red', 3), ('green', 1), ('blue', 9)]",
+        "[('blue', 9), ('green', 1), ('red', 3)]",
+        "[('red', 3), ('blue', 9), ('green', 1), 0]"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-4135a4",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "racers = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 61)]\nprint(sorted(racers, key=___))",
+      "output": "[('Ada', 42), ('Kai', 50), ('Ben', 61)]",
+      "options": ["lambda n: n[1]", "lambda n: n[0]", "n[1]", "lambda n: -n[1]"],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-822a8c",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "levels = [3, 8, 5]\nprint(sorted(levels, key=___))",
+      "output": "[8, 5, 3]",
+      "options": ["lambda n: -n", "lambda n: n", "-n", "lambda n: n * n"],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-6a8ce5",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "names = [\"Zoe\", \"ben\", \"Ada\"]\nprint(sorted(names, key=___))",
+      "output": "['Ada', 'ben', 'Zoe']",
+      "options": ["lambda n: n.lower()", "lambda n: n", "n.lower()", "len"],
+      "answer": 0
+    },
+    {
+      "id": "sk-bad-2475f6",
+      "text": "Which line stops this program from printing this?",
+      "code": "racers = [(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)]\norder = sorted(racers, key=lambda p: p[0])\nfor n, t in order:\n    print(n, t)\nprint(len(racers))",
+      "output": "Ben 42\nAda 47\nKai 50\n3",
+      "options": [
+        "order = sorted(racers, key=lambda p: p[0])",
+        "print(n, t)",
+        "print(len(racers))",
+        "for n, t in order:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-bad-ac80c0",
+      "text": "Which line stops this program from printing this?",
+      "code": "rooms = [(\"lab\", 3), (\"gym\", 1), (\"dock\", 2)]\nnew = sorted(rooms, key=lambda p: p[0])\nfor r, f in new:\n    print(r, f)\nprint(len(rooms))",
+      "output": "gym 1\ndock 2\nlab 3\n3",
+      "options": [
+        "new = sorted(rooms, key=lambda p: p[0])",
+        "print(r, f)",
+        "print(len(rooms))",
+        "for r, f in new:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-bad-dffb8f",
+      "text": "Which line stops this program from printing this?",
+      "code": "items = [(\"rope\", 12), (\"lamp\", 30), (\"drill\", 25)]\nresult = sorted(items, key=lambda p: p[0])\nfor i, c in result:\n    print(i, c)\nprint(len(items))",
+      "output": "rope 12\ndrill 25\nlamp 30\n3",
+      "options": [
+        "result = sorted(items, key=lambda p: p[0])",
+        "items = [(\"rope\", 12), (\"lamp\", 30), (\"drill\", 25)]",
+        "print(i, c)",
+        "print(len(items))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-error-8b0982",
+      "text": "Which error stops this program?",
+      "code": "numbers = [7, 2, 9]\nnew = numbers.sort()\nprint(new[0])",
+      "options": ["TypeError", "IndexError", "KeyError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "sk-error-0185cc",
+      "text": "Which error stops this program?",
+      "code": "racers = [(\"Kai\", 50), (\"Ada\", 42)]\norder = sorted(racers, key=lambda r: r[2])\nprint(order[0])",
+      "options": ["IndexError", "TypeError", "KeyError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "sk-error-47ec44",
+      "text": "Which error stops this program?",
+      "code": "ships = [{\"name\": \"Vega\", \"speed\": 12}]\nresult = sorted(ships, key=lambda s: s[\"age\"])\nprint(result[0])",
+      "options": ["KeyError", "TypeError", "IndexError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "sk-which-112816",
+      "text": "Which program shows this?",
+      "output": "[11, 7, 4]",
+      "options": [
+        "sizes = [4, 11, 7]\nprint(sorted(sizes, key=lambda n: n, reverse=True))",
+        "sizes = [4, 11, 7]\nprint(sorted(sizes, key=lambda n: n))",
+        "sizes = [4, 11, 7]\nprint(sizes)",
+        "sizes = [4, 11, 7]\nprint(sizes.sort(reverse=True))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-which-f95eff",
+      "text": "Which program shows this?",
+      "output": "['x3', 'y2', 'z1']",
+      "options": [
+        "codes = [\"x3\", \"z1\", \"y2\"]\nprint(sorted(codes, key=lambda c: c[1], reverse=True))",
+        "codes = [\"x3\", \"z1\", \"y2\"]\nprint(sorted(codes, key=lambda c: c[1]))",
+        "codes = [\"x3\", \"z1\", \"y2\"]\nprint(codes)",
+        "codes = [\"x3\", \"z1\", \"y2\"]\nprint(codes.sort(reverse=True))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-which-1e8450",
+      "text": "Which program shows this?",
+      "output": "[-6, 5, 2]",
+      "options": [
+        "numbers = [-6, 2, 5]\nprint(sorted(numbers, key=lambda n: n * n, reverse=True))",
+        "numbers = [-6, 2, 5]\nprint(sorted(numbers, key=lambda n: n * n))",
+        "numbers = [-6, 2, 5]\nprint(numbers)",
+        "numbers = [-6, 2, 5]\nprint(numbers.sort(reverse=True))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-line-c58680",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "scores = [7, 2, 9]\n___\nprint(scores)",
+      "output": "[9, 7, 2]",
+      "options": [
+        "scores.sort(reverse=True)",
+        "sorted(scores, reverse=True)",
+        "scores = scores.sort(reverse=True)",
+        "scores.sort()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-line-ea7229",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "temps = [-8, 3, 5]\n___\nprint(temps)",
+      "output": "[3, 5, -8]",
+      "options": [
+        "temps.sort(key=lambda n: n * n)",
+        "sorted(temps, key=lambda n: n * n)",
+        "temps = temps.sort(key=lambda n: n * n)",
+        "temps.sort()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-gap-line-6b26d5",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "readings = [14, 30, 22]\n___\nprint(readings)",
+      "output": "[30, 22, 14]",
+      "options": [
+        "readings.sort(reverse=True)",
+        "sorted(readings, reverse=True)",
+        "readings = readings.sort(reverse=True)",
+        "readings.sort()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-e50233",
+      "text": "Who comes last? What does this print?",
+      "code": "racers = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)]\norder = sorted(racers, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
+      "options": ["Kai", "Ada", "('Kai', 50)", "Ben"],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-6b8597",
+      "text": "Who comes last? What does this print?",
+      "code": "crew = [(\"Mia\", 3), (\"Ken\", 8), (\"Tom\", 8), (\"Zoe\", 1)]\norder = sorted(crew, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
+      "options": ["Tom", "Zoe", "('Tom', 8)", "Ken"],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-f3c4d3",
+      "text": "Who comes last? What does this print?",
+      "code": "teams = [(\"red\", 7), (\"blue\", 7), (\"green\", 4)]\norder = sorted(teams, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
+      "options": ["red", "green", "('red', 7)", "blue"],
+      "answer": 0
+    },
+    {
+      "id": "sk-last-f4c8c5",
+      "text": "Who comes last? What does this print?",
+      "code": "cities = [(\"Oslo\", 2), (\"Rome\", 9), (\"Cairo\", 5)]\norder = sorted(cities, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
+      "options": ["Rome", "Oslo", "('Rome', 9)", "Cairo"],
+      "answer": 0
+    }
+  ]
+}

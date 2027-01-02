@@ -1,0 +1,427 @@
+{
+  "questions": [
+    {
+      "id": "ka-what",
+      "text": "What is a keyword argument?",
+      "options": [
+        "A parameter with a default value",
+        "The first value in a call",
+        "A word that Python keeps for itself",
+        "A value given together with the name of its parameter"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ka-any-order",
+      "text": "What does this print?",
+      "code": "def describe(planet, moons, rings):\n    print(planet, moons, rings)\n\ndescribe(rings=True, planet=\"Saturn\", moons=146)",
+      "options": ["True Saturn 146", "Saturn 146 True", "True 146 Saturn", "146 Saturn True"],
+      "answer": 1
+    },
+    {
+      "id": "ka-not-allowed",
+      "text": "Which call stops with a SyntaxError?",
+      "code": "def describe(planet, moons, rings):\n    print(planet, moons, rings)",
+      "options": [
+        "describe(\"Mars\", 2, rings=False)",
+        "describe(\"Mars\", rings=False, moons=2)",
+        "describe(moons=2, rings=False, planet=\"Mars\")",
+        "describe(planet=\"Mars\", 2, False)"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ka-skip",
+      "text": "What does this print?",
+      "code": "def order(item, count=1, express=False):\n    print(count, item, express)\n\norder(\"battery\", express=True)",
+      "options": ["True battery False", "1 battery False", "1 battery True", "battery 1 True"],
+      "answer": 2
+    },
+    {
+      "id": "ka-why",
+      "text": "Why give a name to each value in a call?",
+      "options": [
+        "The function runs faster",
+        "Python needs names for numbers",
+        "It is easier to read",
+        "The values can then be changed later"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ka-no-name",
+      "text": "Which parameter gets `True` in this call?",
+      "code": "def order(item, count=1, express=False):\n    print(count, item, express)\n\norder(\"cable\", True)",
+      "options": ["express", "count", "item", "None of them"],
+      "answer": 1
+    },
+    {
+      "id": "ka-first",
+      "text": "A call mixes both ways. Which values come first?",
+      "options": [
+        "The ones without a name",
+        "The ones with a name",
+        "The ones with a default value",
+        "Any: the order is free"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-same-call",
+      "text": "Which call does the same as `minus(10, 3)`?",
+      "code": "def minus(a, b):\n    return a - b",
+      "options": ["minus(b=3, a=10)", "minus(b=10, a=3)", "minus(a=3, b=10)", "minus(3, b=10)"],
+      "answer": 0
+    },
+    {
+      "id": "ka-default-stays",
+      "text": "We call `order(\"battery\", express=True)`. What does `count` get?",
+      "code": "def order(item, count=1, express=False):\n    print(count, item, express)",
+      "options": [
+        "The number 1",
+        "The value True",
+        "Nothing: it is an error",
+        "The string \"battery\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-math",
+      "text": "The names are not in order here. What is the result?",
+      "code": "def divide(top, bottom):\n    return top / bottom\n\nprint(divide(bottom=2, top=10))",
+      "options": ["0.2", "20.0", "2.0", "5.0"],
+      "answer": 3
+    },
+    {
+      "id": "ka-python-how",
+      "text": "With names, how does Python know where each value goes?",
+      "options": [
+        "It goes by the order in the call",
+        "It checks the type of each value",
+        "It looks for the parameter with that name",
+        "It puts them in alphabetical order"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ka-only-size",
+      "text": "We want a big box and the normal count. Which call does it?",
+      "code": "def pack(item, count=1, size=\"small\"):\n    print(item, count, size)",
+      "options": [
+        "pack(\"lamp\", \"big\")",
+        "pack(\"lamp\", size=\"big\")",
+        "pack(\"lamp\", count=\"big\")",
+        "pack(size=\"big\", \"lamp\")"
+      ],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "ka-named",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}({{a}}, {{b}}):\n    print({{a}}, {{b}})\n\n{{f}}({{b}}={{y}}, {{a}}={{x}})",
+      "values": [
+        { "f": "greet", "a": "word", "b": "name", "x": "\"hello\"", "y": "\"Ada\"" },
+        { "f": "book", "a": "seats", "b": "window", "x": 2, "y": "True" },
+        { "f": "send", "a": "text", "b": "to", "x": "\"bye\"", "y": "\"Alan\"" },
+        { "f": "paint", "a": "wall", "b": "color", "x": "\"left\"", "y": "\"green\"" }
+      ],
+      "mistakes": [
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{y}}, {{x}}"],
+        ["print({{a}}, {{b}})", "print({{a}})"],
+        ["print({{a}}, {{b}})", "print({{b}})"]
+      ]
+    },
+    {
+      "id": "ka-defaults",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n{{f}}({{x}}, {{c}}={{y}})",
+      "values": [
+        {
+          "f": "order",
+          "a": "item",
+          "b": "count",
+          "d": 1,
+          "c": "size",
+          "e": "\"small\"",
+          "x": "\"rope\"",
+          "y": "\"big\""
+        },
+        {
+          "f": "paint",
+          "a": "wall",
+          "b": "color",
+          "d": "\"white\"",
+          "c": "coats",
+          "e": 1,
+          "x": "\"top\"",
+          "y": 3
+        },
+        {
+          "f": "book",
+          "a": "name",
+          "b": "seats",
+          "d": 1,
+          "c": "window",
+          "e": "False",
+          "x": "\"Mia\"",
+          "y": "True"
+        }
+      ],
+      "mistakes": [
+        ["{{x}}, {{c}}={{y}}", "{{x}}, {{y}}"],
+        ["{{x}}, {{c}}={{y}}", "{{x}}"],
+        ["print({{a}}, {{b}}, {{c}})", "print({{a}}, {{c}})"]
+      ]
+    },
+    {
+      "id": "ka-holds",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "def {{f}}({{a}}, {{b}}{{d}}):\n    return {{e}}\n\nresult = {{f}}({{b}}={{y}}, {{a}}={{x}})",
+      "values": [
+        { "f": "minus", "a": "a", "b": "b", "d": "", "e": "a - b", "x": 9, "y": 4, "z": 5 },
+        {
+          "f": "power",
+          "a": "base",
+          "b": "times",
+          "d": "=2",
+          "e": "base ** times",
+          "x": 2,
+          "y": 3,
+          "z": 4
+        },
+        {
+          "f": "distance",
+          "a": "start",
+          "b": "end",
+          "d": "=100",
+          "e": "end - start",
+          "x": 20,
+          "y": 90,
+          "z": 50
+        },
+        {
+          "f": "divide",
+          "a": "top",
+          "b": "bottom",
+          "d": "=1",
+          "e": "top / bottom",
+          "x": 12,
+          "y": 3,
+          "z": 6
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{y}}, {{x}}"],
+        ["{{b}}={{y}},", "{{b}}={{x}},"],
+        ["{{a}}={{x}})", "{{a}}={{z}})"]
+      ]
+    },
+    {
+      "id": "ka-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n{{f}}({{x}}, ___)",
+      "values": [
+        {
+          "f": "order",
+          "a": "item",
+          "b": "count",
+          "d": 1,
+          "c": "size",
+          "e": "\"small\"",
+          "x": "\"cable\"",
+          "y": "\"big\""
+        },
+        {
+          "f": "paint",
+          "a": "wall",
+          "b": "color",
+          "d": "\"white\"",
+          "c": "coats",
+          "e": 1,
+          "x": "\"door\"",
+          "y": 2
+        },
+        {
+          "f": "book",
+          "a": "name",
+          "b": "seats",
+          "d": 1,
+          "c": "window",
+          "e": "False",
+          "x": "\"Ken\"",
+          "y": "True"
+        },
+        {
+          "f": "send",
+          "a": "text",
+          "b": "to",
+          "d": "\"Ada\"",
+          "c": "urgent",
+          "e": "False",
+          "x": "\"hello\"",
+          "y": "True"
+        }
+      ],
+      "answer": "{{c}}={{y}}",
+      "wrong": ["{{y}}", "{{b}}={{y}}", "{{a}}={{y}}"]
+    },
+    {
+      "id": "ka-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "def {{f}}({{a}}, {{b}}):\n    print({{e}})\n\n{{f}}({{b}}={{y}}, {{a}}={{x}})",
+      "values": [
+        { "f": "minus", "a": "a", "b": "b", "e": "a - b", "x": 10, "y": 3 },
+        {
+          "f": "describe",
+          "a": "planet",
+          "b": "moons",
+          "e": "planet, moons",
+          "x": "\"Mars\"",
+          "y": 2
+        },
+        { "f": "area", "a": "width", "b": "height", "e": "width * 10 + height", "x": 4, "y": 7 }
+      ],
+      "mistakes": [
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{y}}, {{x}}"],
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{a}}={{y}}, {{b}}={{x}}"],
+        ["{{b}}={{y}}, {{a}}={{x}}", "{{x}}, {{a}}={{y}}"]
+      ]
+    },
+    {
+      "id": "ka-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n{{f}}({{x}})\n{{f}}({{y}}, {{c}}={{z}})",
+      "values": [
+        {
+          "f": "order",
+          "a": "item",
+          "b": "count",
+          "d": 1,
+          "c": "size",
+          "e": "\"small\"",
+          "x": "\"cable\"",
+          "y": "\"lamp\"",
+          "z": "\"big\""
+        },
+        {
+          "f": "paint",
+          "a": "wall",
+          "b": "color",
+          "d": "\"white\"",
+          "c": "coats",
+          "e": 1,
+          "x": "\"left\"",
+          "y": "\"right\"",
+          "z": 3
+        },
+        {
+          "f": "book",
+          "a": "name",
+          "b": "seats",
+          "d": 1,
+          "c": "window",
+          "e": "False",
+          "x": "\"Ada\"",
+          "y": "\"Mia\"",
+          "z": "True"
+        }
+      ],
+      "bug": ["{{f}}({{y}}, {{c}}={{z}})", "{{f}}({{y}}, {{z}})"]
+    },
+    {
+      "id": "ka-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "def {{f}}({{a}}, {{b}}):\n    print({{e}})\n\n{{f}}({{call}})",
+      "values": [
+        {
+          "f": "describe",
+          "a": "planet",
+          "b": "moons",
+          "e": "planet, moons",
+          "call": "planet=\"Mars\", 2"
+        },
+        {
+          "f": "price",
+          "a": "item",
+          "b": "tax",
+          "e": "item + tax",
+          "call": "tax=5, item=\"lamp\""
+        },
+        {
+          "f": "book",
+          "a": "name",
+          "b": "seats",
+          "e": "name, window",
+          "call": "seats=2, name=\"Ada\""
+        }
+      ],
+      "wrong": ["SyntaxError", "TypeError", "NameError", "IndexError", "KeyError"]
+    },
+    {
+      "id": "ka-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def {{f}}({{a}}, {{b}}={{d}}, {{c}}={{e}}):\n    print({{a}}, {{b}}, {{c}})\n\n___",
+      "values": [
+        {
+          "f": "order",
+          "a": "item",
+          "b": "count",
+          "d": 1,
+          "c": "size",
+          "e": "\"small\"",
+          "x": "\"fuel\"",
+          "y": "\"big\"",
+          "z": 4
+        },
+        {
+          "f": "paint",
+          "a": "wall",
+          "b": "color",
+          "d": "\"white\"",
+          "c": "coats",
+          "e": 1,
+          "x": "\"bottom\"",
+          "y": 2,
+          "z": "\"green\""
+        },
+        {
+          "f": "book",
+          "a": "name",
+          "b": "seats",
+          "d": 1,
+          "c": "window",
+          "e": "False",
+          "x": "\"Cal\"",
+          "y": "True",
+          "z": 3
+        }
+      ],
+      "answer": "{{f}}({{x}}, {{c}}={{y}}, {{b}}={{z}})",
+      "wrong": [
+        "{{f}}({{x}}, {{y}}, {{z}})",
+        "{{f}}({{c}}={{y}}, {{b}}={{z}}, {{x}})",
+        "{{f}}({{x}}, {{b}}={{y}}, {{c}}={{z}})"
+      ]
+    },
+    {
+      "id": "ka-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "def minus(a, b):\n    return a - b\n\nn = int(input())\nprint(minus(b=n, a={{k}}))",
+      "values": [{ "k": 10, "a": 3, "b": 7, "c": 13, "d": -3 }],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

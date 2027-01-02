@@ -1,0 +1,257 @@
+{
+  "note": "Made by npm run make:quiz from the templates in keyword-args-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ka-named-23d669",
+      "text": "Ce afișează?",
+      "code": "def saluta(cuvant, nume):\n    print(cuvant, nume)\n\nsaluta(nume=\"Ada\", cuvant=\"salut\")",
+      "options": ["salut Ada", "Ada salut", "salut", "Ada"],
+      "answer": 0
+    },
+    {
+      "id": "ka-named-497b41",
+      "text": "Ce afișează?",
+      "code": "def rezerva(locuri, geam):\n    print(locuri, geam)\n\nrezerva(geam=True, locuri=2)",
+      "options": ["2 True", "True 2", "2", "True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-named-d6b59e",
+      "text": "Ce afișează?",
+      "code": "def trimite(text, catre):\n    print(text, catre)\n\ntrimite(catre=\"Alan\", text=\"pa\")",
+      "options": ["pa Alan", "Alan pa", "pa", "Alan"],
+      "answer": 0
+    },
+    {
+      "id": "ka-named-3e18ab",
+      "text": "Ce afișează?",
+      "code": "def vopseste(perete, culoare):\n    print(perete, culoare)\n\nvopseste(culoare=\"verde\", perete=\"stanga\")",
+      "options": ["stanga verde", "verde stanga", "stanga", "verde"],
+      "answer": 0
+    },
+    {
+      "id": "ka-defaults-f07607",
+      "text": "Ce afișează?",
+      "code": "def comanda(produs, bucati=1, marime=\"mica\"):\n    print(produs, bucati, marime)\n\ncomanda(\"franghie\", marime=\"mare\")",
+      "options": ["franghie 1 mare", "franghie mare mica", "franghie 1 mica", "franghie mare"],
+      "answer": 0
+    },
+    {
+      "id": "ka-defaults-b6796f",
+      "text": "Ce afișează?",
+      "code": "def vopseste(perete, culoare=\"alb\", straturi=1):\n    print(perete, culoare, straturi)\n\nvopseste(\"sus\", straturi=3)",
+      "options": ["sus alb 3", "sus 3 1", "sus alb 1", "sus 3"],
+      "answer": 0
+    },
+    {
+      "id": "ka-defaults-591434",
+      "text": "Ce afișează?",
+      "code": "def rezerva(nume, locuri=1, geam=False):\n    print(nume, locuri, geam)\n\nrezerva(\"Mia\", geam=True)",
+      "options": ["Mia 1 True", "Mia True False", "Mia 1 False", "Mia True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-06b0a3",
+      "text": "Ce conține `result` la final?",
+      "code": "def scade(a, b):\n    return a - b\n\nrezultat = scade(b=4, a=9)",
+      "options": ["5", "-5", "0", "1"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-0297d9",
+      "text": "Ce conține `result` la final?",
+      "code": "def putere(baza, ori=2):\n    return baza ** ori\n\nrezultat = putere(ori=3, baza=2)",
+      "options": ["8", "9", "4", "64"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-c82601",
+      "text": "Ce conține `result` la final?",
+      "code": "def distanta(plecare, sosire=100):\n    return sosire - plecare\n\nrezultat = distanta(sosire=90, plecare=20)",
+      "options": ["70", "-70", "0", "40"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-fdb554",
+      "text": "Ce conține `result` la final?",
+      "code": "def imparte(sus, jos=1):\n    return sus / jos\n\nrezultat = imparte(jos=3, sus=12)",
+      "options": ["4.0", "0.25", "1.0", "2.0"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-cc916e",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def comanda(produs, bucati=1, marime=\"mica\"):\n    print(produs, bucati, marime)\n\ncomanda(\"cablu\", ___)",
+      "output": "cablu 1 mare",
+      "options": ["marime=\"mare\"", "\"mare\"", "bucati=\"mare\"", "produs=\"mare\""],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-78480c",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def vopseste(perete, culoare=\"alb\", straturi=1):\n    print(perete, culoare, straturi)\n\nvopseste(\"usa\", ___)",
+      "output": "usa alb 2",
+      "options": ["straturi=2", "2", "culoare=2", "perete=2"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-2de744",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def rezerva(nume, locuri=1, geam=False):\n    print(nume, locuri, geam)\n\nrezerva(\"Ken\", ___)",
+      "output": "Ken 1 True",
+      "options": ["geam=True", "True", "locuri=True", "nume=True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-f0952d",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "def trimite(text, catre=\"Ada\", urgent=False):\n    print(text, catre, urgent)\n\ntrimite(\"salut\", ___)",
+      "output": "salut Ada True",
+      "options": ["urgent=True", "True", "catre=True", "text=True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-which-70f673",
+      "text": "Care program afișează asta?",
+      "output": "7",
+      "options": [
+        "def scade(a, b):\n    print(a - b)\n\nscade(b=3, a=10)",
+        "def scade(a, b):\n    print(a - b)\n\nscade(3, 10)",
+        "def scade(a, b):\n    print(a - b)\n\nscade(a=3, b=10)",
+        "def scade(a, b):\n    print(a - b)\n\nscade(10, a=3)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-which-aa6e93",
+      "text": "Care program afișează asta?",
+      "output": "Marte 2",
+      "options": [
+        "def descrie(planeta, luni):\n    print(planeta, luni)\n\ndescrie(luni=2, planeta=\"Marte\")",
+        "def descrie(planeta, luni):\n    print(planeta, luni)\n\ndescrie(2, \"Marte\")",
+        "def descrie(planeta, luni):\n    print(planeta, luni)\n\ndescrie(planeta=2, luni=\"Marte\")",
+        "def descrie(planeta, luni):\n    print(planeta, luni)\n\ndescrie(\"Marte\", planeta=2)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-which-140c39",
+      "text": "Care program afișează asta?",
+      "output": "47",
+      "options": [
+        "def arie(latime, inaltime):\n    print(latime * 10 + inaltime)\n\narie(inaltime=7, latime=4)",
+        "def arie(latime, inaltime):\n    print(latime * 10 + inaltime)\n\narie(7, 4)",
+        "def arie(latime, inaltime):\n    print(latime * 10 + inaltime)\n\narie(latime=7, inaltime=4)",
+        "def arie(latime, inaltime):\n    print(latime * 10 + inaltime)\n\narie(4, latime=7)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-bad-b64178",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def comanda(produs, bucati=1, marime=\"mica\"):\n    print(produs, bucati, marime)\n\ncomanda(\"cablu\")\ncomanda(\"lampa\", \"mare\")",
+      "output": "cablu 1 mica\nlampa 1 mare",
+      "options": [
+        "comanda(\"lampa\", \"mare\")",
+        "comanda(\"cablu\")",
+        "print(produs, bucati, marime)",
+        "def comanda(produs, bucati=1, marime=\"mica\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-bad-73953d",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def vopseste(perete, culoare=\"alb\", straturi=1):\n    print(perete, culoare, straturi)\n\nvopseste(\"stanga\")\nvopseste(\"dreapta\", 3)",
+      "output": "stanga alb 1\ndreapta alb 3",
+      "options": [
+        "vopseste(\"dreapta\", 3)",
+        "vopseste(\"stanga\")",
+        "print(perete, culoare, straturi)",
+        "def vopseste(perete, culoare=\"alb\", straturi=1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-bad-ecf1b2",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "def rezerva(nume, locuri=1, geam=False):\n    print(nume, locuri, geam)\n\nrezerva(\"Ada\")\nrezerva(\"Mia\", True)",
+      "output": "Ada 1 False\nMia 1 True",
+      "options": [
+        "rezerva(\"Mia\", True)",
+        "rezerva(\"Ada\")",
+        "print(nume, locuri, geam)",
+        "def rezerva(nume, locuri=1, geam=False):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-error-d95e21",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def descrie(planeta, luni):\n    print(planeta, luni)\n\ndescrie(planeta=\"Marte\", 2)",
+      "options": ["SyntaxError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ka-error-d28f7d",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def pret(produs, taxa):\n    print(produs + taxa)\n\npret(taxa=5, produs=\"lampa\")",
+      "options": ["TypeError", "SyntaxError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ka-error-422b31",
+      "text": "Ce eroare oprește acest program?",
+      "code": "def rezerva(nume, locuri):\n    print(nume, geam)\n\nrezerva(locuri=2, nume=\"Ada\")",
+      "options": ["NameError", "SyntaxError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-line-bd5369",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def comanda(produs, bucati=1, marime=\"mica\"):\n    print(produs, bucati, marime)\n\n___",
+      "output": "combustibil 4 mare",
+      "options": [
+        "comanda(\"combustibil\", marime=\"mare\", bucati=4)",
+        "comanda(\"combustibil\", \"mare\", 4)",
+        "comanda(marime=\"mare\", bucati=4, \"combustibil\")",
+        "comanda(\"combustibil\", bucati=\"mare\", marime=4)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-line-a44054",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def vopseste(perete, culoare=\"alb\", straturi=1):\n    print(perete, culoare, straturi)\n\n___",
+      "output": "jos verde 2",
+      "options": [
+        "vopseste(\"jos\", straturi=2, culoare=\"verde\")",
+        "vopseste(\"jos\", 2, \"verde\")",
+        "vopseste(straturi=2, culoare=\"verde\", \"jos\")",
+        "vopseste(\"jos\", culoare=2, straturi=\"verde\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-line-42a260",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "def rezerva(nume, locuri=1, geam=False):\n    print(nume, locuri, geam)\n\n___",
+      "output": "Cal 3 True",
+      "options": [
+        "rezerva(\"Cal\", geam=True, locuri=3)",
+        "rezerva(\"Cal\", True, 3)",
+        "rezerva(geam=True, locuri=3, \"Cal\")",
+        "rezerva(\"Cal\", locuri=True, geam=3)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-input-26c708",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "def scade(a, b):\n    return a - b\n\nn = int(input())\nprint(scade(b=n, a=10))",
+      "output": "7",
+      "options": ["3", "7", "13", "-3"],
+      "answer": 0
+    }
+  ]
+}

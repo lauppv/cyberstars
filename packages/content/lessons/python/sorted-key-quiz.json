@@ -1,0 +1,333 @@
+{
+  "questions": [
+    {
+      "id": "sk-key",
+      "text": "What does the `key` argument tell `sorted()`?",
+      "options": [
+        "How many of the items to keep in it",
+        "Which item has to come first",
+        "What to look at when it compares",
+        "What name the new list gets"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "sk-len",
+      "text": "What does this print?",
+      "code": "words = [\"comet\", \"sun\", \"asteroid\"]\nprint(sorted(words, key=len))",
+      "options": [
+        "['asteroid', 'comet', 'sun']",
+        "['comet', 'sun', 'asteroid']",
+        "[3, 5, 8]",
+        "['sun', 'comet', 'asteroid']"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "sk-no-brackets",
+      "text": "Why do we write `key=len` and not `key=len()`?",
+      "options": [
+        "len() works only on lists",
+        "The brackets would sort it twice",
+        "It is shorter, both ways work",
+        "We give the function itself, and sorted() calls it"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "sk-capitals",
+      "text": "What does this print?",
+      "code": "names = [\"ada\", \"Zara\", \"Ben\"]\nprint(sorted(names))",
+      "options": [
+        "['Ben', 'Zara', 'ada']",
+        "['ada', 'Ben', 'Zara']",
+        "['Zara', 'ada', 'Ben']",
+        "['ada', 'Zara', 'Ben']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-changed",
+      "text": "We sort with `key=lambda n: n.lower()`. What happens to the names in the result?",
+      "options": [
+        "They stay as they were written",
+        "They are now all in small letters",
+        "They all lose their first letter",
+        "They turn into numbers, one for each name"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-tie",
+      "text": "What does this print?",
+      "code": "racers = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)]\nfor r in sorted(racers, key=lambda r: (r[1], r[0])):\n    print(r[0])",
+      "options": ["Ada\nKai\nBen", "Kai\nBen\nAda", "Ben\nKai\nAda", "Ada\nBen\nKai"],
+      "answer": 3
+    },
+    {
+      "id": "sk-tuple-key",
+      "text": "A key gives back a tuple. When does Python look at its second value?",
+      "options": [
+        "Always, before the first one",
+        "Only when the first ones are equal",
+        "Only when it is bigger than the first",
+        "Never: it is ignored"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "sk-sort-none",
+      "text": "`scores.sort()` changes the list. What does it give back?",
+      "code": "scores = [7, 2, 9]\nprint(scores.sort())",
+      "options": ["The sorted list", "The biggest item", "None", "The old list"],
+      "answer": 2
+    },
+    {
+      "id": "sk-old-list",
+      "text": "Which list does `sorted()` leave as it was?",
+      "code": "scores = [7, 2, 9]\nnew = sorted(scores)\nprint(scores)",
+      "options": ["[2, 7, 9]", "[7, 2, 9]", "[9, 7, 2]", "[9, 2, 7]"],
+      "answer": 1
+    },
+    {
+      "id": "sk-reverse",
+      "text": "What does `reverse=True` do in `sorted()`?",
+      "options": [
+        "Turns the sorted order around",
+        "Turns each word around",
+        "Undoes the last sort",
+        "Changes the old list too"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "sk-fastest",
+      "text": "We want the fastest ship first. Which line does it?",
+      "code": "ships = [{\"name\": \"Vega\", \"speed\": 12}, {\"name\": \"Swift\", \"speed\": 30}]",
+      "options": [
+        "sorted(ships, key=lambda s: s[\"speed\"])",
+        "sorted(ships, key=\"speed\", reverse=True)",
+        "sorted(ships, key=lambda s: s[\"speed\"], reverse=True)",
+        "sorted(ships, reverse=True)[\"speed\"]"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "sk-by-length",
+      "text": "With `key=len`, which values does Python compare for `[\"moon\", \"sun\"]`?",
+      "options": ["\"m\" and \"s\"", "4 and 3", "0 and 1", "\"moon\" and \"sun\""],
+      "answer": 1
+    }
+  ],
+  "templates": [
+    {
+      "id": "sk-basic",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{v}}, key={{k}}))",
+      "values": [
+        { "v": "numbers", "x": "-9, 4, -1", "k": "lambda n: n * n" },
+        { "v": "temps", "x": "12, 37, 21", "k": "lambda t: t % 10" },
+        { "v": "codes", "x": "\"b2\", \"c9\", \"a5\"", "k": "lambda c: c[1]" }
+      ],
+      "mistakes": [
+        [", key={{k}}", ""],
+        ["sorted({{v}}, key={{k}})", "{{v}}"],
+        ["key={{k}}", "key={{k}}, reverse=True"],
+        ["{{v}}, key={{k}}", "{{v}}, reverse=True"]
+      ]
+    },
+    {
+      "id": "sk-dicts",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "{{v}} = [\n    {\"name\": \"{{a}}\", \"{{k}}\": {{x}}},\n    {\"name\": \"{{b}}\", \"{{k}}\": {{y}}},\n    {\"name\": \"{{c}}\", \"{{k}}\": {{z}}},\n]\nfor x in sorted({{v}}, key=lambda s: s[\"{{k}}\"]):\n    print(x[\"name\"])",
+      "values": [
+        {
+          "v": "ships",
+          "k": "speed",
+          "a": "Vega",
+          "x": 12,
+          "b": "Apollo",
+          "y": 30,
+          "c": "Hope",
+          "z": 5
+        },
+        { "v": "crew", "k": "age", "a": "Mia", "x": 41, "b": "Ken", "y": 29, "c": "Ada", "z": 36 },
+        { "v": "rooms", "k": "floor", "a": "lab", "x": 3, "b": "gym", "y": 1, "c": "dock", "z": 2 }
+      ],
+      "mistakes": [
+        ["lambda s: s[\"{{k}}\"]", "lambda s: s[\"name\"]"],
+        ["s[\"{{k}}\"])", "s[\"{{k}}\"], reverse=True)"],
+        ["sorted({{v}}, key=lambda s: s[\"{{k}}\"])", "{{v}}"]
+      ]
+    },
+    {
+      "id": "sk-holds",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "{{v}} = [{{x}}]\nresult = {{v}}[:]\nresult.sort(key=lambda n: {{e}}{{r}})",
+      "values": [
+        {
+          "v": "racers",
+          "x": "(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)",
+          "e": "n[1]",
+          "r": "",
+          "o": "n[0]"
+        },
+        { "v": "numbers", "x": "-5, 2, 3, -1", "e": "n * n", "r": "", "o": "n" },
+        {
+          "v": "teams",
+          "x": "(\"red\", 3), (\"blue\", 9), (\"green\", 1)",
+          "e": "n[1]",
+          "r": ", reverse=True",
+          "o": "n[0]"
+        }
+      ],
+      "variable": "result",
+      "mistakes": [
+        [": {{e}}{{r}}", ": {{o}}{{r}}"],
+        [": {{e}}{{r}}", ": {{o}}"],
+        ["result.sort(key=lambda n: {{e}}{{r}})", "result.append(0)"],
+        ["result.sort(", "result = result.sort("],
+        ["{{v}}[:]", "{{v}}[1:]"]
+      ]
+    },
+    {
+      "id": "sk-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{v}}, key=___))",
+      "values": [
+        {
+          "v": "racers",
+          "x": "(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 61)",
+          "a": "lambda n: n[1]",
+          "b": "lambda n: n[0]",
+          "c": "n[1]",
+          "d": "lambda n: -n[1]"
+        },
+        {
+          "v": "levels",
+          "x": "3, 8, 5",
+          "a": "lambda n: -n",
+          "b": "lambda n: n",
+          "c": "-n",
+          "d": "lambda n: n * n"
+        },
+        {
+          "v": "names",
+          "x": "\"Zoe\", \"ben\", \"Ada\"",
+          "a": "lambda n: n.lower()",
+          "b": "lambda n: n",
+          "c": "n.lower()",
+          "d": "len"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "sk-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = sorted({{v}}, key=lambda p: p[1])\nfor {{a}}, {{b}} in {{w}}:\n    print({{a}}, {{b}})\nprint(len({{v}}))",
+      "values": [
+        {
+          "v": "racers",
+          "x": "(\"Kai\", 50), (\"Ada\", 47), (\"Ben\", 42)",
+          "w": "order",
+          "a": "n",
+          "b": "t"
+        },
+        {
+          "v": "rooms",
+          "x": "(\"lab\", 3), (\"gym\", 1), (\"dock\", 2)",
+          "w": "new",
+          "a": "r",
+          "b": "f"
+        },
+        {
+          "v": "items",
+          "x": "(\"rope\", 12), (\"lamp\", 30), (\"drill\", 25)",
+          "w": "result",
+          "a": "i",
+          "b": "c"
+        }
+      ],
+      "bug": ["lambda p: p[1]", "lambda p: p[0]"]
+    },
+    {
+      "id": "sk-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = {{e}}\nprint({{w}}[{{i}}])",
+      "values": [
+        { "v": "numbers", "x": "7, 2, 9", "w": "new", "e": "numbers.sort()", "i": 0 },
+        {
+          "v": "racers",
+          "x": "(\"Kai\", 50), (\"Ada\", 42)",
+          "w": "order",
+          "e": "sorted(racers, key=lambda r: r[2])",
+          "i": 0
+        },
+        {
+          "v": "ships",
+          "x": "{\"name\": \"Vega\", \"speed\": 12}",
+          "w": "result",
+          "e": "sorted(ships, key=lambda s: s[\"age\"])",
+          "i": 0
+        }
+      ],
+      "wrong": ["TypeError", "IndexError", "KeyError", "NameError", "ValueError"]
+    },
+    {
+      "id": "sk-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "{{v}} = [{{x}}]\nprint(sorted({{v}}, key={{k}}, reverse=True))",
+      "values": [
+        { "v": "sizes", "x": "4, 11, 7", "k": "lambda n: n" },
+        { "v": "codes", "x": "\"x3\", \"z1\", \"y2\"", "k": "lambda c: c[1]" },
+        { "v": "numbers", "x": "-6, 2, 5", "k": "lambda n: n * n" }
+      ],
+      "mistakes": [
+        [", reverse=True", ""],
+        ["sorted({{v}}, key={{k}}, reverse=True)", "{{v}}"],
+        ["sorted({{v}}, key={{k}}, reverse=True)", "{{v}}.sort(reverse=True)"],
+        ["sorted({{v}}, key={{k}}, reverse=True)", "{{v}}[::-1]"]
+      ]
+    },
+    {
+      "id": "sk-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "{{v}} = [{{x}}]\n___\nprint({{v}})",
+      "values": [
+        { "v": "scores", "x": "7, 2, 9", "k": "reverse=True", "o": "[2, 9, 7]" },
+        { "v": "temps", "x": "-8, 3, 5", "k": "key=lambda n: n * n", "o": "" },
+        { "v": "readings", "x": "14, 30, 22", "k": "reverse=True", "o": "" }
+      ],
+      "answer": "{{v}}.sort({{k}})",
+      "wrong": ["sorted({{v}}, {{k}})", "{{v}} = {{v}}.sort({{k}})", "{{v}}.sort()"]
+    },
+    {
+      "id": "sk-last",
+      "kind": "prints",
+      "text": "Who comes last? What does this print?",
+      "code": "{{v}} = [{{x}}]\norder = sorted({{v}}, key=lambda p: (p[1], p[0]))\nprint(order[-1][0])",
+      "values": [
+        { "v": "racers", "x": "(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)" },
+        { "v": "crew", "x": "(\"Mia\", 3), (\"Ken\", 8), (\"Tom\", 8), (\"Zoe\", 1)" },
+        { "v": "teams", "x": "(\"red\", 7), (\"blue\", 7), (\"green\", 4)" },
+        { "v": "cities", "x": "(\"Oslo\", 2), (\"Rome\", 9), (\"Cairo\", 5)" }
+      ],
+      "mistakes": [
+        ["order[-1][0]", "order[0][0]"],
+        ["order[-1][0]", "order[-1]"],
+        ["order[-1][0]", "order[-2][0]"],
+        ["order[-1][0]", "order[-1][1]"]
+      ]
+    }
+  ]
+}

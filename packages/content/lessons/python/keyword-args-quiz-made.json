@@ -1,0 +1,257 @@
+{
+  "note": "Made by npm run make:quiz from the templates in keyword-args-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "ka-named-23d669",
+      "text": "What does this print?",
+      "code": "def greet(word, name):\n    print(word, name)\n\ngreet(name=\"Ada\", word=\"hello\")",
+      "options": ["hello Ada", "Ada hello", "hello", "Ada"],
+      "answer": 0
+    },
+    {
+      "id": "ka-named-497b41",
+      "text": "What does this print?",
+      "code": "def book(seats, window):\n    print(seats, window)\n\nbook(window=True, seats=2)",
+      "options": ["2 True", "True 2", "2", "True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-named-d6b59e",
+      "text": "What does this print?",
+      "code": "def send(text, to):\n    print(text, to)\n\nsend(to=\"Alan\", text=\"bye\")",
+      "options": ["bye Alan", "Alan bye", "bye", "Alan"],
+      "answer": 0
+    },
+    {
+      "id": "ka-named-3e18ab",
+      "text": "What does this print?",
+      "code": "def paint(wall, color):\n    print(wall, color)\n\npaint(color=\"green\", wall=\"left\")",
+      "options": ["left green", "green left", "left", "green"],
+      "answer": 0
+    },
+    {
+      "id": "ka-defaults-f07607",
+      "text": "What does this print?",
+      "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\norder(\"rope\", size=\"big\")",
+      "options": ["rope 1 big", "rope big small", "rope 1 small", "rope big"],
+      "answer": 0
+    },
+    {
+      "id": "ka-defaults-b6796f",
+      "text": "What does this print?",
+      "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\npaint(\"top\", coats=3)",
+      "options": ["top white 3", "top 3 1", "top white 1", "top 3"],
+      "answer": 0
+    },
+    {
+      "id": "ka-defaults-591434",
+      "text": "What does this print?",
+      "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\nbook(\"Mia\", window=True)",
+      "options": ["Mia 1 True", "Mia True False", "Mia 1 False", "Mia True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-06b0a3",
+      "text": "What is in `result` at the end?",
+      "code": "def minus(a, b):\n    return a - b\n\nresult = minus(b=4, a=9)",
+      "options": ["5", "-5", "0", "1"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-0297d9",
+      "text": "What is in `result` at the end?",
+      "code": "def power(base, times=2):\n    return base ** times\n\nresult = power(times=3, base=2)",
+      "options": ["8", "9", "4", "64"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-c82601",
+      "text": "What is in `result` at the end?",
+      "code": "def distance(start, end=100):\n    return end - start\n\nresult = distance(end=90, start=20)",
+      "options": ["70", "-70", "0", "40"],
+      "answer": 0
+    },
+    {
+      "id": "ka-holds-fdb554",
+      "text": "What is in `result` at the end?",
+      "code": "def divide(top, bottom=1):\n    return top / bottom\n\nresult = divide(bottom=3, top=12)",
+      "options": ["4.0", "0.25", "1.0", "2.0"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-cc916e",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\norder(\"cable\", ___)",
+      "output": "cable 1 big",
+      "options": ["size=\"big\"", "\"big\"", "count=\"big\"", "item=\"big\""],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-78480c",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\npaint(\"door\", ___)",
+      "output": "door white 2",
+      "options": ["coats=2", "2", "color=2", "wall=2"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-2de744",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\nbook(\"Ken\", ___)",
+      "output": "Ken 1 True",
+      "options": ["window=True", "True", "seats=True", "name=True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-f0952d",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def send(text, to=\"Ada\", urgent=False):\n    print(text, to, urgent)\n\nsend(\"hello\", ___)",
+      "output": "hello Ada True",
+      "options": ["urgent=True", "True", "to=True", "text=True"],
+      "answer": 0
+    },
+    {
+      "id": "ka-which-70f673",
+      "text": "Which program shows this?",
+      "output": "7",
+      "options": [
+        "def minus(a, b):\n    print(a - b)\n\nminus(b=3, a=10)",
+        "def minus(a, b):\n    print(a - b)\n\nminus(3, 10)",
+        "def minus(a, b):\n    print(a - b)\n\nminus(a=3, b=10)",
+        "def minus(a, b):\n    print(a - b)\n\nminus(10, a=3)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-which-aa6e93",
+      "text": "Which program shows this?",
+      "output": "Mars 2",
+      "options": [
+        "def describe(planet, moons):\n    print(planet, moons)\n\ndescribe(moons=2, planet=\"Mars\")",
+        "def describe(planet, moons):\n    print(planet, moons)\n\ndescribe(2, \"Mars\")",
+        "def describe(planet, moons):\n    print(planet, moons)\n\ndescribe(planet=2, moons=\"Mars\")",
+        "def describe(planet, moons):\n    print(planet, moons)\n\ndescribe(\"Mars\", planet=2)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-which-140c39",
+      "text": "Which program shows this?",
+      "output": "47",
+      "options": [
+        "def area(width, height):\n    print(width * 10 + height)\n\narea(height=7, width=4)",
+        "def area(width, height):\n    print(width * 10 + height)\n\narea(7, 4)",
+        "def area(width, height):\n    print(width * 10 + height)\n\narea(width=7, height=4)",
+        "def area(width, height):\n    print(width * 10 + height)\n\narea(4, width=7)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-bad-b64178",
+      "text": "Which line stops this program from printing this?",
+      "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\norder(\"cable\")\norder(\"lamp\", \"big\")",
+      "output": "cable 1 small\nlamp 1 big",
+      "options": [
+        "order(\"lamp\", \"big\")",
+        "order(\"cable\")",
+        "print(item, count, size)",
+        "def order(item, count=1, size=\"small\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-bad-73953d",
+      "text": "Which line stops this program from printing this?",
+      "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\npaint(\"left\")\npaint(\"right\", 3)",
+      "output": "left white 1\nright white 3",
+      "options": [
+        "paint(\"right\", 3)",
+        "paint(\"left\")",
+        "print(wall, color, coats)",
+        "def paint(wall, color=\"white\", coats=1):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-bad-ecf1b2",
+      "text": "Which line stops this program from printing this?",
+      "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\nbook(\"Ada\")\nbook(\"Mia\", True)",
+      "output": "Ada 1 False\nMia 1 True",
+      "options": [
+        "book(\"Mia\", True)",
+        "book(\"Ada\")",
+        "print(name, seats, window)",
+        "def book(name, seats=1, window=False):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-error-d95e21",
+      "text": "Which error stops this program?",
+      "code": "def describe(planet, moons):\n    print(planet, moons)\n\ndescribe(planet=\"Mars\", 2)",
+      "options": ["SyntaxError", "TypeError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ka-error-d28f7d",
+      "text": "Which error stops this program?",
+      "code": "def price(item, tax):\n    print(item + tax)\n\nprice(tax=5, item=\"lamp\")",
+      "options": ["TypeError", "SyntaxError", "NameError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ka-error-422b31",
+      "text": "Which error stops this program?",
+      "code": "def book(name, seats):\n    print(name, window)\n\nbook(seats=2, name=\"Ada\")",
+      "options": ["NameError", "SyntaxError", "TypeError", "IndexError"],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-line-bd5369",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\n___",
+      "output": "fuel 4 big",
+      "options": [
+        "order(\"fuel\", size=\"big\", count=4)",
+        "order(\"fuel\", \"big\", 4)",
+        "order(size=\"big\", count=4, \"fuel\")",
+        "order(\"fuel\", count=\"big\", size=4)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-line-a44054",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\n___",
+      "output": "bottom green 2",
+      "options": [
+        "paint(\"bottom\", coats=2, color=\"green\")",
+        "paint(\"bottom\", 2, \"green\")",
+        "paint(coats=2, color=\"green\", \"bottom\")",
+        "paint(\"bottom\", color=2, coats=\"green\")"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-gap-line-42a260",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\n___",
+      "output": "Cal 3 True",
+      "options": [
+        "book(\"Cal\", window=True, seats=3)",
+        "book(\"Cal\", True, 3)",
+        "book(window=True, seats=3, \"Cal\")",
+        "book(\"Cal\", seats=True, window=3)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ka-input-26c708",
+      "text": "What did the user type?",
+      "code": "def minus(a, b):\n    return a - b\n\nn = int(input())\nprint(minus(b=n, a=10))",
+      "output": "7",
+      "options": ["3", "7", "13", "-3"],
+      "answer": 0
+    }
+  ]
+}

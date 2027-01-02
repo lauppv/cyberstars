@@ -1,0 +1,329 @@
+{
+  "questions": [
+    {
+      "id": "mf-map",
+      "text": "Ce face `map()` cu o listă?",
+      "options": [
+        "Păstrează doar unele elemente",
+        "Apelează funcția pe fiecare element",
+        "Pune elementele în ordine",
+        "Desenează lista pe ecran"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "mf-filter",
+      "text": "Ce elemente păstrează `filter()`?",
+      "options": [
+        "Cele pentru care funcția dă un număr",
+        "Primele, până când funcția dă False",
+        "Pe toate, dar schimbate",
+        "Cele pentru care funcția dă True"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "mf-map-run",
+      "text": "Ce afișează?",
+      "code": "numere = [3, 1, 4]\nprint(list(map(lambda n: n * 2, numere)))",
+      "options": ["[6, 2, 8]", "[3, 1, 4]", "[6, 2, 8, 3, 1, 4]", "16"],
+      "answer": 0
+    },
+    {
+      "id": "mf-filter-run",
+      "text": "Ce afișează?",
+      "code": "varste = [12, 30, 17, 45, 18]\nprint(list(filter(lambda a: a >= 18, varste)))",
+      "options": ["[30, 45, 18]", "[30, 45]", "[False, True, False, True, True]", "[18, 30, 45]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-str-join",
+      "text": "Care linie afișează 3-1-4?",
+      "code": "numere = [3, 1, 4]",
+      "options": [
+        "print(\"-\".join(map(str, numere)))",
+        "print(\"-\".join(numere))",
+        "print(map(str, \"-\".join(numere)))",
+        "print(\"-\".join(map(numere, str)))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-why-list",
+      "text": "De ce punem `list()` în jurul lui `map()`?",
+      "options": [
+        "Ca funcția să ruleze de două ori",
+        "Ca să sortăm rezultatele crescător",
+        "Ca să vedem rezultatele ca listă",
+        "Ca lista veche să nu se schimbe"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "mf-once",
+      "text": "Ce afișează?",
+      "code": "dublate = map(lambda x: x * 2, [1, 2])\nprint(list(dublate))\nprint(list(dublate))",
+      "options": ["[2, 4]\n[2, 4]", "[2, 4]\n[4, 8]", "[1, 2]\n[2, 4]", "[2, 4]\n[]"],
+      "answer": 3
+    },
+    {
+      "id": "mf-comprehension",
+      "text": "Care list comprehension face aceeași treabă?",
+      "code": "metri = [1500, 300]\nprint(list(map(lambda m: m / 1000, metri)))",
+      "options": [
+        "[m for m in metri / 1000]",
+        "[m / 1000 for m in metri]",
+        "[metri / 1000 for m in metri]",
+        "[m for m in metri if m / 1000 > 1]"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "mf-length",
+      "text": "O listă are 5 elemente. Câte dă înapoi `map()`?",
+      "options": ["5 sau mai puține", "5, mereu", "10", "1"],
+      "answer": 1
+    },
+    {
+      "id": "mf-order",
+      "text": "Ce se întâmplă cu ordinea elementelor păstrate de `filter()`?",
+      "options": [
+        "Devine inversă",
+        "Devine de la mic la mare",
+        "Rămâne la fel",
+        "Poate fi oricare"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "mf-both",
+      "text": "Întâi păstrăm, apoi schimbăm. Ce afișează?",
+      "code": "cuvinte = [\"planeta\", \"stea\", \"cometa\"]\nlungi = filter(lambda w: len(w) > 4, cuvinte)\nprint(list(map(lambda w: w.upper(), lungi)))",
+      "options": [
+        "['planeta', 'cometa']",
+        "['STEA']",
+        "['PLANETA', 'COMETA']",
+        "['PLANETA', 'STEA', 'COMETA']"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "mf-give",
+      "text": "Îi dăm lui `map()` funcția `str`. Unde sunt parantezele ei?",
+      "options": [
+        "Le scriem, dar goale",
+        "Punem lista în ele",
+        "Stau în jurul lui map()",
+        "Le lăsăm pe dinafară, fiindcă map() apelează singur funcția"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "mf-change",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{x}}]\nprint(list(map({{f}}, {{v}})))",
+      "values": [
+        {
+          "v": "preturi",
+          "x": "3, 10, 7",
+          "f": "lambda p: p + 5",
+          "g": "lambda p: p > 5",
+          "h": "lambda p: 5"
+        },
+        {
+          "v": "cuvinte",
+          "x": "\"luna\", \"stea\"",
+          "f": "len",
+          "g": "str.upper",
+          "h": "lambda w: w[0]"
+        },
+        {
+          "v": "numere",
+          "x": "4, 0, 2",
+          "f": "str",
+          "g": "lambda n: n + 1",
+          "h": "lambda n: n * n"
+        }
+      ],
+      "mistakes": [
+        ["map({{f}}, {{v}})", "{{v}}"],
+        ["map({{f}},", "map({{g}},"],
+        ["map({{f}},", "map({{h}},"]
+      ]
+    },
+    {
+      "id": "mf-keep",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = filter(lambda n: {{t}}, {{v}})\nprint(list({{w}}))",
+      "values": [
+        { "v": "temperaturi", "x": "31, 18, 35, 30", "w": "calde", "t": "n > 30", "u": "n >= 30" },
+        { "v": "numere", "x": "7, 4, 10, 3", "w": "pare", "t": "n % 2 == 0", "u": "n % 2 == 1" },
+        { "v": "viteze", "x": "90, 20, 75", "w": "rapide", "t": "n >= 75", "u": "n > 75" }
+      ],
+      "mistakes": [
+        ["filter(", "map("],
+        ["lambda n: {{t}}", "lambda n: {{u}}"],
+        ["filter(lambda n: {{t}}, {{v}})", "{{v}}"]
+      ]
+    },
+    {
+      "id": "mf-holds",
+      "kind": "holds",
+      "text": "Ce conține `{{w}}` la final?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = list({{f}}(lambda n: {{e}}, {{v}}))",
+      "values": [
+        {
+          "v": "punctaje",
+          "x": "4, 9, 6",
+          "w": "trecute",
+          "f": "filter",
+          "g": "map",
+          "e": "n > 5",
+          "u": "n < 5"
+        },
+        {
+          "v": "greutati",
+          "x": "2, 30, 8",
+          "w": "usoare",
+          "f": "filter",
+          "g": "map",
+          "e": "n < 10",
+          "u": "n > 10"
+        },
+        {
+          "v": "niveluri",
+          "x": "1, 2, 3",
+          "w": "rezultat",
+          "f": "map",
+          "g": "filter",
+          "e": "n * 10",
+          "u": "n + 10"
+        },
+        {
+          "v": "preturi",
+          "x": "5, 50, 12",
+          "w": "ieftine",
+          "f": "filter",
+          "g": "map",
+          "e": "n <= 12",
+          "u": "n < 12"
+        }
+      ],
+      "variable": "{{w}}",
+      "mistakes": [
+        ["{{f}}(", "{{g}}("],
+        ["lambda n: {{e}}", "lambda n: {{u}}"],
+        ["{{f}}(lambda n: {{e}}, {{v}})", "{{v}}[:1]"],
+        ["{{f}}(lambda n: {{e}}, {{v}})", "{{v}}"]
+      ]
+    },
+    {
+      "id": "mf-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\nprint(list(___))",
+      "values": [
+        {
+          "v": "citiri",
+          "x": "215, 380, 199",
+          "a": "filter(lambda n: n > 200, citiri)",
+          "b": "map(lambda n: n > 200, citiri)",
+          "c": "filter(n > 200, citiri)",
+          "d": "filter(lambda n: n < 200, citiri)"
+        },
+        {
+          "v": "numere",
+          "x": "1, 5, 9",
+          "a": "map(lambda n: n - 1, numere)",
+          "b": "filter(lambda n: n - 1, numere)",
+          "c": "map(n - 1, numere)",
+          "d": "map(lambda n: n + 1, numere)"
+        },
+        {
+          "v": "marimi",
+          "x": "8, 3, 6",
+          "a": "map(lambda n: n / 2, marimi)",
+          "b": "filter(lambda n: n / 2, marimi)",
+          "c": "map(n / 2, marimi)",
+          "d": "map(lambda n: n // 2, marimi)"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "mf-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\n{{w}} = filter(lambda n: n > {{k}}, {{v}})\n{{r}} = map(lambda n: n * 2, {{w}})\nprint(len({{v}}))\nprint(list({{r}}))",
+      "values": [
+        { "v": "punctaje", "x": "4, 9, 6, 2", "w": "pastrate", "k": 5, "r": "rezultat" },
+        { "v": "temperaturi", "x": "12, 31, 25", "w": "calde", "k": 20, "r": "dublate" },
+        { "v": "viteze", "x": "80, 15, 60", "w": "rapide", "k": 50, "r": "rezultat" }
+      ],
+      "bug": ["filter(", "map("]
+    },
+    {
+      "id": "mf-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{v}} = [{{x}}]\nprint({{e}})",
+      "values": [
+        { "v": "numere", "x": "3, 1, 4", "e": "\"-\".join(numere)" },
+        { "v": "texte", "x": "\"7\", \"x\", \"9\"", "e": "list(map(int, texte))" },
+        { "v": "punctaje", "x": "5, 0, 2", "e": "list(map(lambda n: 10 / n, punctaje))" }
+      ],
+      "wrong": ["TypeError", "ValueError", "ZeroDivisionError", "NameError", "IndexError"]
+    },
+    {
+      "id": "mf-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "{{v}} = [{{x}}]\nprint(\"{{s}}\".join(map(str, {{e}})))",
+      "values": [
+        { "v": "numere", "x": "3, 1, 4", "s": "-", "e": "numere" },
+        { "v": "coduri", "x": "10, 20", "s": "/", "e": "coduri" },
+        { "v": "cifre", "x": "5, 0, 7", "s": " ", "e": "cifre" }
+      ],
+      "mistakes": [
+        ["\"{{s}}\".join(map(str, {{e}}))", "list(map(str, {{e}}))"],
+        ["\"{{s}}\".join(", "\"\".join("],
+        ["\"{{s}}\".join(map(str, {{e}}))", "\"{{s}}\".join({{e}})"]
+      ]
+    },
+    {
+      "id": "mf-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\n___\nprint(len({{w}}), {{w}})",
+      "values": [
+        { "v": "varste", "x": "12, 30, 18", "w": "adulti", "t": "n >= 18" },
+        { "v": "farfurii", "x": "3, 0, 5, 0", "w": "pastrate", "t": "n > 0" },
+        { "v": "niveluri", "x": "7, 2, 8", "w": "mari", "t": "n > 6" }
+      ],
+      "answer": "{{w}} = list(filter(lambda n: {{t}}, {{v}}))",
+      "wrong": [
+        "{{w}} = filter(lambda n: {{t}}, {{v}})",
+        "{{w}} = list(map(lambda n: {{t}}, {{v}}))",
+        "{{w}} = list(filter({{v}}, lambda n: {{t}}))"
+      ]
+    },
+    {
+      "id": "mf-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "numere = map(int, input().split())\nprint(list(filter(lambda n: n > {{k}}, numere)))",
+      "values": [
+        { "k": 5, "a": "3 8 6", "b": "8 3", "c": "6 8 3", "d": "3 8 6 9" },
+        { "k": 10, "a": "10 11 40", "b": "10 40 11", "c": "11 40 12", "d": "10 11" },
+        { "k": 0, "a": "0 7", "b": "7 0 1", "c": "0 0", "d": "7 7" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "note": "Made by npm run make:quiz from the templates in map-filter-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "mf-change-aa3df7",
+      "text": "What does this print?",
+      "code": "prices = [3, 10, 7]\nprint(list(map(lambda p: p + 5, prices)))",
+      "options": ["[8, 15, 12]", "[3, 10, 7]", "[False, True, True]", "[5, 5, 5]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-change-b39bdc",
+      "text": "What does this print?",
+      "code": "words = [\"moon\", \"star\"]\nprint(list(map(len, words)))",
+      "options": ["[4, 4]", "['moon', 'star']", "['MOON', 'STAR']", "['m', 's']"],
+      "answer": 0
+    },
+    {
+      "id": "mf-change-75ae9e",
+      "text": "What does this print?",
+      "code": "numbers = [4, 0, 2]\nprint(list(map(str, numbers)))",
+      "options": ["['4', '0', '2']", "[4, 0, 2]", "[5, 1, 3]", "[16, 0, 4]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-keep-db9e50",
+      "text": "What does this print?",
+      "code": "temps = [31, 18, 35, 30]\nhot = filter(lambda n: n > 30, temps)\nprint(list(hot))",
+      "options": ["[31, 35]", "[True, False, True, False]", "[31, 35, 30]", "[31, 18, 35, 30]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-keep-a2f189",
+      "text": "What does this print?",
+      "code": "numbers = [7, 4, 10, 3]\neven = filter(lambda n: n % 2 == 0, numbers)\nprint(list(even))",
+      "options": ["[4, 10]", "[False, True, True, False]", "[7, 3]", "[7, 4, 10, 3]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-keep-0dd86e",
+      "text": "What does this print?",
+      "code": "speeds = [90, 20, 75]\nfast = filter(lambda n: n >= 75, speeds)\nprint(list(fast))",
+      "options": ["[90, 75]", "[True, False, True]", "[90]", "[90, 20, 75]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-eb0ccd",
+      "text": "What is in `passed` at the end?",
+      "code": "scores = [4, 9, 6]\npassed = list(filter(lambda n: n > 5, scores))",
+      "options": ["[9, 6]", "[False, True, True]", "[4]", "[4, 9, 6]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-20a11c",
+      "text": "What is in `light` at the end?",
+      "code": "weights = [2, 30, 8]\nlight = list(filter(lambda n: n < 10, weights))",
+      "options": ["[2, 8]", "[True, False, True]", "[30]", "[2]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-71b1e7",
+      "text": "What is in `result` at the end?",
+      "code": "levels = [1, 2, 3]\nresult = list(map(lambda n: n * 10, levels))",
+      "options": ["[10, 20, 30]", "[1, 2, 3]", "[11, 12, 13]", "[1]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-holds-a641b7",
+      "text": "What is in `cheap` at the end?",
+      "code": "prices = [5, 50, 12]\ncheap = list(filter(lambda n: n <= 12, prices))",
+      "options": ["[5, 12]", "[True, False, True]", "[5]", "[5, 50, 12]"],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-b0b38d",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "readings = [215, 380, 199]\nprint(list(___))",
+      "output": "[215, 380]",
+      "options": [
+        "filter(lambda n: n > 200, readings)",
+        "map(lambda n: n > 200, readings)",
+        "filter(n > 200, readings)",
+        "filter(lambda n: n < 200, readings)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-1c9234",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "numbers = [1, 5, 9]\nprint(list(___))",
+      "output": "[0, 4, 8]",
+      "options": [
+        "map(lambda n: n - 1, numbers)",
+        "filter(lambda n: n - 1, numbers)",
+        "map(n - 1, numbers)",
+        "map(lambda n: n + 1, numbers)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-27b143",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "sizes = [8, 3, 6]\nprint(list(___))",
+      "output": "[4.0, 1.5, 3.0]",
+      "options": [
+        "map(lambda n: n / 2, sizes)",
+        "filter(lambda n: n / 2, sizes)",
+        "map(n / 2, sizes)",
+        "map(lambda n: n // 2, sizes)"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-bad-fb6ac1",
+      "text": "Which line stops this program from printing this?",
+      "code": "scores = [4, 9, 6, 2]\nkept = map(lambda n: n > 5, scores)\nresult = map(lambda n: n * 2, kept)\nprint(len(scores))\nprint(list(result))",
+      "output": "4\n[18, 12]",
+      "options": [
+        "kept = map(lambda n: n > 5, scores)",
+        "result = map(lambda n: n * 2, kept)",
+        "print(len(scores))",
+        "print(list(result))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-bad-5ebbb8",
+      "text": "Which line stops this program from printing this?",
+      "code": "temps = [12, 31, 25]\nhot = map(lambda n: n > 20, temps)\ndoubled = map(lambda n: n * 2, hot)\nprint(len(temps))\nprint(list(doubled))",
+      "output": "3\n[62, 50]",
+      "options": [
+        "hot = map(lambda n: n > 20, temps)",
+        "doubled = map(lambda n: n * 2, hot)",
+        "print(len(temps))",
+        "print(list(doubled))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-bad-e44145",
+      "text": "Which line stops this program from printing this?",
+      "code": "speeds = [80, 15, 60]\nfast = map(lambda n: n > 50, speeds)\nresult = map(lambda n: n * 2, fast)\nprint(len(speeds))\nprint(list(result))",
+      "output": "3\n[160, 120]",
+      "options": [
+        "fast = map(lambda n: n > 50, speeds)",
+        "speeds = [80, 15, 60]",
+        "result = map(lambda n: n * 2, fast)",
+        "print(len(speeds))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-error-d65bed",
+      "text": "Which error stops this program?",
+      "code": "numbers = [3, 1, 4]\nprint(\"-\".join(numbers))",
+      "options": ["TypeError", "ValueError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "mf-error-5d43e6",
+      "text": "Which error stops this program?",
+      "code": "texts = [\"7\", \"x\", \"9\"]\nprint(list(map(int, texts)))",
+      "options": ["ValueError", "TypeError", "ZeroDivisionError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "mf-error-ebd717",
+      "text": "Which error stops this program?",
+      "code": "scores = [5, 0, 2]\nprint(list(map(lambda n: 10 / n, scores)))",
+      "options": ["ZeroDivisionError", "TypeError", "ValueError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "mf-which-d52a50",
+      "text": "Which program shows this?",
+      "output": "3-1-4",
+      "options": [
+        "numbers = [3, 1, 4]\nprint(\"-\".join(map(str, numbers)))",
+        "numbers = [3, 1, 4]\nprint(list(map(str, numbers)))",
+        "numbers = [3, 1, 4]\nprint(\"\".join(map(str, numbers)))",
+        "numbers = [3, 1, 4]\nprint(\"-\".join(numbers))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-which-e586c9",
+      "text": "Which program shows this?",
+      "output": "10/20",
+      "options": [
+        "codes = [10, 20]\nprint(\"/\".join(map(str, codes)))",
+        "codes = [10, 20]\nprint(list(map(str, codes)))",
+        "codes = [10, 20]\nprint(\"\".join(map(str, codes)))",
+        "codes = [10, 20]\nprint(\"/\".join(codes))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-which-553c02",
+      "text": "Which program shows this?",
+      "output": "5 0 7",
+      "options": [
+        "digits = [5, 0, 7]\nprint(\" \".join(map(str, digits)))",
+        "digits = [5, 0, 7]\nprint(list(map(str, digits)))",
+        "digits = [5, 0, 7]\nprint(\"\".join(map(str, digits)))",
+        "digits = [5, 0, 7]\nprint(\" \".join(digits))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-line-3d3065",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "ages = [12, 30, 18]\n___\nprint(len(adults), adults)",
+      "output": "2 [30, 18]",
+      "options": [
+        "adults = list(filter(lambda n: n >= 18, ages))",
+        "adults = filter(lambda n: n >= 18, ages)",
+        "adults = list(map(lambda n: n >= 18, ages))",
+        "adults = list(filter(ages, lambda n: n >= 18))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-line-16ff7e",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "plates = [3, 0, 5, 0]\n___\nprint(len(kept), kept)",
+      "output": "2 [3, 5]",
+      "options": [
+        "kept = list(filter(lambda n: n > 0, plates))",
+        "kept = filter(lambda n: n > 0, plates)",
+        "kept = list(map(lambda n: n > 0, plates))",
+        "kept = list(filter(plates, lambda n: n > 0))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-gap-line-457df7",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "levels = [7, 2, 8]\n___\nprint(len(high), high)",
+      "output": "2 [7, 8]",
+      "options": [
+        "high = list(filter(lambda n: n > 6, levels))",
+        "high = filter(lambda n: n > 6, levels)",
+        "high = list(map(lambda n: n > 6, levels))",
+        "high = list(filter(levels, lambda n: n > 6))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "mf-input-d17e24",
+      "text": "What did the user type?",
+      "code": "numbers = map(int, input().split())\nprint(list(filter(lambda n: n > 5, numbers)))",
+      "output": "[8, 6]",
+      "options": ["3 8 6", "8 3", "6 8 3", "3 8 6 9"],
+      "answer": 0
+    },
+    {
+      "id": "mf-input-0aacfb",
+      "text": "What did the user type?",
+      "code": "numbers = map(int, input().split())\nprint(list(filter(lambda n: n > 10, numbers)))",
+      "output": "[11, 40]",
+      "options": ["10 11 40", "10 40 11", "11 40 12", "10 11"],
+      "answer": 0
+    },
+    {
+      "id": "mf-input-e98ced",
+      "text": "What did the user type?",
+      "code": "numbers = map(int, input().split())\nprint(list(filter(lambda n: n > 0, numbers)))",
+      "output": "[7]",
+      "options": ["0 7", "7 0 1", "0 0", "7 7"],
+      "answer": 0
+    }
+  ]
+}

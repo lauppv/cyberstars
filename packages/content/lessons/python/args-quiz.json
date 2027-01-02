@@ -1,0 +1,253 @@
+{
+  "questions": [
+    {
+      "id": "ar-star",
+      "text": "What does `*values` do in `def show(*values):`?",
+      "options": [
+        "Multiplies the values with each other",
+        "Catches all the values given in order",
+        "Makes the value optional, with no default",
+        "Takes only the first value"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ar-type",
+      "text": "What does `*values` put the values in?",
+      "options": ["A list of values", "A tuple", "A dictionary", "A string"],
+      "answer": 1
+    },
+    {
+      "id": "ar-empty",
+      "text": "The call gives no values at all. What does this print?",
+      "code": "def show(*values):\n    print(values)\n\nshow()",
+      "options": ["()", "[]", "0", "None"],
+      "answer": 0
+    },
+    {
+      "id": "ar-rest",
+      "text": "What does this print?",
+      "code": "def team(captain, *others):\n    print(len(others))\n\nteam(\"Ada\", \"Alan\", \"Grace\")",
+      "options": ["2", "3", "1", "0"],
+      "answer": 0
+    },
+    {
+      "id": "ar-name",
+      "text": "Does the parameter have to be called `args`?",
+      "options": [
+        "Yes, or Python gives a NameError",
+        "Yes, but only with numbers",
+        "No, any name works after the star",
+        "No, and the star can go too"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ar-spread-what",
+      "text": "What does the star do in the call `average(*scores)`?",
+      "options": [
+        "Gives the whole list as a single value",
+        "Makes a copy of the list",
+        "Multiplies the list",
+        "Gives each item of the list as a value of its own"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "ar-spread",
+      "text": "What does this print?",
+      "code": "def average(*numbers):\n    return sum(numbers) / len(numbers)\n\nscores = [6, 8, 10]\nprint(average(*scores))",
+      "options": ["24.0", "6.0", "3.0", "8.0"],
+      "answer": 3
+    },
+    {
+      "id": "ar-zero",
+      "text": "Why does `average` check for an empty tuple first?",
+      "code": "def average(*numbers):\n    if len(numbers) == 0:\n        return 0\n    return sum(numbers) / len(numbers)",
+      "options": [
+        "To turn the tuple into a list",
+        "To avoid dividing by zero",
+        "To make the sum a lot faster",
+        "To stop the program with an error"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ar-first",
+      "text": "In `def team(captain, *others):`, which value goes to `captain`?",
+      "options": ["The last one", "All of them", "The first one", "The biggest one"],
+      "answer": 2
+    },
+    {
+      "id": "ar-list-in",
+      "text": "Here the star is missing from the call. What is the length?",
+      "code": "def show(*values):\n    print(len(values))\n\nscores = [6, 8, 10]\nshow(scores)",
+      "options": ["3", "0", "24", "1"],
+      "answer": 3
+    },
+    {
+      "id": "ar-def",
+      "text": "Which first line lets us call `total(2, 5)` and also `total(1, 2, 3, 4)`?",
+      "options": [
+        "def total(*numbers):",
+        "def total(numbers):",
+        "def total(a, b):",
+        "def total(numbers*):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "ar-tuple-can",
+      "text": "What can we do with the values caught by `*numbers`?",
+      "options": [
+        "Only print them, nothing more",
+        "Add new ones with append()",
+        "Loop over them or sum them",
+        "Read them by key"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "ar-show",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}(*{{v}}):\n    print({{v}})\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "show", "v": "values", "x": "4, 8, 15", "y": "4, 8" },
+        { "f": "pack", "v": "items", "x": "\"fuel\", \"water\"", "y": "\"fuel\"" },
+        { "f": "call", "v": "names", "x": "\"Ada\", \"Mia\", \"Ken\"", "y": "\"Ada\", \"Mia\"" }
+      ],
+      "mistakes": [
+        ["print({{v}})", "print(list({{v}}))"],
+        ["print({{v}})", "print(len({{v}}))"],
+        ["print({{v}})", "print({{v}}[0])"]
+      ]
+    },
+    {
+      "id": "ar-others",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "def {{f}}({{a}}, *{{b}}):\n    for x in {{b}}:\n        print({{a}}, x)\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "team", "a": "captain", "b": "others", "x": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "f": "pack", "a": "box", "b": "items", "x": "7, \"fuel\", \"water\"" },
+        { "f": "show", "a": "first", "b": "rest", "x": "1, 2, 3, 4" }
+      ],
+      "mistakes": [
+        ["print({{a}}, x)", "print(x)"],
+        ["print({{a}}, x)", "print({{a}})"],
+        ["in {{b}}:", "in {{b}}[1:]:"]
+      ]
+    },
+    {
+      "id": "ar-holds",
+      "kind": "holds",
+      "text": "What is in `result` at the end?",
+      "code": "def {{f}}(*{{v}}):\n    return {{e}}({{v}})\n\nresult = {{f}}({{x}})",
+      "values": [
+        { "f": "add_all", "v": "numbers", "e": "sum", "x": "3, 4, 5" },
+        { "f": "biggest", "v": "weights", "e": "max", "x": "12, 40, 7" },
+        { "f": "count", "v": "names", "e": "len", "x": "\"Tommy\", \"Lance\", \"Ken\"" }
+      ],
+      "variable": "result",
+      "mistakes": [
+        ["{{e}}({{v}})", "{{v}}"],
+        ["{{e}}({{v}})", "{{v}}[0]"],
+        ["{{e}}({{v}})", "list({{v}})"],
+        ["{{e}}({{v}})", "{{v}}[1]"]
+      ]
+    },
+    {
+      "id": "ar-gap-def",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def {{f}}(___):\n    print({{a}}, len({{b}}))\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "team", "a": "captain", "b": "others", "x": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "f": "pack", "a": "box", "b": "items", "x": "3, \"fuel\"" },
+        { "f": "show", "a": "first", "b": "rest", "x": "9, 8, 7, 6" }
+      ],
+      "answer": "{{a}}, *{{b}}",
+      "wrong": ["{{a}}, {{b}}", "*{{a}}, {{b}}", "*{{b}}"]
+    },
+    {
+      "id": "ar-gap-call",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "def {{f}}(*{{v}}):\n    print(len({{v}}), {{e}}({{v}}))\n\n{{l}} = [{{x}}]\n{{f}}(___)",
+      "values": [
+        { "f": "show", "v": "numbers", "e": "sum", "l": "scores", "x": "6, 8, 10" },
+        { "f": "total", "v": "values", "e": "sum", "l": "prices", "x": "4, 9" }
+      ],
+      "answer": "*{{l}}",
+      "wrong": ["{{l}}", "{{l}}[0]", "{{l}}*"]
+    },
+    {
+      "id": "ar-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "def {{f}}(*{{v}}):\n    total = 0\n    for n in {{v}}:\n        total += n\n    return total\n\nprint({{f}}(*[{{x}}]))",
+      "values": [
+        { "f": "add_all", "v": "numbers", "x": "6, 8, 11" },
+        { "f": "load", "v": "weights", "x": "20, 35" },
+        { "f": "shop", "v": "values", "x": "3, 14, 9, 2" }
+      ],
+      "bug": ["print({{f}}(*[{{x}}]))", "print({{f}}([{{x}}]))"]
+    },
+    {
+      "id": "ar-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "def {{f}}(*{{v}}):\n    return {{e}}\n\nprint({{f}}({{x}}))",
+      "values": [
+        { "f": "average", "v": "numbers", "e": "sum(numbers) / len(numbers)", "x": "" },
+        { "f": "first", "v": "items", "e": "items[0]", "x": "" },
+        { "f": "add_all", "v": "values", "e": "sum(values)", "x": "[6, 8, 10]" }
+      ],
+      "wrong": ["ZeroDivisionError", "IndexError", "TypeError", "NameError", "KeyError"]
+    },
+    {
+      "id": "ar-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "def {{f}}({{a}}, *{{b}}):\n    print({{a}}, {{b}})\n\n{{f}}({{x}})",
+      "values": [
+        { "f": "team", "a": "captain", "b": "others", "x": "\"Ada\", \"Alan\", \"Grace\"" },
+        { "f": "show", "a": "first", "b": "rest", "x": "5, 6, 7" },
+        { "f": "pack", "a": "box", "b": "items", "x": "2, \"fuel\", \"water\"" }
+      ],
+      "mistakes": [
+        ["({{a}}, *{{b}}):", "(*{{b}}, {{a}}=0):"],
+        ["print({{a}}, {{b}})", "print({{a}}, *{{b}})"],
+        ["print({{a}}, {{b}})", "print({{b}}, {{a}})"]
+      ]
+    },
+    {
+      "id": "ar-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    return {{e}}({{v}})\n\nprint({{f}}({{x}}), {{f}}({{y}}))",
+      "values": [
+        { "f": "add_all", "v": "numbers", "e": "sum", "x": "1, 2", "y": "3, 4, 5" },
+        { "f": "biggest", "v": "weights", "e": "max", "x": "7, 3", "y": "2, 9, 4" },
+        { "f": "count", "v": "words", "e": "len", "x": "\"sun\"", "y": "\"moon\", \"star\"" }
+      ],
+      "answer": "def {{f}}(*{{v}}):",
+      "wrong": ["def {{f}}({{v}}):", "def {{f}}({{v}}*):", "def {{f}}(a, {{v}}):"]
+    },
+    {
+      "id": "ar-input",
+      "kind": "which-input",
+      "text": "What did the user type?",
+      "code": "def show(first, *rest):\n    print(first, len(rest))\n\nwords = input().split()\nshow(*words)",
+      "values": [
+        { "a": "sun moon star", "b": "moon star sun", "c": "sun moon", "d": "sun,moon,star" },
+        { "a": "Ada Mia Ken Cal", "b": "Ada Mia Ken", "c": "Cal Ken Mia Ada", "d": "Ada" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}
