@@ -1616,5 +1616,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:Konigsberg_Bridge.png",
       "license": "Public domain"
     }
+  },
+  {
+    "slug": "the-ibm-pc-and-how-the-clones-came",
+    "cat": "hardware",
+    "year": "1981",
+    "title": "The IBM PC and the companies that copied it",
+    "excerpt": "IBM built its PC quickly, from other companies' parts. Then other companies built the same computer.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ibm-pc-5150.webp",
+      "alt": "An IBM PC with its screen, two floppy disk drives and keyboard, shown in a museum",
+      "credit": "Rama & Musée Bolo",
+      "source": "https://commons.wikimedia.org/wiki/File:IBM_PC-IMG_7271_(transparent).png",
+      "license": "CC BY-SA 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+    }
   }
 ]

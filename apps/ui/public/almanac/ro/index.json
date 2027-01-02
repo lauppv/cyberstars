@@ -1616,5 +1616,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:Konigsberg_Bridge.png",
       "license": "Domeniu public"
     }
+  },
+  {
+    "slug": "the-ibm-pc-and-how-the-clones-came",
+    "cat": "hardware",
+    "year": "1981",
+    "title": "IBM PC și firmele care l-au copiat",
+    "excerpt": "IBM și-a făcut PC-ul repede, din piese de la alte firme. Apoi alte firme au făcut același computer.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/ibm-pc-5150.webp",
+      "alt": "Un IBM PC cu ecranul, două unități de dischetă și tastatura, expus într-un muzeu",
+      "credit": "Rama & Musée Bolo",
+      "source": "https://commons.wikimedia.org/wiki/File:IBM_PC-IMG_7271_(transparent).png",
+      "license": "CC BY-SA 2.0 fr",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+    }
   }
 ]

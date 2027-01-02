@@ -1,0 +1,17 @@
+{
+  "slug": "the-ibm-pc-and-how-the-clones-came",
+  "cat": "hardware",
+  "year": "1981",
+  "title": "The IBM PC and the companies that copied it",
+  "excerpt": "IBM built its PC quickly, from other companies' parts. Then other companies built the same computer.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/ibm-pc-5150.webp",
+    "alt": "An IBM PC with its screen, two floppy disk drives and keyboard, shown in a museum",
+    "credit": "Rama & Musée Bolo",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_PC-IMG_7271_(transparent).png",
+    "license": "CC BY-SA 2.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+  },
+  "fullText": "Before 1981, some people already had a small computer on the desk. Apple, Tandy and other companies sold them. IBM was famous for something else: very big computers for large companies.\n\nNow IBM wanted a small one too, and it wanted it within a year. A team in Boca Raton, Florida, got the job. Don Estridge led it.\n\nThere was no time to make every part. The team got permission to work outside the usual IBM rules. Usually, IBM designed and built what it sold. This time, the team bought parts from other companies. The processor, the chip that does the main work, came from Intel. The operating system, the main program that runs the other programs, came from Microsoft.\n\nOn 12 August 1981, IBM showed the IBM PC in New York. The price started at 1,565 dollars, with 16 kilobytes of memory.\n\nIBM also published a technical manual. It had drawings of the circuits and even the code of the BIOS. The BIOS is a small program that starts the computer when you turn it on. With this book, other companies could make things for the PC.\n\nBut could they make the whole PC? The chip was for sale. Microsoft could sell its system to others too. The BIOS was the problem. It belonged to IBM, and copying its code was against the law.\n\nThree managers left Texas Instruments and started a company called Compaq. It found a legal way, called a \"clean room\". First, one person studies the old program and writes down what it must do. Then other people, who have never seen its code, read only these notes. They write a new program. Compaq made its own BIOS this way.\n\nThis care was needed. IBM took another maker, Eagle, to court for copying its code.\n\nIn November 1982, Compaq announced its first product. The Compaq Portable was a computer that you could carry. It was made to run programs for the IBM PC.\n\nSoon many other companies sold such computers. People called them clones, or \"IBM compatible\". You could buy one and use the same programs.\n\nIn 2005, IBM sold its personal computer business to Lenovo. The PC had started as one company's product. It ended up belonging to a whole industry."
+}

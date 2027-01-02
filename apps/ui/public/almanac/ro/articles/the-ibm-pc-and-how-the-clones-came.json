@@ -1,0 +1,17 @@
+{
+  "slug": "the-ibm-pc-and-how-the-clones-came",
+  "cat": "hardware",
+  "year": "1981",
+  "title": "IBM PC și firmele care l-au copiat",
+  "excerpt": "IBM și-a făcut PC-ul repede, din piese de la alte firme. Apoi alte firme au făcut același computer.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/ibm-pc-5150.webp",
+    "alt": "Un IBM PC cu ecranul, două unități de dischetă și tastatura, expus într-un muzeu",
+    "credit": "Rama & Musée Bolo",
+    "source": "https://commons.wikimedia.org/wiki/File:IBM_PC-IMG_7271_(transparent).png",
+    "license": "CC BY-SA 2.0 fr",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+  },
+  "fullText": "Înainte de 1981, unii oameni aveau deja un computer mic pe birou. Apple, Tandy și alte firme vindeau așa ceva. IBM era vestită pentru altceva: computere foarte mari, pentru firme mari.\n\nAcum IBM voia și ea unul mic și îl voia într-un an. Treaba a primit-o o echipă din Boca Raton, în Florida. O conducea Don Estridge.\n\nNu era timp să facă fiecare piesă. Echipa a primit voie să lucreze în afara regulilor obișnuite din IBM. De obicei, IBM proiecta și construia singură ce vindea. De data asta, echipa a cumpărat piese de la alte firme. Procesorul, cipul care face treaba de bază, venea de la Intel. Sistemul de operare, programul principal care le rulează pe celelalte, venea de la Microsoft.\n\nPe 12 august 1981, IBM a prezentat la New York computerul IBM PC. Prețul pornea de la 1.565 de dolari, cu 16 KB de memorie.\n\nIBM a publicat și un manual tehnic. Avea desene ale circuitelor și chiar codul BIOS-ului. BIOS-ul e un program mic care pornește computerul când îl aprinzi. Cu cartea asta, alte firme puteau face lucruri pentru PC.\n\nDar puteau face tot PC-ul? Cipul era de vânzare. Microsoft putea să-și vândă sistemul și altora. Problema era BIOS-ul. Era al lui IBM, iar legea nu dădea voie să-i copiezi codul.\n\nTrei manageri au plecat de la Texas Instruments și au înființat o firmă numită Compaq. Ea a găsit o cale legală, numită „clean room”, adică „camera curată”. Mai întâi, un om studiază programul vechi și notează ce trebuie să facă. Apoi alți oameni, care nu i-au văzut niciodată codul, citesc doar aceste notițe. Ei scriu un program nou. Așa și-a făcut Compaq propriul BIOS.\n\nGrija asta era necesară. IBM a dat în judecată un alt producător, Eagle, pentru că îi copiase codul.\n\nÎn noiembrie 1982, Compaq a anunțat primul ei produs. Compaq Portable era un computer pe care îl puteai lua cu tine. Era făcut să ruleze programele pentru IBM PC.\n\nCurând, multe alte firme vindeau astfel de computere. Lumea le spunea clone sau „compatibile IBM”. Puteai să cumperi unul și să folosești aceleași programe.\n\nÎn 2005, IBM și-a vândut afacerea cu computere personale firmei Lenovo. PC-ul pornise ca produsul unei singure firme. A ajuns al unei industrii întregi."
+}
