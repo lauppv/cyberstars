@@ -1,0 +1,17 @@
+{
+  "slug": "the-first-hard-disk-ibm-ramac",
+  "cat": "hardware",
+  "year": "1956",
+  "title": "Primul hard disk cântărea peste o tonă",
+  "excerpt": "În 1956, IBM avea un aparat cu 50 de discuri care se învârteau. Cântărea peste o tonă și ținea 5 milioane de caractere.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/ramac-disk.webp",
+    "alt": "Unul dintre discurile unui computer RAMAC 305 din 1956, pe o masă de lemn",
+    "credit": "Mikaël Restoux",
+    "source": "https://commons.wikimedia.org/wiki/File:RAMAC_305_disk.JPG",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
+  "fullText": "Imaginează-ți că datele tale stau într-o cuvă mare, plină cu cartonașe. La începutul anilor 1950, firmele își țineau adesea informațiile pe cartele perforate. O cartelă perforată e un carton tare cu găuri. Găurile sunt datele. În unele birouri, funcționarii scoteau cartelele din niște cuve mari.\n\nComputerele aveau o problemă asemănătoare. Citeau cartelele sau banda magnetică pe rând. Ca să ajungă la o informație, treceau adesea mai întâi peste multe altele.\n\nRey Johnson fusese profesor de științe la un liceu din Michigan. Acolo a inventat un aparat care corecta teste, citind semnele făcute cu creionul. IBM l-a angajat. În 1952, firma l-a trimis la San Jose, în California, să deschidă un laborator nou.\n\nEchipa lui a căutat o cale mai bună și a ales discurile. A luat discuri de aluminiu și le-a acoperit cu oxid de fier, un material magnetic. Erau 50, fiecare cu un diametru de vreo 60 de centimetri. Stăteau pe aceeași axă și se învârteau de 1.200 de ori pe minut.\n\nUn braț mergea la discul potrivit, apoi la locul potrivit. El purta capetele, micile piese care citesc și scriu. Aerul le ținea chiar deasupra discului, ca să nu-l atingă.\n\nÎn septembrie 1956, IBM a anunțat rezultatul: un computer numit RAMAC, cu această unitate de discuri, IBM 350. Numele vine de la „Random Access Method of Accounting and Control”. „Random access”, adică acces direct, înseamnă că mergi drept la datele pe care le vrei. Nu trebuie să citești tot ce e înaintea lor.\n\nUnitatea de discuri ținea 5 milioane de caractere. Un caracter e o literă, o cifră sau un semn. Adică la fel de mult ca peste 60.000 de cartele perforate. Și găsea o informație în mai puțin de o secundă.\n\nMică nu era. Cântărea peste o tonă și era cât două frigidere de bucătărie. Firmele nu o cumpărau. O închiriau și plăteau în fiecare lună. Prima unitate ajunsese deja, în iunie 1956, la o firmă de hârtie din San Francisco.\n\nÎn 1958, un RAMAC a ajuns la Expoziția Mondială de la Bruxelles. Vizitatorii puteau să-i pună „profesorului RAMAC” întrebări despre două mii de ani de istorie.\n\nA fost primul hard disk pe care îl puteau avea firmele. De atunci, computerele au putut ține multe date. Și totuși puteau sări direct la cea de care aveau nevoie."
+}

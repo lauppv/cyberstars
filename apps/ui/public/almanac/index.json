@@ -1536,5 +1536,21 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  },
+  {
+    "slug": "the-first-hard-disk-ibm-ramac",
+    "cat": "hardware",
+    "year": "1956",
+    "title": "The first hard disk weighed more than a ton",
+    "excerpt": "In 1956 IBM had a machine with 50 spinning disks. It weighed over a ton and held 5 million characters.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ramac-disk.webp",
+      "alt": "One of the disks of a RAMAC 305 computer from 1956, on a wooden table",
+      "credit": "Mikaël Restoux",
+      "source": "https://commons.wikimedia.org/wiki/File:RAMAC_305_disk.JPG",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
   }
 ]

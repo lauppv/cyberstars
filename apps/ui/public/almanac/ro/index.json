@@ -1536,5 +1536,21 @@
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     }
+  },
+  {
+    "slug": "the-first-hard-disk-ibm-ramac",
+    "cat": "hardware",
+    "year": "1956",
+    "title": "Primul hard disk cântărea peste o tonă",
+    "excerpt": "În 1956, IBM avea un aparat cu 50 de discuri care se învârteau. Cântărea peste o tonă și ținea 5 milioane de caractere.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/ramac-disk.webp",
+      "alt": "Unul dintre discurile unui computer RAMAC 305 din 1956, pe o masă de lemn",
+      "credit": "Mikaël Restoux",
+      "source": "https://commons.wikimedia.org/wiki/File:RAMAC_305_disk.JPG",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
   }
 ]
