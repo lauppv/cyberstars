@@ -1831,5 +1831,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "60% 30%"
     }
+  },
+  {
+    "slug": "the-moth-inside-the-computer",
+    "cat": "history",
+    "year": "1947",
+    "title": "The moth inside the computer",
+    "excerpt": "In 1947 a real insect got stuck in a computer at Harvard. The word \"bug\" was much older than the moth.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/first-computer-bug.webp",
+      "alt": "A page of the Mark II log book with the moth taped to it, and the handwritten words First actual case of bug being found",
+      "credit": "Naval Surface Warfare Center",
+      "source": "https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg",
+      "license": "Public domain",
+      "focus": "40% 65%"
+    }
   }
 ]

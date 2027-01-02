@@ -1,0 +1,17 @@
+{
+  "slug": "the-moth-inside-the-computer",
+  "cat": "history",
+  "year": "1947",
+  "title": "The moth inside the computer",
+  "excerpt": "In 1947 a real insect got stuck in a computer at Harvard. The word \"bug\" was much older than the moth.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/first-computer-bug.webp",
+    "alt": "A page of the Mark II log book with the moth taped to it, and the handwritten words First actual case of bug being found",
+    "credit": "Naval Surface Warfare Center",
+    "source": "https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg",
+    "license": "Public domain",
+    "focus": "40% 65%"
+  },
+  "fullText": "On 9 September 1947, a computer at Harvard University had a problem. It was called the Mark II, and Howard Aiken's team built it. It worked with relays, small switches moved by electricity. In relay number 70, on panel F, people found the cause. A moth was stuck inside, and the relay could not do its job.\n\nSomebody took the insect out and taped it into the log book, the notebook of the machine. Next to it they wrote: \"First actual case of bug being found.\"\n\nThe sentence was most likely a joke. Engineers already called a fault in a machine a \"bug\". This time the bug was real, with wings and legs.\n\nThe word is much older than the computer. In the 1870s, Thomas Edison used it for problems in his inventions. In a letter of 1878 he wrote about \"such little faults and difficulties\", which are called bugs. So the moth did not give us the word.\n\nMany stories say that Grace Hopper found the moth. Hopper was a computer pioneer who worked on the Mark II. Later, Hopper became a rear admiral in the US Navy. The story is probably not right. The operators of the machine found the insect. Hopper told the story many times in talks, and that made it famous.\n\nThe log book still exists. The moth is still taped to its page. Today it belongs to the National Museum of American History, part of the Smithsonian.\n\nToday you say \"bug\" for a mistake in a program. Finding and fixing it is \"debugging\". Every programmer makes bugs, even a very good one. Finding them is part of the work, not a sign that you are bad at it.\n\nWhen your code does not work, you will probably not find a moth. You may find a missing bracket, or a wrong number. Those bugs are smaller than a moth, and sometimes harder to see.\n\nSo read your code slowly, one line at a time, and check what each line really does. The people at Harvard looked inside their machine until they found the cause. You can look inside your program in the same way."
+}
