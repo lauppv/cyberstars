@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Award, Check, Rocket, Shield, X } from 'lucide-react';
 import {
   FOREVER_LEVEL,
-  QUIZ_LENGTH,
   QUIZ_OUT,
   QUIZ_PASS,
   type QuizAnswer,
@@ -45,49 +44,86 @@ function asShown(question: QuizQuestion, answer: QuizAnswer): string {
   return lines.filter(Boolean).join('\n');
 }
 
-// A test on a planet, told as a fight: one question at a time, the right
-// answer shown as soon as one is picked. A right answer breaks one of the
-// planet's shields and a wrong one hits the ship; it is over after the last
-// question or the fifth hit. Leaving it halfway keeps it on the server, so it
-// opens again where it was.
-export function QuizDialog({
-  slug,
+// What the dialog needs of a test, a planet's and the recap alike: its
+// questions with the answers so far, and for each new answer whether the test
+// goes on.
+interface TestView {
+  questions: QuizQuestion[];
+  answers: QuizAnswer[];
+}
+interface TestResult extends QuizAnswer {
+  status: string;
+}
+
+// How far a test is: the answers so far and the question on screen.
+interface TestProgress<V> {
+  view: V;
+  answers: QuizAnswer[];
+  shown: number;
+}
+
+// A test, one question at a time, the right answer shown as soon as one is
+// given. Leaving it halfway keeps it on the server, so it opens again where it
+// was. What kind of test it is comes from outside: how it starts and takes an
+// answer, and how it is told, over the question and once it is over.
+export function TestDialog<V extends TestView, R extends TestResult>({
   title,
-  lang,
-  now,
+  label,
+  start,
+  answer,
+  head,
+  note,
+  about,
+  outcome,
+  another,
   onClose,
 }: {
-  slug: string;
-  title: string;
-  lang: 'en' | 'ro';
-  now: number;
-  onClose: (result: QuizAnswerResult | null) => void;
+  // The dialog's name, before the test is read too, and the line over it.
+  title: (view: V | null) => string;
+  label: (view: V) => string;
+  // Opens the test, or another one once it is over.
+  start: (again: boolean) => Promise<V>;
+  answer: (view: V, index: number, reply: QuizReply) => Promise<R>;
+  // How the test goes so far, over the question.
+  head: (progress: TestProgress<V>) => ReactNode;
+  // What the answer just given brought, under its verdict.
+  note?: (view: V, result: R) => ReactNode;
+  // The planet the question at `index` is about, for a report about it.
+  about: (view: V, index: number) => { planet: string; path: string };
+  outcome: (progress: TestProgress<V>, result: R) => ReactNode;
+  // The name of the way to another test once this one is over, when there is one.
+  another?: (progress: TestProgress<V>) => string | null;
+  // The last answer's result when the test is over, null when it was left.
+  onClose: (result: R | null) => void;
 }) {
   const { t } = useTranslation();
   const [phase, setPhase] = useState<Phase>('loading');
   const [error, setError] = useState('');
-  const [view, setView] = useState<QuizView | null>(null);
+  const [view, setView] = useState<V | null>(null);
   const [answers, setAnswers] = useState<QuizAnswer[]>([]);
   // The question on screen: the one answered last while its answer shows
   const [shown, setShown] = useState(0);
   const [pending, setPending] = useState(false);
-  const [result, setResult] = useState<QuizAnswerResult | null>(null);
+  const [result, setResult] = useState<R | null>(null);
   const card = useRef<HTMLDivElement>(null);
 
-  const open = useCallback(() => {
-    laniakeaService
-      .startQuiz(slug, lang)
-      .then((v) => {
-        setView(v);
-        setAnswers(v.answers);
-        setShown(Math.min(v.answers.length, v.questions.length - 1));
-        setPhase('asking');
-      })
-      .catch((err: Error) => {
-        setError(err.message);
-        setPhase('failed');
-      });
-  }, [slug, lang]);
+  const open = useCallback(
+    (again = false) => {
+      start(again)
+        .then((v) => {
+          setView(v);
+          setAnswers(v.answers);
+          setShown(Math.min(v.answers.length, v.questions.length - 1));
+          setResult(null);
+          setPhase('asking');
+        })
+        .catch((err: Error) => {
+          setError(err.message);
+          setPhase('failed');
+        });
+    },
+    [start],
+  );
 
   useEffect(open, [open]);
   // The field of a question to type takes the keys at once; otherwise the card
@@ -98,16 +134,13 @@ export function QuizDialog({
   }, [phase, shown, answers.length]);
 
   const answered = answers[shown];
-  const wrong = answers.filter((a) => !a.correct).length;
-  const right = answers.length - wrong;
   const over = result !== null && result.status !== 'active';
 
   const reply = (given: QuizReply) => {
     if (!view || answered || pending) return;
     setPending(true);
     setError('');
-    laniakeaService
-      .answerQuiz(slug, shown, given)
+    answer(view, shown, given)
       .then((r) => {
         setAnswers((list) => [...list, { reply: r.reply, correct: r.correct, right: r.right }]);
         setResult(r);
@@ -152,10 +185,12 @@ export function QuizDialog({
     (question.code !== null ||
       question.output !== null ||
       question.options.some((o) => o.includes('\n')));
-  const mode = view ? t(`laniakea.quiz.${view.mode}`) : '';
+  const name = title(view);
+  const progress = view && { view, answers, shown };
+  const more = phase === 'done' && progress ? (another?.(progress) ?? null) : null;
 
   return (
-    <div className="lnk-quiz" role="dialog" aria-modal="true" aria-label={title}>
+    <div className="lnk-quiz" role="dialog" aria-modal="true" aria-label={name}>
       <div
         ref={card}
         tabIndex={-1}
@@ -164,8 +199,8 @@ export function QuizDialog({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="lnk-label">{mode}</div>
-            <h2 className="m-0 text-[17px] font-semibold truncate">{title}</h2>
+            <div className="lnk-label">{view ? label(view) : ''}</div>
+            <h2 className="m-0 text-[17px] font-semibold truncate">{name}</h2>
           </div>
           <button
             type="button"
@@ -207,51 +242,9 @@ export function QuizDialog({
 
         {phase === 'asking' && view && question && (
           <>
-            <div className={`lnk-battle ${answered && !answered.correct ? 'lnk-hit' : ''}`}>
-              <div>
-                <div className="lnk-side">
-                  <span className="lnk-label inline-flex items-center gap-1">
-                    <Shield size={12} /> {t('laniakea.quiz.shields')}
-                  </span>
-                  <span className="inline-flex items-center gap-1 lnk-teal">
-                    <Check size={13} /> {right}/{QUIZ_PASS}
-                  </span>
-                </div>
-                <div className="lnk-progress" aria-hidden="true">
-                  {view.questions.map((_, i) => (
-                    <span
-                      key={i}
-                      className={
-                        answers[i]
-                          ? answers[i].correct
-                            ? 'lnk-right'
-                            : 'lnk-wrong'
-                          : i === shown
-                            ? 'lnk-now'
-                            : undefined
-                      }
-                    />
-                  ))}
-                </div>
-              </div>
-              <div>
-                <div className="lnk-side">
-                  <span className="lnk-label inline-flex items-center gap-1">
-                    <Rocket size={12} /> {t('laniakea.quiz.ship')}
-                  </span>
-                  <span className="inline-flex items-center gap-1" style={{ color: '#ff6b8a' }}>
-                    <X size={13} /> {wrong}/{QUIZ_OUT}
-                  </span>
-                </div>
-                <div className="lnk-progress lnk-hull" aria-hidden="true">
-                  {Array.from({ length: QUIZ_OUT }, (_, i) => (
-                    <span key={i} className={i < QUIZ_OUT - wrong ? 'lnk-on' : 'lnk-wrong'} />
-                  ))}
-                </div>
-              </div>
-            </div>
+            {head({ view, answers, shown })}
             <div className="text-[12px] lnk-dim mb-2">
-              {t('laniakea.quiz.question', { n: shown + 1, total: QUIZ_LENGTH })}
+              {t('laniakea.quiz.question', { n: shown + 1, total: view.questions.length })}
             </div>
             <p className="lnk-question">{withCode(question.text)}</p>
             {question.form === 'click-line' && question.code ? (
@@ -327,13 +320,14 @@ export function QuizDialog({
                 </button>
               </div>
             )}
+            {answered && result && note?.(view, result)}
             {answered && (
               <div className="mt-4">
                 <SendFeedback
                   key={shown}
                   look="laniakea"
                   prompt={t('feedback.question')}
-                  subject={t('feedback.questionSubject', { planet: title, path: slug })}
+                  subject={t('feedback.questionSubject', about(view, shown))}
                   context={asShown(question, answered)}
                 />
               </div>
@@ -342,14 +336,116 @@ export function QuizDialog({
           </>
         )}
 
-        {phase === 'done' && result && (
-          <Outcome result={result} title={title} now={now} right={right} wrong={wrong} />
-        )}
+        {phase === 'done' && progress && result && outcome(progress, result)}
         {phase === 'done' && (
-          <button type="button" className="lnk-btn lnk-btn-primary mt-5" onClick={close}>
-            {t('laniakea.quiz.close')}
-          </button>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {more && (
+              <button
+                type="button"
+                className="lnk-btn lnk-btn-primary"
+                onClick={() => {
+                  setPhase('loading');
+                  open(true);
+                }}
+              >
+                {more}
+              </button>
+            )}
+            <button
+              type="button"
+              className={`lnk-btn ${more ? '' : 'lnk-btn-primary'}`}
+              onClick={close}
+            >
+              {t('laniakea.quiz.close')}
+            </button>
+          </div>
         )}
+      </div>
+    </div>
+  );
+}
+
+// A test on a planet, told as a fight: a right answer breaks one of the
+// planet's shields and a wrong one hits the ship; it is over after the last
+// question or the fifth hit.
+export function QuizDialog({
+  slug,
+  title,
+  lang,
+  now,
+  onClose,
+}: {
+  slug: string;
+  title: string;
+  lang: 'en' | 'ro';
+  now: number;
+  onClose: (result: QuizAnswerResult | null) => void;
+}) {
+  const { t } = useTranslation();
+  const start = useCallback(() => laniakeaService.startQuiz(slug, lang), [slug, lang]);
+  return (
+    <TestDialog<QuizView, QuizAnswerResult>
+      title={() => title}
+      label={(view) => t(`laniakea.quiz.${view.mode}`)}
+      start={start}
+      answer={(_, index, reply) => laniakeaService.answerQuiz(slug, index, reply)}
+      head={(progress) => <Battle {...progress} />}
+      about={() => ({ planet: title, path: slug })}
+      outcome={({ answers }, result) => (
+        <Outcome result={result} title={title} now={now} answers={answers} />
+      )}
+      onClose={onClose}
+    />
+  );
+}
+
+function Battle({ view, answers, shown }: TestProgress<QuizView>) {
+  const { t } = useTranslation();
+  const answered = answers[shown];
+  const wrong = answers.filter((a) => !a.correct).length;
+  const right = answers.length - wrong;
+  return (
+    <div className={`lnk-battle ${answered && !answered.correct ? 'lnk-hit' : ''}`}>
+      <div>
+        <div className="lnk-side">
+          <span className="lnk-label inline-flex items-center gap-1">
+            <Shield size={12} /> {t('laniakea.quiz.shields')}
+          </span>
+          <span className="inline-flex items-center gap-1 lnk-teal">
+            <Check size={13} /> {right}/{QUIZ_PASS}
+          </span>
+        </div>
+        <div className="lnk-progress" aria-hidden="true">
+          {view.questions.map((_, i) => (
+            <span
+              key={i}
+              className={
+                answers[i]
+                  ? answers[i].correct
+                    ? 'lnk-right'
+                    : 'lnk-wrong'
+                  : i === shown
+                    ? 'lnk-now'
+                    : undefined
+              }
+            />
+          ))}
+        </div>
+      </div>
+      <div>
+        <div className="lnk-side">
+          <span className="lnk-label inline-flex items-center gap-1">
+            <Rocket size={12} /> {t('laniakea.quiz.ship')}
+          </span>
+          <span className="inline-flex items-center gap-1" style={{ color: '#ff6b8a' }}>
+            <X size={13} /> {wrong}/{QUIZ_OUT}
+          </span>
+        </div>
+        <div className="lnk-progress lnk-hull" aria-hidden="true">
+          {Array.from({ length: QUIZ_OUT }, (_, i) => (
+            <span key={i} className={i < QUIZ_OUT - wrong ? 'lnk-on' : 'lnk-wrong'} />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -359,16 +455,16 @@ function Outcome({
   result,
   title,
   now,
-  right,
-  wrong,
+  answers,
 }: {
   result: QuizAnswerResult;
   title: string;
   now: number;
-  right: number;
-  wrong: number;
+  answers: QuizAnswer[];
 }) {
   const { t } = useTranslation();
+  const wrong = answers.filter((a) => !a.correct).length;
+  const right = answers.length - wrong;
   const planet = result.planet!;
   const wait = planet.nextRecapAt ? formatWait(t, Date.parse(planet.nextRecapAt) - now) : '';
   let heading: string;
