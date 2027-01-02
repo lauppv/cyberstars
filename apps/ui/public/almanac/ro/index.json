@@ -1699,5 +1699,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "the-wayback-machine-and-the-internet-archive",
+    "cat": "internet",
+    "year": "1996",
+    "title": "Wayback Machine: memoria paginilor web vechi",
+    "excerpt": "Paginile web se schimbă și dispar. Din 1996, Internet Archive le păstrează copii.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/internet-archive-servers.webp",
+      "alt": "Rafturi cu computere pe care scrie Internet Archive, în sediul din San Francisco (2013)",
+      "credit": "Jason Scott",
+      "source": "https://commons.wikimedia.org/wiki/File:Internet_Archive_servers_5034_-_Jason_Scott.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 ]

@@ -1,0 +1,17 @@
+{
+  "slug": "the-wayback-machine-and-the-internet-archive",
+  "cat": "internet",
+  "year": "1996",
+  "title": "The Wayback Machine: a memory for old web pages",
+  "excerpt": "Web pages change and disappear. Since 1996, the Internet Archive has been saving copies of them.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/internet-archive-servers.webp",
+    "alt": "Racks of computers with the Internet Archive's name, at its building in San Francisco (2013)",
+    "credit": "Jason Scott",
+    "source": "https://commons.wikimedia.org/wiki/File:Internet_Archive_servers_5034_-_Jason_Scott.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fullText": "Did you ever click a link and find that the page was gone? Pages change, websites close, and old text disappears. People call this \"link rot\".\n\nIn 1996, Brewster Kahle started the Internet Archive in San Francisco. It is a library that does not work to make money. Its motto is \"universal access to all knowledge\". In simple words, everybody should be able to reach what people know.\n\nKahle was not a beginner. In the late 1980s, he had built WAIS, a system for searching text over the Internet. In 1996, he also co-founded a company called Alexa Internet. Amazon bought the company in 1999.\n\nOne of the Archive's big jobs is to save the Web itself. A program called a crawler visits a page and keeps a copy. Then it follows the links on that page to other pages, and does the same there. The program does all the clicking.\n\nAt first, it was hard for most people to see these copies. In 2001, the Archive opened the Wayback Machine to the public. You type the address of a page and choose a date. Then you can see how the page looked back then. Try different dates, and you can watch a website change over the years.\n\nThe name is a joke from an old cartoon, \"The Rocky and Bullwinkle Show\". In it, a very clever dog called Mr. Peabody travels back in time with a boy, Sherman. They use a time machine, the WABAC machine. The Archive borrowed its name.\n\nThe collection kept growing. In October 2025, the Internet Archive celebrated one trillion saved web pages. That is 1 followed by 12 zeros. The Archive keeps other things too, such as books, films, music and software.\n\nYou can help to save pages. On the Wayback Machine there is a button called Save Page Now. You put in an address, press the button, and a copy of the page is saved.\n\nSince 2009, the Archive has had its home in an old church building in San Francisco. Kahle likes to compare his project with the Library of Alexandria. That was a great library in Egypt, in the ancient world, and it was lost. Kahle's lesson from it is simple: do not keep only one copy.\n\nSo when a page is gone, try the Wayback Machine. It may still remember."
+}

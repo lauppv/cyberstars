@@ -1,0 +1,17 @@
+{
+  "slug": "the-wayback-machine-and-the-internet-archive",
+  "cat": "internet",
+  "year": "1996",
+  "title": "Wayback Machine: memoria paginilor web vechi",
+  "excerpt": "Paginile web se schimbă și dispar. Din 1996, Internet Archive le păstrează copii.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/internet-archive-servers.webp",
+    "alt": "Rafturi cu computere pe care scrie Internet Archive, în sediul din San Francisco (2013)",
+    "credit": "Jason Scott",
+    "source": "https://commons.wikimedia.org/wiki/File:Internet_Archive_servers_5034_-_Jason_Scott.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fullText": "Ai dat vreodată clic pe un link și pagina nu mai era? Paginile se schimbă, site-urile se închid, iar textele vechi dispar. Fenomenul se numește „link rot”, adică putrezirea linkurilor.\n\nÎn 1996, Brewster Kahle a pornit Internet Archive în San Francisco. Este o bibliotecă ce nu urmărește profitul. Motto-ul ei este „acces universal la toată cunoașterea”. Pe scurt, oricine ar trebui să poată ajunge la ce știu oamenii.\n\nKahle nu era un începător. La sfârșitul anilor 1980 construise WAIS, un sistem de căutare în texte prin Internet. În 1996 a fondat, alături de altcineva, și o firmă, Alexa Internet. Amazon a cumpărat firma în 1999.\n\nUna dintre sarcinile mari ale arhivei este să salveze chiar Web-ul. Un program numit crawler vizitează o pagină și păstrează o copie. Apoi urmează linkurile de acolo spre alte pagini și face la fel. Programul dă singur toate clicurile.\n\nLa început, oamenilor obișnuiți le era greu să vadă copiile. În 2001, arhiva a deschis publicului Wayback Machine. Scrii adresa unei pagini și alegi o dată. Apoi vezi cum arăta pagina pe atunci. Încearcă mai multe date și poți vedea cum s-a schimbat un site de-a lungul anilor.\n\nNumele e o glumă dintr-un desen animat vechi, „The Rocky and Bullwinkle Show”. Acolo, un câine foarte isteț, domnul Peabody, călătorește în timp cu un băiat, Sherman. Ei folosesc o mașină a timpului numită WABAC. Arhiva i-a împrumutat numele.\n\nColecția a tot crescut. În octombrie 2025, Internet Archive a sărbătorit o mie de miliarde de pagini web salvate. Adică 1 urmat de 12 zerouri. Arhiva păstrează și altele: cărți, filme, muzică și programe.\n\nȘi tu poți ajuta la salvarea paginilor. În Wayback Machine există un buton numit Save Page Now. Pui o adresă, apeși butonul și o copie a paginii e salvată.\n\nDin 2009, arhiva își are sediul într-o veche clădire de biserică din San Francisco. Lui Kahle îi place să-și compare proiectul cu Biblioteca din Alexandria. Aceasta a fost o mare bibliotecă a lumii antice, în Egipt, și s-a pierdut. Lecția pe care o trage Kahle e simplă: nu ține o singură copie.\n\nDeci, când o pagină a dispărut, încearcă Wayback Machine. Poate că o mai ține minte."
+}

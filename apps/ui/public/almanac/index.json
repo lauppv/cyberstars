@@ -1699,5 +1699,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "the-wayback-machine-and-the-internet-archive",
+    "cat": "internet",
+    "year": "1996",
+    "title": "The Wayback Machine: a memory for old web pages",
+    "excerpt": "Web pages change and disappear. Since 1996, the Internet Archive has been saving copies of them.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/internet-archive-servers.webp",
+      "alt": "Racks of computers with the Internet Archive's name, at its building in San Francisco (2013)",
+      "credit": "Jason Scott",
+      "source": "https://commons.wikimedia.org/wiki/File:Internet_Archive_servers_5034_-_Jason_Scott.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 ]
