@@ -1731,5 +1731,21 @@
       "license": "Public domain",
       "focus": "50% 25%"
     }
+  },
+  {
+    "slug": "arm-the-small-british-chip",
+    "cat": "hardware",
+    "year": "1985",
+    "title": "ARM: the small British chip that ended up in phones",
+    "excerpt": "A small team in Cambridge designed its own processor. Today almost every smartphone uses its descendants.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/acorn-arm1.webp",
+      "alt": "An ARM1 processor on an Acorn test and development board",
+      "credit": "Peter Howkins",
+      "source": "https://commons.wikimedia.org/wiki/File:Acorn-ARM-Evaluation-System.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]

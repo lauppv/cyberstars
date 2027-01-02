@@ -1731,5 +1731,21 @@
       "license": "Domeniu public",
       "focus": "50% 25%"
     }
+  },
+  {
+    "slug": "arm-the-small-british-chip",
+    "cat": "hardware",
+    "year": "1985",
+    "title": "ARM: micul cip britanic ajuns în telefoane",
+    "excerpt": "O echipă mică din Cambridge și-a făcut propriul procesor. Azi urmașii lui sunt în aproape orice smartphone.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/acorn-arm1.webp",
+      "alt": "Un procesor ARM1 pe o placă de test și dezvoltare făcută de Acorn",
+      "credit": "Peter Howkins",
+      "source": "https://commons.wikimedia.org/wiki/File:Acorn-ARM-Evaluation-System.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]
