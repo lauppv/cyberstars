@@ -167,7 +167,9 @@ export function TestDialog<V extends TestView, R extends TestResult>({
       return;
     }
     if (phase !== 'asking') {
-      if (e.key === 'Enter' && phase === 'done') close();
+      // Enter on a button presses that button, such as the one for another test
+      const onButton = (e.target as HTMLElement).closest('button');
+      if (e.key === 'Enter' && phase === 'done' && !onButton) close();
       return;
     }
     if (answered) {

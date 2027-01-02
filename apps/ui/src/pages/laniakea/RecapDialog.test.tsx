@@ -167,10 +167,13 @@ describe('RecapDialog', () => {
     service.answerRecap.mockResolvedValue(
       reply({ ...WRONG, status: 'done', planet: ready('lists') }),
     );
-    open({ landed: 'print', ready: 2 });
+    const props = open({ landed: 'print', ready: 2 });
     fireEvent.click(await screen.findByRole('button', { name: /a4/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'See the result' }));
     expect(screen.getByText('No planet grew this time')).toBeInTheDocument();
+    // Enter on a button is that button's, not the card's way back to the ship
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Another test' }), { key: 'Enter' });
+    expect(props.onClose).not.toHaveBeenCalled();
 
     service.startRecap.mockResolvedValueOnce(recap({ key: 'k2' }));
     fireEvent.click(screen.getByRole('button', { name: 'Another test' }));
