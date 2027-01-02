@@ -2444,5 +2444,21 @@
     "title": "Jumătatea de secundă care a dat de gol un backdoor",
     "excerpt": "O conectare puțin prea lentă a dus un programator la o capcană ascunsă într-o unealtă din Linux.",
     "readTime": "3 min"
+  },
+  {
+    "slug": "arduino-the-small-blue-board-from-ivrea",
+    "cat": "oss",
+    "year": "2005",
+    "title": "Arduino: plăcuța care poartă numele unui bar din Ivrea",
+    "excerpt": "Un student a creat Wiring. Un profesor și alții au făcut din el Arduino. Al cui este meritul?",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/arduino-diecimila-board.webp",
+      "alt": "O plăcuță albastră Arduino Diecimila văzută de sus, cu textul Made in Italy",
+      "credit": "Remko van Dokkum",
+      "source": "https://commons.wikimedia.org/wiki/File:Arduino_diecimila_pcb_top.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 ]

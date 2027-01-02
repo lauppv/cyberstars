@@ -2444,5 +2444,21 @@
     "title": "The half second that exposed a backdoor in xz",
     "excerpt": "A login that was a bit too slow led one developer to a trap hidden in a tool used by Linux.",
     "readTime": "3 min"
+  },
+  {
+    "slug": "arduino-the-small-blue-board-from-ivrea",
+    "cat": "oss",
+    "year": "2005",
+    "title": "Arduino: the small board named after a bar in Ivrea",
+    "excerpt": "A student built Wiring. A teacher and others turned it into Arduino. Who should get the credit?",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/arduino-diecimila-board.webp",
+      "alt": "A small blue Arduino Diecimila board seen from above, with Made in Italy printed on it",
+      "credit": "Remko van Dokkum",
+      "source": "https://commons.wikimedia.org/wiki/File:Arduino_diecimila_pcb_top.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 ]

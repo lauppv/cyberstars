@@ -1,0 +1,17 @@
+{
+  "slug": "arduino-the-small-blue-board-from-ivrea",
+  "cat": "oss",
+  "year": "2005",
+  "title": "Arduino: the small board named after a bar in Ivrea",
+  "excerpt": "A student built Wiring. A teacher and others turned it into Arduino. Who should get the credit?",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/arduino-diecimila-board.webp",
+    "alt": "A small blue Arduino Diecimila board seen from above, with Made in Italy printed on it",
+    "credit": "Remko van Dokkum",
+    "source": "https://commons.wikimedia.org/wiki/File:Arduino_diecimila_pcb_top.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fullText": "In Ivrea, a town in northern Italy, people from a design school used to meet at a bar. It was named after Arduin, who was king of Italy about a thousand years ago. A small electronic board took the name of that bar: Arduino.\n\nThe school was the Interaction Design Institute Ivrea. Its students wanted to make objects that react, with lights, motors and sensors. For this they needed a microcontroller. That is a very small computer on a single chip.\n\nThe students were designers, not engineers. The boards they could buy were expensive and not easy for them to use.\n\nIn 2003, a student named Hernando Barragán began to work on this problem. It was the project for his master's degree, and he called it Wiring. It had its own board and a simple way to write programs. It was based on Processing, a programming language close to the world of art. The idea of Wiring was to hide the hard details of electronics. Then artists and designers could think about their own ideas. One of the two people who guided his work was Massimo Banzi, a teacher at the school.\n\nIn 2005, three people added support for a cheaper chip to Wiring. They were Banzi, a student named David Mellis, and David Cuartielles. Then they copied its code and started a separate project. That project was Arduino. Their goal was a board that was cheaper and easier to use. Tom Igoe and Gianluca Martino were part of the team too.\n\nBarragán was not in it. He has written that nobody asked him to join. He does not know why they split from his work. He says he would gladly have added the chip himself.\n\nWiring was open source: anyone could read its code and copy it. But being allowed to copy is not the same as saying thank you. Barragán and others say that Wiring got too little credit.\n\nThe new team shared its work too. Anyone may study an Arduino board, copy it and even sell it. The little board travelled far. Artists, students and hobby builders now use it to make their ideas blink and move.\n\nSo who made Arduino? A fair answer has more than one name in it. It starts with one student's project. It goes on with the people who used to meet at that bar in Ivrea."
+}

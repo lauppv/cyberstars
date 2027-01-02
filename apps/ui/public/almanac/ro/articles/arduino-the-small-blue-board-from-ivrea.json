@@ -1,0 +1,17 @@
+{
+  "slug": "arduino-the-small-blue-board-from-ivrea",
+  "cat": "oss",
+  "year": "2005",
+  "title": "Arduino: plăcuța care poartă numele unui bar din Ivrea",
+  "excerpt": "Un student a creat Wiring. Un profesor și alții au făcut din el Arduino. Al cui este meritul?",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/arduino-diecimila-board.webp",
+    "alt": "O plăcuță albastră Arduino Diecimila văzută de sus, cu textul Made in Italy",
+    "credit": "Remko van Dokkum",
+    "source": "https://commons.wikimedia.org/wiki/File:Arduino_diecimila_pcb_top.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "fullText": "În Ivrea, un oraș din nordul Italiei, oameni de la o școală de design obișnuiau să se întâlnească la un bar. Barul era numit după Arduin, rege al Italiei acum vreo mie de ani. O plăcuță electronică a luat numele acelui bar: Arduino.\n\nȘcoala se numea Interaction Design Institute Ivrea. Studenții ei voiau să facă obiecte care reacționează, cu lumini, motoare și senzori. Pentru asta aveau nevoie de un microcontroller. Acesta este un computer foarte mic, pus pe un singur cip.\n\nStudenții erau designeri, nu ingineri. Plăcile pe care le puteau cumpăra erau scumpe și greu de folosit pentru ei.\n\nÎn 2003, un student pe nume Hernando Barragán a început să lucreze la această problemă. Era proiectul lui de master și l-a numit Wiring. Avea o placă proprie și un mod simplu de a scrie programe. Se baza pe Processing, un limbaj de programare apropiat de lumea artei. Ideea lui Wiring era să ascundă detaliile grele ale electronicii. Astfel, artiștii și designerii se puteau gândi la propriile idei. Unul dintre cei doi care l-au îndrumat a fost Massimo Banzi, profesor la școală.\n\nÎn 2005, trei oameni au adăugat în Wiring suport pentru un cip mai ieftin. Erau Banzi, studentul David Mellis și David Cuartielles. Apoi i-au copiat codul și au pornit un proiect separat. Acel proiect a fost Arduino. Scopul lor era o placă mai ieftină și mai ușor de folosit. Din echipă făceau parte și Tom Igoe și Gianluca Martino.\n\nBarragán nu făcea parte din echipă. El a scris că nimeni nu l-a invitat. Nu știe de ce s-au desprins de munca lui. Spune că ar fi adăugat bucuros cipul chiar el.\n\nWiring era open source: oricine îi putea citi și copia codul. Dar a avea voie să copiezi nu înseamnă același lucru cu a mulțumi. Barragán și alții spun că Wiring a primit prea puțină recunoaștere.\n\nȘi noua echipă și-a împărtășit munca. Oricine poate studia o placă Arduino, o poate copia și chiar vinde. Plăcuța a ajuns departe. Artiști, studenți și pasionați o folosesc acum ca să își facă ideile să clipească și să se miște.\n\nDeci cine a făcut Arduino? Un răspuns corect cuprinde mai multe nume. Povestea începe cu proiectul unui student. Continuă cu oamenii care se întâlneau la acel bar din Ivrea."
+}
