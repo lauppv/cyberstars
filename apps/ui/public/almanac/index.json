@@ -1781,5 +1781,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "40% 25%"
     }
+  },
+  {
+    "slug": "conway-game-of-life-a-game-with-no-players",
+    "cat": "games",
+    "year": "1970",
+    "title": "The Game of Life: a game that nobody plays",
+    "excerpt": "Four small rules, a grid of squares and no player. John Conway's game can still surprise you.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/john-conway.webp",
+      "alt": "John Conway seen from the side, near a bright window, in 2005",
+      "credit": "Thane Plambeck",
+      "source": "https://commons.wikimedia.org/wiki/File:John_H_Conway_2005_(cropped).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 35%"
+    }
   }
 ]

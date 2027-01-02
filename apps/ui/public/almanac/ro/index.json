@@ -1781,5 +1781,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "40% 25%"
     }
+  },
+  {
+    "slug": "conway-game-of-life-a-game-with-no-players",
+    "cat": "games",
+    "year": "1970",
+    "title": "Jocul Vieții: un joc pe care nu îl joacă nimeni",
+    "excerpt": "Patru reguli mici, o grilă de pătrate și niciun jucător. Jocul lui John Conway încă te poate surprinde.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/john-conway.webp",
+      "alt": "John Conway văzut din profil, lângă o fereastră luminoasă, în 2005",
+      "credit": "Thane Plambeck",
+      "source": "https://commons.wikimedia.org/wiki/File:John_H_Conway_2005_(cropped).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 35%"
+    }
   }
 ]

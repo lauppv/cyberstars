@@ -1,0 +1,18 @@
+{
+  "slug": "conway-game-of-life-a-game-with-no-players",
+  "cat": "games",
+  "year": "1970",
+  "title": "Jocul Vieții: un joc pe care nu îl joacă nimeni",
+  "excerpt": "Patru reguli mici, o grilă de pătrate și niciun jucător. Jocul lui John Conway încă te poate surprinde.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/john-conway.webp",
+    "alt": "John Conway văzut din profil, lângă o fereastră luminoasă, în 2005",
+    "credit": "Thane Plambeck",
+    "source": "https://commons.wikimedia.org/wiki/File:John_H_Conway_2005_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 35%"
+  },
+  "fullText": "Cele mai multe jocuri au nevoie de un jucător care face mutări. Acesta nu. Se numește Jocul Vieții și l-a creat în 1970 matematicianul britanic John Conway. Tu alegi ce pătrate sunt pline la început. Apoi doar privești.\n\nTabla e o grilă de pătrate. Fiecare pătrat, numit celulă, e viu sau mort și are opt vecini. O celulă vie cu doi sau trei vecini vii rămâne în viață. Cu mai puțini, moare, ca de singurătate. Cu patru sau mai mulți, moare din cauza aglomerației. O celulă moartă cu exact trei vecini vii prinde viață. Toate schimbările se petrec în același timp. Fiecare imagine nouă a tablei se numește generație.\n\nConway lucra la Universitatea din Cambridge. Împreună cu studenții lui, a încercat multe reguli înainte să le aleagă pe acestea. Mutau piese mici cu mâna, adesea pe o tablă de go. Voia reguli simple, cu urmări greu de ghicit.\n\nÎn octombrie 1970, Martin Gardner a scris despre joc în rubrica lui din revista Scientific American. Mulți cititori au devenit curioși. Curând, lumea îl rula și pe calculator. Când au apărut calculatoarele mici, de acasă, mulți și-au scris propria versiune.\n\nUnele forme nu se schimbă niciodată. Altele clipesc, trecând dintr-o stare în alta și înapoi. O formă micuță, numită glider, se plimbă pe tablă.\n\nConway credea că nicio formă de pornire nu poate crește la nesfârșit. Prin Gardner, a oferit 50 de dolari primului om care o demonstrează sau arată că el greșește. Banii i-a câștigat o echipă de la MIT, condusă de Bill Gosper. Au găsit un „tun de glidere”: o formă care tot trage glidere noi. Așadar, numărul de celule vii poate crește mereu.\n\nA fost o veste grozavă. Gliderele pot duce semnale dintr-un loc în altul. Cu ajutorul lor, matematicienii au arătat ceva surprinzător. Jocul Vieții poate calcula orice calculează un computer obișnuit. Îi trebuie doar destul loc și timp.\n\nJocul lui Conway e și un exercițiu foarte bun. Dacă înveți să programezi, încearcă să îl construiești. Îți trebuie o grilă, o buclă și câteva reguli. O capcană îi așteaptă pe aproape toți: dacă schimbi tabla în timp ce încă numeri vecinii, rezultatul iese greșit. Construiește generația următoare pe o a doua tablă, apoi schimbă-le între ele."
+}
