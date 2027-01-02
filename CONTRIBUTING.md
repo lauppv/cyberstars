@@ -134,7 +134,7 @@ A new article touches three files, four with a Romanian text:
 
 The fields:
 
-- `cat`: the topic, one of `history`, `oss` (open source), `legends`, `security`, `hardware`, `internet`, `space`, `ai`.
+- `cat`: the topic, one of `history`, `oss` (open source), `legends`, `security`, `hardware`, `internet`, `space`, `games`, `ai`.
 - `year`: when the story happens, shown on the card.
 - `title`, `excerpt`: the card's title and its one to three sentences, at most 125 characters.
 - `fullText`: the article, with an empty line (`\n\n`) between paragraphs. About 400 words, in short sentences and simple words: somebody who is still learning English should be able to read it. Explain a technical word the first time it comes up.

@@ -32,6 +32,7 @@ const TOPICS = [
   'hardware',
   'internet',
   'space',
+  'games',
   'ai',
 ] as const;
 
