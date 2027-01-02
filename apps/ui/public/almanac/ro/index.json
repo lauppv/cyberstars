@@ -2369,5 +2369,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg",
       "license": "Domeniu public"
     }
+  },
+  {
+    "slug": "ingenuity-the-helicopter-on-mars",
+    "cat": "space",
+    "year": "2021",
+    "title": "Ingenuity: micul elicopter de pe Marte",
+    "excerpt": "Trebuia să zboare de cinci ori. A zburat de 72 de ori pe Marte, cu un procesor de telefon și Linux la bord.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/ingenuity-on-mars-sol-768.webp",
+      "alt": "Micul elicopter Ingenuity pe solul pietros și ruginiu de pe Marte, fotografiat de roverul Perseverance în aprilie 2023",
+      "credit": "NASA/JPL-Caltech/ASU/Simeon Schmauß, CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "60% 55%"
+    }
   }
 ]

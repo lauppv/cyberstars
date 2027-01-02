@@ -1,0 +1,18 @@
+{
+  "slug": "ingenuity-the-helicopter-on-mars",
+  "cat": "space",
+  "year": "2021",
+  "title": "Ingenuity: micul elicopter de pe Marte",
+  "excerpt": "Trebuia să zboare de cinci ori. A zburat de 72 de ori pe Marte, cu un procesor de telefon și Linux la bord.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/ingenuity-on-mars-sol-768.webp",
+    "alt": "Micul elicopter Ingenuity pe solul pietros și ruginiu de pe Marte, fotografiat de roverul Perseverance în aprilie 2023",
+    "credit": "NASA/JPL-Caltech/ASU/Simeon Schmauß, CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "60% 55%"
+  },
+  "fullText": "În aprilie 2021, ceva mic s-a ridicat de pe solul lui Marte. A urcat cam trei metri, a plutit și a aterizat la loc. Tot zborul a durat mai puțin de un minut.\n\nEra Ingenuity, un elicopter mic. Ajunsese pe Marte prins sub burta roverului Perseverance. Saltul lui scurt a fost primul zbor cu motor, controlat, pe altă planetă.\n\nAcolo e greu să zbori. Aerul de pe Marte e foarte rar, are cam 1% din densitatea celui de pe Pământ. Așa că Ingenuity trebuia să fie foarte ușor, vreo 1,8 kilograme. Iar paletele trebuiau să se învârtă foarte repede, de peste 2.000 de ori pe minut. Erau două rânduri, unul peste altul, lungi de vreo 1,2 metri de la un vârf la altul. Un panou solar mic, deasupra, îi încărca bateriile.\n\nȘi nimeni nu îl putea pilota cu joystickul. Un semnal radio face minute bune de la Pământ la Marte. Așa că inginerii trimiteau un plan de zbor, iar elicopterul îl zbura singur.\n\nCe avea înăuntru? Nu doar piese speciale pentru spațiu. Procesorul principal era un Snapdragon, un cip folosit și în telefoane. Rula Linux. Programul de zbor era construit pe cod open source, pe care îl poate citi oricine.\n\nPlanul era modest: cel mult cinci zboruri în vreo lună, doar ca să arate că se poate. Micul elicopter nu s-a oprit acolo. A zburat de 72 de ori în aproape trei ani. A ajuns și cercetașul roverului, uitându-se la terenul din față.\n\nApoi a venit 18 ianuarie 2024. Ingenuity își găsea drumul privind solul cu o cameră. Urmărea lucruri ca pietrele, ca să știe cât de repede se mișcă. De data asta zbura peste un nisip uniform, unde avea foarte puțin de văzut.\n\nInginerii cred că și-a pierdut reperele despre viteză și a coborât în timp ce încă se mișca în lateral. A aterizat dur. Mai târziu, o poză cu propria umbră a arătat o paletă ruptă. Ingenuity nu avea să mai zboare niciodată.\n\nCu el a mai călătorit ceva: o bucățică de pânză din avionul fraților Wright. În 1903, avionul acela a făcut primul zbor cu motor, controlat, de pe Pământ.\n\nBucățica e și acum acolo, pe Marte, prinsă de un elicopter mic."
+}

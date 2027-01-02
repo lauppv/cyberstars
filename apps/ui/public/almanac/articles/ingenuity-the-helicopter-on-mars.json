@@ -1,0 +1,18 @@
+{
+  "slug": "ingenuity-the-helicopter-on-mars",
+  "cat": "space",
+  "year": "2021",
+  "title": "Ingenuity: the little helicopter on Mars",
+  "excerpt": "It was meant to fly five times. It flew 72 times on Mars, with a phone chip and Linux on board.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/ingenuity-on-mars-sol-768.webp",
+    "alt": "The small Ingenuity helicopter standing on the rocky, rust-colored ground of Mars, photographed by the Perseverance rover in April 2023",
+    "credit": "NASA/JPL-Caltech/ASU/Simeon Schmauß, CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "60% 55%"
+  },
+  "fullText": "In April 2021, something small lifted off from the ground of Mars. It rose about three meters, hovered, and landed again. The whole flight took less than a minute.\n\nThis was Ingenuity, a little helicopter. It had traveled to Mars under the belly of the Perseverance rover. Its short hop was the first powered, controlled flight on another planet.\n\nFlying there is hard. The air on Mars is very thin, about 1% as dense as the air on Earth. So Ingenuity had to be very light, about 1.8 kilograms. Its blades had to spin very fast, more than 2,000 times a minute. There were two sets of them, one above the other, about 1.2 meters from tip to tip. A small solar panel on top charged its batteries.\n\nAnd nobody could fly it with a joystick. A radio signal needs minutes to travel from Earth to Mars. So engineers sent a flight plan, and the helicopter flew it on its own.\n\nWhat was inside? Not only special space parts. Its main processor was a Snapdragon, a chip that was also used in phones. It ran Linux. Its flight software was built on open-source code, which anyone can read.\n\nThe plan was modest: up to five flights in about a month, just to show that it could be done. The little helicopter did not stop there. It flew 72 times over almost three years. It also became a scout for the rover and looked at the ground ahead.\n\nThen came January 18, 2024. Ingenuity found its way by looking at the ground with a camera. It watched for things like rocks, to know how fast it was moving. This time it was over plain sand, with very little to see.\n\nThe engineers think it lost track of its own speed and came down while still moving sideways. It landed hard. Later, a picture of its own shadow showed a broken blade. Ingenuity would never fly again.\n\nOne more thing made the trip with it: a tiny piece of cloth from the Wright brothers' airplane. In 1903, that airplane made the first powered, controlled flight on Earth.\n\nThe piece is still there, on Mars, attached to a small helicopter."
+}

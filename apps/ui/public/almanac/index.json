@@ -2369,5 +2369,22 @@
       "source": "https://commons.wikimedia.org/wiki/File:Pluto_in_True_Color_-_High-Res.jpg",
       "license": "Public domain"
     }
+  },
+  {
+    "slug": "ingenuity-the-helicopter-on-mars",
+    "cat": "space",
+    "year": "2021",
+    "title": "Ingenuity: the little helicopter on Mars",
+    "excerpt": "It was meant to fly five times. It flew 72 times on Mars, with a phone chip and Linux on board.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/ingenuity-on-mars-sol-768.webp",
+      "alt": "The small Ingenuity helicopter standing on the rocky, rust-colored ground of Mars, photographed by the Perseverance rover in April 2023",
+      "credit": "NASA/JPL-Caltech/ASU/Simeon Schmauß, CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA%27s_Ingenuity_helicopter_on_Mars_by_Perseverance_Mastcam-Z,_Sol_768_(53475637956).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "60% 55%"
+    }
   }
 ]
