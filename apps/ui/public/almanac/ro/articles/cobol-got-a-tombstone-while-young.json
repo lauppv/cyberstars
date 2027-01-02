@@ -1,0 +1,17 @@
+{
+  "slug": "cobol-got-a-tombstone-while-young",
+  "cat": "history",
+  "year": "1959",
+  "title": "COBOL a primit o piatră de mormânt încă de tânăr",
+  "excerpt": "În 1959, câțiva oameni au gândit un limbaj comun pentru afaceri. Unul dintre ei i-a comandat curând o piatră de mormânt.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/cobol-report-1960.webp",
+    "alt": "Coperta albastră a raportului din aprilie 1960 cu primele reguli ale limbajului COBOL",
+    "credit": "CODASYL",
+    "source": "https://commons.wikimedia.org/wiki/File:COBOL_Report_Apr60.djvu",
+    "license": "Domeniu public",
+    "focus": "50% 30%"
+  },
+  "fullText": "În anii 1950, calculatoarele fiecărui producător funcționau în felul lor. Un program scris pentru un calculator era greu de mutat pe altul. Era o mare problemă pentru Departamentul Apărării din SUA. Voia ca aceleași programe să ruleze pe calculatoare diferite.\n\nÎn mai 1959, la Pentagon a avut loc o întâlnire pentru a plănui un limbaj comun pentru afaceri. Rezultatul s-a numit COBOL. Literele vin de la Common Business-Oriented Language, adică un limbaj comun gândit pentru afaceri. Au lucrat la el oameni de la firme de calculatoare și din partea statului.\n\nCei care l-au făcut aveau două scopuri. Un program trebuia să ruleze pe calculatoare de la producători diferiți. Și trebuia să se citească ușor, aproape ca engleza obișnuită. O sursă de idei a fost FLOW-MATIC, un limbaj al lui Grace Hopper care folosea deja cuvinte englezești.\n\nLucrul nu a mers mereu lin. Howard Bromberg, un membru al comitetului, a comandat o piatră de mormânt. E piatra care se pune la capul unui mort, iar pe aceasta scria COBOL. I-a trimis-o la Pentagon lui Charles Phillips, unul dintre cei care conduceau proiectul. Să fi murit limbajul înainte să apuce să trăiască?\n\nPiatra venise prea devreme. În decembrie 1960, un program COBOL a rulat pe două calculatoare diferite. Unul era RCA, celălalt UNIVAC. Ideea funcționa.\n\nMulți ani, COBOL a fost unul dintre principalele limbaje din lumea afacerilor. Băncile și instituțiile publice îl folosesc și astăzi.\n\nÎn aprilie 2020, mulți oameni și-au pierdut slujba din cauza coronavirusului. În New Jersey, sistemele care plăteau ajutorul de șomaj aveau nevoie de COBOL. Unele aveau vreo patruzeci de ani și rulau pe calculatoare mari, numite mainframe. Dintr-odată aveau mult mai mult de lucru ca înainte.\n\nGuvernatorul, Phil Murphy, a cerut voluntari care știau acest limbaj. Într-o zi, a spus el, se vor întreba cum de au ajuns să aibă nevoie de programatori COBOL.\n\nE o lecție aici pentru cine învață. Codul poate trăi mult mai mult decât te aștepți. Scrie-l așa încât și altcineva să îl poată citi, chiar și peste mulți ani. Alege nume clare și păstrează fiecare pas simplu. Într-o zi, cineva va trebui să îți schimbe programul. S-ar putea să fii chiar tu."
+}

@@ -1879,5 +1879,21 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
+  },
+  {
+    "slug": "cobol-got-a-tombstone-while-young",
+    "cat": "history",
+    "year": "1959",
+    "title": "COBOL a primit o piatră de mormânt încă de tânăr",
+    "excerpt": "În 1959, câțiva oameni au gândit un limbaj comun pentru afaceri. Unul dintre ei i-a comandat curând o piatră de mormânt.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/cobol-report-1960.webp",
+      "alt": "Coperta albastră a raportului din aprilie 1960 cu primele reguli ale limbajului COBOL",
+      "credit": "CODASYL",
+      "source": "https://commons.wikimedia.org/wiki/File:COBOL_Report_Apr60.djvu",
+      "license": "Domeniu public",
+      "focus": "50% 30%"
+    }
   }
 ]

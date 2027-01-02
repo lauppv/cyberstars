@@ -1879,5 +1879,21 @@
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
     }
+  },
+  {
+    "slug": "cobol-got-a-tombstone-while-young",
+    "cat": "history",
+    "year": "1959",
+    "title": "COBOL got a tombstone while it was still young",
+    "excerpt": "In 1959 people designed one language for business computers. One of them soon had a gravestone made for it.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/cobol-report-1960.webp",
+      "alt": "The blue cover of the April 1960 report with the first rules of COBOL",
+      "credit": "CODASYL",
+      "source": "https://commons.wikimedia.org/wiki/File:COBOL_Report_Apr60.djvu",
+      "license": "Public domain",
+      "focus": "50% 30%"
+    }
   }
 ]

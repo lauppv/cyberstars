@@ -1,0 +1,17 @@
+{
+  "slug": "cobol-got-a-tombstone-while-young",
+  "cat": "history",
+  "year": "1959",
+  "title": "COBOL got a tombstone while it was still young",
+  "excerpt": "In 1959 people designed one language for business computers. One of them soon had a gravestone made for it.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/cobol-report-1960.webp",
+    "alt": "The blue cover of the April 1960 report with the first rules of COBOL",
+    "credit": "CODASYL",
+    "source": "https://commons.wikimedia.org/wiki/File:COBOL_Report_Apr60.djvu",
+    "license": "Public domain",
+    "focus": "50% 30%"
+  },
+  "fullText": "In the 1950s, computers from different makers worked in their own ways. A program written for one machine was hard to move to another. This was a big problem for the US Department of Defense. It wanted the same programs to run on different computers.\n\nIn May 1959, a meeting took place at the Pentagon to plan a common language for business. The result was called COBOL. The letters mean Common Business-Oriented Language. People from computer companies and from the government worked on it.\n\nThe people who made it had two goals. A program should run on computers of different makers. And it should be easy to read, almost like ordinary English. One source of ideas was FLOW-MATIC, a language by Grace Hopper that already used English words.\n\nThe work was not always smooth. Howard Bromberg, a member of the committee, had a tombstone made. It is the stone you put on a grave, and this one had the word COBOL on it. He sent it to the Pentagon, to Charles Phillips, a leader of the work. Was the language dead before it had even lived?\n\nThe stone came too early. In December 1960, one COBOL program ran on two different computers. One was from RCA and one was a UNIVAC. The idea worked.\n\nFor many years, COBOL was one of the main languages of business. Banks and government offices still use it today.\n\nIn April 2020, many people lost their jobs because of the coronavirus. In New Jersey, the computer systems that paid unemployment money needed COBOL. Some were about forty years old and ran on large computers called mainframes. Suddenly, they had far more work than before.\n\nThe governor, Phil Murphy, asked for volunteers who knew the language. One day, he said, they would ask how they came to need COBOL programmers.\n\nThere is a lesson here for a learner. Code can live much longer than you expect. Write it so that another person can read it, even many years from now. Choose clear names, and keep each step simple. One day someone will have to change your program, and that person may be you."
+}
