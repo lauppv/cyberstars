@@ -251,11 +251,42 @@ describe('drawQuestions', () => {
     }
   });
 
+  it.each([
+    [4, [1, 1, 2, 2]],
+    [5, [1, 1, 1, 1, 2]],
+  ])('leaves none of %i planets out of a test that does not divide by them', (count, shares) => {
+    const chapter = Array.from({ length: count }, (_, i) => from(`p${i}`, 20)).flat();
+    for (let i = 0; i < 100; i++) {
+      const counts = Object.values(perPlanet(service.drawQuestions(chapter, [], 6).ids));
+      expect(counts.sort()).toEqual(shares);
+    }
+  });
+
   it('takes no two questions from one planet when the pool has more planets than a test asks', () => {
     const course = Array.from({ length: 30 }, (_, i) => from(`p${i}`, 10)).flat();
     for (let i = 0; i < 100; i++) {
       expect(new Set(planetsOf(service.drawQuestions(course, [], 6).ids)).size).toBe(6);
     }
+  });
+
+  it('asks the questions written by hand as often as a borrowed pool holds them', () => {
+    // Twelve planets, each with 30 questions by hand and 70 from one template
+    // that ask with the text every planet uses
+    const course = Array.from({ length: 12 }, (_, p) => [
+      ...from(`p${p}`, 30),
+      ...Array.from({ length: 70 }, (_, i) => ({
+        id: `p${p}/made-${i}`,
+        template: `p${p}/made-${i % 10}`,
+        text: 'What does this print?',
+      })),
+    ]).flat();
+    const drawn = Array.from(
+      { length: 300 },
+      () => service.drawQuestions(course, [], 6).ids,
+    ).flat();
+    const byHand = drawn.filter((id) => !id.includes('/made-')).length;
+    // The pool's share is 30%
+    expect(byHand / drawn.length).toBeGreaterThan(0.25);
   });
 
   it('keeps a small planet in the tests of a pool shared with big ones', () => {

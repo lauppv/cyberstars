@@ -46,7 +46,10 @@ function reply(over: Partial<QuizAnswerResult> = {}): QuizAnswerResult {
 }
 
 function open(onClose = vi.fn()) {
-  render(<QuizDialog slug="print" title="Print" lang="en" now={NOW} onClose={onClose} />);
+  const titles = new Map([['split-join', 'Split and Join']]);
+  render(
+    <QuizDialog slug="print" title="Print" titles={titles} lang="en" now={NOW} onClose={onClose} />,
+  );
   return onClose;
 }
 
@@ -78,6 +81,14 @@ describe('QuizDialog', () => {
     expect(
       await screen.findByText('Questions from every planet before this one'),
     ).toBeInTheDocument();
+  });
+
+  it('says over a borrowed question which planet it is from', async () => {
+    const view = quiz({ from: 'before' });
+    view.questions[0].owner = 'split-join';
+    service.startQuiz.mockResolvedValue(view);
+    open();
+    expect(await screen.findByText('Question 1 of 6 · Split and Join')).toBeInTheDocument();
   });
 
   it("says nothing of a planet's own questions", async () => {

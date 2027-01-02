@@ -447,6 +447,7 @@ export function LaniakeaPage() {
         <QuizDialog
           slug={quizSlug}
           title={titles.get(quizSlug) ?? quizSlug}
+          titles={titles}
           lang={lang}
           now={now}
           onClose={closeQuiz}

@@ -31,6 +31,8 @@ function question(i: number, over: Record<string, unknown> = {}) {
   return { id: `q${i}`, text: `Question ${i}?`, options: ['a', 'b', 'c', 'd'], answer: 1, ...over };
 }
 const pool = (n = 10) => Array.from({ length: n }, (_, i) => question(i + 1));
+// A pool whose questions read like no other lesson's
+const poolOf = (slug: string, n = 10) => pool(n).map((q) => ({ ...q, code: slug }));
 
 describe('parseQuiz', () => {
   it('reads a pool, code and output left out as null', () => {
@@ -153,7 +155,10 @@ describe('loading a lesson', () => {
     fs.writeFileSync(path.join(dir, 'print-quiz.json'), JSON.stringify({ questions: pool() }));
     const ro = pool().map((q) => ({ ...q, text: q.text.replace('Question', 'Intrebarea') }));
     fs.writeFileSync(path.join(dir, 'ro', 'print-quiz.json'), JSON.stringify({ questions: ro }));
-    fs.writeFileSync(path.join(dir, 'lists-quiz.json'), JSON.stringify({ questions: pool() }));
+    fs.writeFileSync(
+      path.join(dir, 'lists-quiz.json'),
+      JSON.stringify({ questions: poolOf('lists') }),
+    );
     fs.writeFileSync(path.join(dir, 'lists.md'), '# Lists');
     // A lesson with only templates: its questions are the made ones
     fs.writeFileSync(path.join(dir, 'for-quiz.json'), JSON.stringify({ templates: [] }));
@@ -193,11 +198,11 @@ describe('loading a lesson', () => {
       fs.writeFileSync(path.join(dir, name), JSON.stringify(content));
 
     beforeAll(() => {
-      const made = pool().map((q) => ({ ...q, id: `br-loop-${q.id}` }));
+      const made = poolOf('break').map((q) => ({ ...q, id: `br-loop-${q.id}` }));
       write('break-quiz.json', { templates: [{ id: 'br-loop', kind: 'prints' }] });
       write('break-quiz-made.json', { questions: made });
-      write('recap-lists-quiz.json', { questions: pool() });
-      write('project-game-quiz.json', { questions: pool() });
+      write('recap-lists-quiz.json', { questions: poolOf('recap-lists') });
+      write('project-game-quiz.json', { questions: poolOf('project-game') });
     });
 
     it("gives a recap the questions of its chapter's planets, each named by its planet", () => {
@@ -275,17 +280,31 @@ describe('loading a lesson', () => {
       const borrowed = loadQuiz('project-bank', 'en')!.questions.find((q) => q.id === 'lists/q1');
       expect(loadQuiz('project-bank', 'en')!.questions).toContain(borrowed);
 
-      write('lists-quiz.json', { questions: pool(11) });
+      write('lists-quiz.json', { questions: poolOf('lists', 11) });
       expect(loadQuiz('lists', 'en')!.questions).toHaveLength(11);
       expect(loadQuiz('project-bank', 'en')!.questions).toHaveLength(61);
-      write('lists-quiz-made.json', { questions: [question(12)] });
+      write('lists-quiz-made.json', { questions: [question(12, { code: 'lists' })] });
       expect(loadQuiz('lists', 'en')!.questions).toHaveLength(12);
       expect(loadQuiz('project-bank', 'en')!.questions.at(-21)!.id).toBe('lists/q12');
     });
 
+    it('takes a question two sources share from the first, the same one in both languages', () => {
+      // `while` asks two of Print's questions again, with options of its own
+      const again = pool(2).map((q) => ({ ...q, options: ['e', 'f', 'g', 'h'] }));
+      write('while-quiz.json', { questions: [...again, ...poolOf('while').slice(2)] });
+      const ids = loadQuiz('recap-loops', 'en')!.questions.map((q) => q.id);
+      expect(ids).toHaveLength(38);
+      expect(ids).toEqual(expect.arrayContaining(['print/q1', 'print/q2', 'while/q3']));
+      expect(ids).not.toContain('while/q1');
+      // Only Print has a translation, so the two no longer read the same there
+      expect(loadQuiz('recap-loops', 'ro')!.questions.map((q) => q.id)).toEqual(ids);
+      expect(loadQuiz('while', 'en')!.questions).toHaveLength(10);
+      fs.rmSync(path.join(dir, 'while-quiz.json'));
+    });
+
     it('gives a planet its questions as soon as one of its sources has some', () => {
       expect(quizPlanets()).not.toContain('recap-dicts');
-      write('dicts-quiz.json', { questions: pool() });
+      write('dicts-quiz.json', { questions: poolOf('dicts') });
       expect(loadQuiz('recap-dicts', 'en')!.questions.map((q) => q.id)).toEqual(
         pool().map((q) => `dicts/${q.id}`),
       );

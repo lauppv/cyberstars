@@ -93,6 +93,7 @@ export function RecapDialog({
           : t('laniakea.quiz.recap')
       }
       label={() => t('laniakea.quiz.recap')}
+      titles={titles}
       start={start}
       answer={answer}
       head={(progress) => <Chips {...progress} name={name} grew={(s) => grew(progress.view, s)} />}

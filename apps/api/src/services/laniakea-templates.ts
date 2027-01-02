@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import { QUIZ_OPTIONS } from '@cyberstars/shared/laniakea';
-import { QUIZ_ID, type QuizQuestionSpec } from './laniakea-quiz.js';
+import { QUIZ_ID, readsAs, type QuizQuestionSpec } from './laniakea-quiz.js';
 import { GAP, ORDER_LINES, puzzleLines } from './laniakea-forms.js';
 
 // Question templates (CYB-92): a question written once with blanks, which makes
@@ -531,7 +531,7 @@ export function sameQuestions(questions: QuizQuestionSpec[]): string[] {
   const seen = new Map<string, string>();
   const problems: string[] = [];
   for (const q of questions) {
-    const key = JSON.stringify([q.text, q.code, q.output]);
+    const key = readsAs(q);
     const first = seen.get(key);
     if (first) problems.push(`${q.id} reads the same as ${first}`);
     else seen.set(key, q.id);

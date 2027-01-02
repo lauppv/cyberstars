@@ -206,6 +206,14 @@ describe('RecapDialog', () => {
     );
   });
 
+  it('says over a borrowed question which planet it is from', async () => {
+    const view = recap();
+    view.questions[0].owner = 'lists';
+    service.startRecap.mockResolvedValue(view);
+    open();
+    expect(await screen.findByText('Question 1 of 4 · Lists')).toBeInTheDocument();
+  });
+
   it('names the planet a borrowed question belongs to in a report', async () => {
     const view = recap();
     view.questions[0].owner = 'split-join';
