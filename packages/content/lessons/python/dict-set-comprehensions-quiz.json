@@ -238,8 +238,8 @@
       "code": "{{v}} = [{{x}}]\n{{w}} = {n: len(n) for n in {{v}} if len(n) > {{k}}}\nfor a, b in {{w}}.items():\n    print(a, b)\nprint(len({{v}}))",
       "values": [
         { "v": "words", "x": "\"moon\", \"rocket\", \"planet\"", "w": "lengths", "k": 4 },
-        { "v": "names", "x": "\"Ada\", \"Alan\", \"Tommy\"", "w": "kept", "k": 3 },
-        { "v": "ships", "x": "\"Vega\", \"Apollo\", \"Orion\"", "w": "big", "k": 4 }
+        { "v": "names", "x": "\"Ada\", \"Alan\", \"Mary\"", "w": "kept", "k": 3 },
+        { "v": "ships", "x": "\"Vega\", \"Apollo\", \"Viking\"", "w": "big", "k": 4 }
       ],
       "bug": ["n: len(n) for", "len(n): n for"]
     },

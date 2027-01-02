@@ -163,10 +163,10 @@
       "answer": 0
     },
     {
-      "id": "ds-bad-7abb34",
+      "id": "ds-bad-2cb568",
       "text": "Which line stops this program from printing this?",
-      "code": "names = [\"Ada\", \"Alan\", \"Tommy\"]\nkept = {len(n): n for n in names if len(n) > 3}\nfor a, b in kept.items():\n    print(a, b)\nprint(len(names))",
-      "output": "Alan 4\nTommy 5\n3",
+      "code": "names = [\"Ada\", \"Alan\", \"Mary\"]\nkept = {len(n): n for n in names if len(n) > 3}\nfor a, b in kept.items():\n    print(a, b)\nprint(len(names))",
+      "output": "Alan 4\nMary 4\n3",
       "options": [
         "kept = {len(n): n for n in names if len(n) > 3}",
         "print(a, b)",
@@ -176,13 +176,13 @@
       "answer": 0
     },
     {
-      "id": "ds-bad-a5edec",
+      "id": "ds-bad-8e637b",
       "text": "Which line stops this program from printing this?",
-      "code": "ships = [\"Vega\", \"Apollo\", \"Orion\"]\nbig = {len(n): n for n in ships if len(n) > 4}\nfor a, b in big.items():\n    print(a, b)\nprint(len(ships))",
-      "output": "Apollo 6\nOrion 5\n3",
+      "code": "ships = [\"Vega\", \"Apollo\", \"Viking\"]\nbig = {len(n): n for n in ships if len(n) > 4}\nfor a, b in big.items():\n    print(a, b)\nprint(len(ships))",
+      "output": "Apollo 6\nViking 6\n3",
       "options": [
         "big = {len(n): n for n in ships if len(n) > 4}",
-        "ships = [\"Vega\", \"Apollo\", \"Orion\"]",
+        "ships = [\"Vega\", \"Apollo\", \"Viking\"]",
         "print(a, b)",
         "print(len(ships))"
       ],

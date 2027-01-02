@@ -168,10 +168,10 @@
       "answer": 0
     },
     {
-      "id": "ds-bad-7abb34",
+      "id": "ds-bad-2cb568",
       "text": "Care linie împiedică programul să afișeze asta?",
-      "code": "nume = [\"Ada\", \"Alan\", \"Tommy\"]\npastrate = {len(n): n for n in nume if len(n) > 3}\nfor a, b in pastrate.items():\n    print(a, b)\nprint(len(nume))",
-      "output": "Alan 4\nTommy 5\n3",
+      "code": "nume = [\"Ada\", \"Alan\", \"Dana\"]\npastrate = {len(n): n for n in nume if len(n) > 3}\nfor a, b in pastrate.items():\n    print(a, b)\nprint(len(nume))",
+      "output": "Alan 4\nDana 4\n3",
       "options": [
         "pastrate = {len(n): n for n in nume if len(n) > 3}",
         "print(a, b)",
@@ -181,13 +181,13 @@
       "answer": 0
     },
     {
-      "id": "ds-bad-a5edec",
+      "id": "ds-bad-8e637b",
       "text": "Care linie împiedică programul să afișeze asta?",
-      "code": "nave = [\"Vega\", \"Apollo\", \"Orion\"]\nmari = {len(n): n for n in nave if len(n) > 4}\nfor a, b in mari.items():\n    print(a, b)\nprint(len(nave))",
-      "output": "Apollo 6\nOrion 5\n3",
+      "code": "nave = [\"Vega\", \"Apollo\", \"Viking\"]\nmari = {len(n): n for n in nave if len(n) > 4}\nfor a, b in mari.items():\n    print(a, b)\nprint(len(nave))",
+      "output": "Apollo 6\nViking 6\n3",
       "options": [
         "mari = {len(n): n for n in nave if len(n) > 4}",
-        "nave = [\"Vega\", \"Apollo\", \"Orion\"]",
+        "nave = [\"Vega\", \"Apollo\", \"Viking\"]",
         "print(a, b)",
         "print(len(nave))"
       ],
