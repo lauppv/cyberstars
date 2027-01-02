@@ -1,0 +1,18 @@
+{
+  "slug": "edsger-dijkstra-the-shortest-path-from-a-cafe",
+  "cat": "legends",
+  "year": "1956",
+  "title": "Edsger Dijkstra: the shortest path, found over coffee",
+  "excerpt": "A young programmer sat down for coffee and worked out, in his head, a method still used today.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/edsger-dijkstra.webp",
+    "alt": "Edsger Dijkstra, with grey hair, a beard and glasses, in 2002",
+    "credit": "Hamilton Richards",
+    "source": "https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": "50% 30%"
+  },
+  "fullText": "How does a computer find the shortest way between two places? One famous method is called Dijkstra's algorithm. An algorithm is a list of exact steps that solves a problem. This one has a story with a cup of coffee in it.\n\nEdsger Dijkstra was born in Rotterdam in 1930. He went to Leiden to study physics. In 1951, he took a short programming course in Cambridge, England. In 1952, the Mathematical Centre in Amsterdam gave him a job as a programmer.\n\nIn 1956, the Centre had a new computer, called ARMAC. Its team wanted to show it to the public. They needed a question that people without mathematics could understand. Dijkstra chose this one: what is the shortest way from one city to another?\n\nYears later, he told how he found the answer. One morning, he was shopping in Amsterdam with his young fiancée, Ria. They got tired and sat on a café terrace for coffee. There he thought about the problem. In about twenty minutes, without pencil and paper, he designed the method.\n\nThe idea is simple. Begin at the start. Each time, take the closest point that you have not finished yet. Check if going through it gives a shorter way to the points next to it. Continue like this, and the shortest ways appear one by one.\n\nHis program used a simple map of 64 cities in the Netherlands. He published the method only in 1959.\n\nHis job caused a small problem at his wedding. Edsger married Ria in 1957 and had to state his profession. He said \"programmer\". The officials did not accept it, so the marriage paper says \"theoretical physicist\".\n\nIn 1968, a short text of his started a long argument among programmers. It was about \"go to\", a command that jumps to another part of a program. Its famous title was \"Go To Statement Considered Harmful\". Dijkstra wrote that he had not chosen it. The editor had given the text that title.\n\nIn 1972, he received the Turing Award, one of the highest prizes in computer science. He liked to write by hand, with a fountain pen, and left many pages of notes. He died in 2002, in the Netherlands.\n\nHis coffee break method did not stay in Amsterdam. Maps and computer networks still use it to find good routes."
+}

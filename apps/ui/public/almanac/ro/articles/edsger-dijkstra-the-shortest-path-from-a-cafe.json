@@ -1,0 +1,18 @@
+{
+  "slug": "edsger-dijkstra-the-shortest-path-from-a-cafe",
+  "cat": "legends",
+  "year": "1956",
+  "title": "Edsger Dijkstra: drumul cel mai scurt, găsit la o cafea",
+  "excerpt": "Un tânăr programator s-a așezat la o cafea și a găsit, în minte, o metodă folosită și azi.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/edsger-dijkstra.webp",
+    "alt": "Edsger Dijkstra, cu părul cărunt, barbă și ochelari, în 2002",
+    "credit": "Hamilton Richards",
+    "source": "https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": "50% 30%"
+  },
+  "fullText": "Cum găsește un computer drumul cel mai scurt între două locuri? O metodă celebră se numește algoritmul lui Dijkstra. Un algoritm e o listă de pași exacți care rezolvă o problemă. Povestea acestuia are în ea o ceașcă de cafea.\n\nEdsger Dijkstra s-a născut la Rotterdam în 1930. S-a dus la Leiden să studieze fizica. În 1951 a urmat un curs scurt de programare la Cambridge, în Anglia. În 1952, Centrul de Matematică din Amsterdam i-a dat un post de programator.\n\nÎn 1956, Centrul avea un computer nou, numit ARMAC. Echipa voia să îl arate publicului. Avea nevoie de o întrebare pe care să o înțeleagă și oamenii care nu știau matematică. Dijkstra a ales-o pe aceasta: care e drumul cel mai scurt de la un oraș la altul?\n\nAni mai târziu, a povestit cum a găsit răspunsul. Într-o dimineață era la cumpărături în Amsterdam cu tânăra lui logodnică, Ria. Au obosit și s-au așezat la o cafea pe terasă. Acolo s-a gândit la problemă. În vreo douăzeci de minute, fără creion și hârtie, a conceput metoda.\n\nIdeea e simplă. Pornești de la început. De fiecare dată iei cel mai apropiat punct pe care nu l-ai terminat încă. Verifici dacă prin el ajungi mai repede la punctele de lângă el. Continui așa și drumurile cele mai scurte apar unul câte unul.\n\nProgramul lui folosea o hartă simplă cu 64 de orașe din Olanda. Metoda a publicat-o abia în 1959.\n\nMeseria lui a adus o mică problemă la nuntă. Edsger s-a căsătorit cu Ria în 1957 și a trebuit să își declare profesia. A spus „programator”. Funcționarii n-au acceptat, așa că pe actul de căsătorie scrie „fizician teoretician”.\n\nÎn 1968, un text scurt de-al lui a pornit o ceartă lungă între programatori. Era despre „go to”, o comandă care sare în altă parte a programului. Titlul lui celebru a fost „Go To Statement Considered Harmful”, adică „Instrucțiunea go to, socotită dăunătoare”. Dijkstra a scris că nu el îl alesese. Redactorul îi dăduse textului acel titlu.\n\nÎn 1972 a primit premiul Turing, unul dintre cele mai mari premii din informatică. Îi plăcea să scrie de mână, cu stiloul, și a lăsat multe pagini de note. A murit în 2002, în Olanda.\n\nMetoda lui de la cafea n-a rămas în Amsterdam. Hărțile și rețelele de computere o folosesc și azi ca să găsească drumuri bune."
+}
