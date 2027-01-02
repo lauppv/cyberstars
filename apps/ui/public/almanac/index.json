@@ -1601,5 +1601,20 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "the-seven-bridges-of-konigsberg",
+    "cat": "history",
+    "year": "1735",
+    "title": "The seven bridges that started graph theory",
+    "excerpt": "Can you cross every bridge in a city exactly once? Euler's answer opened a new part of mathematics.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/konigsberg-old-map.webp",
+      "alt": "An old drawn map of Königsberg, with the river painted blue and the bridges across it painted orange",
+      "credit": "Merian-Erben",
+      "source": "https://commons.wikimedia.org/wiki/File:Konigsberg_Bridge.png",
+      "license": "Public domain"
+    }
   }
 ]
