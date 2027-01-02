@@ -16,7 +16,6 @@ export interface SetCardProps {
   // A line under the title, such as the languages a course is taught in
   subtitle?: string | null;
   beta?: boolean;
-  betaHint?: string;
   // The pill on the right: the XP the set gives (accent), Coming soon (muted)
   // or New
   badge?: string;
@@ -47,7 +46,6 @@ export function SetCard({
   title,
   subtitle,
   beta,
-  betaHint,
   badge,
   badgeTone = 'accent',
   description,
@@ -83,7 +81,7 @@ export function SetCard({
           {/* Only Beta or Coming soon over the title (New sits beside it):
           the XP and the count wait in the drawer */}
           <div className="self-end pb-4 flex items-center gap-2.5">
-            {beta && <BetaBadge hint={betaHint} />}
+            {beta && <BetaBadge />}
             {badge && badgeTone === 'muted' && (
               <span
                 className={`text-[12px] font-semibold px-2.5 py-0.5 rounded-full border ${BADGE_TONE.muted}`}
@@ -195,7 +193,7 @@ export function SetCard({
               ) : (
                 <span className="min-w-0 leading-6 line-clamp-2 text-balance">{title}</span>
               )}
-              {beta && <BetaBadge hint={betaHint} />}
+              {beta && <BetaBadge />}
             </h2>
             {subtitle && <div className="text-[12px] text-[var(--text3)]">{subtitle}</div>}
           </div>
