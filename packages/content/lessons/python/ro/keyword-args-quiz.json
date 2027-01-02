@@ -310,7 +310,7 @@
           "d": 1,
           "c": "marime",
           "e": "\"mica\"",
-          "x": "\"cablu\"",
+          "x": "\"cablu\", 2",
           "y": "\"lampa\"",
           "z": "\"mare\""
         },
@@ -321,7 +321,7 @@
           "d": "\"alb\"",
           "c": "straturi",
           "e": 1,
-          "x": "\"stanga\"",
+          "x": "\"stanga\", \"rosu\"",
           "y": "\"dreapta\"",
           "z": 3
         },
@@ -332,7 +332,7 @@
           "d": 1,
           "c": "geam",
           "e": "False",
-          "x": "\"Ada\"",
+          "x": "\"Ada\", 2",
           "y": "\"Mia\"",
           "z": "True"
         }

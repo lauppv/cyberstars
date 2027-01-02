@@ -147,39 +147,39 @@
       "answer": 0
     },
     {
-      "id": "ka-bad-b64178",
+      "id": "ka-bad-f90c9a",
       "text": "Which line stops this program from printing this?",
-      "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\norder(\"cable\")\norder(\"lamp\", \"big\")",
-      "output": "cable 1 small\nlamp 1 big",
+      "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\norder(\"cable\", 2)\norder(\"lamp\", \"big\")",
+      "output": "cable 2 small\nlamp 1 big",
       "options": [
         "order(\"lamp\", \"big\")",
-        "order(\"cable\")",
+        "order(\"cable\", 2)",
         "print(item, count, size)",
         "def order(item, count=1, size=\"small\"):"
       ],
       "answer": 0
     },
     {
-      "id": "ka-bad-73953d",
+      "id": "ka-bad-fdd58b",
       "text": "Which line stops this program from printing this?",
-      "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\npaint(\"left\")\npaint(\"right\", 3)",
-      "output": "left white 1\nright white 3",
+      "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\npaint(\"left\", \"blue\")\npaint(\"right\", 3)",
+      "output": "left blue 1\nright white 3",
       "options": [
         "paint(\"right\", 3)",
-        "paint(\"left\")",
+        "paint(\"left\", \"blue\")",
         "print(wall, color, coats)",
         "def paint(wall, color=\"white\", coats=1):"
       ],
       "answer": 0
     },
     {
-      "id": "ka-bad-ecf1b2",
+      "id": "ka-bad-c703d5",
       "text": "Which line stops this program from printing this?",
-      "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\nbook(\"Ada\")\nbook(\"Mia\", True)",
-      "output": "Ada 1 False\nMia 1 True",
+      "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\nbook(\"Ada\", 2)\nbook(\"Mia\", True)",
+      "output": "Ada 2 False\nMia 1 True",
       "options": [
         "book(\"Mia\", True)",
-        "book(\"Ada\")",
+        "book(\"Ada\", 2)",
         "print(name, seats, window)",
         "def book(name, seats=1, window=False):"
       ],

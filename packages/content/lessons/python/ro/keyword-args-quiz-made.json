@@ -147,39 +147,39 @@
       "answer": 0
     },
     {
-      "id": "ka-bad-b64178",
+      "id": "ka-bad-f90c9a",
       "text": "Care linie împiedică programul să afișeze asta?",
-      "code": "def comanda(produs, bucati=1, marime=\"mica\"):\n    print(produs, bucati, marime)\n\ncomanda(\"cablu\")\ncomanda(\"lampa\", \"mare\")",
-      "output": "cablu 1 mica\nlampa 1 mare",
+      "code": "def comanda(produs, bucati=1, marime=\"mica\"):\n    print(produs, bucati, marime)\n\ncomanda(\"cablu\", 2)\ncomanda(\"lampa\", \"mare\")",
+      "output": "cablu 2 mica\nlampa 1 mare",
       "options": [
         "comanda(\"lampa\", \"mare\")",
-        "comanda(\"cablu\")",
+        "comanda(\"cablu\", 2)",
         "print(produs, bucati, marime)",
         "def comanda(produs, bucati=1, marime=\"mica\"):"
       ],
       "answer": 0
     },
     {
-      "id": "ka-bad-73953d",
+      "id": "ka-bad-fdd58b",
       "text": "Care linie împiedică programul să afișeze asta?",
-      "code": "def vopseste(perete, culoare=\"alb\", straturi=1):\n    print(perete, culoare, straturi)\n\nvopseste(\"stanga\")\nvopseste(\"dreapta\", 3)",
-      "output": "stanga alb 1\ndreapta alb 3",
+      "code": "def vopseste(perete, culoare=\"alb\", straturi=1):\n    print(perete, culoare, straturi)\n\nvopseste(\"stanga\", \"rosu\")\nvopseste(\"dreapta\", 3)",
+      "output": "stanga rosu 1\ndreapta alb 3",
       "options": [
         "vopseste(\"dreapta\", 3)",
-        "vopseste(\"stanga\")",
+        "vopseste(\"stanga\", \"rosu\")",
         "print(perete, culoare, straturi)",
         "def vopseste(perete, culoare=\"alb\", straturi=1):"
       ],
       "answer": 0
     },
     {
-      "id": "ka-bad-ecf1b2",
+      "id": "ka-bad-c703d5",
       "text": "Care linie împiedică programul să afișeze asta?",
-      "code": "def rezerva(nume, locuri=1, geam=False):\n    print(nume, locuri, geam)\n\nrezerva(\"Ada\")\nrezerva(\"Mia\", True)",
-      "output": "Ada 1 False\nMia 1 True",
+      "code": "def rezerva(nume, locuri=1, geam=False):\n    print(nume, locuri, geam)\n\nrezerva(\"Ada\", 2)\nrezerva(\"Mia\", True)",
+      "output": "Ada 2 False\nMia 1 True",
       "options": [
         "rezerva(\"Mia\", True)",
-        "rezerva(\"Ada\")",
+        "rezerva(\"Ada\", 2)",
         "print(nume, locuri, geam)",
         "def rezerva(nume, locuri=1, geam=False):"
       ],
