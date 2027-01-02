@@ -1,0 +1,276 @@
+{
+  "questions": [
+    {
+      "id": "rl-loop",
+      "text": "Ce ne dă `for linie in f:` la fiecare pas?",
+      "options": [
+        "Următoarea literă din fișier",
+        "Tot fișierul, din nou",
+        "Linia următoare",
+        "Numărul liniei"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rl-why",
+      "text": "De ce parcurgem linie cu linie un jurnal uriaș, în loc să folosim `.read()`?",
+      "options": [
+        "Liniile vin în ordine alfabetică",
+        ".read() merge doar cu numere",
+        "În memorie e câte o linie",
+        "Bucla închide și fișierul"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rl-blank",
+      "text": "Afișăm fiecare linie fără `.strip()`. De ce apar linii goale între nume?",
+      "options": [
+        "Linia are deja o linie nouă, iar print mai adaugă una",
+        "Fișierul are linii goale în el",
+        "Bucla rulează de două ori pentru fiecare linie pe care o citește",
+        "print sare peste numele scurte"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-readlines",
+      "text": "Ce returnează `f.readlines()`?",
+      "options": [
+        "O listă de linii",
+        "Un singur string lung",
+        "Doar următoarea linie",
+        "Numărul liniilor din fișier"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-keeps",
+      "text": "Mai au stringurile din `.readlines()` acel `\\n`?",
+      "options": [
+        "Da, fiecare",
+        "Nu, sunt toate curate",
+        "Doar primul îl are",
+        "Doar liniile goale îl au"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-skip",
+      "text": "Peste ce sare această buclă?",
+      "code": "for linie in f:\n    linie = linie.strip()\n    if linie == \"\":\n        continue\n    print(linie)",
+      "options": [
+        "Peste liniile foarte lungi",
+        "Peste prima linie",
+        "Peste liniile goale",
+        "Peste tot ce urmează după o linie goală"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rl-split-line",
+      "text": "Linia este `\"Ada 12\\n\"`. Ce dă `linie.split()`?",
+      "options": ["['Ada', 12]", "['Ada', '12\\n']", "['Ada 12']", "['Ada', '12']"],
+      "answer": 3
+    },
+    {
+      "id": "rl-number",
+      "text": "Liniile arată ca `Ada 12`. Care linie adună punctele la total?",
+      "code": "total = 0\nfor linie in f:\n    nume, puncte = linie.split()\n    ___",
+      "options": [
+        "total += puncte",
+        "total += int(puncte)",
+        "total = int(puncte)",
+        "total += int(linie)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rl-enumerate",
+      "text": "Care buclă numără și liniile, de la 1?",
+      "options": [
+        "for linie, numar in enumerate(f, start=1):",
+        "for numar, linie in f(start=1):",
+        "for numar in enumerate(f, start=1, linie):",
+        "for numar, linie in enumerate(f, start=1):"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rl-comment",
+      "text": "Liniile care încep cu # sunt comentarii. Care test le găsește?",
+      "options": [
+        "linie == \"#\"",
+        "linie.startswith(\"#\")",
+        "\"#\" in linie",
+        "linie.endswith(\"#\")"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rl-early",
+      "text": "Am găsit linia de care avem nevoie și vrem să ne oprim din citit. Ce folosim?",
+      "options": ["continue", "break", "f.strip()", "pass"],
+      "answer": 1
+    },
+    {
+      "id": "rl-when-list",
+      "text": "Când e `.readlines()` mai comod decât o buclă peste fișier?",
+      "options": [
+        "Când fișierul e prea mare pentru memorie",
+        "Când vrem doar să scriem în fișier",
+        "Când fișierul are o singură linie",
+        "Când folosim liniile de mai multe ori"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "rl-sum",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "total = 0\nwith open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for linie in f:\n        total += int(linie)\nprint(total)",
+      "values": [
+        { "n": "scoruri", "t": "12\\n7\\n30\\n" },
+        { "n": "greutati", "t": "100\\n25\\n" },
+        { "n": "temperaturi", "t": "18\\n21\\n20\\n" },
+        { "n": "locuri", "t": "40\\n6\\n14\\n" }
+      ],
+      "mistakes": [
+        ["total += int(linie)", "total += 1"],
+        ["total += int(linie)", "total = int(linie)"],
+        ["total += int(linie)", "total += len(linie.strip())"],
+        ["total += int(linie)", "total += int(linie) + 1"]
+      ]
+    },
+    {
+      "id": "rl-kept",
+      "kind": "holds",
+      "text": "Ce conține `kept` la final?",
+      "code": "pastrate = []\nwith open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for linie in f:\n        linie = linie.strip()\n        if linie == \"\" or linie.startswith(\"#\"):\n            continue\n        pastrate.append(linie)",
+      "values": [
+        { "n": "pasi", "t": "trezire\\n\\n# vechi\\nlansare\\n" },
+        { "n": "meniu", "t": "supa\\n# plan\\norez\\n\\nceai\\n" },
+        { "n": "culori", "t": "rosu\\n\\n\\n# albastru\\nverde\\n" }
+      ],
+      "variable": "pastrate",
+      "mistakes": [
+        ["linie == \"\" or linie", "linie"],
+        [" or linie.startswith(\"#\")", ""],
+        ["continue", "break"]
+      ]
+    },
+    {
+      "id": "rl-list",
+      "kind": "holds",
+      "text": "Ce conține `lines` la final?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    linii = f.readlines()",
+      "values": [
+        { "n": "echipaj", "t": "Ada\\nMia\\n" },
+        { "n": "camere", "t": "laborator\\nsala\\n" },
+        { "n": "coduri", "t": "40\\n50\\n" }
+      ],
+      "variable": "linii",
+      "mistakes": [
+        ["f.readlines()", "f.read().splitlines()"],
+        ["f.readlines()", "f.read()"],
+        ["f.readlines()", "f.readline()"]
+      ]
+    },
+    {
+      "id": "rl-where",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for numar, linie in enumerate(f, start={{s}}):\n        if \"{{w}}\" in linie:\n            print(numar, linie.strip())",
+      "values": [
+        { "n": "jurnal", "t": "pornire\\nproblema\\noprire\\n", "s": 1, "o": 0, "w": "problema" },
+        { "n": "planete", "t": "Venus\\nPamant\\nMarte\\n", "s": 0, "o": 1, "w": "Marte" },
+        {
+          "n": "pasi",
+          "t": "trezire\\nmasa\\nsalvare\\nlansare\\n",
+          "s": 1,
+          "o": 0,
+          "w": "salvare"
+        }
+      ],
+      "mistakes": [
+        ["start={{s}}", "start={{o}}"],
+        ["numar, linie.strip()", "linie.strip(), numar"],
+        ["numar, linie.strip()", "linie.strip()"],
+        ["numar, linie.strip()", "numar"]
+      ]
+    },
+    {
+      "id": "rl-pairs",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for linie in f:\n        nume, {{v}} = linie.split()\n        if int({{v}}) > {{k}}:\n            print(nume)",
+      "values": [
+        { "n": "scoruri", "t": "Ada 12\\nAlan 7\\nKai 30\\n", "v": "puncte", "k": 10 },
+        { "n": "stoc", "t": "orez 4\\nceai 9\\nlapte 2\\n", "v": "cantitate", "k": 3 },
+        { "n": "greutati", "t": "Mia 41\\nKen 38\\nIda 40\\n", "v": "kilograme", "k": 40 }
+      ],
+      "mistakes": [
+        ["> {{k}}", "< {{k}}"],
+        ["print(nume)", "print({{v}})"],
+        ["        if int({{v}}) > {{k}}:\n            print(nume)", "        print(nume)"],
+        ["print(nume)", "print(nume, {{v}})"]
+      ]
+    },
+    {
+      "id": "rl-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for linie in ___:\n        print(linie.strip(){{m}})",
+      "values": [
+        { "n": "echipaj", "t": "Ken\\nAda\\n", "m": "" },
+        { "n": "meniu", "t": "lapte\\npaine\\n", "m": ".upper()" },
+        { "n": "camere", "t": "hangar\\nlaborator\\n", "m": ", \"ok\"" }
+      ],
+      "answer": "f",
+      "wrong": ["f.read()", "f.readline()", "\"{{n}}.txt\""]
+    },
+    {
+      "id": "rl-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for linie in f:\n        ___\n        print(nume, int({{v}}) + {{k}})",
+      "values": [
+        { "n": "scoruri", "t": "Ada 5\\nMia 8\\n", "v": "puncte", "k": 1 },
+        { "n": "stoc", "t": "supa 20\\nceai 15\\n", "v": "cantitate", "k": 10 },
+        { "n": "locuri", "t": "laborator 4\\nsala 30\\n", "v": "locuri", "k": 2 }
+      ],
+      "answer": "nume, {{v}} = linie.split()",
+      "wrong": ["nume, {{v}} = linie", "nume = linie.split()", "{{v}}, nume = linie.split()"]
+    },
+    {
+      "id": "rl-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "total = 0\nwith open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for linie in f:\n        nume, {{v}} = linie.split()\n        total += int({{v}})\nprint(total)",
+      "values": [
+        { "n": "scoruri", "t": "Kai 9\\nIda 14\\n", "v": "puncte" },
+        { "n": "greutati", "t": "orez 5\\npaine 2\\nlapte 3\\n", "v": "kilograme" },
+        { "n": "stoc", "t": "rosu 11\\nalbastru 6\\n", "v": "cantitate" }
+      ],
+      "bug": ["total += int(", "total = int("]
+    },
+    {
+      "id": "rl-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    linii = f.readlines()\n{{e}}",
+      "values": [
+        {
+          "n": "stoc",
+          "t": "orez 5\\nceai multe\\n",
+          "e": "for linie in linii:\n    nume, cantitate = linie.split()\n    print(int(cantitate))"
+        },
+        { "n": "echipaj", "t": "Ada\\nKai\\n", "e": "print(linii[2])" },
+        { "n": "temperaturi", "t": "21\\n19\\n", "e": "print(linii[0] + 1)" }
+      ],
+      "wrong": ["ValueError", "IndexError", "TypeError", "KeyError", "FileNotFoundError"]
+    }
+  ]
+}

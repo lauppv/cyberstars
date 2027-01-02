@@ -1,0 +1,270 @@
+{
+  "questions": [
+    {
+      "id": "rl-loop",
+      "text": "What does `for line in f:` give us each time around?",
+      "options": [
+        "The next letter of the file",
+        "The whole file again",
+        "The next line of the file",
+        "The number of the line"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rl-why",
+      "text": "Why go line by line through a huge log file instead of using `.read()`?",
+      "options": [
+        "The lines come in alphabetical order",
+        ".read() works only with numbers",
+        "Only one line is in memory at a time",
+        "The loop also closes the file"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rl-blank",
+      "text": "We print each line without `.strip()`. Why are there empty lines between the names?",
+      "options": [
+        "The line has its own new line, and print adds one more",
+        "The file has empty lines in it",
+        "The loop runs twice for each line",
+        "print skips the short names"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-readlines",
+      "text": "What does `f.readlines()` give back?",
+      "options": [
+        "A list of lines",
+        "One long string",
+        "The next line only",
+        "The number of lines"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-keeps",
+      "text": "Do the strings from `.readlines()` still have their `\\n`?",
+      "options": [
+        "Yes, each one",
+        "No, they are all clean",
+        "Only the first one has it",
+        "Only the empty lines have it"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rl-skip",
+      "text": "What does this loop skip?",
+      "code": "for line in f:\n    line = line.strip()\n    if line == \"\":\n        continue\n    print(line)",
+      "options": [
+        "The long lines",
+        "The first line",
+        "Empty lines",
+        "Everything after an empty line"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rl-split-line",
+      "text": "The line is `\"Ada 12\\n\"`. What does `line.split()` give?",
+      "options": ["['Ada', 12]", "['Ada', '12\\n']", "['Ada 12']", "['Ada', '12']"],
+      "answer": 3
+    },
+    {
+      "id": "rl-number",
+      "text": "The lines look like `Ada 12`. Which line adds the points to the total?",
+      "code": "total = 0\nfor line in f:\n    name, points = line.split()\n    ___",
+      "options": [
+        "total += points",
+        "total += int(points)",
+        "total = int(points)",
+        "total += int(line)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rl-enumerate",
+      "text": "Which loop also counts the lines, from 1?",
+      "options": [
+        "for line, number in enumerate(f, start=1):",
+        "for number, line in f(start=1):",
+        "for number in enumerate(f, start=1, line):",
+        "for number, line in enumerate(f, start=1):"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rl-comment",
+      "text": "Lines that start with # are comments. Which test finds them?",
+      "options": [
+        "line == \"#\"",
+        "line.startswith(\"#\")",
+        "\"#\" in line",
+        "line.endswith(\"#\")"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rl-early",
+      "text": "We found the line we need and want to stop reading. What do we use?",
+      "options": ["continue", "break", "f.strip()", "pass"],
+      "answer": 1
+    },
+    {
+      "id": "rl-when-list",
+      "text": "When is `.readlines()` handier than a loop over the file?",
+      "options": [
+        "When the file is too big for the memory",
+        "When we only want to write to the file",
+        "When the file has only one line",
+        "When we need the lines more than once"
+      ],
+      "answer": 3
+    }
+  ],
+  "templates": [
+    {
+      "id": "rl-sum",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "total = 0\nwith open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for line in f:\n        total += int(line)\nprint(total)",
+      "values": [
+        { "n": "scores", "t": "12\\n7\\n30\\n" },
+        { "n": "weights", "t": "100\\n25\\n" },
+        { "n": "temps", "t": "18\\n21\\n20\\n" },
+        { "n": "seats", "t": "40\\n6\\n14\\n" }
+      ],
+      "mistakes": [
+        ["total += int(line)", "total += 1"],
+        ["total += int(line)", "total = int(line)"],
+        ["total += int(line)", "total += len(line.strip())"],
+        ["total += int(line)", "total += int(line) + 1"]
+      ]
+    },
+    {
+      "id": "rl-kept",
+      "kind": "holds",
+      "text": "What is in `kept` at the end?",
+      "code": "kept = []\nwith open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for line in f:\n        line = line.strip()\n        if line == \"\" or line.startswith(\"#\"):\n            continue\n        kept.append(line)",
+      "values": [
+        { "n": "steps", "t": "wake\\n\\n# old\\nlaunch\\n" },
+        { "n": "menu", "t": "soup\\n# plan\\nrice\\n\\ntea\\n" },
+        { "n": "colors", "t": "red\\n\\n\\n# blue\\ngreen\\n" }
+      ],
+      "variable": "kept",
+      "mistakes": [
+        ["line == \"\" or line", "line"],
+        [" or line.startswith(\"#\")", ""],
+        ["continue", "break"]
+      ]
+    },
+    {
+      "id": "rl-list",
+      "kind": "holds",
+      "text": "What is in `lines` at the end?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    lines = f.readlines()",
+      "values": [
+        { "n": "crew", "t": "Ada\\nMia\\n" },
+        { "n": "rooms", "t": "lab\\ngym\\n" },
+        { "n": "codes", "t": "40\\n50\\n" }
+      ],
+      "variable": "lines",
+      "mistakes": [
+        ["f.readlines()", "f.read().splitlines()"],
+        ["f.readlines()", "f.read()"],
+        ["f.readlines()", "f.readline()"]
+      ]
+    },
+    {
+      "id": "rl-where",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for number, line in enumerate(f, start={{s}}):\n        if \"{{w}}\" in line:\n            print(number, line.strip())",
+      "values": [
+        { "n": "log", "t": "boot\\nerror\\nstop\\n", "s": 1, "o": 0, "w": "error" },
+        { "n": "planets", "t": "Venus\\nEarth\\nMars\\n", "s": 0, "o": 1, "w": "Mars" },
+        { "n": "steps", "t": "wake\\neat\\nsave\\nlaunch\\n", "s": 1, "o": 0, "w": "save" }
+      ],
+      "mistakes": [
+        ["start={{s}}", "start={{o}}"],
+        ["number, line.strip()", "line.strip(), number"],
+        ["number, line.strip()", "line.strip()"],
+        ["number, line.strip()", "number"]
+      ]
+    },
+    {
+      "id": "rl-pairs",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for line in f:\n        name, {{v}} = line.split()\n        if int({{v}}) > {{k}}:\n            print(name)",
+      "values": [
+        { "n": "scores", "t": "Ada 12\\nAlan 7\\nKai 30\\n", "v": "points", "k": 10 },
+        { "n": "stock", "t": "rice 4\\ntea 9\\nmilk 2\\n", "v": "count", "k": 3 },
+        { "n": "weights", "t": "Mia 41\\nKen 38\\nIda 40\\n", "v": "kilos", "k": 40 }
+      ],
+      "mistakes": [
+        ["> {{k}}", "< {{k}}"],
+        ["print(name)", "print({{v}})"],
+        ["        if int({{v}}) > {{k}}:\n            print(name)", "        print(name)"],
+        ["print(name)", "print(name, {{v}})"]
+      ]
+    },
+    {
+      "id": "rl-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for line in ___:\n        print(line.strip(){{m}})",
+      "values": [
+        { "n": "crew", "t": "Ken\\nAda\\n", "m": "" },
+        { "n": "menu", "t": "milk\\nbread\\n", "m": ".upper()" },
+        { "n": "rooms", "t": "dock\\nlab\\n", "m": ", \"ok\"" }
+      ],
+      "answer": "f",
+      "wrong": ["f.read()", "f.readline()", "\"{{n}}.txt\""]
+    },
+    {
+      "id": "rl-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for line in f:\n        ___\n        print(name, int({{v}}) + {{k}})",
+      "values": [
+        { "n": "scores", "t": "Ada 5\\nMia 8\\n", "v": "points", "k": 1 },
+        { "n": "stock", "t": "soup 20\\ntea 15\\n", "v": "count", "k": 10 },
+        { "n": "seats", "t": "lab 4\\ngym 30\\n", "v": "seats", "k": 2 }
+      ],
+      "answer": "name, {{v}} = line.split()",
+      "wrong": ["name, {{v}} = line", "name = line.split()", "{{v}}, name = line.split()"]
+    },
+    {
+      "id": "rl-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "total = 0\nwith open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    for line in f:\n        name, {{v}} = line.split()\n        total += int({{v}})\nprint(total)",
+      "values": [
+        { "n": "scores", "t": "Kai 9\\nIda 14\\n", "v": "points" },
+        { "n": "weights", "t": "rice 5\\nbread 2\\nmilk 3\\n", "v": "kilos" },
+        { "n": "stock", "t": "red 11\\nblue 6\\n", "v": "count" }
+      ],
+      "bug": ["total += int(", "total = int("]
+    },
+    {
+      "id": "rl-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as f:\n    lines = f.readlines()\n{{e}}",
+      "values": [
+        {
+          "n": "stock",
+          "t": "rice 5\\ntea many\\n",
+          "e": "for line in lines:\n    name, count = line.split()\n    print(int(count))"
+        },
+        { "n": "crew", "t": "Ada\\nKai\\n", "e": "print(lines[2])" },
+        { "n": "temps", "t": "21\\n19\\n", "e": "print(lines[0] + 1)" }
+      ],
+      "wrong": ["ValueError", "IndexError", "TypeError", "KeyError", "FileNotFoundError"]
+    }
+  ]
+}

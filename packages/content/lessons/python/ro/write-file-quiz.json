@@ -1,0 +1,277 @@
+{
+  "questions": [
+    {
+      "id": "wr-why",
+      "text": "De ce scriu programele lucruri într-un fișier?",
+      "options": [
+        "Ca programul să ruleze mai repede",
+        "Ca să le arate pe ecran",
+        "Ca să le păstreze după ce programul se termină",
+        "Ca să le verifice de greșeli"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wr-erase",
+      "text": "Există un fișier `jurnal.txt` cu 50 de linii. Ce îi face `open(\"jurnal.txt\", \"w\")`?",
+      "options": [
+        "Se pregătește să adauge o linie la final",
+        "Citește cele 50 de linii într-o listă",
+        "Se oprește cu o eroare, fiindcă fișierul există",
+        "Șterge toate liniile"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wr-append-mode",
+      "text": "Vrem să adăugăm o linie într-un fișier și să păstrăm ce e acolo. Cum îl deschidem?",
+      "options": [
+        "open(\"jurnal.txt\", \"w\")",
+        "open(\"a\", \"jurnal.txt\")",
+        "open(\"jurnal.txt\" + \"a\")",
+        "open(\"jurnal.txt\", \"a\")"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wr-newline",
+      "text": "Prin ce diferă `f.write(\"hi\")` de `print(\"hi\")`, în afară de locul unde ajunge textul?",
+      "options": [
+        "write nu adaugă linie nouă",
+        "write adaugă două linii noi",
+        "write pune ghilimele în jurul textului",
+        "write lasă un spațiu la final"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wr-number",
+      "text": "Care linie scrie numărul 42 în fișierul deschis `f`?",
+      "options": ["f.write(42)", "f.write(str(42))", "f.write = 42", "write(f, \"42\")"],
+      "answer": 1
+    },
+    {
+      "id": "wr-close",
+      "text": "De ce închidem mereu fișierul după ce scriem?",
+      "options": [
+        "Un fișier deschis e șters când se termină programul",
+        "O parte din text poate aștepta încă în memorie, nesalvată",
+        "print() nu merge cât timp un fișier e deschis",
+        "Închiderea pune liniile în ordine"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wr-no-file",
+      "text": "Nu există niciun fișier `nou.txt`. Ce face `open(\"nou.txt\", \"w\")`?",
+      "options": [
+        "Se oprește cu o eroare",
+        "Așteaptă până face cineva fișierul",
+        "Deschide ultimul fișier folosit",
+        "Face un fișier nou, gol"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wr-lines",
+      "text": "Câte linii de text are fișierul la final?",
+      "code": "f = open(\"echipaj.txt\", \"w\")\nf.write(\"Ada \")\nf.write(\"Alan\\n\")\nf.write(\"Kai\\n\")\nf.close()",
+      "options": ["1", "2", "3", "4"],
+      "answer": 1
+    },
+    {
+      "id": "wr-what-n",
+      "text": "Ce înseamnă `\"\\n\"` într-un string?",
+      "options": [
+        "Litera n",
+        "Sfârșitul fișierului",
+        "Începutul unei linii noi",
+        "Un număr pe care îl completăm mai târziu"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wr-order",
+      "text": "În ce ordine scriem într-un fișier?",
+      "options": [
+        "write, open, close",
+        "open, close, write",
+        "open, write, close",
+        "close, open, write"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wr-loop-mode",
+      "text": "Fișierul e deschis din nou pentru fiecare număr. Ce e în el la final?",
+      "code": "for n in [1, 2, 3]:\n    f = open(\"numere.txt\", \"w\")\n    f.write(f\"{n}\\n\")\n    f.close()\nprint(open(\"numere.txt\").read())",
+      "options": ["3", "1\n2\n3", "123", "1"],
+      "answer": 0
+    },
+    {
+      "id": "wr-fstring",
+      "text": "Care linie scrie scorul și apoi începe o linie nouă?",
+      "options": [
+        "f.write(f\"{scor}\\n\")",
+        "f.write(scor + \"\\n\")",
+        "f.write(\"{scor}\\n\")",
+        "f.write(f\"{scor}\", \"\\n\")"
+      ],
+      "answer": 0
+    }
+  ],
+  "templates": [
+    {
+      "id": "wr-again",
+      "kind": "prints",
+      "text": "Ce e în fișier la final?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\\n\")\nf.close()\nf = open(\"{{n}}.txt\", \"{{m}}\")\nf.write(\"{{b}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "jurnal", "a": "pornire", "b": "oprire", "m": "a", "o": "w" },
+        { "n": "meniu", "a": "supa", "b": "salata", "m": "w", "o": "a" },
+        { "n": "camere", "a": "laborator", "b": "sala", "m": "a", "o": "w" },
+        { "n": "vreme", "a": "soare", "b": "ploaie", "m": "w", "o": "a" }
+      ],
+      "mistakes": [
+        ["\"{{m}}\")\nf.write(\"{{b}}", "\"{{o}}\")\nf.write(\"{{b}}"],
+        ["\"{{m}}\")\nf.write(\"{{b}}\\n\")", "\"a\")\nf.write(\"\")"],
+        ["print(open(\"{{n}}.txt\").read())", "print(\"{{b}}\\n{{a}}\")"]
+      ]
+    },
+    {
+      "id": "wr-glued",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\")\nf.write(\"{{b}}\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "notita", "a": "rosu", "b": "albastru" },
+        { "n": "echipaj", "a": "Ada", "b": "Kai" },
+        { "n": "zile", "a": "12", "b": "30" },
+        { "n": "jurnal", "a": "luna", "b": "5" }
+      ],
+      "mistakes": [
+        ["\"{{a}}\"", "\"{{a}}\\n\""],
+        ["\"{{a}}\"", "\"{{a}} \""],
+        ["f.write(\"{{a}}\")\n", ""]
+      ]
+    },
+    {
+      "id": "wr-loop",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nfor x in [{{x}}]:\n    f.write(f\"{{e}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "preturi", "x": "5, 8", "e": "{x * 2}", "k": "{x}" },
+        { "n": "niveluri", "x": "1, 2, 3", "e": "{x + 1}", "k": "{x}" },
+        { "n": "temperaturi", "x": "20, 10", "e": "{x - 5}", "k": "{x}" }
+      ],
+      "mistakes": [
+        ["{{e}}\\n", "{{e}}"],
+        ["{{e}}\\n", "{{k}}\\n"],
+        ["print(open(\"{{n}}.txt\").read())", "print([{{x}}])"]
+      ]
+    },
+    {
+      "id": "wr-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\\n\")\nf.close()\nf = open(\"{{n}}.txt\", ___)\nf.write(\"{{b}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        {
+          "n": "pasi",
+          "a": "trezire",
+          "b": "lansare",
+          "m": "\"a\"",
+          "o": "\"w\"",
+          "p": "a",
+          "q": "\"append\""
+        },
+        {
+          "n": "culori",
+          "a": "rosu",
+          "b": "albastru",
+          "m": "\"w\"",
+          "o": "\"a\"",
+          "p": "w",
+          "q": "\"write\""
+        },
+        {
+          "n": "scoruri",
+          "a": "12",
+          "b": "7",
+          "m": "\"a\"",
+          "o": "\"w\"",
+          "p": "a",
+          "q": "\"append\""
+        }
+      ],
+      "answer": "{{m}}",
+      "wrong": ["{{o}}", "{{p}}", "{{q}}"]
+    },
+    {
+      "id": "wr-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nfor {{v}} in [{{x}}]:\n    ___\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "numere", "v": "n", "x": "4, 15" },
+        { "n": "scoruri", "v": "scor", "x": "12, 7, 30" },
+        { "n": "temperaturi", "v": "t", "x": "21, 19" }
+      ],
+      "answer": "f.write(str({{v}}) + \"\\n\")",
+      "wrong": ["f.write({{v}})", "f.write(str({{v}}))", "f.print({{v}})"]
+    },
+    {
+      "id": "wr-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\nf = open(\"{{n}}.txt\", \"w\")\nfor item in {{v}}:\n    f.write({{e}} + \"\\n\")\nf.close()\nprint(len({{v}}))\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "v": "echipaj", "x": "\"Ada\", \"Mia\"", "n": "jurnal", "e": "item" },
+        { "v": "preturi", "x": "9, 14", "n": "meniu", "e": "str(item)" },
+        { "v": "culori", "x": "\"rosu\", \"albastru\"", "n": "notita", "e": "item" }
+      ],
+      "bug": ["{{e}} + \"\\n\"", "{{e}}"]
+    },
+    {
+      "id": "wr-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "{{v}} = {{x}}\nf = open(\"{{n}}.txt\", \"w\")\n{{e}}\nf.close()",
+      "values": [
+        { "v": "total", "x": "42", "n": "rezultat", "e": "f.write(total)" },
+        { "v": "echipaj", "x": "[\"Ada\", \"Kai\"]", "n": "jurnal", "e": "f.write(echipaj[2])" },
+        { "v": "cuvant", "x": "\"luna\"", "n": "notita", "e": "write(cuvant)" }
+      ],
+      "wrong": ["TypeError", "IndexError", "NameError", "KeyError", "ZeroDivisionError"]
+    },
+    {
+      "id": "wr-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{a}}\\n\")\nf.write(\"{{b}}\\n\")\nf.close()\nprint(open(\"{{n}}.txt\").read())",
+      "values": [
+        { "n": "meniu", "a": "supa", "b": "salata" },
+        { "n": "pasi", "a": "pornire", "b": "lansare" },
+        { "n": "zile", "a": "14", "b": "15" }
+      ],
+      "mistakes": [
+        ["{{a}}\\n", "{{a}}"],
+        ["f.write(\"{{a}}\\n\")\n", "f.write(\"{{a}}\\n\")\nf = open(\"{{n}}.txt\", \"w\")\n"],
+        ["f.write(\"{{a}}\\n\")\nf.write(\"{{b}}\\n\")", "f.write(\"{{a}}\\n\", \"{{b}}\\n\")"]
+      ]
+    },
+    {
+      "id": "wr-input",
+      "kind": "which-input",
+      "text": "Ce a tastat utilizatorul?",
+      "code": "cuvant = input()\nf = open(\"notita.txt\", \"w\")\nf.write(cuvant + cuvant + \"\\n\")\nf.write(cuvant + \"\\n\")\nf.close()\nprint(open(\"notita.txt\").read())",
+      "values": [
+        { "a": "da", "b": "dada", "c": "ad", "d": "daa" },
+        { "a": "sare", "b": "saresare", "c": "eras", "d": "sar" }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    }
+  ]
+}

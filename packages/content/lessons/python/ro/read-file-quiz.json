@@ -1,0 +1,306 @@
+{
+  "questions": [
+    {
+      "id": "rd-mode",
+      "text": "Ce face `open(\"echipaj.txt\")`, fără a doua valoare?",
+      "options": [
+        "Deschide fișierul pentru scriere și îl golește",
+        "Deschide fișierul și adaugă la finalul lui",
+        "Se oprește, fiindcă lipsește o valoare",
+        "Deschide fișierul pentru citire"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rd-read",
+      "text": "Ce returnează `f.read()`?",
+      "options": [
+        "O listă cu liniile",
+        "Doar prima linie",
+        "Numărul de linii",
+        "Tot fișierul, ca un singur string"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "rd-split",
+      "text": "Fișierul se termină cu o linie nouă. Prin ce diferă `.splitlines()` și `.split(\"\\n\")` pe textul lui?",
+      "options": [
+        "splitlines dă un string gol în plus",
+        "split dă un string gol în plus",
+        "splitlines taie și la spații",
+        "Nu e nicio diferență"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rd-end",
+      "text": "Suntem la finalul fișierului. Ce dă `f.readline()`?",
+      "options": [
+        "Ultima linie, din nou",
+        "Un string gol",
+        "Prima linie, din nou",
+        "Un FileNotFoundError"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "rd-repr",
+      "text": "Liniile își păstrează sfârșitul. Ce afișează?",
+      "code": "f = open(\"echipaj.txt\", \"w\")\nf.write(\"Ada\\nKai\\n\")\nf.close()\nf = open(\"echipaj.txt\")\nprint(repr(f.readline()))\nf.close()",
+      "options": ["'Ada'", "Ada", "'Ada\\nKai\\n'", "'Ada\\n'"],
+      "answer": 3
+    },
+    {
+      "id": "rd-missing",
+      "text": "Nu există fișierul `harta.txt`. Ce face `open(\"harta.txt\")`?",
+      "options": [
+        "Face un fișier gol",
+        "Returnează None",
+        "Se oprește cu FileNotFoundError",
+        "Returnează un string gol"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "rd-catch",
+      "text": "Care linie prinde eroarea unui fișier care nu există?",
+      "options": [
+        "except FileNotFoundError:",
+        "except FileNotFoundError(\"harta.txt\"):",
+        "except open(\"harta.txt\"):",
+        "else FileNotFoundError:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-strip",
+      "text": "Ce face `.strip()` cu stringul `\"Ada\\n\"`?",
+      "options": [
+        "Scoate linia nouă",
+        "Scoate prima literă",
+        "Îl taie în listă",
+        "Mai adaugă o linie nouă"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-len",
+      "text": "Liniile noi sunt și ele caractere. Ce afișează?",
+      "code": "f = open(\"notita.txt\", \"w\")\nf.write(\"a\\nbc\\n\")\nf.close()\nf = open(\"notita.txt\")\nprint(len(f.read()))\nf.close()",
+      "options": ["3", "2", "5", "7"],
+      "answer": 2
+    },
+    {
+      "id": "rd-lines-count",
+      "text": "Variabila `text` ține tot fișierul. Ce dă numărul de linii?",
+      "options": ["len(text)", "len(text.splitlines())", "text.splitlines()", "len(text.strip())"],
+      "answer": 1
+    },
+    {
+      "id": "rd-next",
+      "text": "Apelăm `f.readline()` de două ori. Ce dă al doilea apel?",
+      "options": ["A doua linie", "Prima linie", "Primele două linii", "Ultima linie din fișier"],
+      "answer": 0
+    },
+    {
+      "id": "rd-numbers",
+      "text": "Fișierul are `12` și `30`, câte unul pe linie. Ce tip au elementele din `f.read().splitlines()`?",
+      "options": ["int", "lista", "str", "float"],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "rd-list",
+      "kind": "holds",
+      "text": "Ce conține `{{v}}` la final?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\nf = open(\"{{n}}.txt\")\n{{v}} = f.read().splitlines()\nf.close()",
+      "values": [
+        { "n": "planete", "t": "Marte\\nVenus\\n", "v": "nume" },
+        { "n": "scoruri", "t": "12\\n7\\n30\\n", "v": "linii" },
+        { "n": "meniu", "t": "supa\\norez\\n", "v": "linii" },
+        { "n": "echipaj", "t": "Ada\\nAlan\\nMia\\n", "v": "nume" }
+      ],
+      "variable": "{{v}}",
+      "mistakes": [
+        [".splitlines()", ".split(\"\\n\")"],
+        [".splitlines()", ""],
+        ["f.read()", "f.readline()"]
+      ]
+    },
+    {
+      "id": "rd-last",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\nf = open(\"{{n}}.txt\")\n{{v}} = f.read().splitlines()\nf.close()\nprint(len({{v}}), {{v}}[{{i}}])",
+      "values": [
+        { "n": "culori", "t": "rosu\\nverde\\nalbastru\\n", "v": "culori", "i": "-1", "j": "0" },
+        { "n": "pasi", "t": "trezire\\nmasa\\nlansare\\n", "v": "pasi", "i": "1", "j": "2" },
+        { "n": "camere", "t": "laborator\\nsala\\n", "v": "camere", "i": "0", "j": "1" }
+      ],
+      "mistakes": [
+        ["[{{i}}]", "[{{j}}]"],
+        ["len({{v}})", "len({{v}}) + 1"],
+        ["f.read()", "f.read().strip().replace(\"\\n\", \"\")"],
+        ["print(len({{v}}), {{v}}[{{i}}])", "print({{v}}[{{i}}], len({{v}}))"]
+      ]
+    },
+    {
+      "id": "rd-two",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\nf = open(\"{{n}}.txt\")\nprima = f.readline().strip()\na_doua = f.readline().strip()\nf.close()\nprint({{p}})",
+      "values": [
+        {
+          "n": "planete",
+          "t": "Venus\\nMarte\\nPamant\\n",
+          "p": "a_doua, prima",
+          "q": "prima, a_doua",
+          "r": "prima, prima",
+          "s": "a_doua, \"Pamant\""
+        },
+        {
+          "n": "meniu",
+          "t": "ceai\\npaine\\nlapte\\n",
+          "p": "a_doua",
+          "q": "prima",
+          "r": "prima + a_doua",
+          "s": "\"ceai\", \"paine\", \"lapte\""
+        },
+        {
+          "n": "coduri",
+          "t": "40\\n50\\n60\\n",
+          "p": "int(prima) + int(a_doua)",
+          "q": "prima + a_doua",
+          "r": "40 + 50 + 60",
+          "s": "40 + 40"
+        },
+        {
+          "n": "jurnal",
+          "t": "oprire\\npornire\\nsalvare\\n",
+          "p": "prima, a_doua",
+          "q": "a_doua, prima",
+          "r": "prima, prima",
+          "s": "prima, a_doua, \"salvare\""
+        }
+      ],
+      "mistakes": [
+        ["print({{p}})", "print({{q}})"],
+        ["print({{p}})", "print({{r}})"],
+        ["print({{p}})", "print({{s}})"]
+      ]
+    },
+    {
+      "id": "rd-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\nf = open(\"{{n}}.txt\")\nrezultat = f.___\nf.close()\nprint(repr(rezultat))",
+      "values": [
+        {
+          "n": "notita",
+          "t": "luna\\nstea\\n",
+          "a": "read()",
+          "b": "readline()",
+          "c": "read().splitlines()",
+          "d": "read().strip()"
+        },
+        {
+          "n": "echipaj",
+          "t": "Ken\\nAda\\n",
+          "a": "read().splitlines()",
+          "b": "read()",
+          "c": "readline()",
+          "d": "read().strip()"
+        },
+        {
+          "n": "camere",
+          "t": "hangar\\nlaborator\\n",
+          "a": "readline()",
+          "b": "read()",
+          "c": "readline().strip()",
+          "d": "read().splitlines()"
+        }
+      ],
+      "answer": "{{a}}",
+      "wrong": ["{{b}}", "{{c}}", "{{d}}"]
+    },
+    {
+      "id": "rd-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\n___\ntext = f.read()\nf.close()\nprint(text{{p}})",
+      "values": [
+        { "n": "agenda", "t": "albastru cer\\n", "p": ".strip()" },
+        { "n": "secret", "t": "luna\\n", "p": ".upper()" },
+        { "n": "lista", "t": "lapte\\npaine\\n", "p": ".splitlines()" }
+      ],
+      "answer": "f = open(\"{{n}}.txt\")",
+      "wrong": ["f = open(\"{{n}}.txt\", \"w\")", "f = read(\"{{n}}.txt\")", "f = \"{{n}}.txt\""]
+    },
+    {
+      "id": "rd-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\nf = open(\"{{n}}.txt\")\nlinii = f.read().splitlines()\nf.close()\nprint(len(linii))\nprint(linii[0])",
+      "values": [
+        { "n": "meniu", "t": "orez\\nsupa\\nceai\\n" },
+        { "n": "scoruri", "t": "8\\n15\\n" },
+        { "n": "planete", "t": "Mercur\\nVenus\\nPamant\\nMarte\\n" }
+      ],
+      "bug": ["f.read()", "f.readline()"]
+    },
+    {
+      "id": "rd-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\nf = open(\"{{m}}.txt\")\nlinii = f.read().splitlines()\nf.close()\nprint({{e}})",
+      "values": [
+        { "n": "echipaj", "t": "Ada\\nKai\\n", "m": "lipsa", "e": "linii" },
+        { "n": "coduri", "t": "4\\n9\\n", "m": "coduri", "e": "linii[2]" },
+        { "n": "scoruri", "t": "12\\n7\\n", "m": "scoruri", "e": "linii[0] + 1" },
+        { "n": "setari", "t": "sunet pornit\\n", "m": "setari", "e": "int(linii[0])" }
+      ],
+      "wrong": ["FileNotFoundError", "IndexError", "TypeError", "ValueError", "KeyError"]
+    },
+    {
+      "id": "rd-try",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\ntry:\n    f = open(\"{{m}}.txt\")\n    print(f.read().strip())\n    f.close()\nexcept FileNotFoundError:\n    print(\"{{e}}\")",
+      "values": [
+        { "n": "notita", "t": "luna\\n", "m": "lipsa", "e": "nimic" },
+        { "n": "harta", "t": "nord\\n", "m": "harta", "e": "gol" }
+      ],
+      "mistakes": [
+        ["f = open(\"{{m}}.txt\")\n    print", "f = open(\"{{n}}.txt\")\n    print"],
+        ["f.close()\nexcept", "f.close()\n    print(\"{{e}}\")\nexcept"],
+        ["print(f.read().strip())", "print(\"{{e}}\")"],
+        ["print(\"{{e}}\")", "print(\"FileNotFoundError\")"],
+        ["print(f.read().strip())", "print(\"FileNotFoundError\")"],
+        ["try:\n", "try:\n    print(\"{{n}}\")\n"]
+      ]
+    },
+    {
+      "id": "rd-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "f = open(\"{{n}}.txt\", \"w\")\nf.write(\"{{t}}\")\nf.close()\nf = open(\"{{n}}.txt\")\nprint(f.readline().strip())\nprint(f.readline().strip())\nf.close()",
+      "values": [
+        { "n": "culori", "t": "verde\\nrosu\\nalbastru\\n" },
+        { "n": "pasi", "t": "masa\\nlansare\\ntrezire\\n" }
+      ],
+      "mistakes": [
+        ["print(f.readline().strip())\nprint(f.readline().strip())", "print(f.read().strip())"],
+        [
+          "print(f.readline().strip())\nprint(f.readline().strip())",
+          "line = f.readline().strip()\nprint(line)\nprint(line)"
+        ],
+        [
+          "print(f.readline().strip())\nprint(f.readline().strip())",
+          "print(f.read().splitlines()[:2])"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "note": "Made by npm run make:quiz from the templates in with-files-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "wi-loop-4f111c",
+      "text": "What does this print?",
+      "code": "with open(\"prices.txt\", \"w\") as f:\n    for x in [5, 8]:\n        f.write(str(x * 2) + \"\\n\")\nwith open(\"prices.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['10', '16']", "['5', '8']", "['1016']", "['10']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-loop-5af8e7",
+      "text": "What does this print?",
+      "code": "with open(\"ages.txt\", \"w\") as f:\n    for x in [10, 11, 12]:\n        f.write(str(x + 1) + \"\\n\")\nwith open(\"ages.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['11', '12', '13']", "['10', '11', '12']", "['111213']", "['11']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-loop-51dfcb",
+      "text": "What does this print?",
+      "code": "with open(\"temps.txt\", \"w\") as f:\n    for x in [30, 25]:\n        f.write(str(x - 5) + \"\\n\")\nwith open(\"temps.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['25', '20']", "['30', '25']", "['2520']", "['25']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-loop-c0798c",
+      "text": "What does this print?",
+      "code": "with open(\"levels.txt\", \"w\") as f:\n    for x in [2, 3]:\n        f.write(str(x * 10) + \"\\n\")\nwith open(\"levels.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['20', '30']", "['2', '3']", "['2030']", "['20']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-copy-9b0546",
+      "text": "What does this print?",
+      "code": "with open(\"numbers.txt\", \"w\") as f:\n    f.write(\"4\\n9\\n\")\nwith open(\"numbers.txt\") as source, open(\"results.txt\", \"w\") as target:\n    for line in source.read().splitlines():\n        target.write(str(int(line) + 3) + \"\\n\")\nwith open(\"results.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['7', '12']", "['4', '9']", "['43', '93']", "['712']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-copy-02bc98",
+      "text": "What does this print?",
+      "code": "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"10\\n20\\n\")\nwith open(\"scores.txt\") as source, open(\"results.txt\", \"w\") as target:\n    for line in source.read().splitlines():\n        target.write(str(int(line) + 5) + \"\\n\")\nwith open(\"results.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['15', '25']", "['10', '20']", "['105', '205']", "['1525']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-copy-9b76f0",
+      "text": "What does this print?",
+      "code": "with open(\"prices.txt\", \"w\") as f:\n    f.write(\"7\\n1\\n\")\nwith open(\"prices.txt\") as source, open(\"results.txt\", \"w\") as target:\n    for line in source.read().splitlines():\n        target.write(str(int(line) + 2) + \"\\n\")\nwith open(\"results.txt\") as f:\n    print(f.read().splitlines())",
+      "options": ["['9', '3']", "['7', '1']", "['72', '12']", "['93']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-c1e5ac",
+      "text": "Which error stops this program?",
+      "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"start\\n\")\nf.write(\"stop\\n\")\nprint(\"ok\")",
+      "options": ["ValueError", "TypeError", "FileNotFoundError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-9cc881",
+      "text": "Which error stops this program?",
+      "code": "with open(\"menu.txt\", \"w\") as f:\n    f.write(\"soup\\n\")\nwith open(\"menu.txt\", \"a\") as f:\n    f.write(12)\nprint(\"ok\")",
+      "options": ["TypeError", "ValueError", "FileNotFoundError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-5f40bd",
+      "text": "Which error stops this program?",
+      "code": "with open(\"crew.txt\", \"w\") as f:\n    f.write(\"Ada\\n\")\nwith open(\"missing.txt\") as f:\n    print(f.read())\nprint(\"ok\")",
+      "options": ["FileNotFoundError", "ValueError", "TypeError", "NameError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-error-43f895",
+      "text": "Which error stops this program?",
+      "code": "with open(\"note.txt\", \"w\") as f:\n    f.write(\"moon\\n\")\nwith open(\"note.txt\") as book:\n    print(notes.read())\nprint(\"ok\")",
+      "options": ["NameError", "ValueError", "TypeError", "FileNotFoundError"],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-line-0e4359",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    f.write(\"green\\n\")\nwith open(\"colors.txt\") as f:\n    print(f.read())",
+      "output": "green",
+      "options": [
+        "with open(\"colors.txt\", \"w\") as f:",
+        "with open(\"colors.txt\") as f:",
+        "with open(\"colors.txt\", \"w\"):",
+        "f = open(\"colors.txt\", \"w\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-line-e886b8",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    f.write(\"launch\\n\")\nwith open(\"steps.txt\") as f:\n    print(f.read())",
+      "output": "launch",
+      "options": [
+        "with open(\"steps.txt\", \"w\") as f:",
+        "with open(\"steps.txt\") as f:",
+        "with open(\"steps.txt\", \"w\"):",
+        "f = open(\"steps.txt\", \"w\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-line-5b0082",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    f.write(\"Mars\\n\")\nwith open(\"planets.txt\") as f:\n    print(f.read())",
+      "output": "Mars",
+      "options": [
+        "with open(\"planets.txt\", \"w\") as f:",
+        "with open(\"planets.txt\") as f:",
+        "with open(\"planets.txt\", \"w\"):",
+        "f = open(\"planets.txt\", \"w\"):"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-1ed4cf",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"menu.txt\", \"w\") as f:\n    f.write(\"rice\\ntea\\n\")\nwith open(\"menu.txt\") as ___:\n    print(lines.read().splitlines())",
+      "output": "['rice', 'tea']",
+      "options": ["lines", "f", "read", "text"],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-042478",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"diary.txt\", \"w\") as f:\n    f.write(\"moon\\n\")\nwith open(\"diary.txt\") as ___:\n    print(notes.read().strip())",
+      "output": "moon",
+      "options": ["notes", "f", "diary", "text"],
+      "answer": 0
+    },
+    {
+      "id": "wi-gap-7e4fd3",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"rooms.txt\", \"w\") as f:\n    f.write(\"lab\\ngym\\n\")\nwith open(\"rooms.txt\") as ___:\n    print(source.readline().strip())",
+      "output": "lab",
+      "options": ["source", "f", "rooms", "text"],
+      "answer": 0
+    },
+    {
+      "id": "wi-bad-b64399",
+      "text": "Which line stops this program from printing this?",
+      "code": "names = [\"Ada\", \"Kai\"]\nwith open(\"crew.txt\", \"w\") as f:\n    for item in names:\n        f.write(item)\nwith open(\"crew.txt\") as f:\n    print(len(f.read().splitlines()))\nprint(names)",
+      "output": "2\n['Ada', 'Kai']",
+      "options": [
+        "f.write(item)",
+        "with open(\"crew.txt\", \"w\") as f:",
+        "names = [\"Ada\", \"Kai\"]",
+        "for item in names:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-bad-0a6a33",
+      "text": "Which line stops this program from printing this?",
+      "code": "colors = [\"red\", \"blue\", \"green\"]\nwith open(\"notes.txt\", \"w\") as f:\n    for item in colors:\n        f.write(item)\nwith open(\"notes.txt\") as f:\n    print(len(f.read().splitlines()))\nprint(colors)",
+      "output": "3\n['red', 'blue', 'green']",
+      "options": [
+        "f.write(item)",
+        "with open(\"notes.txt\", \"w\") as f:",
+        "colors = [\"red\", \"blue\", \"green\"]",
+        "for item in colors:"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-bad-cccb56",
+      "text": "Which line stops this program from printing this?",
+      "code": "rooms = [\"gym\", \"lab\"]\nwith open(\"log.txt\", \"w\") as f:\n    for item in rooms:\n        f.write(item)\nwith open(\"log.txt\") as f:\n    print(len(f.read().splitlines()))\nprint(rooms)",
+      "output": "2\n['gym', 'lab']",
+      "options": [
+        "f.write(item)",
+        "with open(\"log.txt\", \"w\") as f:",
+        "with open(\"log.txt\") as f:",
+        "print(len(f.read().splitlines()))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-half-a8f27d",
+      "text": "What does this print?",
+      "code": "try:\n    with open(\"menu.txt\", \"w\") as f:\n        f.write(\"soup\\n\")\n        f.write(12)\n        f.write(\"tea\\n\")\nexcept TypeError:\n    print(\"stopped\")\nwith open(\"menu.txt\") as f:\n    print(f.read())",
+      "options": ["stopped\nsoup", "soup\n12\ntea", "stopped", "stopped\nsoup\ntea"],
+      "answer": 0
+    },
+    {
+      "id": "wi-half-5d7723",
+      "text": "What does this print?",
+      "code": "try:\n    with open(\"log.txt\", \"w\") as f:\n        f.write(\"wake\\n\")\n        f.write(7)\n        f.write(\"launch\\n\")\nexcept TypeError:\n    print(\"stopped\")\nwith open(\"log.txt\") as f:\n    print(f.read())",
+      "options": ["stopped\nwake", "wake\n7\nlaunch", "stopped", "stopped\nwake\nlaunch"],
+      "answer": 0
+    },
+    {
+      "id": "wi-half-b9e21d",
+      "text": "What does this print?",
+      "code": "try:\n    with open(\"planets.txt\", \"w\") as f:\n        f.write(\"Venus\\n\")\n        f.write(3)\n        f.write(\"Mars\\n\")\nexcept TypeError:\n    print(\"stopped\")\nwith open(\"planets.txt\") as f:\n    print(f.read())",
+      "options": ["stopped\nVenus", "Venus\n3\nMars", "stopped", "stopped\nVenus\nMars"],
+      "answer": 0
+    },
+    {
+      "id": "wi-which-b23ad7",
+      "text": "Which program shows this?",
+      "output": "blue\nred",
+      "options": [
+        "with open(\"colors.txt\", \"w\") as f:\n    f.write(\"blue\\n\")\nwith open(\"colors.txt\", \"a\") as f:\n    f.write(\"red\\n\")\nwith open(\"colors.txt\") as f:\n    print(f.read())",
+        "with open(\"colors.txt\", \"w\") as f:\n    f.write(\"blue\\n\")\nwith open(\"colors.txt\", \"w\") as f:\n    f.write(\"red\\n\")\nwith open(\"colors.txt\") as f:\n    print(f.read())",
+        "with open(\"colors.txt\", \"w\") as f:\n    f.write(\"blue\")\nwith open(\"colors.txt\", \"a\") as f:\n    f.write(\"red\\n\")\nwith open(\"colors.txt\") as f:\n    print(f.read())",
+        "with open(\"colors.txt\", \"w\") as f:\n    f.write(\"blue\\n\")\nwith open(\"colors.txt\", \"a\") as f:\n    pass\nf.write(\"red\\n\")\nwith open(\"colors.txt\") as f:\n    print(f.read())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-which-6e6930",
+      "text": "Which program shows this?",
+      "output": "40\n55",
+      "options": [
+        "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scores.txt\", \"a\") as f:\n    f.write(\"55\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read())",
+        "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scores.txt\", \"w\") as f:\n    f.write(\"55\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read())",
+        "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"40\")\nwith open(\"scores.txt\", \"a\") as f:\n    f.write(\"55\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read())",
+        "with open(\"scores.txt\", \"w\") as f:\n    f.write(\"40\\n\")\nwith open(\"scores.txt\", \"a\") as f:\n    pass\nf.write(\"55\\n\")\nwith open(\"scores.txt\") as f:\n    print(f.read())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-which-838d5b",
+      "text": "Which program shows this?",
+      "output": "star\nmoon",
+      "options": [
+        "with open(\"note.txt\", \"w\") as f:\n    f.write(\"star\\n\")\nwith open(\"note.txt\", \"a\") as f:\n    f.write(\"moon\\n\")\nwith open(\"note.txt\") as f:\n    print(f.read())",
+        "with open(\"note.txt\", \"w\") as f:\n    f.write(\"star\\n\")\nwith open(\"note.txt\", \"w\") as f:\n    f.write(\"moon\\n\")\nwith open(\"note.txt\") as f:\n    print(f.read())",
+        "with open(\"note.txt\", \"w\") as f:\n    f.write(\"star\")\nwith open(\"note.txt\", \"a\") as f:\n    f.write(\"moon\\n\")\nwith open(\"note.txt\") as f:\n    print(f.read())",
+        "with open(\"note.txt\", \"w\") as f:\n    f.write(\"star\\n\")\nwith open(\"note.txt\", \"a\") as f:\n    pass\nf.write(\"moon\\n\")\nwith open(\"note.txt\") as f:\n    print(f.read())"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-holds-618328",
+      "text": "What is in `text` at the end?",
+      "code": "with open(\"crew.txt\", \"w\") as f:\n    f.write(\"Mia\\n\")\n    f.write(\"Ken\\n\")\nwith open(\"crew.txt\") as f:\n    text = f.read()",
+      "options": ["'Mia\\nKen\\n'", "'Mia\\n'", "'Mia\\nKen'", "['Mia', 'Ken']"],
+      "answer": 0
+    },
+    {
+      "id": "wi-holds-57cc5f",
+      "text": "What is in `text` at the end?",
+      "code": "with open(\"steps.txt\", \"w\") as f:\n    f.write(\"start\\n\")\n    f.write(\"stop\\n\")\nwith open(\"steps.txt\") as f:\n    text = f.readline()",
+      "options": ["'start\\n'", "'start\\nstop\\n'", "'start'", "['start']"],
+      "answer": 0
+    }
+  ]
+}

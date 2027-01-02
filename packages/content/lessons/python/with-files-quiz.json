@@ -1,0 +1,300 @@
+{
+  "questions": [
+    {
+      "id": "wi-why",
+      "text": "What does `with` do for a file?",
+      "options": [
+        "Closes it for us when the block ends",
+        "Makes it smaller on the disk",
+        "Makes a copy of it",
+        "Opens it a second time"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-line",
+      "text": "Which line opens a file for writing the way Python programmers do it?",
+      "options": [
+        "with f = open(\"log.txt\", \"w\"):",
+        "open(\"log.txt\", \"w\") with f:",
+        "as f open(\"log.txt\", \"w\"):",
+        "with open(\"log.txt\", \"w\") as f:"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wi-when",
+      "text": "When is the file closed?",
+      "code": "with open(\"log.txt\", \"w\") as f:\n    f.write(\"start\\n\")\n    f.write(\"stop\\n\")\nprint(\"ok\")",
+      "options": [
+        "When the indented lines are done",
+        "When the whole program ends",
+        "After the first write",
+        "When we call f.close() after the block"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-after",
+      "text": "What happens at the last line?",
+      "code": "with open(\"crew.txt\", \"w\") as f:\n    f.write(\"Ada\\n\")\nf.write(\"Alan\\n\")",
+      "options": [
+        "The line is added to the file",
+        "ValueError",
+        "The file is opened again",
+        "The file is erased"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wi-error-inside",
+      "text": "An error stops the program in the middle of a `with` block. What about the file?",
+      "options": [
+        "It stays open",
+        "It is deleted from the disk",
+        "It goes back to what it was before",
+        "It is closed"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wi-two",
+      "text": "How do we open two files in one `with`?",
+      "options": [
+        "With a plus between them",
+        "With two colons at the end",
+        "With a comma between them",
+        "It cannot be done"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wi-as",
+      "text": "What is `f` in `with open(\"log.txt\") as f:`?",
+      "options": [
+        "A name for the open file",
+        "The text of the file",
+        "The name of the file on the disk",
+        "A word Python asks for, always the same"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-forget",
+      "text": "What can go wrong with `open()` and `.close()` but not with `with`?",
+      "options": [
+        "The file gets another name",
+        "An error comes before .close(), so the file stays open",
+        "The lines are written backwards",
+        "Numbers are saved as words"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wi-saved",
+      "text": "The second write fails. What is in the file?",
+      "code": "try:\n    with open(\"crew.txt\", \"w\") as f:\n        f.write(\"Ada\\n\")\n        f.write(42)\nexcept TypeError:\n    pass\nwith open(\"crew.txt\") as f:\n    print(repr(f.read()))",
+      "options": ["''", "'Ada\\n42'", "'Ada\\n'", "'42'"],
+      "answer": 2
+    },
+    {
+      "id": "wi-mode",
+      "text": "We open a file twice: first to write it, then to read it. What does the second `with` need?",
+      "options": [
+        "The name and \"w\"",
+        "Only the file name",
+        "The name and \"a\"",
+        "The name and the text"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wi-indent",
+      "text": "Which lines can use the open file?",
+      "options": [
+        "All the lines after with",
+        "Only the line right after with",
+        "The lines before with",
+        "The ones indented under with"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wi-variable",
+      "text": "We read the text inside the block. Can we still use `text` after it?",
+      "code": "with open(\"log.txt\") as f:\n    text = f.read()\nprint(text)",
+      "options": [
+        "No, text is gone",
+        "Only if we open the file again",
+        "Yes, only the file is closed",
+        "Yes, but text is an empty string now"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "wi-loop",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    for x in [{{x}}]:\n        f.write(str(x {{o}}) + \"\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read().splitlines())",
+      "values": [
+        { "n": "prices", "x": "5, 8", "o": "* 2" },
+        { "n": "ages", "x": "10, 11, 12", "o": "+ 1" },
+        { "n": "temps", "x": "30, 25", "o": "- 5" },
+        { "n": "levels", "x": "2, 3", "o": "* 10" }
+      ],
+      "mistakes": [
+        ["x {{o}}", "x"],
+        [" + \"\\n\"", ""],
+        ["f.read()", "f.readline()"]
+      ]
+    },
+    {
+      "id": "wi-copy",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as source, open(\"results.txt\", \"w\") as target:\n    for line in source.read().splitlines():\n        target.write(str(int(line) + {{k}}) + \"\\n\")\nwith open(\"results.txt\") as f:\n    print(f.read().splitlines())",
+      "values": [
+        { "n": "numbers", "t": "4\\n9\\n", "k": 3 },
+        { "n": "scores", "t": "10\\n20\\n", "k": 5 },
+        { "n": "prices", "t": "7\\n1\\n", "k": 2 }
+      ],
+      "mistakes": [
+        ["int(line) + {{k}}", "int(line)"],
+        ["str(int(line) + {{k}})", "line + \"{{k}}\""],
+        ["{{k}}) + \"\\n\"", "{{k}})"]
+      ]
+    },
+    {
+      "id": "wi-error",
+      "kind": "which-error",
+      "text": "Which error stops this program?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\n{{l}}\nprint(\"ok\")",
+      "values": [
+        { "n": "log", "t": "start\\n", "l": "f.write(\"stop\\n\")" },
+        {
+          "n": "menu",
+          "t": "soup\\n",
+          "l": "with open(\"menu.txt\", \"a\") as f:\n    f.write(12)"
+        },
+        {
+          "n": "crew",
+          "t": "Ada\\n",
+          "l": "with open(\"missing.txt\") as f:\n    print(f.read())"
+        },
+        {
+          "n": "note",
+          "t": "moon\\n",
+          "l": "with open(\"note.txt\") as book:\n    print(notes.read())"
+        }
+      ],
+      "wrong": ["ValueError", "TypeError", "FileNotFoundError", "NameError", "IndexError"]
+    },
+    {
+      "id": "wi-gap-line",
+      "kind": "missing-line",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "___\n    f.write(\"{{a}}\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read())",
+      "values": [
+        { "n": "colors", "a": "green" },
+        { "n": "steps", "a": "launch" },
+        { "n": "planets", "a": "Mars" }
+      ],
+      "answer": "with open(\"{{n}}.txt\", \"w\") as f:",
+      "wrong": [
+        "with open(\"{{n}}.txt\") as f:",
+        "with open(\"{{n}}.txt\", \"w\"):",
+        "f = open(\"{{n}}.txt\", \"w\"):"
+      ]
+    },
+    {
+      "id": "wi-gap",
+      "kind": "missing-value",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as ___:\n    print({{v}}.{{m}})",
+      "values": [
+        {
+          "n": "menu",
+          "t": "rice\\ntea\\n",
+          "v": "lines",
+          "m": "read().splitlines()",
+          "w": "read"
+        },
+        { "n": "diary", "t": "moon\\n", "v": "notes", "m": "read().strip()", "w": "diary" },
+        {
+          "n": "rooms",
+          "t": "lab\\ngym\\n",
+          "v": "source",
+          "m": "readline().strip()",
+          "w": "rooms"
+        }
+      ],
+      "answer": "{{v}}",
+      "wrong": ["f", "{{w}}", "text"]
+    },
+    {
+      "id": "wi-bad",
+      "kind": "wrong-line",
+      "text": "Which line stops this program from printing this?",
+      "code": "{{v}} = [{{x}}]\nwith open(\"{{n}}.txt\", \"w\") as f:\n    for item in {{v}}:\n        f.write(item + \"\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(len(f.read().splitlines()))\nprint({{v}})",
+      "values": [
+        { "v": "names", "x": "\"Ada\", \"Kai\"", "n": "crew" },
+        { "v": "colors", "x": "\"red\", \"blue\", \"green\"", "n": "notes" },
+        { "v": "rooms", "x": "\"gym\", \"lab\"", "n": "log" }
+      ],
+      "bug": ["item + \"\\n\"", "item"]
+    },
+    {
+      "id": "wi-half",
+      "kind": "prints",
+      "text": "What does this print?",
+      "code": "try:\n    with open(\"{{n}}.txt\", \"w\") as f:\n        f.write(\"{{a}}\\n\")\n        f.write({{x}})\n        f.write(\"{{b}}\\n\")\nexcept TypeError:\n    print(\"stopped\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read())",
+      "values": [
+        { "n": "menu", "a": "soup", "b": "tea", "x": 12 },
+        { "n": "log", "a": "wake", "b": "launch", "x": 7 },
+        { "n": "planets", "a": "Venus", "b": "Mars", "x": 3 }
+      ],
+      "mistakes": [
+        ["f.write({{x}})", "f.write(\"{{x}}\\n\")"],
+        ["f.write(\"{{a}}\\n\")\n", "f.write(\"\")\n"],
+        [
+          "f.write({{x}})\n        f.write(\"{{b}}\\n\")",
+          "f.write(\"{{b}}\\n\")\n        f.write({{x}})"
+        ]
+      ]
+    },
+    {
+      "id": "wi-which",
+      "kind": "which-program",
+      "text": "Which program shows this?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{a}}\\n\")\nwith open(\"{{n}}.txt\", \"a\") as f:\n    f.write(\"{{b}}\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read())",
+      "values": [
+        { "n": "colors", "a": "blue", "b": "red" },
+        { "n": "scores", "a": "40", "b": "55" },
+        { "n": "note", "a": "star", "b": "moon" }
+      ],
+      "mistakes": [
+        ["\"a\") as f", "\"w\") as f"],
+        ["{{a}}\\n", "{{a}}"],
+        ["\"a\") as f:\n    f", "\"a\") as f:\n    pass\nf"]
+      ]
+    },
+    {
+      "id": "wi-holds",
+      "kind": "holds",
+      "text": "What is in `text` at the end?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{a}}\\n\")\n    f.write(\"{{b}}\\n\")\nwith open(\"{{n}}.txt\") as f:\n    text = f.{{m}}",
+      "values": [
+        { "n": "crew", "a": "Mia", "b": "Ken", "m": "read()", "o": "readline()" },
+        { "n": "steps", "a": "start", "b": "stop", "m": "readline()", "o": "read()" }
+      ],
+      "variable": "text",
+      "mistakes": [
+        ["f.{{m}}", "f.{{o}}"],
+        ["f.{{m}}", "f.{{m}}.strip()"],
+        ["f.{{m}}", "f.{{m}}.splitlines()"]
+      ]
+    }
+  ]
+}

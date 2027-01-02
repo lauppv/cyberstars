@@ -1,0 +1,260 @@
+{
+  "note": "Made by npm run make:quiz from the templates in read-file-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "rd-list-a7e799",
+      "text": "Ce conține `nume` la final?",
+      "code": "f = open(\"planete.txt\", \"w\")\nf.write(\"Marte\\nVenus\\n\")\nf.close()\nf = open(\"planete.txt\")\nnume = f.read().splitlines()\nf.close()",
+      "options": [
+        "['Marte', 'Venus']",
+        "['Marte', 'Venus', '']",
+        "'Marte\\nVenus\\n'",
+        "['Marte']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-list-db10dd",
+      "text": "Ce conține `linii` la final?",
+      "code": "f = open(\"scoruri.txt\", \"w\")\nf.write(\"12\\n7\\n30\\n\")\nf.close()\nf = open(\"scoruri.txt\")\nlinii = f.read().splitlines()\nf.close()",
+      "options": ["['12', '7', '30']", "['12', '7', '30', '']", "'12\\n7\\n30\\n'", "['12']"],
+      "answer": 0
+    },
+    {
+      "id": "rd-list-6faf48",
+      "text": "Ce conține `linii` la final?",
+      "code": "f = open(\"meniu.txt\", \"w\")\nf.write(\"supa\\norez\\n\")\nf.close()\nf = open(\"meniu.txt\")\nlinii = f.read().splitlines()\nf.close()",
+      "options": ["['supa', 'orez']", "['supa', 'orez', '']", "'supa\\norez\\n'", "['supa']"],
+      "answer": 0
+    },
+    {
+      "id": "rd-list-54deb4",
+      "text": "Ce conține `nume` la final?",
+      "code": "f = open(\"echipaj.txt\", \"w\")\nf.write(\"Ada\\nAlan\\nMia\\n\")\nf.close()\nf = open(\"echipaj.txt\")\nnume = f.read().splitlines()\nf.close()",
+      "options": [
+        "['Ada', 'Alan', 'Mia']",
+        "['Ada', 'Alan', 'Mia', '']",
+        "'Ada\\nAlan\\nMia\\n'",
+        "['Ada']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-last-41e800",
+      "text": "Ce afișează?",
+      "code": "f = open(\"culori.txt\", \"w\")\nf.write(\"rosu\\nverde\\nalbastru\\n\")\nf.close()\nf = open(\"culori.txt\")\nculori = f.read().splitlines()\nf.close()\nprint(len(culori), culori[-1])",
+      "options": ["3 albastru", "3 rosu", "4 albastru", "1 rosuverdealbastru"],
+      "answer": 0
+    },
+    {
+      "id": "rd-last-35a156",
+      "text": "Ce afișează?",
+      "code": "f = open(\"pasi.txt\", \"w\")\nf.write(\"trezire\\nmasa\\nlansare\\n\")\nf.close()\nf = open(\"pasi.txt\")\npasi = f.read().splitlines()\nf.close()\nprint(len(pasi), pasi[1])",
+      "options": ["3 masa", "3 lansare", "4 masa", "masa 3"],
+      "answer": 0
+    },
+    {
+      "id": "rd-last-81c221",
+      "text": "Ce afișează?",
+      "code": "f = open(\"camere.txt\", \"w\")\nf.write(\"laborator\\nsala\\n\")\nf.close()\nf = open(\"camere.txt\")\ncamere = f.read().splitlines()\nf.close()\nprint(len(camere), camere[0])",
+      "options": ["2 laborator", "2 sala", "3 laborator", "1 laboratorsala"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-a0e399",
+      "text": "Ce afișează?",
+      "code": "f = open(\"planete.txt\", \"w\")\nf.write(\"Venus\\nMarte\\nPamant\\n\")\nf.close()\nf = open(\"planete.txt\")\nprima = f.readline().strip()\na_doua = f.readline().strip()\nf.close()\nprint(a_doua, prima)",
+      "options": ["Marte Venus", "Venus Marte", "Venus Venus", "Marte Pamant"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-f03de6",
+      "text": "Ce afișează?",
+      "code": "f = open(\"meniu.txt\", \"w\")\nf.write(\"ceai\\npaine\\nlapte\\n\")\nf.close()\nf = open(\"meniu.txt\")\nprima = f.readline().strip()\na_doua = f.readline().strip()\nf.close()\nprint(a_doua)",
+      "options": ["paine", "ceai", "ceaipaine", "ceai paine lapte"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-da10eb",
+      "text": "Ce afișează?",
+      "code": "f = open(\"coduri.txt\", \"w\")\nf.write(\"40\\n50\\n60\\n\")\nf.close()\nf = open(\"coduri.txt\")\nprima = f.readline().strip()\na_doua = f.readline().strip()\nf.close()\nprint(int(prima) + int(a_doua))",
+      "options": ["90", "4050", "150", "80"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-984227",
+      "text": "Ce afișează?",
+      "code": "f = open(\"jurnal.txt\", \"w\")\nf.write(\"oprire\\npornire\\nsalvare\\n\")\nf.close()\nf = open(\"jurnal.txt\")\nprima = f.readline().strip()\na_doua = f.readline().strip()\nf.close()\nprint(prima, a_doua)",
+      "options": ["oprire pornire", "pornire oprire", "oprire oprire", "oprire pornire salvare"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-582db4",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"notita.txt\", \"w\")\nf.write(\"luna\\nstea\\n\")\nf.close()\nf = open(\"notita.txt\")\nrezultat = f.___\nf.close()\nprint(repr(rezultat))",
+      "output": "'luna\\nstea\\n'",
+      "options": ["read()", "readline()", "read().splitlines()", "read().strip()"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-6e3402",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"echipaj.txt\", \"w\")\nf.write(\"Ken\\nAda\\n\")\nf.close()\nf = open(\"echipaj.txt\")\nrezultat = f.___\nf.close()\nprint(repr(rezultat))",
+      "output": "['Ken', 'Ada']",
+      "options": ["read().splitlines()", "read()", "readline()", "read().strip()"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-89da04",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"camere.txt\", \"w\")\nf.write(\"hangar\\nlaborator\\n\")\nf.close()\nf = open(\"camere.txt\")\nrezultat = f.___\nf.close()\nprint(repr(rezultat))",
+      "output": "'hangar\\n'",
+      "options": ["readline()", "read()", "readline().strip()", "read().splitlines()"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-line-ff092d",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"agenda.txt\", \"w\")\nf.write(\"albastru cer\\n\")\nf.close()\n___\ntext = f.read()\nf.close()\nprint(text.strip())",
+      "output": "albastru cer",
+      "options": [
+        "f = open(\"agenda.txt\")",
+        "f = open(\"agenda.txt\", \"w\")",
+        "f = read(\"agenda.txt\")",
+        "f = \"agenda.txt\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-line-f5ca39",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"secret.txt\", \"w\")\nf.write(\"luna\\n\")\nf.close()\n___\ntext = f.read()\nf.close()\nprint(text.upper())",
+      "output": "LUNA",
+      "options": [
+        "f = open(\"secret.txt\")",
+        "f = open(\"secret.txt\", \"w\")",
+        "f = read(\"secret.txt\")",
+        "f = \"secret.txt\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-line-30a6f1",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "f = open(\"lista.txt\", \"w\")\nf.write(\"lapte\\npaine\\n\")\nf.close()\n___\ntext = f.read()\nf.close()\nprint(text.splitlines())",
+      "output": "['lapte', 'paine']",
+      "options": [
+        "f = open(\"lista.txt\")",
+        "f = open(\"lista.txt\", \"w\")",
+        "f = read(\"lista.txt\")",
+        "f = \"lista.txt\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-bad-25d5de",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "f = open(\"meniu.txt\", \"w\")\nf.write(\"orez\\nsupa\\nceai\\n\")\nf.close()\nf = open(\"meniu.txt\")\nlinii = f.readline().splitlines()\nf.close()\nprint(len(linii))\nprint(linii[0])",
+      "output": "3\norez",
+      "options": [
+        "linii = f.readline().splitlines()",
+        "f.close()",
+        "print(len(linii))",
+        "print(linii[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-bad-35812f",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "f = open(\"scoruri.txt\", \"w\")\nf.write(\"8\\n15\\n\")\nf.close()\nf = open(\"scoruri.txt\")\nlinii = f.readline().splitlines()\nf.close()\nprint(len(linii))\nprint(linii[0])",
+      "output": "2\n8",
+      "options": [
+        "linii = f.readline().splitlines()",
+        "f = open(\"scoruri.txt\")",
+        "f.close()",
+        "print(len(linii))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-bad-d177eb",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "f = open(\"planete.txt\", \"w\")\nf.write(\"Mercur\\nVenus\\nPamant\\nMarte\\n\")\nf.close()\nf = open(\"planete.txt\")\nlinii = f.readline().splitlines()\nf.close()\nprint(len(linii))\nprint(linii[0])",
+      "output": "4\nMercur",
+      "options": [
+        "linii = f.readline().splitlines()",
+        "f = open(\"planete.txt\")",
+        "f.close()",
+        "print(len(linii))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-b1ab9a",
+      "text": "Ce eroare oprește acest program?",
+      "code": "f = open(\"echipaj.txt\", \"w\")\nf.write(\"Ada\\nKai\\n\")\nf.close()\nf = open(\"lipsa.txt\")\nlinii = f.read().splitlines()\nf.close()\nprint(linii)",
+      "options": ["FileNotFoundError", "IndexError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-c33196",
+      "text": "Ce eroare oprește acest program?",
+      "code": "f = open(\"coduri.txt\", \"w\")\nf.write(\"4\\n9\\n\")\nf.close()\nf = open(\"coduri.txt\")\nlinii = f.read().splitlines()\nf.close()\nprint(linii[2])",
+      "options": ["IndexError", "FileNotFoundError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-528cf1",
+      "text": "Ce eroare oprește acest program?",
+      "code": "f = open(\"scoruri.txt\", \"w\")\nf.write(\"12\\n7\\n\")\nf.close()\nf = open(\"scoruri.txt\")\nlinii = f.read().splitlines()\nf.close()\nprint(linii[0] + 1)",
+      "options": ["TypeError", "FileNotFoundError", "IndexError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-b0e72e",
+      "text": "Ce eroare oprește acest program?",
+      "code": "f = open(\"setari.txt\", \"w\")\nf.write(\"sunet pornit\\n\")\nf.close()\nf = open(\"setari.txt\")\nlinii = f.read().splitlines()\nf.close()\nprint(int(linii[0]))",
+      "options": ["ValueError", "FileNotFoundError", "IndexError", "TypeError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-try-8a53da",
+      "text": "Ce afișează?",
+      "code": "f = open(\"notita.txt\", \"w\")\nf.write(\"luna\\n\")\nf.close()\ntry:\n    f = open(\"lipsa.txt\")\n    print(f.read().strip())\n    f.close()\nexcept FileNotFoundError:\n    print(\"nimic\")",
+      "options": ["nimic", "luna", "FileNotFoundError", "notita\nnimic"],
+      "answer": 0
+    },
+    {
+      "id": "rd-try-e01988",
+      "text": "Ce afișează?",
+      "code": "f = open(\"harta.txt\", \"w\")\nf.write(\"nord\\n\")\nf.close()\ntry:\n    f = open(\"harta.txt\")\n    print(f.read().strip())\n    f.close()\nexcept FileNotFoundError:\n    print(\"gol\")",
+      "options": ["nord", "nord\ngol", "gol", "FileNotFoundError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-which-e889b4",
+      "text": "Care program afișează asta?",
+      "output": "verde\nrosu",
+      "options": [
+        "f = open(\"culori.txt\", \"w\")\nf.write(\"verde\\nrosu\\nalbastru\\n\")\nf.close()\nf = open(\"culori.txt\")\nprint(f.readline().strip())\nprint(f.readline().strip())\nf.close()",
+        "f = open(\"culori.txt\", \"w\")\nf.write(\"verde\\nrosu\\nalbastru\\n\")\nf.close()\nf = open(\"culori.txt\")\nprint(f.read().strip())\nf.close()",
+        "f = open(\"culori.txt\", \"w\")\nf.write(\"verde\\nrosu\\nalbastru\\n\")\nf.close()\nf = open(\"culori.txt\")\nline = f.readline().strip()\nprint(line)\nprint(line)\nf.close()",
+        "f = open(\"culori.txt\", \"w\")\nf.write(\"verde\\nrosu\\nalbastru\\n\")\nf.close()\nf = open(\"culori.txt\")\nprint(f.read().splitlines()[:2])\nf.close()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-which-2e436c",
+      "text": "Care program afișează asta?",
+      "output": "masa\nlansare",
+      "options": [
+        "f = open(\"pasi.txt\", \"w\")\nf.write(\"masa\\nlansare\\ntrezire\\n\")\nf.close()\nf = open(\"pasi.txt\")\nprint(f.readline().strip())\nprint(f.readline().strip())\nf.close()",
+        "f = open(\"pasi.txt\", \"w\")\nf.write(\"masa\\nlansare\\ntrezire\\n\")\nf.close()\nf = open(\"pasi.txt\")\nprint(f.read().strip())\nf.close()",
+        "f = open(\"pasi.txt\", \"w\")\nf.write(\"masa\\nlansare\\ntrezire\\n\")\nf.close()\nf = open(\"pasi.txt\")\nline = f.readline().strip()\nprint(line)\nprint(line)\nf.close()",
+        "f = open(\"pasi.txt\", \"w\")\nf.write(\"masa\\nlansare\\ntrezire\\n\")\nf.close()\nf = open(\"pasi.txt\")\nprint(f.read().splitlines()[:2])\nf.close()"
+      ],
+      "answer": 0
+    }
+  ]
+}

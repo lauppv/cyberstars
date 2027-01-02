@@ -47,6 +47,7 @@ const ERROR_FROM: Record<string, string> = {
   SyntaxError: 'default-params',
   ValueError: 'try-except',
   ZeroDivisionError: 'try-except',
+  FileNotFoundError: 'read-file',
 };
 // Of a planet's hand-written questions, how many may have the right option as
 // the longest of the four, and as the shortest: about what chance gives, so

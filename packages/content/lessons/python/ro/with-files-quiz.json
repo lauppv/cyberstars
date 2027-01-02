@@ -1,0 +1,295 @@
+{
+  "questions": [
+    {
+      "id": "wi-why",
+      "text": "Ce face `with` pentru un fișier?",
+      "options": [
+        "Îl închide la finalul blocului",
+        "Îl face mai mic pe disc, ca să ocupe mai puțin loc",
+        "Face o copie a lui",
+        "Îl deschide a doua oară"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-line",
+      "text": "Care linie deschide un fișier pentru scriere așa cum fac programatorii Python?",
+      "options": [
+        "with f = open(\"jurnal.txt\", \"w\"):",
+        "open(\"jurnal.txt\", \"w\") with f:",
+        "as f open(\"jurnal.txt\", \"w\"):",
+        "with open(\"jurnal.txt\", \"w\") as f:"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wi-when",
+      "text": "Când se închide fișierul?",
+      "code": "with open(\"jurnal.txt\", \"w\") as f:\n    f.write(\"pornire\\n\")\n    f.write(\"oprire\\n\")\nprint(\"ok\")",
+      "options": [
+        "După liniile indentate",
+        "Când se termină tot programul",
+        "După prima scriere",
+        "Când apelăm noi f.close() după bloc"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-after",
+      "text": "Ce se întâmplă la ultima linie?",
+      "code": "with open(\"echipaj.txt\", \"w\") as f:\n    f.write(\"Ada\\n\")\nf.write(\"Alan\\n\")",
+      "options": [
+        "Linia e adăugată în fișier",
+        "ValueError",
+        "Fișierul e deschis din nou",
+        "Fișierul e golit"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wi-error-inside",
+      "text": "O eroare oprește programul la mijlocul unui bloc `with`. Ce se întâmplă cu fișierul?",
+      "options": ["Rămâne deschis", "E șters de pe disc", "Revine la ce era înainte", "E închis"],
+      "answer": 3
+    },
+    {
+      "id": "wi-two",
+      "text": "Cum deschidem două fișiere într-un singur `with`?",
+      "options": [
+        "Cu un plus între ele",
+        "Cu două puncte puse de două ori la final",
+        "Cu o virgulă între ele",
+        "Nu se poate"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "wi-as",
+      "text": "Ce e `f` în `with open(\"jurnal.txt\") as f:`?",
+      "options": [
+        "Un nume pentru fișierul deschis",
+        "Textul din fișier",
+        "Numele fișierului de pe disc",
+        "Un cuvânt cerut de Python, mereu același"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wi-forget",
+      "text": "Ce poate merge prost cu `open()` și `.close()`, dar nu cu `with`?",
+      "options": [
+        "Fișierul primește alt nume",
+        "O eroare vine înainte de .close() și fișierul rămâne deschis",
+        "Liniile sunt scrise invers",
+        "Numerele sunt salvate ca niște cuvinte"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wi-saved",
+      "text": "A doua scriere dă eroare. Ce e în fișier?",
+      "code": "try:\n    with open(\"echipaj.txt\", \"w\") as f:\n        f.write(\"Ada\\n\")\n        f.write(42)\nexcept TypeError:\n    pass\nwith open(\"echipaj.txt\") as f:\n    print(repr(f.read()))",
+      "options": ["''", "'Ada\\n42'", "'Ada\\n'", "'42'"],
+      "answer": 2
+    },
+    {
+      "id": "wi-mode",
+      "text": "Deschidem un fișier de două ori: întâi ca să-l scriem, apoi ca să-l citim. De ce are nevoie al doilea `with`?",
+      "options": [
+        "De nume și de \"w\"",
+        "Doar de numele fișierului",
+        "De nume și de \"a\"",
+        "De nume și de text"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wi-indent",
+      "text": "Care linii pot folosi fișierul deschis?",
+      "options": [
+        "Toate liniile de după with",
+        "Doar linia de imediat după with",
+        "Liniile dinainte de with",
+        "Cele indentate sub with"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "wi-variable",
+      "text": "Citim textul în bloc. Mai putem folosi `text` după el?",
+      "code": "with open(\"jurnal.txt\") as f:\n    text = f.read()\nprint(text)",
+      "options": [
+        "Nu, text a dispărut",
+        "Doar dacă deschidem din nou fișierul",
+        "Da, doar fișierul e închis",
+        "Da, dar text e acum un string gol"
+      ],
+      "answer": 2
+    }
+  ],
+  "templates": [
+    {
+      "id": "wi-loop",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    for x in [{{x}}]:\n        f.write(str(x {{o}}) + \"\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read().splitlines())",
+      "values": [
+        { "n": "preturi", "x": "5, 8", "o": "* 2" },
+        { "n": "varste", "x": "10, 11, 12", "o": "+ 1" },
+        { "n": "temperaturi", "x": "30, 25", "o": "- 5" },
+        { "n": "niveluri", "x": "2, 3", "o": "* 10" }
+      ],
+      "mistakes": [
+        ["x {{o}}", "x"],
+        [" + \"\\n\"", ""],
+        ["f.read()", "f.readline()"]
+      ]
+    },
+    {
+      "id": "wi-copy",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as sursa, open(\"rezultate.txt\", \"w\") as destinatie:\n    for linie in sursa.read().splitlines():\n        destinatie.write(str(int(linie) + {{k}}) + \"\\n\")\nwith open(\"rezultate.txt\") as f:\n    print(f.read().splitlines())",
+      "values": [
+        { "n": "numere", "t": "4\\n9\\n", "k": 3 },
+        { "n": "scoruri", "t": "10\\n20\\n", "k": 5 },
+        { "n": "preturi", "t": "7\\n1\\n", "k": 2 }
+      ],
+      "mistakes": [
+        ["int(linie) + {{k}}", "int(linie)"],
+        ["str(int(linie) + {{k}})", "linie + \"{{k}}\""],
+        ["{{k}}) + \"\\n\"", "{{k}})"]
+      ]
+    },
+    {
+      "id": "wi-error",
+      "kind": "which-error",
+      "text": "Ce eroare oprește acest program?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\n{{l}}\nprint(\"ok\")",
+      "values": [
+        { "n": "jurnal", "t": "pornire\\n", "l": "f.write(\"oprire\\n\")" },
+        {
+          "n": "meniu",
+          "t": "supa\\n",
+          "l": "with open(\"meniu.txt\", \"a\") as f:\n    f.write(12)"
+        },
+        {
+          "n": "echipaj",
+          "t": "Ada\\n",
+          "l": "with open(\"lipsa.txt\") as f:\n    print(f.read())"
+        },
+        {
+          "n": "notita",
+          "t": "luna\\n",
+          "l": "with open(\"notita.txt\") as carte:\n    print(notite.read())"
+        }
+      ],
+      "wrong": ["ValueError", "TypeError", "FileNotFoundError", "NameError", "IndexError"]
+    },
+    {
+      "id": "wi-gap-line",
+      "kind": "missing-line",
+      "text": "Ce linie pui în locul liber ca programul să afișeze asta?",
+      "code": "___\n    f.write(\"{{a}}\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read())",
+      "values": [
+        { "n": "culori", "a": "verde" },
+        { "n": "pasi", "a": "lansare" },
+        { "n": "planete", "a": "Marte" }
+      ],
+      "answer": "with open(\"{{n}}.txt\", \"w\") as f:",
+      "wrong": [
+        "with open(\"{{n}}.txt\") as f:",
+        "with open(\"{{n}}.txt\", \"w\"):",
+        "f = open(\"{{n}}.txt\", \"w\"):"
+      ]
+    },
+    {
+      "id": "wi-gap",
+      "kind": "missing-value",
+      "text": "Ce pui în locul liber ca programul să afișeze asta?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{t}}\")\nwith open(\"{{n}}.txt\") as ___:\n    print({{v}}.{{m}})",
+      "values": [
+        {
+          "n": "meniu",
+          "t": "orez\\nceai\\n",
+          "v": "lines",
+          "m": "read().splitlines()",
+          "w": "read"
+        },
+        { "n": "agenda", "t": "luna\\n", "v": "notite", "m": "read().strip()", "w": "agenda" },
+        {
+          "n": "camere",
+          "t": "laborator\\nsala\\n",
+          "v": "sursa",
+          "m": "readline().strip()",
+          "w": "camere"
+        }
+      ],
+      "answer": "{{v}}",
+      "wrong": ["f", "{{w}}", "text"]
+    },
+    {
+      "id": "wi-bad",
+      "kind": "wrong-line",
+      "text": "Care linie împiedică programul să afișeze asta?",
+      "code": "{{v}} = [{{x}}]\nwith open(\"{{n}}.txt\", \"w\") as f:\n    for produs in {{v}}:\n        f.write(produs + \"\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(len(f.read().splitlines()))\nprint({{v}})",
+      "values": [
+        { "v": "nume", "x": "\"Ada\", \"Kai\"", "n": "echipaj" },
+        { "v": "culori", "x": "\"rosu\", \"albastru\", \"verde\"", "n": "notite" },
+        { "v": "camere", "x": "\"sala\", \"laborator\"", "n": "jurnal" }
+      ],
+      "bug": ["produs + \"\\n\"", "produs"]
+    },
+    {
+      "id": "wi-half",
+      "kind": "prints",
+      "text": "Ce afișează?",
+      "code": "try:\n    with open(\"{{n}}.txt\", \"w\") as f:\n        f.write(\"{{a}}\\n\")\n        f.write({{x}})\n        f.write(\"{{b}}\\n\")\nexcept TypeError:\n    print(\"oprit\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read())",
+      "values": [
+        { "n": "meniu", "a": "supa", "b": "ceai", "x": 12 },
+        { "n": "jurnal", "a": "trezire", "b": "lansare", "x": 7 },
+        { "n": "planete", "a": "Venus", "b": "Marte", "x": 3 }
+      ],
+      "mistakes": [
+        ["f.write({{x}})", "f.write(\"{{x}}\\n\")"],
+        ["f.write(\"{{a}}\\n\")\n", "f.write(\"\")\n"],
+        [
+          "f.write({{x}})\n        f.write(\"{{b}}\\n\")",
+          "f.write(\"{{b}}\\n\")\n        f.write({{x}})"
+        ]
+      ]
+    },
+    {
+      "id": "wi-which",
+      "kind": "which-program",
+      "text": "Care program afișează asta?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{a}}\\n\")\nwith open(\"{{n}}.txt\", \"a\") as f:\n    f.write(\"{{b}}\\n\")\nwith open(\"{{n}}.txt\") as f:\n    print(f.read())",
+      "values": [
+        { "n": "culori", "a": "albastru", "b": "rosu" },
+        { "n": "scoruri", "a": "40", "b": "55" },
+        { "n": "notita", "a": "stea", "b": "luna" }
+      ],
+      "mistakes": [
+        ["\"a\") as f", "\"w\") as f"],
+        ["{{a}}\\n", "{{a}}"],
+        ["\"a\") as f:\n    f", "\"a\") as f:\n    pass\nf"]
+      ]
+    },
+    {
+      "id": "wi-holds",
+      "kind": "holds",
+      "text": "Ce conține `text` la final?",
+      "code": "with open(\"{{n}}.txt\", \"w\") as f:\n    f.write(\"{{a}}\\n\")\n    f.write(\"{{b}}\\n\")\nwith open(\"{{n}}.txt\") as f:\n    text = f.{{m}}",
+      "values": [
+        { "n": "echipaj", "a": "Mia", "b": "Ken", "m": "read()", "o": "readline()" },
+        { "n": "pasi", "a": "pornire", "b": "oprire", "m": "readline()", "o": "read()" }
+      ],
+      "variable": "text",
+      "mistakes": [
+        ["f.{{m}}", "f.{{o}}"],
+        ["f.{{m}}", "f.{{m}}.strip()"],
+        ["f.{{m}}", "f.{{m}}.splitlines()"]
+      ]
+    }
+  ]
+}

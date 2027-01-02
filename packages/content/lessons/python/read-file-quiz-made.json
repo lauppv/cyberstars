@@ -1,0 +1,255 @@
+{
+  "note": "Made by npm run make:quiz from the templates in read-file-quiz.json; don't edit it by hand.",
+  "questions": [
+    {
+      "id": "rd-list-a7e799",
+      "text": "What is in `names` at the end?",
+      "code": "f = open(\"planets.txt\", \"w\")\nf.write(\"Mars\\nVenus\\n\")\nf.close()\nf = open(\"planets.txt\")\nnames = f.read().splitlines()\nf.close()",
+      "options": ["['Mars', 'Venus']", "['Mars', 'Venus', '']", "'Mars\\nVenus\\n'", "['Mars']"],
+      "answer": 0
+    },
+    {
+      "id": "rd-list-db10dd",
+      "text": "What is in `lines` at the end?",
+      "code": "f = open(\"scores.txt\", \"w\")\nf.write(\"12\\n7\\n30\\n\")\nf.close()\nf = open(\"scores.txt\")\nlines = f.read().splitlines()\nf.close()",
+      "options": ["['12', '7', '30']", "['12', '7', '30', '']", "'12\\n7\\n30\\n'", "['12']"],
+      "answer": 0
+    },
+    {
+      "id": "rd-list-6faf48",
+      "text": "What is in `lines` at the end?",
+      "code": "f = open(\"menu.txt\", \"w\")\nf.write(\"soup\\nrice\\n\")\nf.close()\nf = open(\"menu.txt\")\nlines = f.read().splitlines()\nf.close()",
+      "options": ["['soup', 'rice']", "['soup', 'rice', '']", "'soup\\nrice\\n'", "['soup']"],
+      "answer": 0
+    },
+    {
+      "id": "rd-list-54deb4",
+      "text": "What is in `names` at the end?",
+      "code": "f = open(\"crew.txt\", \"w\")\nf.write(\"Ada\\nAlan\\nMia\\n\")\nf.close()\nf = open(\"crew.txt\")\nnames = f.read().splitlines()\nf.close()",
+      "options": [
+        "['Ada', 'Alan', 'Mia']",
+        "['Ada', 'Alan', 'Mia', '']",
+        "'Ada\\nAlan\\nMia\\n'",
+        "['Ada']"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-last-41e800",
+      "text": "What does this print?",
+      "code": "f = open(\"colors.txt\", \"w\")\nf.write(\"red\\ngreen\\nblue\\n\")\nf.close()\nf = open(\"colors.txt\")\ncolors = f.read().splitlines()\nf.close()\nprint(len(colors), colors[-1])",
+      "options": ["3 blue", "3 red", "4 blue", "1 redgreenblue"],
+      "answer": 0
+    },
+    {
+      "id": "rd-last-35a156",
+      "text": "What does this print?",
+      "code": "f = open(\"steps.txt\", \"w\")\nf.write(\"wake\\neat\\nlaunch\\n\")\nf.close()\nf = open(\"steps.txt\")\nsteps = f.read().splitlines()\nf.close()\nprint(len(steps), steps[1])",
+      "options": ["3 eat", "3 launch", "4 eat", "eat 3"],
+      "answer": 0
+    },
+    {
+      "id": "rd-last-81c221",
+      "text": "What does this print?",
+      "code": "f = open(\"rooms.txt\", \"w\")\nf.write(\"lab\\ngym\\n\")\nf.close()\nf = open(\"rooms.txt\")\nrooms = f.read().splitlines()\nf.close()\nprint(len(rooms), rooms[0])",
+      "options": ["2 lab", "2 gym", "3 lab", "1 labgym"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-a0e399",
+      "text": "What does this print?",
+      "code": "f = open(\"planets.txt\", \"w\")\nf.write(\"Venus\\nMars\\nEarth\\n\")\nf.close()\nf = open(\"planets.txt\")\nfirst = f.readline().strip()\nsecond = f.readline().strip()\nf.close()\nprint(second, first)",
+      "options": ["Mars Venus", "Venus Mars", "Venus Venus", "Mars Earth"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-f03de6",
+      "text": "What does this print?",
+      "code": "f = open(\"menu.txt\", \"w\")\nf.write(\"tea\\nbread\\nmilk\\n\")\nf.close()\nf = open(\"menu.txt\")\nfirst = f.readline().strip()\nsecond = f.readline().strip()\nf.close()\nprint(second)",
+      "options": ["bread", "tea", "teabread", "tea bread milk"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-da10eb",
+      "text": "What does this print?",
+      "code": "f = open(\"codes.txt\", \"w\")\nf.write(\"40\\n50\\n60\\n\")\nf.close()\nf = open(\"codes.txt\")\nfirst = f.readline().strip()\nsecond = f.readline().strip()\nf.close()\nprint(int(first) + int(second))",
+      "options": ["90", "4050", "150", "80"],
+      "answer": 0
+    },
+    {
+      "id": "rd-two-984227",
+      "text": "What does this print?",
+      "code": "f = open(\"log.txt\", \"w\")\nf.write(\"stop\\nstart\\nsave\\n\")\nf.close()\nf = open(\"log.txt\")\nfirst = f.readline().strip()\nsecond = f.readline().strip()\nf.close()\nprint(first, second)",
+      "options": ["stop start", "start stop", "stop stop", "stop start save"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-582db4",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "f = open(\"note.txt\", \"w\")\nf.write(\"moon\\nstar\\n\")\nf.close()\nf = open(\"note.txt\")\nresult = f.___\nf.close()\nprint(repr(result))",
+      "output": "'moon\\nstar\\n'",
+      "options": ["read()", "readline()", "read().splitlines()", "read().strip()"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-6e3402",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "f = open(\"crew.txt\", \"w\")\nf.write(\"Ken\\nAda\\n\")\nf.close()\nf = open(\"crew.txt\")\nresult = f.___\nf.close()\nprint(repr(result))",
+      "output": "['Ken', 'Ada']",
+      "options": ["read().splitlines()", "read()", "readline()", "read().strip()"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-89da04",
+      "text": "What goes in the gap so the program prints this?",
+      "code": "f = open(\"rooms.txt\", \"w\")\nf.write(\"dock\\nlab\\n\")\nf.close()\nf = open(\"rooms.txt\")\nresult = f.___\nf.close()\nprint(repr(result))",
+      "output": "'dock\\n'",
+      "options": ["readline()", "read()", "readline().strip()", "read().splitlines()"],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-line-ff092d",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "f = open(\"diary.txt\", \"w\")\nf.write(\"blue sky\\n\")\nf.close()\n___\ntext = f.read()\nf.close()\nprint(text.strip())",
+      "output": "blue sky",
+      "options": [
+        "f = open(\"diary.txt\")",
+        "f = open(\"diary.txt\", \"w\")",
+        "f = read(\"diary.txt\")",
+        "f = \"diary.txt\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-line-f5ca39",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "f = open(\"secret.txt\", \"w\")\nf.write(\"moon\\n\")\nf.close()\n___\ntext = f.read()\nf.close()\nprint(text.upper())",
+      "output": "MOON",
+      "options": [
+        "f = open(\"secret.txt\")",
+        "f = open(\"secret.txt\", \"w\")",
+        "f = read(\"secret.txt\")",
+        "f = \"secret.txt\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-gap-line-30a6f1",
+      "text": "Which line goes in the gap so the program prints this?",
+      "code": "f = open(\"list.txt\", \"w\")\nf.write(\"milk\\nbread\\n\")\nf.close()\n___\ntext = f.read()\nf.close()\nprint(text.splitlines())",
+      "output": "['milk', 'bread']",
+      "options": [
+        "f = open(\"list.txt\")",
+        "f = open(\"list.txt\", \"w\")",
+        "f = read(\"list.txt\")",
+        "f = \"list.txt\""
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-bad-25d5de",
+      "text": "Which line stops this program from printing this?",
+      "code": "f = open(\"menu.txt\", \"w\")\nf.write(\"rice\\nsoup\\ntea\\n\")\nf.close()\nf = open(\"menu.txt\")\nlines = f.readline().splitlines()\nf.close()\nprint(len(lines))\nprint(lines[0])",
+      "output": "3\nrice",
+      "options": [
+        "lines = f.readline().splitlines()",
+        "f.close()",
+        "print(len(lines))",
+        "print(lines[0])"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-bad-35812f",
+      "text": "Which line stops this program from printing this?",
+      "code": "f = open(\"scores.txt\", \"w\")\nf.write(\"8\\n15\\n\")\nf.close()\nf = open(\"scores.txt\")\nlines = f.readline().splitlines()\nf.close()\nprint(len(lines))\nprint(lines[0])",
+      "output": "2\n8",
+      "options": [
+        "lines = f.readline().splitlines()",
+        "f = open(\"scores.txt\")",
+        "f.close()",
+        "print(len(lines))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-bad-d177eb",
+      "text": "Which line stops this program from printing this?",
+      "code": "f = open(\"planets.txt\", \"w\")\nf.write(\"Mercury\\nVenus\\nEarth\\nMars\\n\")\nf.close()\nf = open(\"planets.txt\")\nlines = f.readline().splitlines()\nf.close()\nprint(len(lines))\nprint(lines[0])",
+      "output": "4\nMercury",
+      "options": [
+        "lines = f.readline().splitlines()",
+        "f = open(\"planets.txt\")",
+        "f.close()",
+        "print(len(lines))"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-b1ab9a",
+      "text": "Which error stops this program?",
+      "code": "f = open(\"crew.txt\", \"w\")\nf.write(\"Ada\\nKai\\n\")\nf.close()\nf = open(\"missing.txt\")\nlines = f.read().splitlines()\nf.close()\nprint(lines)",
+      "options": ["FileNotFoundError", "IndexError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-c33196",
+      "text": "Which error stops this program?",
+      "code": "f = open(\"codes.txt\", \"w\")\nf.write(\"4\\n9\\n\")\nf.close()\nf = open(\"codes.txt\")\nlines = f.read().splitlines()\nf.close()\nprint(lines[2])",
+      "options": ["IndexError", "FileNotFoundError", "TypeError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-528cf1",
+      "text": "Which error stops this program?",
+      "code": "f = open(\"scores.txt\", \"w\")\nf.write(\"12\\n7\\n\")\nf.close()\nf = open(\"scores.txt\")\nlines = f.read().splitlines()\nf.close()\nprint(lines[0] + 1)",
+      "options": ["TypeError", "FileNotFoundError", "IndexError", "ValueError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-error-b0e72e",
+      "text": "Which error stops this program?",
+      "code": "f = open(\"settings.txt\", \"w\")\nf.write(\"sound on\\n\")\nf.close()\nf = open(\"settings.txt\")\nlines = f.read().splitlines()\nf.close()\nprint(int(lines[0]))",
+      "options": ["ValueError", "FileNotFoundError", "IndexError", "TypeError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-try-8a53da",
+      "text": "What does this print?",
+      "code": "f = open(\"note.txt\", \"w\")\nf.write(\"moon\\n\")\nf.close()\ntry:\n    f = open(\"missing.txt\")\n    print(f.read().strip())\n    f.close()\nexcept FileNotFoundError:\n    print(\"nothing\")",
+      "options": ["nothing", "moon", "FileNotFoundError", "note\nnothing"],
+      "answer": 0
+    },
+    {
+      "id": "rd-try-e01988",
+      "text": "What does this print?",
+      "code": "f = open(\"map.txt\", \"w\")\nf.write(\"north\\n\")\nf.close()\ntry:\n    f = open(\"map.txt\")\n    print(f.read().strip())\n    f.close()\nexcept FileNotFoundError:\n    print(\"empty\")",
+      "options": ["north", "north\nempty", "empty", "FileNotFoundError"],
+      "answer": 0
+    },
+    {
+      "id": "rd-which-e889b4",
+      "text": "Which program shows this?",
+      "output": "green\nred",
+      "options": [
+        "f = open(\"colors.txt\", \"w\")\nf.write(\"green\\nred\\nblue\\n\")\nf.close()\nf = open(\"colors.txt\")\nprint(f.readline().strip())\nprint(f.readline().strip())\nf.close()",
+        "f = open(\"colors.txt\", \"w\")\nf.write(\"green\\nred\\nblue\\n\")\nf.close()\nf = open(\"colors.txt\")\nprint(f.read().strip())\nf.close()",
+        "f = open(\"colors.txt\", \"w\")\nf.write(\"green\\nred\\nblue\\n\")\nf.close()\nf = open(\"colors.txt\")\nline = f.readline().strip()\nprint(line)\nprint(line)\nf.close()",
+        "f = open(\"colors.txt\", \"w\")\nf.write(\"green\\nred\\nblue\\n\")\nf.close()\nf = open(\"colors.txt\")\nprint(f.read().splitlines()[:2])\nf.close()"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "rd-which-2e436c",
+      "text": "Which program shows this?",
+      "output": "eat\nlaunch",
+      "options": [
+        "f = open(\"steps.txt\", \"w\")\nf.write(\"eat\\nlaunch\\nwake\\n\")\nf.close()\nf = open(\"steps.txt\")\nprint(f.readline().strip())\nprint(f.readline().strip())\nf.close()",
+        "f = open(\"steps.txt\", \"w\")\nf.write(\"eat\\nlaunch\\nwake\\n\")\nf.close()\nf = open(\"steps.txt\")\nprint(f.read().strip())\nf.close()",
+        "f = open(\"steps.txt\", \"w\")\nf.write(\"eat\\nlaunch\\nwake\\n\")\nf.close()\nf = open(\"steps.txt\")\nline = f.readline().strip()\nprint(line)\nprint(line)\nf.close()",
+        "f = open(\"steps.txt\", \"w\")\nf.write(\"eat\\nlaunch\\nwake\\n\")\nf.close()\nf = open(\"steps.txt\")\nprint(f.read().splitlines()[:2])\nf.close()"
+      ],
+      "answer": 0
+    }
+  ]
+}
