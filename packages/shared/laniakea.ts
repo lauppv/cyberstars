@@ -97,6 +97,14 @@ export const QUIZ_IDLE_MS = 30 * 60 * 1000;
 // planet whose last recap is passed is the student's for good.
 export const RECAP_DAYS: readonly number[] = [1, 2, 4, 8, 16, 32, 64];
 
+// The recap is one mixed test over the planets ready to grow: RECAP_QUESTIONS
+// from each of at most RECAP_PLANETS planets, the ones ready longest first.
+// A planet grows when every question about it is answered right; otherwise it
+// stays ready, with nothing lost and no wait. Every question is asked: a recap
+// has no failing.
+export const RECAP_PLANETS = 5;
+export const RECAP_QUESTIONS = 2;
+
 // A planet's level counts the tests that moved it: 0 not conquered yet, 1 just
 // conquered, FOREVER_LEVEL once every recap is passed.
 export const FOREVER_LEVEL = RECAP_DAYS.length + 1;
@@ -188,4 +196,29 @@ export interface QuizAnswerResult extends QuizAnswer {
   // moved it up.
   planet: LaniakeaPlanet | null;
   leveledUp: boolean;
+}
+
+// A question of the recap, with the planet it is about.
+export type RecapQuestion = QuizQuestion & { planet: string };
+
+export interface RecapView {
+  // Names this test, so an answer meant for an earlier one is told apart.
+  key: string;
+  // The planets in the test, in the order they were picked, and those of them
+  // that have grown in it so far.
+  planets: string[];
+  grown: string[];
+  questions: RecapQuestion[];
+  // The questions answered so far, in order: a recap opened again picks up
+  // where it was.
+  answers: QuizAnswer[];
+}
+
+export interface RecapAnswerResult extends QuizAnswer {
+  // Done after the last question.
+  status: 'active' | 'done';
+  // Once the last question about its planet is answered, the planet as it now
+  // stands, and whether it grew.
+  planet: LaniakeaPlanet | null;
+  grew: boolean;
 }
