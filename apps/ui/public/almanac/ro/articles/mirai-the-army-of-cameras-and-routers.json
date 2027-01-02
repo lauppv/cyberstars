@@ -1,0 +1,17 @@
+{
+  "slug": "mirai-the-army-of-cameras-and-routers",
+  "cat": "security",
+  "year": "2016",
+  "title": "Mirai: când camerele au devenit o armată",
+  "excerpt": "În 2016, un program a pus stăpânire pe camere și routere care aveau încă parole simple din fabrică.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/mirai-cameras.webp",
+    "alt": "Camere de rețea și un aparat de înregistrare video, exemple de aparate de felul celor căutate de Mirai",
+    "credit": "Petr Novák, Wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:IPCorder_NVR_with_cameras.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fullText": "Gândește-te la o cameră care păzește o ușă, la un aparat care înregistrează video sau la routerul de acasă. Fiecare dintre ele este un mic calculator. În 2016, un program numit Mirai a arătat ce se poate întâmpla când nimeni nu are grijă de ele.\n\nMulte asemenea aparate vin din fabrică cu un nume de utilizator și o parolă simple, care se găsesc ușor. Mulți proprietari nu le schimbă niciodată. Mirai căuta pe internet astfel de aparate. Încerca o listă scurtă, de vreo 60 de nume și parole des folosite. Când una se potrivea, Mirai se instala. Apoi noul aparat căuta și el altele.\n\nAparatele infectate formau un botnet, adică un grup de calculatoare care ascultă în secret de altcineva. La comandă, toate trimiteau un potop de trafic fără rost către aceeași țintă. Ținta nu mai putea răspunde vizitatorilor adevărați. Așa ceva se numește atac DDoS.\n\nÎn septembrie 2016, un asemenea atac a lovit site-ul de știri despre securitate al jurnalistului Brian Krebs. A fost unul dintre cele mai mari văzute vreodată, peste 600 de gigabiți în fiecare secundă. A fost atacată și OVH, o firmă franceză care găzduiește site-uri.\n\nLa scurt timp după aceea, codul lui Mirai a fost publicat pe internet. Acum și alții își puteau face propriile armate. Pe 21 octombrie 2016, un atac cu Mirai a lovit Dyn. Dyn era o firmă care ajuta browserele să găsească adresele site-urilor. Cât a avut necazuri, mulți oameni n-au putut intra pe site-uri precum Twitter, Netflix și Reddit.\n\nLa apogeu, Mirai avea cam 600.000 de aparate. Multe dintre atacurile lui au țintit servere ale jocului Minecraft.\n\nCine l-a făcut? Trei tineri din Statele Unite, de 20 și 21 de ani. În decembrie 2017 și-au recunoscut faptele. În septembrie 2018, un judecător nu i-a trimis la închisoare. Au primit cinci ani de probațiune, adică legea le urmărește purtarea. Au mai primit 2.500 de ore de muncă în folosul comunității. Motivul: ajutaseră FBI în alte anchete.\n\nCum îți aperi aparatele? Schimbă parola cu care au venit. Instalează actualizările când le oferă producătorul. O cameră nu este doar o cameră. Este un calculator legat la internet și are nevoie de un lacăt bun."
+}

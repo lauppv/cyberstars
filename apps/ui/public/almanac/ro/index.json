@@ -2338,5 +2338,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "focus": "53% 35%"
     }
+  },
+  {
+    "slug": "mirai-the-army-of-cameras-and-routers",
+    "cat": "security",
+    "year": "2016",
+    "title": "Mirai: când camerele au devenit o armată",
+    "excerpt": "În 2016, un program a pus stăpânire pe camere și routere care aveau încă parole simple din fabrică.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/mirai-cameras.webp",
+      "alt": "Camere de rețea și un aparat de înregistrare video, exemple de aparate de felul celor căutate de Mirai",
+      "credit": "Petr Novák, Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:IPCorder_NVR_with_cameras.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]

@@ -2338,5 +2338,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
       "focus": "53% 35%"
     }
+  },
+  {
+    "slug": "mirai-the-army-of-cameras-and-routers",
+    "cat": "security",
+    "year": "2016",
+    "title": "Mirai: when cameras became an army",
+    "excerpt": "In 2016, a program took over cameras and routers that still had simple factory passwords.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/mirai-cameras.webp",
+      "alt": "Network cameras and a video recorder, examples of the kinds of devices that Mirai looked for",
+      "credit": "Petr Novák, Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:IPCorder_NVR_with_cameras.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
   }
 ]

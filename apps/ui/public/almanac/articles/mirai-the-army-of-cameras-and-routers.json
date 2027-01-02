@@ -1,0 +1,17 @@
+{
+  "slug": "mirai-the-army-of-cameras-and-routers",
+  "cat": "security",
+  "year": "2016",
+  "title": "Mirai: when cameras became an army",
+  "excerpt": "In 2016, a program took over cameras and routers that still had simple factory passwords.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/mirai-cameras.webp",
+    "alt": "Network cameras and a video recorder, examples of the kinds of devices that Mirai looked for",
+    "credit": "Petr Novák, Wikipedia",
+    "source": "https://commons.wikimedia.org/wiki/File:IPCorder_NVR_with_cameras.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "fullText": "Think of a camera that watches a door, a box that records video, or a router at home. Each of them is a small computer. In 2016, a program called Mirai showed what can happen when nobody takes care of them.\n\nMany such devices come from the factory with a simple user name and password, and these are easy to find. Many owners never change them. Mirai searched the internet for such devices. It tried a short list of about 60 common names and passwords. When one worked, Mirai moved in. Then the new device searched for more.\n\nThe infected devices formed a botnet, a group of computers that secretly obey someone else. When an order came, they all sent a flood of useless traffic to one target. The target could not answer real visitors any more. This is called a DDoS attack.\n\nIn September 2016, such an attack hit the security news site of the journalist Brian Krebs. It was one of the biggest ever seen, more than 600 gigabits every second. OVH, a French company that hosts websites, was attacked too.\n\nSoon after that, Mirai's code was published on the internet. Now other people could build their own armies. On October 21, 2016, an attack with Mirai hit Dyn. Dyn was a company that helped browsers find the addresses of websites. While it was in trouble, many people could not reach sites like Twitter, Netflix and Reddit.\n\nAt its biggest, Mirai held about 600,000 devices. Many of its attacks were aimed at servers for the game Minecraft.\n\nWho made it? Three young men in the United States, 20 and 21 years old. In December 2017 they admitted their crimes. In September 2018 a judge did not send them to prison. They got five years of probation, so the law watches how they behave. They also got 2,500 hours of work for the community. The reason was that they had helped the FBI with other cases.\n\nHow can you protect your own devices? Change the password that came with them. Install updates when the maker offers them. A camera is not only a camera. It is a computer on the internet, and it needs a good lock."
+}
