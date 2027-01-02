@@ -1928,5 +1928,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 20%"
     }
+  },
+  {
+    "slug": "hedy-lamarr-and-the-patent-of-1942",
+    "cat": "legends",
+    "year": "1942",
+    "title": "Hedy Lamarr: the film star, her patent and the Wi-Fi story",
+    "excerpt": "A Hollywood star and a composer found a way to hide a radio signal. Did she invent Wi-Fi? Not quite.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/hedy-lamarr.webp",
+      "alt": "Hedy Lamarr in a big black hat, in a studio picture from 1941",
+      "credit": "Unknown",
+      "source": "https://commons.wikimedia.org/wiki/File:HedyLamarr1941.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "focus": "50% 30%"
+    }
   }
 ]

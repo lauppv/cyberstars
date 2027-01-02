@@ -1928,5 +1928,22 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 20%"
     }
+  },
+  {
+    "slug": "hedy-lamarr-and-the-patent-of-1942",
+    "cat": "legends",
+    "year": "1942",
+    "title": "Hedy Lamarr: vedeta de film, brevetul ei și povestea cu Wi-Fi",
+    "excerpt": "O vedetă de la Hollywood și un compozitor au găsit cum să ascundă un semnal radio. A inventat ea Wi-Fi? Nu chiar.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/hedy-lamarr.webp",
+      "alt": "Hedy Lamarr cu o pălărie mare neagră, într-o fotografie de studio din 1941",
+      "credit": "autor necunoscut",
+      "source": "https://commons.wikimedia.org/wiki/File:HedyLamarr1941.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "focus": "50% 30%"
+    }
   }
 ]
