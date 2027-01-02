@@ -1895,5 +1895,21 @@
       "license": "Domeniu public",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "grace-hopper-and-the-first-compiler",
+    "cat": "legends",
+    "year": "1952",
+    "title": "Grace Hopper: compilatorul pe care nimeni nu voia să-l încerce",
+    "excerpt": "A pus computerul să facă munca plictisitoare de a construi programe. La început, oamenii nu au crezut că se poate.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/grace-hopper.webp",
+      "alt": "Grace Hopper în uniforma marinei, în 1984, cu steagul american în spate",
+      "credit": "James S. Davis",
+      "source": "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered)_head_and_shoulders_crop.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 30%"
+    }
   }
 ]

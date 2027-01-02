@@ -1,0 +1,17 @@
+{
+  "slug": "grace-hopper-and-the-first-compiler",
+  "cat": "legends",
+  "year": "1952",
+  "title": "Grace Hopper: compilatorul pe care nimeni nu voia să-l încerce",
+  "excerpt": "A pus computerul să facă munca plictisitoare de a construi programe. La început, oamenii nu au crezut că se poate.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/grace-hopper.webp",
+    "alt": "Grace Hopper în uniforma marinei, în 1984, cu steagul american în spate",
+    "credit": "James S. Davis",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered)_head_and_shoulders_crop.jpg",
+    "license": "Domeniu public",
+    "focus": "50% 30%"
+  },
+  "fullText": "Pe la șapte ani, Grace Hopper voia să afle cum merge un ceas deșteptător. Așa că a desfăcut unul. Apoi încă unul, și încă unul. Mama ei a observat abia după câteva ceasuri.\n\nGrace s-a născut la New York în 1906. A studiat matematica și fizica la Vassar College. Mai târziu, la Universitatea Yale, a luat doctoratul, cel mai înalt titlu universitar. Apoi a predat matematica la Vassar. În Al Doilea Război Mondial a intrat în marina americană. Marina a trimis-o la Universitatea Harvard. Acolo a programat Mark I, una dintre primele mașini mari de calcul.\n\nPe atunci, multe programe aveau nevoie de aceleași bucăți mici. Programatorii le țineau în caiete și le copiau iar și iar.\n\nÎn 1949, Hopper a ajuns la firma care construia UNIVAC, unul dintre primele computere făcute pentru vânzare. Acolo a urmat o idee simplă. Un computer e foarte bun la copiat. Așa că să copieze el bucățile.\n\nÎn 1952 avea deja un program care făcea asta. Se numea A-0. Programatorul spunea de ce bucăți are nevoie. A-0 le lua de pe o bandă și le punea cap la cap. Hopper l-a numit compilator.\n\nOamenii nu s-au înghesuit să-l folosească. Hopper avea să spună mai târziu: „Aveam un compilator care mergea și nimeni nu voia să se atingă de el.” I se spunea că un computer știe doar să facă socoteli.\n\nO să citești poate că A-0 a fost primul compilator. Depinde ce înțelegi prin cuvântul ăsta. Azi, un compilator traduce codul scris de oameni în cod pe care îl poate executa computerul. A-0 era mai simplu. Semăna mai mult cu o singură parte din uneltele de azi, cea care leagă între ele bucățile unui program. Dar a fost un pas important, făcut devreme.\n\nApoi a vrut mai mult. Credea că programele pot folosi cuvinte din engleză, ca să le poată scrie mai mulți oameni. Echipa ei a făcut FLOW-MATIC, un limbaj pentru firme, cu astfel de cuvinte. El a devenit una dintre rădăcinile limbajului COBOL, care are povestea lui.\n\nÎn 1966, Hopper a ieșit din rezerva marinei, dar curând a fost chemată înapoi. Trebuia să stea șase luni. A plecat de tot abia în 1986. Avea 79 de ani și grad de contraamiral, unul foarte înalt. A murit în 1992. În 2016, Statele Unite i-au acordat Medalia Prezidențială a Libertății.\n\nEra și o profesoară vestită. O nanosecundă e a miliarda parte dintr-o secundă. Ca să arate cât de puțin înseamnă, le dădea oamenilor o bucată de sârmă de vreo 30 de centimetri. Mai departe de atât un semnal nu poate ajunge în acest timp. Dintr-odată, puteai ține o nanosecundă în mână."
+}

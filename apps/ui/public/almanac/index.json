@@ -1895,5 +1895,21 @@
       "license": "Public domain",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "grace-hopper-and-the-first-compiler",
+    "cat": "legends",
+    "year": "1952",
+    "title": "Grace Hopper: the compiler that nobody wanted to try",
+    "excerpt": "She let the computer do the boring work of building programs. At first, people did not believe it could.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/grace-hopper.webp",
+      "alt": "Grace Hopper in Navy uniform in 1984, with an American flag behind her",
+      "credit": "James S. Davis",
+      "source": "https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered)_head_and_shoulders_crop.jpg",
+      "license": "Public domain",
+      "focus": "50% 30%"
+    }
   }
 ]
