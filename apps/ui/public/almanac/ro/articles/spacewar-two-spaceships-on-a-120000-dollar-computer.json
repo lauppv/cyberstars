@@ -1,0 +1,18 @@
+{
+  "slug": "spacewar-two-spaceships-on-a-120000-dollar-computer",
+  "cat": "games",
+  "year": "1962",
+  "title": "Spacewar!: bătălie în spațiu pe un computer de 120.000 de dolari",
+  "excerpt": "În 1962, niște prieteni de la MIT au făcut o bătălie spațială în doi. Apoi au dat și altora codul.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/spacewar.webp",
+    "alt": "Spacewar! pe ecranul rotund al unui computer PDP-1, într-un muzeu din California, în 2007",
+    "credit": "Joi Ito",
+    "source": "https://commons.wikimedia.org/wiki/File:Spacewar!-PDP-1-20070512.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 45%"
+  },
+  "fullText": "În toamna lui 1961, la MIT, o universitate americană celebră, a ajuns un computer nou. Se numea PDP-1. Prețul lui era de 120.000 de dolari, dar MIT l-a primit cadou de la firma care îl făcea. Avea și ecran.\n\nSteve Russell, Martin Graetz și Wayne Wiitanen se gândeau deja la el. Ce program ar putea arăta de ce e în stare computerul ăsta? Îi inspirau cărțile SF cu bătălii în spațiu. Așa le-a venit ideea unui joc: două nave, doi jucători.\n\nMulte texte spun că jocul a fost făcut de studenți de la MIT. Asta e doar o parte din poveste. În grup erau și studenți, și oameni care aveau deja un job. Russell a scris cea mai mare parte din prima versiune. Lucrase înainte la MIT, iar acum era angajat la Harvard, altă universitate.\n\nNumai că Russell nu se apuca. Găsea mereu câte o scuză. Una era matematica: ca să miște navele avea nevoie de sinus și cosinus, și nu știa să le calculeze. Atunci Alan Kotok s-a dus la firma care făcuse computerul. S-a întors cu codul pe bandă de hârtie și l-a întrebat: „Acum ce scuză mai ai?”\n\nPână în februarie 1962 exista deja un prim joc. Cele două nave se puteau roti, puteau zbura și puteau trage.\n\nApoi prietenii l-au făcut și mai bun. În prima versiune, stelele erau doar puncte puse la întâmplare. Lui Peter Samson nu i-a plăcut, așa că a pus acolo stelele adevărate de pe cerul nopții. Dan Edwards a adăugat un soare în mijloc. El trăgea navele spre sine, iar dacă nu erai atent, cădeai în el. Graetz a adăugat hiperspațiul. Când erai în pericol, nava ta putea să dispară și să apară în alt loc. Unde anume, nu știai.\n\nLa început, jucătorii foloseau comutatoarele de pe computer. Nu era comod, și unul dintre ei vedea ecranul mai prost decât celălalt. Așa că prietenii au construit niște cutii mici cu comenzi.\n\nLa sfârșitul lui aprilie 1962, jocul era gata. În primăvară l-au văzut și vizitatorii de la MIT.\n\nSpacewar! nu a fost primul joc video. Tennis for Two, de exemplu, se juca în 1958 într-un laborator american. Dar Spacewar! a călătorit. Russell îi lăsa și pe alții să ia codul. Jocul a ajuns și la alte universități, iar programatorii de acolo și-au făcut propriile versiuni. Firma care producea PDP-1 îl folosea chiar ca să verifice computerele noi.\n\nS-au făcut doar puțin peste 50 de astfel de computere, deci nu puteau juca mulți oameni. Totuși, în 1971 jocul a inspirat Computer Space, un aparat care mergea cu monede.\n\nUn PDP-1 funcționează din nou, la Computer History Museum din California. Voluntarii îl arată și azi vizitatorilor. Și da, pe el rulează Spacewar!"
+}

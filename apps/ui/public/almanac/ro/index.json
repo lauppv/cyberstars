@@ -1472,5 +1472,22 @@
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
+  },
+  {
+    "slug": "spacewar-two-spaceships-on-a-120000-dollar-computer",
+    "cat": "games",
+    "year": "1962",
+    "title": "Spacewar!: bătălie în spațiu pe un computer de 120.000 de dolari",
+    "excerpt": "În 1962, niște prieteni de la MIT au făcut o bătălie spațială în doi. Apoi au dat și altora codul.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/spacewar.webp",
+      "alt": "Spacewar! pe ecranul rotund al unui computer PDP-1, într-un muzeu din California, în 2007",
+      "credit": "Joi Ito",
+      "source": "https://commons.wikimedia.org/wiki/File:Spacewar!-PDP-1-20070512.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 45%"
+    }
   }
 ]

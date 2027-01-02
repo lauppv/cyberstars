@@ -1472,5 +1472,22 @@
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
+  },
+  {
+    "slug": "spacewar-two-spaceships-on-a-120000-dollar-computer",
+    "cat": "games",
+    "year": "1962",
+    "title": "Spacewar!: a space battle on a computer worth 120,000 dollars",
+    "excerpt": "In 1962, friends around MIT made a space battle for two players. Then they shared the code.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/spacewar.webp",
+      "alt": "Spacewar! on the round screen of a PDP-1 computer, in a museum in California, in 2007",
+      "credit": "Joi Ito",
+      "source": "https://commons.wikimedia.org/wiki/File:Spacewar!-PDP-1-20070512.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 45%"
+    }
   }
 ]

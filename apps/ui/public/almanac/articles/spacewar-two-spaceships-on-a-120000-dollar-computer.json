@@ -1,0 +1,18 @@
+{
+  "slug": "spacewar-two-spaceships-on-a-120000-dollar-computer",
+  "cat": "games",
+  "year": "1962",
+  "title": "Spacewar!: a space battle on a computer worth 120,000 dollars",
+  "excerpt": "In 1962, friends around MIT made a space battle for two players. Then they shared the code.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/spacewar.webp",
+    "alt": "Spacewar! on the round screen of a PDP-1 computer, in a museum in California, in 2007",
+    "credit": "Joi Ito",
+    "source": "https://commons.wikimedia.org/wiki/File:Spacewar!-PDP-1-20070512.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 45%"
+  },
+  "fullText": "In the autumn of 1961, a new computer arrived at MIT, a famous American university. It was called the PDP-1. Its price was 120,000 dollars, but MIT got it as a gift from the company that made it. It also had a screen.\n\nSteve Russell, Martin Graetz and Wayne Wiitanen were already thinking about it. What program could show what this machine could do? They were inspired by science fiction books with battles in space. So they thought of a game: two spaceships, two players.\n\nMany texts say that MIT students made this game. That is only part of the story. The group had students, and also people with jobs. Russell wrote most of the first version. He had worked at MIT before, and now he had a job at Harvard, another university.\n\nBut Russell did not start. He kept finding excuses. One was mathematics. To move the ships, he needed sine and cosine, and he did not know how to write that part. So Alan Kotok went to the company that made the computer. He came back with the code on paper tape and asked: \"Now what's your excuse?\"\n\nBy February 1962, there was a first game. Its two ships could turn, fly and shoot.\n\nThen the friends made it better. In the first version, the stars were just random dots. Peter Samson did not like that, so he put the real stars of the night sky there. Dan Edwards added a sun in the middle. It pulled the ships, and a careless player fell into it. Graetz added hyperspace. In danger, your ship could disappear and come back in another place. You did not know where.\n\nAt first, the players used switches on the computer itself. That was not comfortable, and one of them could not see the screen as well as the other. So the friends built small boxes with the controls.\n\nBy the end of April 1962, the game was ready. That spring, visitors at MIT could see it.\n\nSpacewar! was not the first video game. Tennis for Two, for example, was played in 1958, in an American laboratory. But Spacewar! travelled. Russell let other people have the code. Other universities got the game, and programmers there made their own versions. The company that made the PDP-1 even used it to check new machines.\n\nOnly a little more than 50 of these computers were ever made, so not many people could play. Still, in 1971 the game inspired Computer Space, a machine that took coins.\n\nOne PDP-1 works again, at the Computer History Museum in California. Volunteers still show it to visitors. And yes, it runs Spacewar!"
+}
