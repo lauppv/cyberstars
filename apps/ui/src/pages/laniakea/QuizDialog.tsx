@@ -404,7 +404,13 @@ function Outcome({
       {forever && <Award size={36} className="lnk-gold mb-2" />}
       <h3 className={`m-0 text-[20px] font-bold ${forever ? 'lnk-gold' : ''}`}>{heading}</h3>
       <p className="mt-2 mb-0 text-[14px] leading-relaxed lnk-dim">{body}</p>
-      <p className="mt-3 mb-0 text-[12px] lnk-dim">{t('laniakea.quiz.score', { right, wrong })}</p>
+      <p className="mt-3 mb-0 text-[12px] lnk-dim">
+        {/* Each count is said on its own, since a language may count them apart */}
+        {t('laniakea.quiz.score', {
+          right: t('laniakea.quiz.scoreRight', { count: right }),
+          wrong: t('laniakea.quiz.scoreWrong', { count: wrong }),
+        })}
+      </p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import i18n from 'i18next';
 import type { QuizAnswerResult, QuizView } from '@cyberstars/shared/laniakea';
 import { testPlanet } from './testPlanets';
 
@@ -255,6 +256,35 @@ describe('QuizDialog', () => {
     expect(onClose).toHaveBeenCalledWith(null);
     fireEvent.keyDown(screen.getByRole('dialog').firstChild!, { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('QuizDialog score in Romanian', () => {
+  beforeEach(async () => {
+    await i18n.changeLanguage('ro');
+  });
+  afterEach(async () => {
+    await i18n.changeLanguage('en');
+  });
+
+  it.each([
+    [0, 3, '0 corecte, 3 greșite'],
+    [1, 3, '1 corect, 3 greșite'],
+    [5, 1, '5 corecte, 1 greșit'],
+  ])('counts %i right and %i wrong each in its own form', async (right, wrong, words) => {
+    const answers = [
+      ...Array(right).fill({ reply: 1, correct: true, right: 1 }),
+      ...Array(wrong).fill({ reply: 0, correct: false, right: 1 }),
+    ];
+    const last = answers.pop();
+    service.startQuiz.mockResolvedValue(quiz({ answers }));
+    service.answerQuiz.mockResolvedValue(
+      reply({ ...last, status: wrong < 3 ? 'passed' : 'failed', planet: testPlanet() }),
+    );
+    open();
+    fireEvent.click(await screen.findByRole('button', { name: new RegExp(`a${right + wrong}`) }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Vezi rezultatul' }));
+    expect(screen.getByText(words)).toBeInTheDocument();
   });
 });
 
