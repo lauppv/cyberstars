@@ -1,0 +1,18 @@
+{
+  "slug": "how-google-began-two-students-at-stanford",
+  "cat": "internet",
+  "year": "1998",
+  "title": "Google a început cu doi studenți și multe linkuri",
+  "excerpt": "În 1995, Sergey Brin le-a arătat campusul Stanford unor vizitatori. Printre ei era Larry Page. Mai târziu au pornit Google.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/first-google-server-toy-bricks.webp",
+    "alt": "Un server Google de la început, expus la Stanford: discuri într-o carcasă din cuburi de jucărie colorate",
+    "credit": "Christian Heilmann",
+    "source": "https://commons.wikimedia.org/wiki/File:The_first_Google_computer_at_Stanford.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "50% 40%"
+  },
+  "fullText": "În vara anului 1995, Larry Page a vizitat Universitatea Stanford din California. Se gândea să studieze acolo. Sergey Brin era deja student la Stanford. El a plimbat prin campus un grup de vizitatori, iar Page era în grupul lui.\n\nPage chiar a ajuns student acolo. Avea nevoie de un subiect de cercetare și i-a atras atenția Web-ul. Paginile web trimit una la alta prin linkuri. E ușor de văzut unde duc linkurile dintr-o pagină. Page voia să afle invers: ce pagini trimit spre aceasta?\n\nOamenii de știință făceau deja ceva asemănător. Deseori judecă un articol după câte alte articole îl citează. Și un link e un fel de citare. Iar un link dintr-o pagină importantă ar trebui să conteze mai mult decât unul dintr-o pagină neimportantă.\n\nBrin s-a alăturat proiectului. Cei doi l-au numit BackRub, pentru că studia linkurile care trimit înapoi spre o pagină. Metoda lor de a da o notă fiecărei pagini a primit numele PageRank, după Page.\n\nS-a văzut că ideea e foarte bună pentru căutare. Multe programe de căutare de atunci se uitau mai ales la cuvinte. De exemplu, numărau de câte ori apare cuvântul tău într-o pagină. Linkurile arătau ce pagini sunt considerate importante de alți oameni.\n\nProiectul avea nevoie de mult loc pe discuri. Unul dintre primele servere își ținea discurile într-o cutie făcută din cuburi de jucărie, de tip LEGO.\n\nÎn 1997, BackRub a primit un nume nou. Vine de la „googol”, cuvântul pentru numărul 1 urmat de 100 de zerouri. Numărul arăta planul lor: să caute într-o cantitate uriașă de informație. Numele nou se scria puțin altfel: Google.\n\nÎn august 1998, Andy Bechtolsheim le-a scris un cec de 100.000 de dolari. Era unul dintre fondatorii firmei de calculatoare Sun. A scris cecul pe numele Google Inc. Era o singură problemă: firma Google Inc. nu exista încă. La început, Page și Brin nu puteau încasa banii.\n\nÎn septembrie 1998 au înființat oficial firma. Primul ei birou a fost un garaj din orașul Menlo Park. Era al unei prietene, Susan Wojcicki. După mulți ani, ea a ajuns șefa YouTube.\n\nTotul a crescut dintr-o întrebare simplă despre Web: cine trimite spre pagina asta?"
+}

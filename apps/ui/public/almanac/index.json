@@ -1648,5 +1648,22 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "how-google-began-two-students-at-stanford",
+    "cat": "internet",
+    "year": "1998",
+    "title": "Google began with two students and a lot of links",
+    "excerpt": "In 1995, Sergey Brin showed some visitors around Stanford. One of them was Larry Page. Later they started Google.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/first-google-server-toy-bricks.webp",
+      "alt": "An early Google server on display at Stanford: disk drives in a case built of colored toy bricks",
+      "credit": "Christian Heilmann",
+      "source": "https://commons.wikimedia.org/wiki/File:The_first_Google_computer_at_Stanford.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 40%"
+    }
   }
 ]

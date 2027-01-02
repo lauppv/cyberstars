@@ -1648,5 +1648,22 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
     }
+  },
+  {
+    "slug": "how-google-began-two-students-at-stanford",
+    "cat": "internet",
+    "year": "1998",
+    "title": "Google a început cu doi studenți și multe linkuri",
+    "excerpt": "În 1995, Sergey Brin le-a arătat campusul Stanford unor vizitatori. Printre ei era Larry Page. Mai târziu au pornit Google.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/first-google-server-toy-bricks.webp",
+      "alt": "Un server Google de la început, expus la Stanford: discuri într-o carcasă din cuburi de jucărie colorate",
+      "credit": "Christian Heilmann",
+      "source": "https://commons.wikimedia.org/wiki/File:The_first_Google_computer_at_Stanford.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "focus": "50% 40%"
+    }
   }
 ]
