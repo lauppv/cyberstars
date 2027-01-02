@@ -1,7 +1,6 @@
 // Laniakea, the explorer game: every lesson of a course is a planet. A student
-// conquers a planet by passing a test of multiple-choice questions on its
-// lesson, then keeps it by passing it again after longer and longer breaks,
-// until it is theirs for good. Shared by client and server so the rules shown
+// conquers a planet by passing a test of questions on its lesson, then grows it
+// through recaps after longer and longer breaks, until it is theirs for good. Shared by client and server so the rules shown
 // and the rules enforced can never disagree.
 
 // The course whose lessons are the planets.
@@ -92,9 +91,10 @@ export type TypedAnswer = 'output' | 'value' | 'error';
 export const QUIZ_RETRY_MS = 5 * 60 * 1000;
 export const QUIZ_IDLE_MS = 30 * 60 * 1000;
 
-// The days a conquered planet waits before each recap. A pass after the wait
-// moves it one step up; a pass before it is practice and changes nothing. A
-// planet whose last recap is passed is the student's for good.
+// The days a conquered planet waits before each recap. Once the wait is over
+// the planet is ready to grow, and the recap moves it one step up; a test on
+// the planet itself is practice and changes nothing. A planet whose last recap
+// is passed is the student's for good.
 export const RECAP_DAYS: readonly number[] = [1, 2, 4, 8, 16, 32, 64];
 
 // The recap is one mixed test over the planets ready to grow: RECAP_QUESTIONS
@@ -147,9 +147,9 @@ export interface LaniakeaState {
   planets: LaniakeaPlanet[];
 }
 
-// What a test is for: the first conquest, a recap that moves the planet up, or
-// practice, which changes nothing.
-export type QuizMode = 'conquer' | 'recap' | 'practice';
+// What a planet's test is for: the first conquest, or practice, which changes
+// nothing.
+export type QuizMode = 'conquer' | 'practice';
 
 interface QuizQuestionBase {
   text: string;

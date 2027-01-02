@@ -1,7 +1,6 @@
 import { lessons } from '@cyberstars/content/curriculum';
 import {
   DAY_MS,
-  FOREVER_LEVEL,
   LANIAKEA_COURSE,
   QUIZ_IDLE_MS,
   QUIZ_LENGTH,
@@ -134,17 +133,14 @@ export function drawQuestions(
   return { ids: shuffle(test).map((q) => q.id), seen: goesOn ? [...seenSet] : [] };
 }
 
-// Where a pass leaves the planet: conquered, a step up once its recap is open,
-// or as it was for practice and for a planet kept for good.
+// Where a pass leaves the planet: conquered, or as it was, since a test on a
+// planet the student has is practice and only the recap grows it.
 export function afterPass(
   level: number,
   passedAt: Date | null,
   now: Date,
-  day = DAY_MS,
 ): { level: number; passedAt: Date | null; leveledUp: boolean } {
   if (level < 1) return { level: 1, passedAt: now, leveledUp: true };
-  const opens = nextRecapAt(level, passedAt, day);
-  if (opens && opens <= now) return { level: level + 1, passedAt: now, leveledUp: true };
   return { level, passedAt, leveledUp: false };
 }
 
@@ -160,11 +156,8 @@ export function afterRecap(
   return opens && opens <= now ? { level: level + 1, passedAt: now } : null;
 }
 
-export function quizMode(level: number, passedAt: Date | null, now: Date, day = DAY_MS): QuizMode {
-  if (level < 1) return 'conquer';
-  if (level >= FOREVER_LEVEL) return 'practice';
-  const opens = nextRecapAt(level, passedAt, day);
-  return opens && opens <= now ? 'recap' : 'practice';
+export function quizMode(level: number): QuizMode {
+  return level < 1 ? 'conquer' : 'practice';
 }
 
 export function planetView(
@@ -358,10 +351,9 @@ export async function startQuiz(
   if (!unlocked(done)) throw new AppError(403, 'Laniakea is still locked');
   if (!lessonsDone(slug, done)) throw new AppError(403, 'Finish this lesson to reach its planet');
   const spec = questionsFor(slug);
-  const day = dayMs();
 
   return laniakeaRepo.withPlanet(userId, LANIAKEA_COURSE, slug, (row) => {
-    const mode = quizMode(row.level, row.passedAt, now, day);
+    const mode = quizMode(row.level);
     const live = liveQuiz(row, spec, now);
     // A test goes on in the language it started in, since a typed answer is
     // checked in it
@@ -447,7 +439,7 @@ export async function answerQuiz(
       };
     }
     if (answers.length === quiz.ids.length) {
-      const moved = afterPass(row.level, row.passedAt, now, day);
+      const moved = afterPass(row.level, row.passedAt, now);
       const planet = planetView(
         slug,
         { level: moved.level, passedAt: moved.passedAt, retryAt: null },
