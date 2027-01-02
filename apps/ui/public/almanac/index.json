@@ -1568,5 +1568,21 @@
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
+  },
+  {
+    "slug": "the-secret-room-in-adventure",
+    "cat": "games",
+    "year": "1979",
+    "title": "The secret room in Adventure: how a programmer signed his game",
+    "excerpt": "Atari did not print its programmers' names. Warren Robinett hid his inside the game, in a room nobody knew about.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/warren-robinett.webp",
+      "alt": "Warren Robinett on a stage in 2015, at a conference talk about how he made Adventure",
+      "credit": "Official GDC",
+      "source": "https://commons.wikimedia.org/wiki/File:Classic_Game_Postmortem-_Adventure_(16119757653).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 ]

@@ -1568,5 +1568,21 @@
       "license": "CC BY 2.5",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
     }
+  },
+  {
+    "slug": "the-secret-room-in-adventure",
+    "cat": "games",
+    "year": "1979",
+    "title": "Camera secretă din Adventure: cum și-a semnat un programator jocul",
+    "excerpt": "Atari nu scria numele programatorilor pe jocuri. Warren Robinett și l-a ascuns pe al lui chiar în joc.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/warren-robinett.webp",
+      "alt": "Warren Robinett pe scenă în 2015, la o conferință despre cum a făcut jocul Adventure",
+      "credit": "Official GDC",
+      "source": "https://commons.wikimedia.org/wiki/File:Classic_Game_Postmortem-_Adventure_(16119757653).jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    }
   }
 ]
