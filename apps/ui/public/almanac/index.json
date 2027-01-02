@@ -2436,5 +2436,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
       "focus": "50% 35%"
     }
+  },
+  {
+    "slug": "xz-the-half-second-that-caught-a-backdoor",
+    "cat": "security",
+    "year": "2024",
+    "title": "The half second that exposed a backdoor in xz",
+    "excerpt": "A login that was a bit too slow led one developer to a trap hidden in a tool used by Linux.",
+    "readTime": "3 min"
   }
 ]

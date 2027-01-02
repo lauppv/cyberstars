@@ -2436,5 +2436,13 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
       "focus": "50% 35%"
     }
+  },
+  {
+    "slug": "xz-the-half-second-that-caught-a-backdoor",
+    "cat": "security",
+    "year": "2024",
+    "title": "Jumătatea de secundă care a dat de gol un backdoor",
+    "excerpt": "O conectare puțin prea lentă a dus un programator la o capcană ascunsă într-o unealtă din Linux.",
+    "readTime": "3 min"
   }
 ]
