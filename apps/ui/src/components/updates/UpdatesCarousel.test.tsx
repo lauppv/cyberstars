@@ -30,16 +30,15 @@ beforeEach(() => {
 });
 
 describe('UpdatesCarousel', () => {
-  it('says what it was given, with no New mark, when there is no update', () => {
+  it('says what it was given when there is no update', () => {
     show([]);
     expect(screen.getByText('Nothing new.')).toBeInTheDocument();
-    expect(screen.queryByText('New')).toBeNull();
     expect(screen.queryByLabelText('Next')).toBeNull();
   });
 
-  it('shows the first update with New and where it stands', () => {
+  it('shows the first update and where it stands, with no New mark', () => {
     show();
-    expect(screen.getByText('New')).toBeInTheDocument();
+    expect(screen.queryByText('New')).toBeNull();
     expect(screen.getByText('1 / 2')).toBeInTheDocument();
     expect(screen.getByLabelText('Previous')).toBeDisabled();
     expect(screen.getByText('All 9 parts.')).toBeInTheDocument();

@@ -92,7 +92,7 @@ describe('Sidebar', () => {
       'Algorithms',
       'Projects',
       'Almanac',
-      'BooksNew',
+      'Books',
       'Sign in',
     ]);
   });
@@ -116,7 +116,7 @@ describe('Sidebar', () => {
     );
     expect(groups).toEqual([
       ['Dashboard', 'Courses', 'Algorithms', 'Projects', 'Progress'],
-      ['Almanac', 'BooksNew', 'LaniakeaBeta', 'Leaderboard'],
+      ['Almanac', 'Books', 'LaniakeaBeta', 'Leaderboard'],
       ['Messages', 'Connections'],
       ['Tutor'],
     ]);
@@ -281,12 +281,12 @@ describe('Sidebar', () => {
   it.each([
     ['a student', USER],
     ['a guest', null],
-  ])('leads %s to the Books, marked New, once they launch', (_who, user) => {
+  ])('leads %s to the Books, without a New mark, once they launch', (_who, user) => {
     h.auth = { user };
     renderSidebar();
     const link = screen.getByRole('link', { name: /Books/ });
     expect(link).toHaveAttribute('href', '/books');
-    expect(link).toHaveTextContent(/^BooksNew$/);
+    expect(link).toHaveTextContent(/^Books$/);
   });
 
   it('opens Projects, still coming soon in preview, to whoever the feature rule lets in', () => {
