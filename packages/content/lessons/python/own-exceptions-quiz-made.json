@@ -139,7 +139,8 @@
       "code": "class DockClosed(___):\n    pass\n\ntry:\n    raise DockClosed(\"closed\")\nexcept DockClosed as e:\n    print(\"refused:\", e)",
       "output": "refused: closed",
       "options": ["Exception", "Error", "DockClosed", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-0a26ee",
@@ -147,7 +148,8 @@
       "code": "class NoLives(___):\n    pass\n\ntry:\n    raise NoLives(\"empty\")\nexcept NoLives as e:\n    print(\"refused:\", e)",
       "output": "refused: empty",
       "options": ["Exception", "Error", "NoLives", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-c43ded",
@@ -155,7 +157,8 @@
       "code": "class TooHeavy(___):\n    pass\n\ntry:\n    raise TooHeavy(\"heavy\")\nexcept TooHeavy as e:\n    print(\"refused:\", e)",
       "output": "refused: heavy",
       "options": ["Exception", "Error", "TooHeavy", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-line-ad800a",
@@ -168,7 +171,8 @@
         "except ValueError as e:",
         "except e as LowBattery:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-line-31d3c1",
@@ -181,7 +185,8 @@
         "except ValueError as e:",
         "except e as SoldOut:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-gap-line-74e219",
@@ -194,7 +199,8 @@
         "except ValueError as e:",
         "except e as TooFewPeople:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ow-bad-40a4d2",

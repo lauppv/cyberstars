@@ -6,28 +6,32 @@
       "text": "What does this print?",
       "code": "class Ship:\n    def __init__(self, name, speed=10):\n        self.name = name\n        self.speed = speed\n\nhope = Ship(\"Hope\")\nprint(hope.name, hope.speed)",
       "options": ["Hope 10", "Hope None", "10 Hope", "Hope"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-args-dc8592",
       "text": "What does this print?",
       "code": "class Room:\n    def __init__(self, seats, floor=1):\n        self.seats = seats\n        self.floor = floor\n\nlab = Room(4, 2)\nprint(lab.seats, lab.floor)",
       "options": ["4 2", "4 1", "2 4", "2 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-args-67f1d7",
       "text": "What does this print?",
       "code": "class Robot:\n    def __init__(self, energy, level=5):\n        self.energy = energy\n        self.level = level\n\nrob = Robot(level=3, energy=80)\nprint(rob.energy, rob.level)",
       "options": ["80 3", "3 80", "80 5", "3 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-args-aa9067",
       "text": "What does this print?",
       "code": "class Trip:\n    def __init__(self, days, seats=20):\n        self.days = days\n        self.seats = seats\n\ntrip = Trip(7)\nprint(trip.days, trip.seats)",
       "options": ["7 20", "20 7", "7 7", "7 0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-work-out-7ca00b",
@@ -120,7 +124,8 @@
       "code": "class Ship:\n    def ___(self, speed):\n        self.speed = speed\n\nprint(Ship(12).speed)",
       "output": "12",
       "options": ["__init__", "init", "_init_", "__start__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "in-gap-eac50e",
@@ -128,7 +133,8 @@
       "code": "class Book:\n    def ___(self, pages):\n        self.pages = pages\n\nprint(Book(300).pages)",
       "output": "300",
       "options": ["__init__", "init", "_init_", "__start__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "in-gap-fc00bc",
@@ -136,7 +142,8 @@
       "code": "class Room:\n    def ___(self, name):\n        self.name = name\n\nprint(Room(\"lab\").name)",
       "output": "lab",
       "options": ["__init__", "init", "_init_", "__start__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "in-gap-line-28c902",
@@ -144,7 +151,8 @@
       "code": "class Ship:\n    def __init__(self, name, speed):\n        self.name = name\n        ___\n\nswift = Ship(\"Swift\", 30)\nprint(swift.name, swift.speed)",
       "output": "Swift 30",
       "options": ["self.speed = speed", "speed = speed", "speed = self.speed", "self = speed"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-gap-line-bb195a",
@@ -152,7 +160,8 @@
       "code": "class Player:\n    def __init__(self, name, level):\n        self.name = name\n        ___\n\nfirst = Player(\"Mia\", 4)\nprint(first.name, first.level)",
       "output": "Mia 4",
       "options": ["self.level = level", "level = level", "level = self.level", "self = level"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-gap-line-bd0070",
@@ -160,7 +169,8 @@
       "code": "class Planet:\n    def __init__(self, name, moons):\n        self.name = name\n        ___\n\nmars = Planet(\"Mars\", 2)\nprint(mars.name, mars.moons)",
       "output": "Mars 2",
       "options": ["self.moons = moons", "moons = moons", "moons = self.moons", "self = moons"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "013245"]
     },
     {
       "id": "in-bad-4c282b",
@@ -211,7 +221,8 @@
         "class Ship:\n    def __init__(self, crew):\n        crew = crew\n\nhope = Ship(6)\nprint(hope.crew)",
         "class Ship:\n    def __init__(self, crew):\n        self.crew = crew\n\nhope = Ship()\nprint(hope.crew)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "in-which-861291",
@@ -223,7 +234,8 @@
         "class Box:\n    def __init__(self, size):\n        size = size\n\nbox = Box(45)\nprint(box.size)",
         "class Box:\n    def __init__(self, size):\n        self.size = size\n\nbox = Box()\nprint(box.size)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "in-which-6b924b",
@@ -235,7 +247,8 @@
         "class Robot:\n    def __init__(self, name):\n        name = name\n\nfirst = Robot(\"Bip\")\nprint(first.name)",
         "class Robot:\n    def __init__(self, name):\n        self.name = name\n\nfirst = Robot()\nprint(first.name)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "in-input-695799",

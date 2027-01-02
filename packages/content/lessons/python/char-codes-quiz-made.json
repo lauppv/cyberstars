@@ -128,7 +128,8 @@
         "after = chr(letter) + 1",
         "after = letter + 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "cc-gap-line-b5751a",
@@ -141,7 +142,8 @@
         "after = chr(first) + 1",
         "after = first + 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "cc-gap-line-10e5f6",
@@ -154,7 +156,8 @@
         "after = chr(ch) + 1",
         "after = ch + 1"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "cc-bad-digit-fe5bec",

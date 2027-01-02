@@ -256,7 +256,8 @@
         "result = {b: a for a, b in zip(names, ages)}",
         "result = {a: b for a in names for b in ages}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ds-gap-line-d85c74",
@@ -269,7 +270,8 @@
         "result = {b: a for a, b in zip(rooms, levels)}",
         "result = {a: b for a in rooms for b in levels}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ds-gap-line-7bcc3e",
@@ -282,7 +284,8 @@
         "result = {b: a for a, b in zip(ships, seats)}",
         "result = {a: b for a in ships for b in seats}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ds-input-a98b14",

@@ -34,49 +34,56 @@
       "text": "What does this print?",
       "code": "f = open(\"note.txt\", \"w\")\nf.write(\"red\")\nf.write(\"blue\")\nf.close()\nprint(open(\"note.txt\").read())",
       "options": ["redblue", "red\nblue", "red blue", "blue"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-glued-256539",
       "text": "What does this print?",
       "code": "f = open(\"crew.txt\", \"w\")\nf.write(\"Ada\")\nf.write(\"Kai\")\nf.close()\nprint(open(\"crew.txt\").read())",
       "options": ["AdaKai", "Ada\nKai", "Ada Kai", "Kai"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-glued-1fed2f",
       "text": "What does this print?",
       "code": "f = open(\"days.txt\", \"w\")\nf.write(\"12\")\nf.write(\"30\")\nf.close()\nprint(open(\"days.txt\").read())",
       "options": ["1230", "12\n30", "12 30", "30"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-glued-0591a2",
       "text": "What does this print?",
       "code": "f = open(\"log.txt\", \"w\")\nf.write(\"moon\")\nf.write(\"5\")\nf.close()\nprint(open(\"log.txt\").read())",
       "options": ["moon5", "moon\n5", "moon 5", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-loop-b64a9b",
       "text": "What does this print?",
       "code": "f = open(\"prices.txt\", \"w\")\nfor x in [5, 8]:\n    f.write(f\"{x * 2}\\n\")\nf.close()\nprint(open(\"prices.txt\").read())",
       "options": ["10\n16", "1016", "5\n8", "[5, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-loop-1ea9f2",
       "text": "What does this print?",
       "code": "f = open(\"levels.txt\", \"w\")\nfor x in [1, 2, 3]:\n    f.write(f\"{x + 1}\\n\")\nf.close()\nprint(open(\"levels.txt\").read())",
       "options": ["2\n3\n4", "234", "1\n2\n3", "[1, 2, 3]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-loop-4cb072",
       "text": "What does this print?",
       "code": "f = open(\"temps.txt\", \"w\")\nfor x in [20, 10]:\n    f.write(f\"{x - 5}\\n\")\nf.close()\nprint(open(\"temps.txt\").read())",
       "options": ["15\n5", "155", "20\n10", "[20, 10]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-gap-cd8c16",
@@ -108,7 +115,8 @@
       "code": "f = open(\"numbers.txt\", \"w\")\nfor n in [4, 15]:\n    ___\nf.close()\nprint(open(\"numbers.txt\").read())",
       "output": "4\n15",
       "options": ["f.write(str(n) + \"\\n\")", "f.write(n)", "f.write(str(n))", "f.print(n)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-gap-line-681e3e",
@@ -121,7 +129,8 @@
         "f.write(str(score))",
         "f.print(score)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-gap-line-df841e",
@@ -129,7 +138,8 @@
       "code": "f = open(\"temps.txt\", \"w\")\nfor t in [21, 19]:\n    ___\nf.close()\nprint(open(\"temps.txt\").read())",
       "output": "21\n19",
       "options": ["f.write(str(t) + \"\\n\")", "f.write(t)", "f.write(str(t))", "f.print(t)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-bad-fb7cfd",
@@ -201,7 +211,8 @@
         "f = open(\"menu.txt\", \"w\")\nf.write(\"soup\\n\")\nf = open(\"menu.txt\", \"w\")\nf.write(\"salad\\n\")\nf.close()\nprint(open(\"menu.txt\").read())",
         "f = open(\"menu.txt\", \"w\")\nf.write(\"soup\\n\", \"salad\\n\")\nf.close()\nprint(open(\"menu.txt\").read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-which-7f4abe",
@@ -213,7 +224,8 @@
         "f = open(\"steps.txt\", \"w\")\nf.write(\"start\\n\")\nf = open(\"steps.txt\", \"w\")\nf.write(\"launch\\n\")\nf.close()\nprint(open(\"steps.txt\").read())",
         "f = open(\"steps.txt\", \"w\")\nf.write(\"start\\n\", \"launch\\n\")\nf.close()\nprint(open(\"steps.txt\").read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-which-2845ff",
@@ -225,7 +237,8 @@
         "f = open(\"days.txt\", \"w\")\nf.write(\"14\\n\")\nf = open(\"days.txt\", \"w\")\nf.write(\"15\\n\")\nf.close()\nprint(open(\"days.txt\").read())",
         "f = open(\"days.txt\", \"w\")\nf.write(\"14\\n\", \"15\\n\")\nf.close()\nprint(open(\"days.txt\").read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-input-f7cae2",

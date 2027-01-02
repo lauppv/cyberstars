@@ -183,7 +183,8 @@
         "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\nfor i in range(0 + 1, len(planets), 2):\n    print(i, planets[i])",
         "planets = [\"Mercury\", \"Venus\", \"Earth\", \"Mars\", \"Jupiter\"]\nfor i in range(0, len(planets), 2):\n    print(planets[i])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-which-0353c4",
@@ -195,7 +196,8 @@
         "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1 + 1, len(crew), 2):\n    print(i, crew[i])",
         "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\"]\nfor i in range(1, len(crew), 2):\n    print(crew[i])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-which-9979fc",
@@ -207,7 +209,8 @@
         "levels = [10, 20, 30, 40, 50, 60]\nfor i in range(0 + 1, len(levels), 3):\n    print(i, levels[i])",
         "levels = [10, 20, 30, 40, 50, 60]\nfor i in range(0, len(levels), 3):\n    print(levels[i])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-gap-line-f3bd1c",
@@ -220,7 +223,8 @@
         "for i in range(len(colors)):",
         "for i in range(len(colors) - 1, 0, -1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-gap-line-acc9d1",
@@ -233,7 +237,8 @@
         "for i in range(len(levels)):",
         "for i in range(len(levels) - 1, 0, -1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-gap-line-044171",
@@ -246,7 +251,8 @@
         "for i in range(len(crew)):",
         "for i in range(len(crew) - 1, 0, -1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rs-input-0ead96",

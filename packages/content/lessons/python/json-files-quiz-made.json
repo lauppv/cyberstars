@@ -85,21 +85,24 @@
       "text": "What does this print?",
       "code": "import json\n\ntext = '{\"ship\": \"Vega\", \"crew\": [\"Ada\", \"Kai\"]}'\ndata = json.loads(text)\nprint(data[\"crew\"][1])",
       "options": ["Kai", "Ada", "['Ada', 'Kai']", "Vega"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-get-dde7c3",
       "text": "What does this print?",
       "code": "import json\n\ntext = '{\"planet\": \"Mars\", \"moons\": [22, 12]}'\ndata = json.loads(text)\nprint(data[\"moons\"][0])",
       "options": ["22", "12", "[22, 12]", "Mars"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-get-ca5f06",
       "text": "What does this print?",
       "code": "import json\n\ntext = '{\"member\": \"Mia\", \"steps\": [300, 450, 120]}'\ndata = json.loads(text)\nprint(data[\"steps\"][2])",
       "options": ["120", "450", "[300, 450, 120]", "Mia"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-file-a7eaba",
@@ -133,7 +136,8 @@
       "code": "import json\n\ntext = '{\"level\": 3}'\nresult = json.___\nprint(result[\"level\"] + 1)",
       "output": "4",
       "options": ["loads(text)", "load(text)", "dumps(text)", "dump(text)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-1f48a3",
@@ -141,7 +145,8 @@
       "code": "import json\n\ncolors = [\"red\", \"blue\"]\nresult = json.___\nprint(result)",
       "output": "[\"red\", \"blue\"]",
       "options": ["dumps(colors)", "dump(colors)", "loads(colors)", "load(colors)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-1cf70d",
@@ -149,7 +154,8 @@
       "code": "import json\n\ntext = '[10, 20, 30]'\nresult = json.___\nprint(result[2])",
       "output": "30",
       "options": ["loads(text)", "load(text)", "dumps(text)", "list(text)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-16b88e",
@@ -157,7 +163,8 @@
       "code": "import json\n\nship = {\"ready\": True}\nresult = json.___\nprint(result)",
       "output": "{\"ready\": true}",
       "options": ["dumps(ship)", "dump(ship)", "loads(ship)", "load(ship)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "js-gap-line-bf7940",
@@ -170,7 +177,8 @@
         "json.dumps(player, f)",
         "f.write(player)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "js-gap-line-2e1977",
@@ -183,7 +191,8 @@
         "json.dumps(rooms, f)",
         "f.write(rooms)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "js-gap-line-3c7119",
@@ -196,7 +205,8 @@
         "json.dumps(battery, f)",
         "f.write(battery)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "js-bad-27df5e",

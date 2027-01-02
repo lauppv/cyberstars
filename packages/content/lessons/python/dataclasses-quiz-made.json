@@ -11,7 +11,8 @@
         "Crate(tools, 10)",
         "tools 10"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-show-811e9b",
@@ -23,14 +24,16 @@
         "Ship(Swift, True)",
         "Swift True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-show-29ce9b",
       "text": "What does this print?",
       "code": "from dataclasses import dataclass\n\n@dataclass\nclass Room:\n    seats: int\n    floor: int = 1\n\nprint(Room(20))",
       "options": ["Room(seats=20, floor=1)", "Room(seats=1, floor=20)", "Room(20, 1)", "20 1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-show-f3d2e1",
@@ -42,7 +45,8 @@
         "Player(Mia, 6)",
         "Mia 6"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-sorted-53cecf",
@@ -128,7 +132,8 @@
       "code": "from dataclasses import dataclass\n\n@___\nclass Planet:\n    name: str\n    moons: int\n\nprint(Planet(\"Earth\", 1).moons)",
       "output": "1",
       "options": ["dataclass", "dataclasses", "class", "planet"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-6c1a23",
@@ -136,7 +141,8 @@
       "code": "from dataclasses import dataclass\n\n@___\nclass Book:\n    name: str\n    pages: int\n\nprint(Book(\"Dune\", 412).pages)",
       "output": "412",
       "options": ["dataclass", "dataclasses", "class", "book"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-14ce61",
@@ -144,7 +150,8 @@
       "code": "from dataclasses import dataclass\n\n@___\nclass Ship:\n    name: str\n    speed: int\n\nprint(Ship(\"Hope\", 12).speed)",
       "output": "12",
       "options": ["dataclass", "dataclasses", "class", "ship"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-line-d47f62",
@@ -152,7 +159,8 @@
       "code": "from dataclasses import dataclass\n\n@dataclass\nclass Crate:\n    label: str\n    ___\n\nprint(Crate(\"food\").weight, Crate(\"food\", 40).weight)",
       "output": "10 40",
       "options": ["weight: int = 10", "weight: int", "weight = 10", "self.weight = 10"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-line-26dd52",
@@ -160,7 +168,8 @@
       "code": "from dataclasses import dataclass\n\n@dataclass\nclass Lamp:\n    color: str\n    ___\n\nprint(Lamp(\"red\").light, Lamp(\"red\", 8).light)",
       "output": "5 8",
       "options": ["light: int = 5", "light: int", "light = 5", "self.light = 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-gap-line-69f0e1",
@@ -168,7 +177,8 @@
       "code": "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    ___\n\nprint(Player(\"Kai\").points, Player(\"Kai\", 70).points)",
       "output": "0 70",
       "options": ["points: int = 0", "points: int", "points = 0", "self.points = 0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-error-92db3f",
@@ -242,7 +252,8 @@
         "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    points: int\n\nprint(\"Ada\", 90)",
         "from dataclasses import dataclass\n\n@dataclass\nclass Player:\n    name: str\n    points: int\n\nprint(Player)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "da-which-c61f41",
@@ -254,7 +265,8 @@
         "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\nprint(3, 8)",
         "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\nprint(Point)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     }
   ]
 }

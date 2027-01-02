@@ -187,7 +187,8 @@
         "import math\n\nlatime = 6\ninaltime = 8\nprint(latime + inaltime)",
         "import math\n\nlatime = 6\ninaltime = 8\nprint(math.sqrt(latime) + math.sqrt(inaltime))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "ma-which-7ef77e",
@@ -199,7 +200,8 @@
         "import math\n\nlatime = 5\ninaltime = 12\nprint(latime + inaltime)",
         "import math\n\nlatime = 5\ninaltime = 12\nprint(math.sqrt(latime) + math.sqrt(inaltime))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "ma-which-6b4451",
@@ -211,7 +213,8 @@
         "import math\n\nlatime = 8\ninaltime = 15\nprint(latime + inaltime)",
         "import math\n\nlatime = 8\ninaltime = 15\nprint(math.sqrt(latime) + math.sqrt(inaltime))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "ma-gap-line-bb34fd",
@@ -224,7 +227,8 @@
         "rezultat = ceil(pret)",
         "rezultat = round(pret)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ma-gap-line-6621d9",
@@ -237,7 +241,8 @@
         "rezultat = floor(pret)",
         "rezultat = round(pret)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ma-gap-line-17a836",
@@ -250,7 +255,8 @@
         "rezultat = sqrt(pret)",
         "rezultat = pret / 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     }
   ]
 }

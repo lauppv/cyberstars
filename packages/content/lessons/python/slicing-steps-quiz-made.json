@@ -223,7 +223,8 @@
         "tail = numbers[-2]",
         "tail = numbers[2:]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ss-gap-tail-ead271",
@@ -231,7 +232,8 @@
       "code": "crew = [\"Tommy\", \"Lance\", \"Ken\", \"Mia\", \"Phil\"]\n___\nprint(last)",
       "output": "['Mia', 'Phil']",
       "options": ["last = crew[-2:]", "last = crew[:-2]", "last = crew[-2]", "last = crew[2:]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ss-gap-tail-a1a3fb",
@@ -239,7 +241,8 @@
       "code": "scores = [7, 3, 9, 4, 8]\n___\nprint(end)",
       "output": "[4, 8]",
       "options": ["end = scores[-2:]", "end = scores[:-2]", "end = scores[-2]", "end = scores[2:]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     }
   ]
 }

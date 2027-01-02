@@ -120,7 +120,8 @@
       "code": "class Planeta:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def ___(self):\n        return \"planeta \" + self.nume\n\nprint(Planeta(\"Venus\"))",
       "output": "planeta Venus",
       "options": ["__str__", "str", "_str_", "__print__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-gap-b8f1d6",
@@ -128,7 +129,8 @@
       "code": "class Nava:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def ___(self):\n        return \"nava \" + self.nume\n\nprint(Nava(\"Fulger\"))",
       "output": "nava Fulger",
       "options": ["__str__", "str", "_str_", "__print__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-gap-4ee865",
@@ -136,7 +138,8 @@
       "code": "class Oras:\n    def __init__(self, nume):\n        self.nume = nume\n\n    def ___(self):\n        return \"oras \" + self.nume\n\nprint(Oras(\"Oslo\"))",
       "output": "oras Oslo",
       "options": ["__str__", "str", "_str_", "__print__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-gap-line-840d42",
@@ -226,7 +229,8 @@
         "class Bilet:\n    def __init__(self, pret):\n        self.pret = pret\n\n    def __str__(self):\n        return self.pret\n\nprint(Bilet(20))",
         "class Bilet:\n    def __init__(self, pret):\n        self.pret = pret\n\n    def __str__():\n        return f\"{self.pret} lei\"\n\nprint(Bilet(20))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-which-eb6a9f",
@@ -238,7 +242,8 @@
         "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\n    def __str__(self):\n        return self.viteza\n\nprint(Nava(900))",
         "class Nava:\n    def __init__(self, viteza):\n        self.viteza = viteza\n\n    def __str__():\n        return f\"{self.viteza} km\"\n\nprint(Nava(900))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-which-c50e04",
@@ -250,7 +255,8 @@
         "class Lada:\n    def __init__(self, greutate):\n        self.greutate = greutate\n\n    def __str__(self):\n        return self.greutate\n\nprint(Lada(35))",
         "class Lada:\n    def __init__(self, greutate):\n        self.greutate = greutate\n\n    def __str__():\n        return f\"{self.greutate} kg\"\n\nprint(Lada(35))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-input-7ca8cb",

@@ -11,7 +11,8 @@
         "Tommy\nLance",
         "Tommy Vega"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-pairs-4e4d8d",
@@ -23,14 +24,16 @@
         "rosu\nverde\nalbastru",
         "rosu 2\nverde 6"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-pairs-2eb8be",
       "text": "Ce afișează?",
       "code": "echipaj = [\"Ada\", \"Alan\", \"Grace\"]\nscoruri = [7, 9]\nfor a, b in zip(echipaj, scoruri):\n    print(a, b)",
       "options": ["Ada 7\nAlan 9", "7 Ada\n9 Alan", "Ada\nAlan", "Ada 9"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-pairs-537b05",
@@ -42,7 +45,8 @@
         "1\n2",
         "1 franghie\n2 lampa"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-dict-holds-ad4a17",
@@ -85,21 +89,24 @@
       "text": "Ce afișează?",
       "code": "inaltimi = [100, 140, 130, 190]\nfor inainte, dupa in zip(inaltimi, inaltimi[1:]):\n    print(dupa - inainte)",
       "options": ["40\n-10\n60", "-40\n10\n-60", "0\n0\n0\n0", "30\n50"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-next-e975b9",
       "text": "Ce afișează?",
       "code": "temperaturi = [20, 25, 22]\nfor inainte, dupa in zip(temperaturi, temperaturi[1:]):\n    print(dupa - inainte)",
       "options": ["5\n-3", "-5\n3", "0\n0\n0", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-next-2d8200",
       "text": "Ce afișează?",
       "code": "viteze = [5, 9, 14, 10]\nfor inainte, dupa in zip(viteze, viteze[1:]):\n    print(dupa - inainte)",
       "options": ["4\n5\n-4", "-4\n-5\n4", "0\n0\n0\n0", "9\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-137bb4",
@@ -107,7 +114,8 @@
       "code": "niveluri = [1, 2, 3]\nfor a, b in zip(niveluri, niveluri[___]):\n    print(a, b)",
       "output": "1 2\n2 3",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-63eeb6",
@@ -115,7 +123,8 @@
       "code": "culori = [\"rosu\", \"verde\", \"albastru\", \"rosu\"]\nfor a, b in zip(culori, culori[___]):\n    print(a, b)",
       "output": "rosu verde\nverde albastru\nalbastru rosu",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-d51288",
@@ -123,7 +132,8 @@
       "code": "echipaj = [\"Ada\", \"Alan\", \"Grace\"]\nfor a, b in zip(echipaj, echipaj[___]):\n    print(a, b)",
       "output": "Ada Alan\nAlan Grace",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-gap-666f1b",
@@ -131,7 +141,8 @@
       "code": "temperaturi = [20, 25, 22, 30]\nfor a, b in zip(temperaturi, temperaturi[___]):\n    print(a, b)",
       "output": "20 25\n25 22\n22 30",
       "options": ["1:", "2:", ":1", ":-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "zp-bad-total-613b14",
@@ -203,7 +214,8 @@
         "echipaj = [\"Ada\", \"Alan\"]\nvarste = [36, 41]\nfor a, b in enumerate(echipaj):\n    print(a, b)",
         "echipaj = [\"Ada\", \"Alan\"]\nvarste = [36, 41]\nfor a, b in zip(echipaj, varste):\n    print(a)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-which-f7db7a",
@@ -215,7 +227,8 @@
         "planete = [\"Marte\", \"Terra\"]\nluni = [2, 1]\nfor a, b in enumerate(planete):\n    print(a, b)",
         "planete = [\"Marte\", \"Terra\"]\nluni = [2, 1]\nfor a, b in zip(planete, luni):\n    print(a)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-which-a40751",
@@ -227,7 +240,8 @@
         "obiecte = [\"combustibil\", \"apa\", \"mancare\"]\ncantitati = [40, 25, 10]\nfor a, b in enumerate(obiecte):\n    print(a, b)",
         "obiecte = [\"combustibil\", \"apa\", \"mancare\"]\ncantitati = [40, 25, 10]\nfor a, b in zip(obiecte, cantitati):\n    print(a)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-gap-line-3bbb41",
@@ -240,7 +254,8 @@
         "for n, (a, b) in enumerate(zip(echipaj, varste)):",
         "for n, (a, b) in zip(echipaj, varste):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-gap-line-012c5b",
@@ -253,7 +268,8 @@
         "for n, (a, b) in enumerate(zip(piloti, nave)):",
         "for n, (a, b) in zip(piloti, nave):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-gap-line-664121",
@@ -266,7 +282,8 @@
         "for n, (a, b) in enumerate(zip(culori, locuri)):",
         "for n, (a, b) in zip(culori, locuri):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "zp-input-4c2c6b",

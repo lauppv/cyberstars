@@ -261,7 +261,8 @@
         "rezultat = {b: a for a, b in zip(nume, varste)}",
         "rezultat = {a: b for a in nume for b in varste}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ds-gap-line-d85c74",
@@ -274,7 +275,8 @@
         "rezultat = {b: a for a, b in zip(camere, niveluri)}",
         "rezultat = {a: b for a in camere for b in niveluri}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ds-gap-line-7bcc3e",
@@ -287,7 +289,8 @@
         "rezultat = {b: a for a, b in zip(nave, locuri)}",
         "rezultat = {a: b for a in nave for b in locuri}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ds-input-a98b14",

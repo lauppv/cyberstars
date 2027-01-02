@@ -6,21 +6,24 @@
       "text": "Ce afișează?",
       "code": "def zeci(limita):\n    n = 10\n    while n <= limita:\n        yield n\n        n += 10\n\nprint(list(zeci(40)))",
       "options": ["[10, 20, 30, 40]", "10", "[20, 30, 40, 50]", "[20, 30, 40]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-list-0fd1cd",
       "text": "Ce afișează?",
       "code": "def puteri(limita):\n    n = 1\n    while n < limita:\n        yield n\n        n *= 2\n\nprint(list(puteri(20)))",
       "options": ["[1, 2, 4, 8, 16]", "1", "[2, 4, 8, 16, 32]", "[2, 4, 8, 16]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-list-59d34b",
       "text": "Ce afișează?",
       "code": "def pasi(limita):\n    n = 9\n    while n > limita:\n        yield n\n        n -= 3\n\nprint(list(pasi(0)))",
       "options": ["[9, 6, 3]", "9", "[6, 3, 0]", "[6, 3]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-next-ce6ff4",
@@ -77,7 +80,8 @@
       "code": "def mari(numere):\n    for x in numere:\n        if x > 10:\n            ___ x\n\nprint(list(mari([4, 12, 30])))",
       "output": "[12, 30]",
       "options": ["yield", "return", "print", "next"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ge-gap-a03b8a",
@@ -85,7 +89,8 @@
       "code": "def mici(citiri):\n    for x in citiri:\n        if x < 5:\n            ___ x\n\nprint(list(mici([3, 8, 1])))",
       "output": "[3, 1]",
       "options": ["yield", "return", "print", "next"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ge-gap-4e8c6f",
@@ -93,7 +98,8 @@
       "code": "def scaneaza(nume):\n    for x in nume:\n        if len(x) == 3:\n            ___ x\n\nprint(list(scaneaza([\"Ada\", \"Alan\", \"Ken\"])))",
       "output": "['Ada', 'Ken']",
       "options": ["yield", "return", "print", "next"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ge-bad-8d780e",
@@ -157,7 +163,8 @@
         "def numaratoare(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(numaratoare(3)))",
         "def numaratoare(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(next(numaratoare(3)))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-which-0f6685",
@@ -169,7 +176,8 @@
         "def pasi(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(list(pasi(15)))",
         "def pasi(n):\n    while n > 0:\n        yield n\n        n -= 5\n\nprint(next(pasi(15)))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-which-e7fa7e",
@@ -181,7 +189,8 @@
         "def ceas(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(list(ceas(6)))",
         "def ceas(n):\n    while n > 0:\n        yield n\n        n -= 2\n\nprint(next(ceas(6)))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "ge-gap-line-96d536",

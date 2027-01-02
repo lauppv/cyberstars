@@ -6,28 +6,32 @@
       "text": "Ce afișează?",
       "code": "echipaj = [\n    {\"nume\": \"Ada\", \"varsta\": 36},\n    {\"nume\": \"Alan\", \"varsta\": 41},\n]\nprint(echipaj[1][\"nume\"])",
       "options": ["Alan", "Ada", "41", "{'nume': 'Alan', 'varsta': 41}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-pick-0b9ff3",
       "text": "Ce afișează?",
       "code": "nave = [\n    {\"nume\": \"Apollo\", \"locuri\": 3},\n    {\"nume\": \"Vega\", \"locuri\": 5},\n]\nprint(nave[0][\"locuri\"])",
       "options": ["3", "5", "Apollo", "{'nume': 'Apollo', 'locuri': 3}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-pick-77a739",
       "text": "Ce afișează?",
       "code": "camere = [\n    {\"nume\": \"laborator\", \"nivel\": 2},\n    {\"nume\": \"sala\", \"nivel\": 7},\n]\nprint(camere[1][\"nivel\"])",
       "options": ["7", "2", "sala", "{'nume': 'sala', 'nivel': 7}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-pick-642593",
       "text": "Ce afișează?",
       "code": "animale = [\n    {\"nume\": \"Rex\", \"varsta\": 4},\n    {\"nume\": \"Tom\", \"varsta\": 9},\n]\nprint(animale[0][\"nume\"])",
       "options": ["Rex", "Tom", "4", "{'nume': 'Rex', 'varsta': 4}"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "nd-inner-06291f",
@@ -182,7 +186,8 @@
         "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"]}\nfor k, gasite in luni.items():\n    print(k, len(k))",
         "luni = {\"Terra\": [\"Luna\"], \"Marte\": [\"Phobos\", \"Deimos\"]}\nfor k, gasite in luni.items():\n    print(k, gasite[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-which-ad5035",
@@ -194,7 +199,8 @@
         "echipe = {\"rosu\": [\"Ada\", \"Alan\", \"Grace\"], \"albastru\": [\"Tommy\", \"Lance\"]}\nfor k, gasite in echipe.items():\n    print(k, len(k))",
         "echipe = {\"rosu\": [\"Ada\", \"Alan\", \"Grace\"], \"albastru\": [\"Tommy\", \"Lance\"]}\nfor k, gasite in echipe.items():\n    print(k, gasite[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-which-e6d56a",
@@ -206,7 +212,8 @@
         "rafturi = {\"sus\": [4, 8], \"jos\": [15, 16, 23, 42]}\nfor k, gasite in rafturi.items():\n    print(k, len(k))",
         "rafturi = {\"sus\": [4, 8], \"jos\": [15, 16, 23, 42]}\nfor k, gasite in rafturi.items():\n    print(k, gasite[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-gap-line-b3af64",
@@ -219,7 +226,8 @@
         "luni[\"Marte\"] = \"Deimos\"",
         "luni[\"Terra\"].append(\"Deimos\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-gap-line-651d73",
@@ -232,7 +240,8 @@
         "echipe[\"albastru\"] = \"Ken\"",
         "echipe[\"rosu\"].append(\"Ken\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-gap-line-9a6459",
@@ -245,7 +254,8 @@
         "rafturi[\"jos\"] = 15",
         "rafturi[\"sus\"].append(15)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "nd-input-7f3a1b",
