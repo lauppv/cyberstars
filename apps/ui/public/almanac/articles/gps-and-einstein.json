@@ -1,0 +1,17 @@
+{
+  "slug": "gps-and-einstein",
+  "cat": "space",
+  "year": "1977",
+  "title": "GPS: the clocks that need Einstein",
+  "excerpt": "Satellite clocks run fast by 38 millionths of a second a day. Without a fix, your map would soon be wrong.",
+  "readTime": "3 min",
+  "photo": {
+    "src": "/almanac/photos/gps-nts2-satellite.webp",
+    "alt": "The NTS-2 satellite, covered in dark solar panels, in a test room before its launch in 1977",
+    "credit": "U.S. Navy",
+    "source": "https://commons.wikimedia.org/wiki/File:Navigation_Technology_Satellite_%E2%80%93_II.jpg",
+    "license": "Public domain",
+    "focus": "50% 35%"
+  },
+  "fullText": "Open a map on your phone. A small blue dot shows where you are. Behind that dot there are clocks in space, and an old idea about time.\n\nGPS was built by the United States for its military. Today it is part of daily life. Its satellites fly about 20,000 kilometers above us. Each one carries a very exact atomic clock and sends out the time.\n\nYour phone listens to at least four satellites. From how long each signal took, it works out how far away each one is. Then it finds the place that fits all the answers.\n\nThe signals travel at the speed of light, so tiny errors matter. In one billionth of a second, light goes about 30 centimeters.\n\nThis is where Albert Einstein comes in. His theory of relativity says that time does not pass in the same way for everyone.\n\nFirst, speed. The satellites move very fast, and a moving clock runs a little slower. Their clocks lose about 7 millionths of a second every day.\n\nSecond, gravity. Far from Earth, gravity is weaker, and a clock there runs a little faster. The same clocks gain about 45 millionths.\n\nPut the two together. The clocks in space get ahead by about 38 millionths of a second per day. That sounds like nothing. But in that time, light travels more than 11 kilometers. Without a correction, the positions on your map would drift by about 10 kilometers every day.\n\nThe fix is simple to say. Before launch, the satellite clocks are set to run a tiny bit slow. Once they are up there, they keep the right time.\n\nCould Einstein's theory be right about a real clock up there? In 1977, engineers had a chance to check. The first test satellite of GPS, called NTS-2, went up with an atomic clock. It also carried a kind of switch, so the correction could be turned on later.\n\nAt first, the engineers left it off and just measured the clock. It ran fast, very close to what the theory had said. Then they turned the correction on.\n\nSo the next time the blue dot finds you, think of those clocks. They are made to run wrong on the ground, so that they run right in the sky."
+}

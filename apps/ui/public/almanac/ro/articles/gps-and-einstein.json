@@ -1,0 +1,17 @@
+{
+  "slug": "gps-and-einstein",
+  "cat": "space",
+  "year": "1977",
+  "title": "GPS: ceasurile care au nevoie de Einstein",
+  "excerpt": "Ceasurile din sateliți o iau înainte cu 38 de milionimi de secundă pe zi. Fără corecție, harta ta ar greși repede.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/gps-nts2-satellite.webp",
+    "alt": "Satelitul NTS-2, acoperit cu panouri solare închise la culoare, într-o sală de teste înainte de lansarea din 1977",
+    "credit": "U.S. Navy",
+    "source": "https://commons.wikimedia.org/wiki/File:Navigation_Technology_Satellite_%E2%80%93_II.jpg",
+    "license": "Domeniu public",
+    "focus": "50% 35%"
+  },
+  "fullText": "Deschide o hartă pe telefon. Un punct albastru arată unde ești. În spatele punctului stau niște ceasuri din spațiu și o idee veche despre timp.\n\nGPS a fost construit de Statele Unite pentru armată. Astăzi face parte din viața de zi cu zi. Sateliții lui zboară la vreo 20.000 de kilometri deasupra noastră. Fiecare are un ceas atomic foarte exact și trimite ora.\n\nTelefonul ascultă cel puțin patru sateliți. După cât a durat fiecare semnal, află cât de departe e fiecare. Apoi găsește locul care se potrivește cu toate răspunsurile.\n\nSemnalele merg cu viteza luminii, așa că și greșelile mici contează. Într-o miliardime de secundă, lumina parcurge vreo 30 de centimetri.\n\nAici intră în scenă Albert Einstein. Teoria relativității spune că timpul nu trece la fel pentru toată lumea.\n\nMai întâi, viteza. Sateliții se mișcă foarte repede, iar un ceas în mișcare merge puțin mai încet. Ceasurile lor pierd vreo 7 milionimi de secundă pe zi.\n\nApoi, gravitația. Departe de Pământ, gravitația e mai slabă, iar acolo un ceas merge puțin mai repede. Aceleași ceasuri câștigă vreo 45 de milionimi.\n\nPune-le cap la cap. Ceasurile din spațiu o iau înainte cu vreo 38 de milionimi de secundă pe zi. Pare un nimic. Dar în timpul ăsta lumina străbate peste 11 kilometri. Fără corecție, poziția de pe hartă ar aluneca cu vreo 10 kilometri în fiecare zi.\n\nSoluția se spune simplu. Înainte de lansare, ceasurile sateliților sunt reglate să meargă un pic mai încet. Odată ajunse sus, arată timpul corect.\n\nAvea oare teoria lui Einstein dreptate și cu un ceas adevărat, acolo sus? În 1977, inginerii au putut verifica. Primul satelit de test al GPS, numit NTS-2, a plecat în spațiu cu un ceas atomic. Avea și un fel de întrerupător, ca să pornească corecția mai târziu.\n\nLa început, inginerii au lăsat-o oprită și doar au măsurat ceasul. O lua înainte, foarte aproape de cât spusese teoria. Apoi au pornit corecția.\n\nData viitoare când te găsește punctul albastru, gândește-te la ceasurile acelea. Sunt făcute să meargă greșit pe pământ, ca să meargă bine pe cer."
+}

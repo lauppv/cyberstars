@@ -2297,5 +2297,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "focus": "42% 25%"
     }
+  },
+  {
+    "slug": "gps-and-einstein",
+    "cat": "space",
+    "year": "1977",
+    "title": "GPS: the clocks that need Einstein",
+    "excerpt": "Satellite clocks run fast by 38 millionths of a second a day. Without a fix, your map would soon be wrong.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/gps-nts2-satellite.webp",
+      "alt": "The NTS-2 satellite, covered in dark solar panels, in a test room before its launch in 1977",
+      "credit": "U.S. Navy",
+      "source": "https://commons.wikimedia.org/wiki/File:Navigation_Technology_Satellite_%E2%80%93_II.jpg",
+      "license": "Public domain",
+      "focus": "50% 35%"
+    }
   }
 ]
