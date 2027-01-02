@@ -2109,5 +2109,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "dumitru-prunariu-the-first-romanian-in-space",
+    "cat": "space",
+    "year": "1981",
+    "title": "Dumitru Prunariu: primul român în spațiu",
+    "excerpt": "În 1981, un inginer de 28 de ani din Brașov a zburat pe o stație spațială. A luat cu el și ceapă verde.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/prunariu-soyuz-40-landing.webp",
+      "alt": "Leonid Popov (stânga) și Dumitru Prunariu, care scrie pe capsula lor după aterizare, în mai 1981",
+      "credit": "Radu Cristescu",
+      "source": "https://commons.wikimedia.org/wiki/File:Prunariu_and_Popov_Soyuz40f.jpg",
+      "license": "Domeniu public",
+      "focus": "45% 35%"
+    }
   }
 ]

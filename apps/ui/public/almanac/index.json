@@ -2109,5 +2109,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "dumitru-prunariu-the-first-romanian-in-space",
+    "cat": "space",
+    "year": "1981",
+    "title": "Dumitru Prunariu: the first Romanian in space",
+    "excerpt": "In 1981, a 28-year-old engineer from Brașov flew to a space station. He took spring onions with him.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/prunariu-soyuz-40-landing.webp",
+      "alt": "Leonid Popov (left) and Dumitru Prunariu, who writes on their capsule after landing in May 1981",
+      "credit": "Radu Cristescu",
+      "source": "https://commons.wikimedia.org/wiki/File:Prunariu_and_Popov_Soyuz40f.jpg",
+      "license": "Public domain",
+      "focus": "45% 35%"
+    }
   }
 ]
