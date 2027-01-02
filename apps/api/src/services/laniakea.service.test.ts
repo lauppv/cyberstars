@@ -846,6 +846,67 @@ describe('answerQuiz in other ways', () => {
     expect(orders).toBeGreaterThan(0);
   });
 
+  // The pool's first question, what a program prints, asked as true or false
+  // with the option the test put first
+  function claim(first: number): void {
+    asked('en');
+    row.quiz!.forms![0] = 'true-false';
+    const rest = [0, 1, 2, 3].filter((k) => k !== first);
+    row.quiz!.orders = row.quiz!.orders.map((order, i) => (i === 0 ? [first, ...rest] : order));
+  }
+
+  it('shows a true-or-false question as the program and one of its outputs', async () => {
+    claim(2);
+    const view = await service.startQuiz(4, 'print', 'en', NOW);
+    expect(view.questions[0]).toEqual({
+      form: 'true-false',
+      text: 'Question 1?',
+      code: 'print("Hi")',
+      output: 'b',
+    });
+  });
+
+  it('is true when the output shown is the right option, false with any other', async () => {
+    claim(0);
+    expect(await service.answerQuiz(4, 'print', 0, true, NOW)).toMatchObject({
+      correct: true,
+      right: true,
+    });
+    claim(0);
+    expect(await service.answerQuiz(4, 'print', 0, false, NOW)).toMatchObject({
+      correct: false,
+      right: true,
+    });
+    claim(3);
+    expect(await service.answerQuiz(4, 'print', 0, false, NOW)).toMatchObject({
+      correct: true,
+      right: false,
+    });
+    expect(row.quiz!.answers).toEqual([false]);
+    expect(counted.map((c) => c.pick)).toEqual([null, null, null]);
+  });
+
+  it('refuses anything but true or false for it', async () => {
+    for (const reply of [0, 1, 'true', [0, 1, 2, 3]]) {
+      claim(0);
+      await expect(service.answerQuiz(4, 'print', 0, reply, NOW)).rejects.toMatchObject({
+        statusCode: 400,
+      });
+    }
+  });
+
+  it('asks at most one question of a drawn test as true or false', async () => {
+    let asks = 0;
+    for (let i = 0; i < 40; i++) {
+      row = planet();
+      const view = await service.startQuiz(4, 'print', 'en', NOW);
+      const n = view.questions.filter((q) => q.form === 'true-false').length;
+      expect(n).toBeLessThanOrEqual(Math.floor(view.questions.length / 5));
+      asks += n;
+    }
+    expect(asks).toBeGreaterThan(0);
+  });
+
   it('asks a question with its options when it can no longer be asked the way it was drawn', async () => {
     asked('en');
     row.quiz!.forms![3] = 'type';

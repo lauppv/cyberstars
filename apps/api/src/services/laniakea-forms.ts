@@ -9,7 +9,10 @@ import type { PoolQuestion } from './laniakea-quiz.js';
 // the program. A question about the line that breaks a program can also be
 // answered by clicking that line in the code. A question about a short whole
 // program and what it prints can be answered by putting the program's lines in
-// order, when the question was made with the orders that print the same.
+// order, when the question was made with the orders that print the same. And
+// one about what a program prints can be turned into true or false: the
+// program with one of the question's outputs, or the output with one of its
+// programs, true when that option is the right one.
 
 // A printed answer typed by hand: at most this many lines and characters.
 const TYPED_LINES = 3;
@@ -109,12 +112,30 @@ export function orderRight(puzzle: Puzzle, placed: number[]): boolean {
   return puzzle.orders.some((order) => read(order) === given);
 }
 
+// A question that can be turned into true or false: it is about what a program
+// prints, so each of its options makes a program with an output.
+function claimable(q: PoolQuestion): boolean {
+  return (
+    (q.kind === 'prints' && q.code !== null) || (q.kind === 'which-program' && q.output !== null)
+  );
+}
+
+// The program and the output a true-or-false question shows when it is made
+// with the question's option at `option`: the program prints exactly that only
+// when the option is the right one.
+export function claimOf(q: PoolQuestion, option: number): { code: string; output: string } {
+  return q.kind === 'prints'
+    ? { code: q.code!, output: q.options[option] }
+    : { code: q.options[option], output: q.output! };
+}
+
 // The ways the question can be asked, in English and as shown, `choose` first.
 export function formsOf(q: PoolQuestion, shown: PoolQuestion = q): QuizForm[] {
   const forms: QuizForm[] = ['choose'];
   if (typedAnswer(q) && typedAnswer(shown)) forms.push('type');
   if (clickable(q) && clickable(shown)) forms.push('click-line');
   if (puzzleOf(q) && puzzleOf(shown)) forms.push('order');
+  if (claimable(q) && claimable(shown)) forms.push('true-false');
   return forms;
 }
 
@@ -134,7 +155,8 @@ const ORDER_DRAWS = 50;
 // What a question of a new test shows, `q` as the student reads it, in the
 // order the test keeps for it: the places of its options, shuffled. A question
 // asked by putting its lines in order keeps the places of its lines instead,
-// shuffled into an order that isn't right yet.
+// shuffled into an order that isn't right yet. One asked as true or false is
+// made with its first option, which is the right one half the time.
 export function shownOrder(q: PoolQuestion, form: QuizForm, random = Math.random): number[] {
   if (form === 'order') {
     const puzzle = puzzleOf(q)!;
@@ -144,10 +166,13 @@ export function shownOrder(q: PoolQuestion, form: QuizForm, random = Math.random
     }
     return order;
   }
-  return shuffle(
+  const options = shuffle(
     q.options.map((_, k) => k),
     random,
   );
+  if (form !== 'true-false') return options;
+  const first = random() < 0.5 ? q.answer : options.find((k) => k !== q.answer)!;
+  return [first, ...options.filter((k) => k !== first)];
 }
 
 // `order`, as a test kept it, is one the question asked as `form` can show:
@@ -176,16 +201,23 @@ export function typedRight(as: TypedAnswer, typed: string, right: string): boole
   return text === right || (/^"[^'"\\]*"$/.test(text) && `'${text.slice(1, -1)}'` === right);
 }
 
+// A guess at true or false is right half the time, so a test asks at most one
+// of every TRUE_FALSE_IN of its questions that way: 1 of 6, 2 of 10.
+const TRUE_FALSE_IN = 5;
+
 // How each question of a test is asked, from the ways each can be: one at a
 // time in a random order, each takes the way the test has used least so far,
-// so the test mixes as many as its questions allow.
+// so the test mixes as many as its questions allow. True or false stops
+// counting as a way once the test has its share of it.
 export function assignForms(ways: QuizForm[][], random = Math.random): QuizForm[] {
   const used = new Map<QuizForm, number>();
   const forms: QuizForm[] = ways.map(() => 'choose');
   const order = ways.map((_, i) => ({ i, key: random() })).sort((a, b) => a.key - b.key);
+  const trueFalse = Math.floor(ways.length / TRUE_FALSE_IN);
   for (const { i } of order) {
-    const least = Math.min(...ways[i].map((f) => used.get(f) ?? 0));
-    const fewest = ways[i].filter((f) => (used.get(f) ?? 0) === least);
+    const open = ways[i].filter((f) => f !== 'true-false' || (used.get(f) ?? 0) < trueFalse);
+    const least = Math.min(...open.map((f) => used.get(f) ?? 0));
+    const fewest = open.filter((f) => (used.get(f) ?? 0) === least);
     forms[i] = fewest[Math.floor(random() * fewest.length)];
     used.set(forms[i], least + 1);
   }

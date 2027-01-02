@@ -28,6 +28,7 @@ import { config } from '../config/index.js';
 import { loadQuiz, quizSlugs, type PoolQuestion, type QuizSpec } from './laniakea-quiz.js';
 import {
   assignForms,
+  claimOf,
   formsOf,
   lineOf,
   orderRight,
@@ -228,6 +229,11 @@ function answerOf(
     const asWritten = puzzle.lines.map((_, line) => lines.indexOf(line));
     return { reply, correct, right: correct ? reply : asWritten };
   }
+  if (form === 'true-false') {
+    // True when the option the question was made with is the right one
+    const right = optionsAt(quiz, index, q)[0] === questionOf(spec, quiz.ids[index])!.answer;
+    return { reply, correct: reply === right, right };
+  }
   const right =
     form === 'click-line'
       ? lineOf(q.code!, rightText)
@@ -236,11 +242,13 @@ function answerOf(
 }
 
 // A reply that fits the question at `index`: an option's place, a line's
-// place in the code, a text, or the shown lines' places in another order.
+// place in the code, a text, the shown lines' places in another order, or
+// true or false.
 function fits(quiz: StoredQuiz, index: number, reply: QuizReply, q: PoolQuestion): boolean {
   const form = formAt(quiz, index, q);
   if (form === 'type') return typeof reply === 'string';
   if (form === 'order') return showable(q, form, reply);
+  if (form === 'true-false') return typeof reply === 'boolean';
   const count = form === 'click-line' ? q.code!.split('\n').length : q.options.length;
   return typeof reply === 'number' && Number.isInteger(reply) && reply >= 0 && reply < count;
 }
@@ -272,6 +280,9 @@ function quizView(
           form,
           lines: quiz.orders[i].map((k) => lines[k]),
         };
+      }
+      if (form === 'true-false') {
+        return { text: q.text, ...claimOf(q, optionsAt(quiz, i, q)[0]), form };
       }
       return { ...base, form, options: optionsAt(quiz, i, q).map((k) => q.options[k]) };
     }),

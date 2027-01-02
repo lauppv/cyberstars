@@ -16,7 +16,7 @@ import {
   type QuizQuestionSpec,
 } from './laniakea-quiz.js';
 import { madeId, parseTemplates, planLesson } from './laniakea-templates.js';
-import { puzzleOf } from './laniakea-forms.js';
+import { puzzleOf, typedRight } from './laniakea-forms.js';
 
 // Every lesson's questions as they ship: a pool a test can be drawn from, in
 // English and Romanian, the Romanian a true translation (same questions, same
@@ -105,6 +105,25 @@ describe('Laniakea questions', () => {
     const off = (['en', 'ro'] as const).flatMap((lang) =>
       loadQuiz(slug, lang)!
         .questions.filter((q) => q.orders && !puzzleOf(q))
+        .map((q) => `${lang}: ${q.id}`),
+    );
+    expect(off).toEqual([]);
+  });
+
+  // A question about what a program prints can be asked as true or false with
+  // any of its options, and with a wrong one it has to be false: no wrong
+  // output may read as the right one on screen. (A wrong program that prints
+  // the right output is left out when the questions are made.)
+  it.each(slugs)('%s has no wrong output that reads as the right one', (slug) => {
+    const off = (['en', 'ro'] as const).flatMap((lang) =>
+      loadQuiz(slug, lang)!
+        .questions.filter(
+          (q) =>
+            q.kind === 'prints' &&
+            q.options.some(
+              (o, i) => i !== q.answer && typedRight('output', o, q.options[q.answer]),
+            ),
+        )
         .map((q) => `${lang}: ${q.id}`),
     );
     expect(off).toEqual([]);

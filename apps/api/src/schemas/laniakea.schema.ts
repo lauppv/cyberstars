@@ -12,8 +12,8 @@ export const startQuizSchema = z.object({
 });
 
 // `index` is the question's place in the test, `reply` the option's or the
-// code line's place as shown, the text typed, or the shown lines' places in the
-// order they were put. `choice`, an option's place,
+// code line's place as shown, the text typed, the shown lines' places in the
+// order they were put, or true or false. `choice`, an option's place,
 // is how a page from before the other ways of asking sends it.
 export const answerQuizSchema = z
   .object({
@@ -27,6 +27,7 @@ export const answerQuizSchema = z
         z.number().int().min(0).max(REPLY_LINES),
         z.string().max(REPLY_LENGTH),
         z.array(z.number().int().min(0).max(REPLY_ORDER)).max(REPLY_ORDER),
+        z.boolean(),
       ])
       .optional(),
     choice: z

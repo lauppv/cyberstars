@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { QuizForm } from '@cyberstars/shared/laniakea';
 import {
   assignForms,
+  claimOf,
   formsOf,
   lineOf,
   orderRight,
@@ -72,7 +73,7 @@ describe('lineOf', () => {
 describe('formsOf', () => {
   it('chooses any question, and types or clicks only where the question allows', () => {
     expect(formsOf(question({ kind: null }))).toEqual(['choose']);
-    expect(formsOf(question({}))).toEqual(['choose', 'type']);
+    expect(formsOf(question({}))).toEqual(['choose', 'type', 'true-false']);
     const wrongLine = question({
       kind: 'wrong-line',
       code: BROKEN,
@@ -83,15 +84,25 @@ describe('formsOf', () => {
   });
 
   it('puts in order only a question made with the orders of its lines', () => {
-    expect(formsOf(sum())).toEqual(['choose', 'type', 'order']);
-    expect(formsOf(sum({ orders: undefined }))).toEqual(['choose', 'type']);
-    expect(formsOf(sum(), sum({ orders: undefined }))).toEqual(['choose', 'type']);
+    expect(formsOf(sum())).toEqual(['choose', 'type', 'order', 'true-false']);
+    expect(formsOf(sum({ orders: undefined }))).toEqual(['choose', 'type', 'true-false']);
+    expect(formsOf(sum(), sum({ orders: undefined }))).toEqual(['choose', 'type', 'true-false']);
+  });
+
+  it('asks true or false only about what a program prints', () => {
+    const which = question({ kind: 'which-program', code: null, output: '1' });
+    expect(formsOf(which)).toEqual(['choose', 'true-false']);
+    expect(formsOf(question({ code: null }))).toEqual(['choose', 'type']);
+    expect(formsOf(question({ kind: 'which-program', code: null }))).toEqual(['choose']);
+    for (const kind of [null, 'missing-line', 'missing-value', 'holds', 'which-input']) {
+      expect(formsOf(question({ kind, output: '1' }))).not.toContain('true-false');
+    }
   });
 
   it('needs the way to work in the language shown too', () => {
     const en = question({ options: ['Hi', 'a', 'b', 'c'] });
     const ro = question({ options: ['x'.repeat(70), 'a', 'b', 'c'] });
-    expect(formsOf(en, ro)).toEqual(['choose']);
+    expect(formsOf(en, ro)).toEqual(['choose', 'true-false']);
   });
 });
 
@@ -182,6 +193,18 @@ describe('shownOrder', () => {
     }
   });
 
+  it('makes a true-or-false question with the right option half the time, else any wrong one', () => {
+    const first = new Map<number, number>();
+    for (let seed = 1; seed <= 400; seed++) {
+      const order = shownOrder(question({ answer: 2 }), 'true-false', stream(seed * 104729));
+      expect([...order].sort()).toEqual([0, 1, 2, 3]);
+      first.set(order[0], (first.get(order[0]) ?? 0) + 1);
+    }
+    expect(first.get(2)).toBeGreaterThan(160);
+    expect(first.get(2)).toBeLessThan(240);
+    for (const wrong of [0, 1, 3]) expect(first.get(wrong)).toBeGreaterThan(30);
+  });
+
   it("shuffles a puzzle's lines into an order that isn't right yet", () => {
     const puzzle = puzzleOf(sum())!;
     const seen = new Set<string>();
@@ -192,6 +215,20 @@ describe('shownOrder', () => {
       seen.add(order.join(''));
     }
     expect(seen.size).toBeGreaterThan(10);
+  });
+});
+
+describe('claimOf', () => {
+  it('shows the program with one of the outputs, or the output with one of the programs', () => {
+    expect(claimOf(question({}), 2)).toEqual({ code: 'print(1)', output: '3' });
+    const which = question({
+      kind: 'which-program',
+      code: null,
+      output: '1',
+      options: ['print(1)', 'print("1 ")', 'print(2)', 'print()'],
+    });
+    expect(claimOf(which, 0)).toEqual({ code: 'print(1)', output: '1' });
+    expect(claimOf(which, 2)).toEqual({ code: 'print(2)', output: '1' });
   });
 });
 
@@ -269,6 +306,35 @@ describe('assignForms', () => {
         stream(seed),
       );
       expect(forms.filter((f) => f === 'choose').length).toBe(5);
+    }
+  });
+});
+
+describe('assignForms with true or false', () => {
+  const all: QuizForm[] = ['choose', 'true-false'];
+  const count = (length: number, seed: number) =>
+    assignForms(
+      Array.from({ length }, () => all),
+      stream(seed),
+    ).filter((f) => f === 'true-false').length;
+
+  it('asks it of one question in five at most: 1 of 6, 2 of 10, none of a test under 5', () => {
+    for (let seed = 1; seed < 50; seed++) {
+      expect(count(6, seed)).toBe(1);
+      expect(count(10, seed)).toBe(2);
+      expect(count(9, seed)).toBe(1);
+      expect(count(4, seed)).toBe(0);
+      expect(count(2, seed)).toBe(0);
+    }
+  });
+
+  it('still mixes the other ways evenly', () => {
+    const ways: QuizForm[][] = Array.from({ length: 6 }, () => ['choose', 'type', 'true-false']);
+    for (let seed = 1; seed < 50; seed++) {
+      const forms = assignForms(ways, stream(seed));
+      expect(forms.filter((f) => f === 'true-false')).toHaveLength(1);
+      expect(forms.filter((f) => f === 'type').length).toBeGreaterThanOrEqual(2);
+      expect(forms.filter((f) => f === 'choose').length).toBeGreaterThanOrEqual(2);
     }
   });
 });
