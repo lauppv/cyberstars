@@ -2158,5 +2158,20 @@
       "license": "Domeniu public",
       "focus": "50% 25%"
     }
+  },
+  {
+    "slug": "voyager-1-repaired-from-far-away",
+    "cat": "space",
+    "year": "1977",
+    "title": "Voyager 1: un disc de aur și o reparație de la mare distanță",
+    "excerpt": "În 2024, inginerii au reparat un computer de pe Voyager 1 fără să-l atingă. Un mesaj făcea aproape o zi până acolo.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/voyager-golden-record.webp",
+      "alt": "Discul auriu de pe Voyager, cu cuvintele The Sounds of Earth pe etichetă",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Sounds_of_Earth_-_GPN-2000-001976.jpg",
+      "license": "Domeniu public"
+    }
   }
 ]

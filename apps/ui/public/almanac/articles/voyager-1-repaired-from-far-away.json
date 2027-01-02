@@ -1,0 +1,16 @@
+{
+  "slug": "voyager-1-repaired-from-far-away",
+  "cat": "space",
+  "year": "1977",
+  "title": "Voyager 1: a golden record and a repair from far away",
+  "excerpt": "In 2024, engineers fixed a computer on Voyager 1 without touching it. A message needed almost a day to get there.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/voyager-golden-record.webp",
+    "alt": "The gold-colored Voyager record, with the words The Sounds of Earth on its label",
+    "credit": "NASA",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Sounds_of_Earth_-_GPN-2000-001976.jpg",
+    "license": "Public domain"
+  },
+  "fullText": "Far beyond the planets, a golden record is flying away from us. On it there are birds and music from many places. There are also greetings in 55 languages. One of those greetings is in Romanian.\n\nIt is called the Golden Record. Voyager 1 and its twin, Voyager 2, carry one each. A committee led by the scientist Carl Sagan chose what to put on it. The cover shows how to play it, in case somebody out there ever finds it.\n\nBoth spacecraft left Earth in 1977. They flew past Jupiter and Saturn. Voyager 2 also visited Uranus and Neptune. In 2012, Voyager 1 reached the space between the stars. No spacecraft had done that before.\n\nThen, in November 2023, something went wrong. Voyager 1 still received commands, but what it sent back made no sense. Engineers at NASA's Jet Propulsion Laboratory searched for the cause for months. They found one broken memory chip in one of its computers. The chip held part of the program that prepares the data.\n\nNobody can fly there with a screwdriver and a new chip. So the engineers cut that piece of the program into smaller parts. They put the parts in other places in the memory and fixed the links between them.\n\nOn April 18, 2024, they sent the first part. The signal needed about 22 and a half hours to get there. The answer needed just as long to come back. On April 20, the team could read Voyager 1 again. By June, all four of its working science instruments were sending data.\n\nThe old spacecraft has less electricity every year. So engineers switch off its instruments, one by one. In November 2026, it stopped sending data again. Notes from a similar problem in 1981 helped the team. In December, the science data came back.\n\nThat same November, Voyager 1 passed a new mark. It was one light-day from Earth. Even its signal, as fast as light, needed a whole day to reach us. The Golden Record is still on board. It still carries its birds, its music and its hello in Romanian."
+}

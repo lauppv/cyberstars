@@ -2158,5 +2158,20 @@
       "license": "Public domain",
       "focus": "50% 25%"
     }
+  },
+  {
+    "slug": "voyager-1-repaired-from-far-away",
+    "cat": "space",
+    "year": "1977",
+    "title": "Voyager 1: a golden record and a repair from far away",
+    "excerpt": "In 2024, engineers fixed a computer on Voyager 1 without touching it. A message needed almost a day to get there.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/voyager-golden-record.webp",
+      "alt": "The gold-colored Voyager record, with the words The Sounds of Earth on its label",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Sounds_of_Earth_-_GPN-2000-001976.jpg",
+      "license": "Public domain"
+    }
   }
 ]
