@@ -1993,5 +1993,21 @@
       "license": "Domeniu public",
       "focus": "50% 20%"
     }
+  },
+  {
+    "slug": "the-day-facebook-disappeared-from-the-internet",
+    "cat": "internet",
+    "year": "2021",
+    "title": "Ziua în care Facebook a dispărut de pe internet",
+    "excerpt": "Pe 4 octombrie 2021, Facebook, Instagram și WhatsApp s-au oprit ore în șir. Iată de ce, pe înțeles.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/facebook-outage-traffic-chart.webp",
+      "alt": "Un grafic al traficului de internet pentru serviciile Facebook din 4 octombrie 2021: scade aproape la zero câteva ore, apoi revine",
+      "credit": "Doug Madory",
+      "source": "https://commons.wikimedia.org/wiki/File:Facebook-outage-traffic-dropoff_(cropped).png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   }
 ]

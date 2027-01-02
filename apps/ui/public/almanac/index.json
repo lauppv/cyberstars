@@ -1993,5 +1993,21 @@
       "license": "Public domain",
       "focus": "50% 20%"
     }
+  },
+  {
+    "slug": "the-day-facebook-disappeared-from-the-internet",
+    "cat": "internet",
+    "year": "2021",
+    "title": "The day Facebook disappeared from the internet",
+    "excerpt": "On 4 October 2021, Facebook, Instagram and WhatsApp stopped for hours. Here is why, in plain words.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/facebook-outage-traffic-chart.webp",
+      "alt": "A chart of internet traffic for Facebook services on 4 October 2021: it drops almost to zero for several hours, then returns",
+      "credit": "Doug Madory",
+      "source": "https://commons.wikimedia.org/wiki/File:Facebook-outage-traffic-dropoff_(cropped).png",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    }
   }
 ]

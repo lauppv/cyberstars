@@ -1,0 +1,17 @@
+{
+  "slug": "the-day-facebook-disappeared-from-the-internet",
+  "cat": "internet",
+  "year": "2021",
+  "title": "Ziua în care Facebook a dispărut de pe internet",
+  "excerpt": "Pe 4 octombrie 2021, Facebook, Instagram și WhatsApp s-au oprit ore în șir. Iată de ce, pe înțeles.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/facebook-outage-traffic-chart.webp",
+    "alt": "Un grafic al traficului de internet pentru serviciile Facebook din 4 octombrie 2021: scade aproape la zero câteva ore, apoi revine",
+    "credit": "Doug Madory",
+    "source": "https://commons.wikimedia.org/wiki/File:Facebook-outage-traffic-dropoff_(cropped).png",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "fullText": "Pe 4 octombrie 2021 s-a întâmplat ceva ciudat. Facebook, Instagram și WhatsApp nu au mai mers nicăieri în lume. Au stat oprite cam șase ore.\n\nCe s-a stricat? Firma are clădiri uriașe pline de computere, numite centre de date. Rețeaua ei privată, backbone-ul, le leagă între ele. În timpul unei lucrări de întreținere obișnuite, s-a trimis o comandă care să verifice cât loc mai are backbone-ul. În schimb, comanda i-a tăiat toate legăturile. Facebook a spus că un instrument trebuia să oprească astfel de comenzi, dar avea un bug.\n\nApoi a apărut a doua problemă. Ca s-o înțelegi, îți trebuie două idei.\n\nPrima este DNS. Funcționează ca o agendă de adrese. Tu scrii un nume, de exemplu facebook.com. DNS găsește numărul computerului pe care îl vrei, numit adresă IP.\n\nA doua este BGP, Border Gateway Protocol. Marile rețele de pe internet îl folosesc ca să își spună pe ce drum să trimită traficul. Gândește-te la o hartă actualizată tot timpul.\n\nServerele DNS ale firmei erau făcute să fie prudente. Dacă nu puteau ajunge la centrele de date, anunțau prin BGP: nu mai trimiteți trafic încoace. Acum toate au pierdut legătura deodată. Drumurile spre ele au dispărut de pe hartă. Agenda de adrese era tot acolo, dar nimeni nu mai putea ajunge la ea. Așa că, atunci când scriai numele, computerul tău nu găsea numărul. Era ca și cum site-ul nu ar exista.\n\nTelefoanele și computerele nu au renunțat. Cereau adresa din nou și din nou. Asta a dat de lucru în plus și altor servicii de pe internet.\n\nNici în firmă nu a fost ușor. Multe dintre propriile instrumente nu mai mergeau. Se pare că unii angajați nu puteau nici măcar să treacă de uși cu legitimațiile. Inginerii au trebuit să meargă personal în centrele de date, care au o securitate puternică.\n\nSeara târziu, după ora universală, drumurile au reapărut. Încet, aplicațiile și-au revenit. Firma a spus că nu a fost un atac. A fost greșeala ei: o modificare care a mers prost.\n\nO comandă și un instrument cu un bug, care nu a oprit-o, au scos din funcțiune trei aplicații uriașe. Întâmplarea arată și cât de mult depinde internetul de două sisteme discrete, DNS și BGP."
+}

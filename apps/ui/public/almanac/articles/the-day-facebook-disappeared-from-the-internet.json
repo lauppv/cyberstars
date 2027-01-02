@@ -1,0 +1,17 @@
+{
+  "slug": "the-day-facebook-disappeared-from-the-internet",
+  "cat": "internet",
+  "year": "2021",
+  "title": "The day Facebook disappeared from the internet",
+  "excerpt": "On 4 October 2021, Facebook, Instagram and WhatsApp stopped for hours. Here is why, in plain words.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/facebook-outage-traffic-chart.webp",
+    "alt": "A chart of internet traffic for Facebook services on 4 October 2021: it drops almost to zero for several hours, then returns",
+    "credit": "Doug Madory",
+    "source": "https://commons.wikimedia.org/wiki/File:Facebook-outage-traffic-dropoff_(cropped).png",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "fullText": "On 4 October 2021, something strange happened. Facebook, Instagram and WhatsApp stopped working all over the world. They stayed down for about six hours.\n\nWhat broke? The company has huge buildings full of computers, called data centres. Its own private network, the backbone, connects them. During routine maintenance, a command was sent to check how much room the backbone had. Instead, it cut all its connections. Facebook said a tool should have stopped such a command, but the tool had a bug.\n\nThen a second problem appeared. To understand it, you need two ideas.\n\nThe first is DNS. It works like an address book. You type a name, such as facebook.com. DNS finds the number of the computer you want, called an IP address.\n\nThe second is BGP, the Border Gateway Protocol. Big networks on the internet use it to tell each other which way to send traffic. Think of a map that is updated all the time.\n\nThe company's DNS servers were built to be careful. If they could not reach the data centres, they said so through BGP: do not send traffic this way. Now they all lost contact at once. Their routes disappeared from the map. The address book was still there, but nobody could reach it. So when you typed the name, your computer could not find the number. It was as if the site did not exist.\n\nPhones and computers did not give up. They kept asking for the address again and again. This made extra work for other services on the internet.\n\nInside the company, things were hard too. Many of its own tools stopped working. Some workers reportedly could not even get through doors with their badges. Engineers had to go to the data centres in person, and these are built with strong security.\n\nLate in the evening, world time, the routes came back. Slowly, the apps returned. The company said that this was not an attack. It was its own mistake: a change that went wrong.\n\nOne command, and a buggy tool that did not stop it, took three huge apps offline. It also shows how much the internet depends on two quiet systems, DNS and BGP."
+}
