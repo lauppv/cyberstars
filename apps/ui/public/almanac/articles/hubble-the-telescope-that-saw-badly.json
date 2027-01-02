@@ -1,0 +1,17 @@
+{
+  "slug": "hubble-the-telescope-that-saw-badly",
+  "cat": "space",
+  "year": "1990",
+  "title": "Hubble: the telescope that could not see well",
+  "excerpt": "Its big mirror had the wrong shape, by less than a hair. Astronauts flew up and gave the telescope glasses.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/hubble-first-repair-1993.webp",
+    "alt": "Hubble held in the shuttle Endeavour, with astronauts working on it above the Earth in December 1993",
+    "credit": "NASA",
+    "source": "https://commons.wikimedia.org/wiki/File:Hubble_First_Servicing_EVA_-_GPN-2000-001085.jpg",
+    "license": "Public domain",
+    "focus": "50% 45%"
+  },
+  "fullText": "Some very expensive mistakes are also very small. This one was far thinner than a human hair.\n\nIn April 1990, the space shuttle Discovery carried the Hubble Space Telescope into space. Hubble was going to look deep into the universe and send home sharp pictures.\n\nThe first pictures were blurry. Soon the great new telescope was also a famous joke. Comedians laughed about it on TV.\n\nThe problem was the main mirror, 2.4 meters across. Its edge was too flat, by about 2 microns. A micron is one thousandth of a millimeter. Because of this, light from the edge and light from the middle did not meet in one point.\n\nHow did it happen? While the mirror was polished, its shape was checked with a special measuring device. One lens inside that device was in the wrong place, by 1.3 millimeters. So the mirror was made very carefully, but to the wrong shape. Other tests had shown that something was not right. People did not believe them. They trusted the special device more.\n\nNobody could swap a mirror that big in space. But Hubble had been built so that astronauts could repair it. And the mistake was very exact. Engineers knew precisely how wrong the mirror was.\n\nSo they did what an eye doctor does: they made glasses. A new camera got the correction inside it. For other instruments, there was a box called COSTAR, with small mirrors that had the opposite mistake.\n\nEven with its bad mirror, Hubble could still do some useful work. But nobody wanted to leave it like that. The astronauts trained for months, some of the time under water, where moving feels a little like in space.\n\nIn December 1993, the shuttle Endeavour flew to Hubble with seven astronauts. Over five spacewalks, they put in the new camera and COSTAR. Then everyone waited for the pictures.\n\nThey were sharp. Galaxies that had been blurry now showed their details.\n\nAstronauts visited Hubble four more times. By 2009, every instrument had its own correction, and COSTAR was not needed anymore. They brought it home. Today, those famous glasses are in a museum in Washington.\n\nHubble is still up there. At the start of 2027, it was still sending pictures."
+}

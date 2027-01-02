@@ -2198,5 +2198,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "hubble-the-telescope-that-saw-badly",
+    "cat": "space",
+    "year": "1990",
+    "title": "Hubble: telescopul care nu vedea bine",
+    "excerpt": "Oglinda lui mare avea o formă greșită, cu mai puțin de un fir de păr. Astronauții au zburat la el și i-au pus ochelari.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/hubble-first-repair-1993.webp",
+      "alt": "Hubble prins în naveta Endeavour, cu astronauți care lucrează la el deasupra Pământului, în decembrie 1993",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:Hubble_First_Servicing_EVA_-_GPN-2000-001085.jpg",
+      "license": "Domeniu public",
+      "focus": "50% 45%"
+    }
   }
 ]

@@ -2198,5 +2198,21 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "hubble-the-telescope-that-saw-badly",
+    "cat": "space",
+    "year": "1990",
+    "title": "Hubble: the telescope that could not see well",
+    "excerpt": "Its big mirror had the wrong shape, by less than a hair. Astronauts flew up and gave the telescope glasses.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/hubble-first-repair-1993.webp",
+      "alt": "Hubble held in the shuttle Endeavour, with astronauts working on it above the Earth in December 1993",
+      "credit": "NASA",
+      "source": "https://commons.wikimedia.org/wiki/File:Hubble_First_Servicing_EVA_-_GPN-2000-001085.jpg",
+      "license": "Public domain",
+      "focus": "50% 45%"
+    }
   }
 ]
