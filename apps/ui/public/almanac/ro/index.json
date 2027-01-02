@@ -1911,5 +1911,22 @@
       "license": "Domeniu public",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "the-first-iphone",
+    "cat": "hardware",
+    "year": "2007",
+    "title": "Primul iPhone: trei lucruri într-unul",
+    "excerpt": "În 2007, Steve Jobs a arătat un telefon cu ecran mare, pe care îl atingeai cu degetele.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/iphone-macworld-2007.webp",
+      "alt": "Primul iPhone sub un capac de sticlă la Macworld 2007, cu oameni care îl fotografiază",
+      "credit": "ArnoldReinhold",
+      "source": "https://commons.wikimedia.org/wiki/File:First_iPhone_Macworld_2007_DSCF1286.agr.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   }
 ]

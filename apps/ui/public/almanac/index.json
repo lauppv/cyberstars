@@ -1911,5 +1911,22 @@
       "license": "Public domain",
       "focus": "50% 30%"
     }
+  },
+  {
+    "slug": "the-first-iphone",
+    "cat": "hardware",
+    "year": "2007",
+    "title": "The first iPhone: three things in one",
+    "excerpt": "In 2007 Steve Jobs showed a phone with a big screen that you touched with your fingers.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/iphone-macworld-2007.webp",
+      "alt": "The first iPhone under a glass cover at Macworld 2007, with people photographing it",
+      "credit": "ArnoldReinhold",
+      "source": "https://commons.wikimedia.org/wiki/File:First_iPhone_Macworld_2007_DSCF1286.agr.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 20%"
+    }
   }
 ]
