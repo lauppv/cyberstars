@@ -1456,5 +1456,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:MECIPT-1.jpg",
       "license": "Domeniu public"
     }
+  },
+  {
+    "slug": "antikythera-mechanism",
+    "cat": "history",
+    "year": "1900",
+    "title": "Mecanismul de la Antikythera: un computer din Grecia antică",
+    "excerpt": "Un scafandru care căuta bureți a găsit o epavă. În ea era un aparat care putea prezice eclipse.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/antikythera-mechanism.webp",
+      "alt": "Cea mai mare bucată din mecanismul de la Antikythera, cu roata mare, la muzeul din Atena",
+      "credit": "Marsyas",
+      "source": "https://commons.wikimedia.org/wiki/File:NAMA_Machine_d%27Anticyth%C3%A8re_1.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
   }
 ]

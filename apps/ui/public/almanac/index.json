@@ -1456,5 +1456,21 @@
       "source": "https://commons.wikimedia.org/wiki/File:MECIPT-1.jpg",
       "license": "Public domain"
     }
+  },
+  {
+    "slug": "antikythera-mechanism",
+    "cat": "history",
+    "year": "1900",
+    "title": "The Antikythera mechanism: a computer from ancient Greece",
+    "excerpt": "A diver looking for sponges found a shipwreck. In it was a machine that could predict eclipses.",
+    "readTime": "3 min",
+    "photo": {
+      "src": "/almanac/photos/antikythera-mechanism.webp",
+      "alt": "The biggest piece of the Antikythera mechanism, with its large wheel, at the museum in Athens",
+      "credit": "Marsyas",
+      "source": "https://commons.wikimedia.org/wiki/File:NAMA_Machine_d%27Anticyth%C3%A8re_1.jpg",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+    }
   }
 ]
