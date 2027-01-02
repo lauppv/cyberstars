@@ -251,6 +251,17 @@ describe('drawQuestions', () => {
     }
   });
 
+  it.each([
+    [4, [1, 1, 2, 2]],
+    [5, [1, 1, 1, 1, 2]],
+  ])('leaves none of %i planets out of a test that does not divide by them', (count, shares) => {
+    const chapter = Array.from({ length: count }, (_, i) => from(`p${i}`, 20)).flat();
+    for (let i = 0; i < 100; i++) {
+      const counts = Object.values(perPlanet(service.drawQuestions(chapter, [], 6).ids));
+      expect(counts.sort()).toEqual(shares);
+    }
+  });
+
   it('takes no two questions from one planet when the pool has more planets than a test asks', () => {
     const course = Array.from({ length: 30 }, (_, i) => from(`p${i}`, 10)).flat();
     for (let i = 0; i < 100; i++) {

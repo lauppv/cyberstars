@@ -75,14 +75,15 @@ const sourceOf = (q: Drawable) => questionOwner('', q.id).planet;
 // a pool borrowed from several planets: few get to the last tests of its long
 // round, and its first ones would hold hardly a question written by hand.
 // A borrowed pool's test also takes an even share from each planet the round
-// still has questions of, so it spreads over them. When the limits can't fill
-// the test, that share gives way, then the text one, then the template one.
+// still has questions of, what doesn't divide going to some of them, one each,
+// so no planet is left out of a test that has room for all. When the limits
+// can't fill the test, that share gives way, then the text one, then the
+// template one.
 function fillTest(from: Drawable[], taken: Drawable[], n: number, round: Drawable[]): Drawable[] {
   const tests = Math.max(1, Math.ceil(round.length / n));
   const inTemplate = counter(round, (q) => q.template);
   const withText = counter(round, (q) => q.text);
   const planets = new Set(round.map(sourceOf)).size;
-  const share = Math.ceil(n / planets);
   const weight = (q: Drawable) => (planets > 1 ? 1 : inTemplate(q) * withText(q));
   // A random order, each question weighted by how much its template and its
   // text hold (Efraimidis and Spirakis' weighted sampling)
@@ -106,9 +107,10 @@ function fillTest(from: Drawable[], taken: Drawable[], n: number, round: Drawabl
     (templates.get(q.template) ?? 0) >= Math.ceil(inTemplate(q) / tests);
   const textFull = (q: Drawable) =>
     (texts.get(q.text) ?? 0) >= Math.max(QUIZ_SAME_TEXT, Math.ceil(withText(q) / tests));
-  const sourceFull = (q: Drawable) => (sources.get(sourceOf(q)) ?? 0) >= share;
+  const sourceHas = (share: number) => (q: Drawable) => (sources.get(sourceOf(q)) ?? 0) >= share;
   for (const limits of [
-    [templateFull, textFull, sourceFull],
+    [templateFull, textFull, sourceHas(Math.floor(n / planets))],
+    [templateFull, textFull, sourceHas(Math.ceil(n / planets))],
     [templateFull, textFull],
     [templateFull],
     [],
