@@ -34,49 +34,56 @@
       "text": "Ce afișează?",
       "code": "f = open(\"notita.txt\", \"w\")\nf.write(\"rosu\")\nf.write(\"albastru\")\nf.close()\nprint(open(\"notita.txt\").read())",
       "options": ["rosualbastru", "rosu\nalbastru", "rosu albastru", "albastru"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-glued-256539",
       "text": "Ce afișează?",
       "code": "f = open(\"echipaj.txt\", \"w\")\nf.write(\"Ada\")\nf.write(\"Kai\")\nf.close()\nprint(open(\"echipaj.txt\").read())",
       "options": ["AdaKai", "Ada\nKai", "Ada Kai", "Kai"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-glued-1fed2f",
       "text": "Ce afișează?",
       "code": "f = open(\"zile.txt\", \"w\")\nf.write(\"12\")\nf.write(\"30\")\nf.close()\nprint(open(\"zile.txt\").read())",
       "options": ["1230", "12\n30", "12 30", "30"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-glued-0591a2",
       "text": "Ce afișează?",
       "code": "f = open(\"jurnal.txt\", \"w\")\nf.write(\"luna\")\nf.write(\"5\")\nf.close()\nprint(open(\"jurnal.txt\").read())",
       "options": ["luna5", "luna\n5", "luna 5", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-loop-b64a9b",
       "text": "Ce afișează?",
       "code": "f = open(\"preturi.txt\", \"w\")\nfor x in [5, 8]:\n    f.write(f\"{x * 2}\\n\")\nf.close()\nprint(open(\"preturi.txt\").read())",
       "options": ["10\n16", "1016", "5\n8", "[5, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-loop-1ea9f2",
       "text": "Ce afișează?",
       "code": "f = open(\"niveluri.txt\", \"w\")\nfor x in [1, 2, 3]:\n    f.write(f\"{x + 1}\\n\")\nf.close()\nprint(open(\"niveluri.txt\").read())",
       "options": ["2\n3\n4", "234", "1\n2\n3", "[1, 2, 3]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-loop-4cb072",
       "text": "Ce afișează?",
       "code": "f = open(\"temperaturi.txt\", \"w\")\nfor x in [20, 10]:\n    f.write(f\"{x - 5}\\n\")\nf.close()\nprint(open(\"temperaturi.txt\").read())",
       "options": ["15\n5", "155", "20\n10", "[20, 10]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-gap-cd8c16",
@@ -108,7 +115,8 @@
       "code": "f = open(\"numere.txt\", \"w\")\nfor n in [4, 15]:\n    ___\nf.close()\nprint(open(\"numere.txt\").read())",
       "output": "4\n15",
       "options": ["f.write(str(n) + \"\\n\")", "f.write(n)", "f.write(str(n))", "f.print(n)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-gap-line-681e3e",
@@ -121,7 +129,8 @@
         "f.write(str(scor))",
         "f.print(scor)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-gap-line-df841e",
@@ -129,7 +138,8 @@
       "code": "f = open(\"temperaturi.txt\", \"w\")\nfor t in [21, 19]:\n    ___\nf.close()\nprint(open(\"temperaturi.txt\").read())",
       "output": "21\n19",
       "options": ["f.write(str(t) + \"\\n\")", "f.write(t)", "f.write(str(t))", "f.print(t)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-bad-fb7cfd",
@@ -201,7 +211,8 @@
         "f = open(\"meniu.txt\", \"w\")\nf.write(\"supa\\n\")\nf = open(\"meniu.txt\", \"w\")\nf.write(\"salata\\n\")\nf.close()\nprint(open(\"meniu.txt\").read())",
         "f = open(\"meniu.txt\", \"w\")\nf.write(\"supa\\n\", \"salata\\n\")\nf.close()\nprint(open(\"meniu.txt\").read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-which-7f4abe",
@@ -213,7 +224,8 @@
         "f = open(\"pasi.txt\", \"w\")\nf.write(\"pornire\\n\")\nf = open(\"pasi.txt\", \"w\")\nf.write(\"lansare\\n\")\nf.close()\nprint(open(\"pasi.txt\").read())",
         "f = open(\"pasi.txt\", \"w\")\nf.write(\"pornire\\n\", \"lansare\\n\")\nf.close()\nprint(open(\"pasi.txt\").read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-which-2845ff",
@@ -225,7 +237,8 @@
         "f = open(\"zile.txt\", \"w\")\nf.write(\"14\\n\")\nf = open(\"zile.txt\", \"w\")\nf.write(\"15\\n\")\nf.close()\nprint(open(\"zile.txt\").read())",
         "f = open(\"zile.txt\", \"w\")\nf.write(\"14\\n\", \"15\\n\")\nf.close()\nprint(open(\"zile.txt\").read())"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "wr-input-f7cae2",

@@ -27,21 +27,24 @@
       "text": "What does this print?",
       "code": "line = \"Mercury,Venus,Earth,Mars\"\nplanets = line.split(\",\")\nprint(planets[2])",
       "options": ["Earth", "r", "Venus", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-split-sep-17cb15",
       "text": "What does this print?",
       "code": "text = \"10-20-30\"\nparts = text.split(\"-\")\nprint(parts[0])",
       "options": ["10", "1", "20", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-split-sep-92811e",
       "text": "What does this print?",
       "code": "row = \"red;green;blue\"\ncolors = row.split(\";\")\nprint(colors[1])",
       "options": ["green", "e", "blue", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-join-8c9d6f",
@@ -138,7 +141,8 @@
         "text = \"\".join(parts)",
         "text = parts.split(\":\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-gap-join-c0fdf9",
@@ -151,7 +155,8 @@
         "line = \"\".join(crew)",
         "line = crew.split(\" and \")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-gap-join-2d8c95",
@@ -164,7 +169,8 @@
         "badge = \"\".join(codes)",
         "badge = codes.split(\"-\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-bad-split-5a8bf0",

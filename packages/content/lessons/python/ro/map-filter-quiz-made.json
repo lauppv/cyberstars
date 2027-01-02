@@ -27,21 +27,24 @@
       "text": "Ce afișează?",
       "code": "temperaturi = [31, 18, 35, 30]\ncalde = filter(lambda n: n > 30, temperaturi)\nprint(list(calde))",
       "options": ["[31, 35]", "[True, False, True, False]", "[31, 35, 30]", "[31, 18, 35, 30]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mf-keep-a2f189",
       "text": "Ce afișează?",
       "code": "numere = [7, 4, 10, 3]\npare = filter(lambda n: n % 2 == 0, numere)\nprint(list(pare))",
       "options": ["[4, 10]", "[False, True, True, False]", "[7, 3]", "[7, 4, 10, 3]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mf-keep-0dd86e",
       "text": "Ce afișează?",
       "code": "viteze = [90, 20, 75]\nrapide = filter(lambda n: n >= 75, viteze)\nprint(list(rapide))",
       "options": ["[90, 75]", "[True, False, True]", "[90]", "[90, 20, 75]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mf-holds-eb0ccd",
@@ -217,7 +220,8 @@
         "adulti = list(map(lambda n: n >= 18, varste))",
         "adulti = list(filter(varste, lambda n: n >= 18))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mf-gap-line-16ff7e",
@@ -230,7 +234,8 @@
         "pastrate = list(map(lambda n: n > 0, farfurii))",
         "pastrate = list(filter(farfurii, lambda n: n > 0))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mf-gap-line-457df7",
@@ -243,7 +248,8 @@
         "mari = list(map(lambda n: n > 6, niveluri))",
         "mari = list(filter(niveluri, lambda n: n > 6))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mf-input-d17e24",

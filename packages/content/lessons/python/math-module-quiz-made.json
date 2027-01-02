@@ -182,7 +182,8 @@
         "import math\n\nwidth = 6\nheight = 8\nprint(width + height)",
         "import math\n\nwidth = 6\nheight = 8\nprint(math.sqrt(width) + math.sqrt(height))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "ma-which-7ef77e",
@@ -194,7 +195,8 @@
         "import math\n\nwidth = 5\nheight = 12\nprint(width + height)",
         "import math\n\nwidth = 5\nheight = 12\nprint(math.sqrt(width) + math.sqrt(height))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "ma-which-6b4451",
@@ -206,7 +208,8 @@
         "import math\n\nwidth = 8\nheight = 15\nprint(width + height)",
         "import math\n\nwidth = 8\nheight = 15\nprint(math.sqrt(width) + math.sqrt(height))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0213", "1023", "1203", "2013", "2103"]
     },
     {
       "id": "ma-gap-line-bb34fd",
@@ -219,7 +222,8 @@
         "result = ceil(price)",
         "result = round(price)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ma-gap-line-6621d9",
@@ -232,7 +236,8 @@
         "result = floor(price)",
         "result = round(price)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "ma-gap-line-17a836",
@@ -245,7 +250,8 @@
         "result = sqrt(price)",
         "result = price / 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     }
   ]
 }

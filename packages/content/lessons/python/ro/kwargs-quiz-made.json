@@ -6,14 +6,16 @@
       "text": "Ce afișează?",
       "code": "def arata(**detalii):\n    print(detalii)\n\narata(planeta=\"Marte\", luni=2)",
       "options": ["{'planeta': 'Marte', 'luni': 2}", "['planeta', 'luni']", "['Marte', 2]", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-prints-f01f01",
       "text": "Ce afișează?",
       "code": "def comanda(**optiuni):\n    print(optiuni)\n\ncomanda(marime=\"mare\", bucati=3)",
       "options": ["{'marime': 'mare', 'bucati': 3}", "['marime', 'bucati']", "['mare', 3]", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-prints-e47283",
@@ -25,7 +27,8 @@
         "['pornit', 'oprit']",
         "2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-loop-p-0386b6",
@@ -37,7 +40,8 @@
         "Mia\nrol\nnivel",
         "{'rol': 'medic', 'nivel': 4}\nrol medic\nnivel 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "kw-loop-p-56f77a",
@@ -49,7 +53,8 @@
         "aterizare\nzi\nnava",
         "{'zi': 12, 'nava': 'Hope'}\nzi 12\nnava Hope"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "kw-loop-p-a75c98",
@@ -61,7 +66,8 @@
         "lampa\nculoare\nmarime",
         "{'culoare': 'rosu', 'marime': 'mare'}\nculoare rosu\nmarime mare"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "kw-holds-57dd8d",
@@ -95,7 +101,8 @@
       "code": "def ecuson(nume, ___):\n    print(nume, detalii)\n\necuson(\"Alan\", punte=1)",
       "output": "Alan {'punte': 1}",
       "options": ["**detalii", "*detalii", "detalii", "punte"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-def-8a7ce3",
@@ -103,7 +110,8 @@
       "code": "def jurnal(eveniment, ___):\n    print(eveniment, etichete)\n\njurnal(\"aterizare\", nava=\"Hope\")",
       "output": "aterizare {'nava': 'Hope'}",
       "options": ["**etichete", "*etichete", "etichete", "nava"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-def-c0902c",
@@ -111,7 +119,8 @@
       "code": "def comanda(produs, ___):\n    print(produs, optiuni)\n\ncomanda(\"lampa\", culoare=\"verde\")",
       "output": "lampa {'culoare': 'verde'}",
       "options": ["**optiuni", "*optiuni", "optiuni", "culoare"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-call-ea62ea",
@@ -119,7 +128,8 @@
       "code": "def ecuson(nume, **detalii):\n    print(nume, len(detalii))\n\ndate = {\"rol\": \"pilot\", \"punte\": 1}\necuson(\"Grace\", ___)",
       "output": "Grace 2",
       "options": ["**date", "*date", "date", "date=date"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "kw-gap-call-b1b336",
@@ -127,7 +137,8 @@
       "code": "def comanda(produs, **optiuni):\n    print(produs, len(optiuni))\n\nsetari = {\"culoare\": \"rosu\", \"marime\": \"mare\", \"bucati\": 2}\ncomanda(\"lampa\", ___)",
       "output": "lampa 3",
       "options": ["**setari", "*setari", "setari", "date=setari"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "kw-gap-call-6b86bf",
@@ -135,7 +146,8 @@
       "code": "def jurnal(eveniment, **etichete):\n    print(eveniment, len(etichete))\n\ndate = {\"zi\": 9, \"nava\": \"Vega\"}\njurnal(\"andocare\", ___)",
       "output": "andocare 2",
       "options": ["**date", "*date", "date", "date=date"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "kw-bad-c6cc10",
@@ -207,7 +219,8 @@
         "def jurnal(*numere, **etichete):\n    print(etichete, numere)\n\njurnal(4, 7, nava=\"Hope\")",
         "def jurnal(*numere, **etichete):\n    print(numere, list(etichete))\n\njurnal(4, 7, nava=\"Hope\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-which-93ee47",
@@ -219,7 +232,8 @@
         "def arata(*numere, **detalii):\n    print(detalii, numere)\n\narata(1, 2, 3, marime=8)",
         "def arata(*numere, **detalii):\n    print(numere, list(detalii))\n\narata(1, 2, 3, marime=8)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-which-bfe4cf",
@@ -231,7 +245,8 @@
         "def face(*numere, **optiuni):\n    print(optiuni, numere)\n\nface(\"rosu\", 5, viteza=30)",
         "def face(*numere, **optiuni):\n    print(numere, list(optiuni))\n\nface(\"rosu\", 5, viteza=30)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-line-e85e67",
@@ -244,7 +259,8 @@
         "for k in detalii.items():",
         "for v, k in detalii.items():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "kw-gap-line-afef46",
@@ -257,7 +273,8 @@
         "for k in optiuni.items():",
         "for v, k in optiuni.items():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "kw-gap-line-418fee",
@@ -270,7 +287,8 @@
         "for k in detalii.items():",
         "for v, k in detalii.items():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "kw-input-df2023",

@@ -115,7 +115,8 @@
         "Nava = speranta()",
         "speranta = class(Nava)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "cl-gap-line-651553",
@@ -123,7 +124,8 @@
       "code": "class Caine:\n    pass\n\n___\nrex.varsta = 6\nprint(rex.varsta + 1)",
       "output": "7",
       "options": ["rex = Caine()", "rex = caine()", "Caine = rex()", "rex = class(Caine)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "cl-gap-line-8e89e3",
@@ -136,7 +138,8 @@
         "Planeta = terra()",
         "terra = class(Planeta)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "cl-gap-71c136",

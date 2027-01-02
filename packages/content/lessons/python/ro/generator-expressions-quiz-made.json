@@ -209,7 +209,8 @@
         "sigur = (n >= 18 for n in varste)",
         "sigur = [n >= 18 for n in varste]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gx-gap-line-01338b",
@@ -222,7 +223,8 @@
         "cald = (n > 35 for n in temperaturi)",
         "cald = [n > 35 for n in temperaturi]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gx-gap-line-b5f35a",
@@ -235,7 +237,8 @@
         "vreun_tarziu = (n > 0 for n in intarzieri)",
         "vreun_tarziu = [n > 0 for n in intarzieri]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gx-input-9bd9eb",

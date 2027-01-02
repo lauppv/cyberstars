@@ -209,7 +209,8 @@
         "safe = (n >= 18 for n in ages)",
         "safe = [n >= 18 for n in ages]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gx-gap-line-01338b",
@@ -222,7 +223,8 @@
         "hot = (n > 35 for n in temperatures)",
         "hot = [n > 35 for n in temperatures]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gx-gap-line-b5f35a",
@@ -235,7 +237,8 @@
         "any_late = (n > 0 for n in delays)",
         "any_late = [n > 0 for n in delays]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "gx-input-9bd9eb",

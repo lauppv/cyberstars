@@ -11,14 +11,16 @@
         "Ada\nAlan\nGrace",
         "0\n1\n2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-basic-eed264",
       "text": "Ce afișează?",
       "code": "niveluri = [10, 20]\nfor i, n in enumerate(niveluri):\n    print(i, n)",
       "options": ["0 10\n1 20", "1 10\n2 20", "10\n20", "0\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-basic-e1c6fc",
@@ -30,14 +32,16 @@
         "Marte\nVenus\nTerra",
         "0\n1\n2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-basic-1aef15",
       "text": "Ce afișează?",
       "code": "incarcatura = [\"combustibil\", \"apa\"]\nfor i, obiect in enumerate(incarcatura):\n    print(i, obiect)",
       "options": ["0 combustibil\n1 apa", "1 combustibil\n2 apa", "combustibil\napa", "0\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-from-2e4342",
@@ -92,7 +96,8 @@
       "code": "echipaj = [\"Ada\", \"Alan\", \"Grace\"]\nfor n, x in enumerate(echipaj, start=___):\n    print(n, x)",
       "output": "1 Ada\n2 Alan\n3 Grace",
       "options": ["1", "0", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-gap-a0c5b2",
@@ -100,7 +105,8 @@
       "code": "sarcini = [\"combustibil\", \"apa\"]\nfor n, x in enumerate(sarcini, start=___):\n    print(n, x)",
       "output": "0 combustibil\n1 apa",
       "options": ["0", "1", "2", "-1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-gap-a00c37",
@@ -108,7 +114,8 @@
       "code": "niveluri = [10, 20, 30]\nfor n, x in enumerate(niveluri, start=___):\n    print(n, x)",
       "output": "5 10\n6 20\n7 30",
       "options": ["5", "0", "1", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-gap-c57dcf",
@@ -116,7 +123,8 @@
       "code": "piloti = [\"Tommy\", \"Lance\"]\nfor n, x in enumerate(piloti, start=___):\n    print(n, x)",
       "output": "7 Tommy\n8 Lance",
       "options": ["7", "1", "0", "8"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-bad-before-c8f033",
@@ -188,7 +196,8 @@
         "for i, ch in enumerate(\"moon\", start=1):\n    if ch == \"o\":\n        print(i)",
         "for i, ch in enumerate(\"moon\"):\n    if ch != \"o\":\n        print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-which-84e178",
@@ -200,7 +209,8 @@
         "for i, ch in enumerate(\"banana\", start=1):\n    if ch == \"a\":\n        print(i)",
         "for i, ch in enumerate(\"banana\"):\n    if ch != \"a\":\n        print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-which-861ffa",
@@ -212,7 +222,8 @@
         "for i, ch in enumerate(\"level\", start=1):\n    if ch == \"l\":\n        print(i)",
         "for i, ch in enumerate(\"level\"):\n    if ch != \"l\":\n        print(i)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-gap-line-a39c76",
@@ -225,7 +236,8 @@
         "for x, n in enumerate(echipaj, start=1):",
         "for n, x in echipaj:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-gap-line-08cf98",
@@ -238,7 +250,8 @@
         "for x, n in enumerate(sarcini, start=1):",
         "for n, x in sarcini:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-gap-line-d01892",
@@ -251,7 +264,8 @@
         "for x, n in enumerate(planete, start=1):",
         "for n, x in planete:"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "en-input-1be390",

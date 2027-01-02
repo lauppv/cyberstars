@@ -34,21 +34,24 @@
       "text": "Ce afișează?",
       "code": "class Robot:\n    energie = 80\n\nrob = Robot()\nbip = Robot()\nrob.energie = 30\nprint(rob.energie, bip.energie, Robot.energie)",
       "options": ["30 80 80", "30 30 30", "80 80 80", "80 30 80"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "012435", "013245"]
     },
     {
       "id": "ca-hide-9a8fb7",
       "text": "Ce afișează?",
       "code": "class Camera:\n    locuri = 20\n\nsala = Camera()\nlaborator = Camera()\nsala.locuri = 45\nprint(sala.locuri, laborator.locuri, Camera.locuri)",
       "options": ["45 20 20", "45 45 45", "20 20 20", "20 45 20"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "012435", "013245"]
     },
     {
       "id": "ca-hide-e1e2b5",
       "text": "Ce afișează?",
       "code": "class Lampa:\n    lumina = 5\n\nuna = Lampa()\ndoua = Lampa()\nuna.lumina = 9\nprint(una.lumina, doua.lumina, Lampa.lumina)",
       "options": ["9 5 5", "9 9 9", "5 5 5", "5 9 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "012435", "013245"]
     },
     {
       "id": "ca-shared-26108d",
@@ -122,7 +125,8 @@
       "code": "class Masina:\n    ___\n\n    def __init__(self, nume):\n        self.nume = nume\n\nprint(Masina(\"Vega\").nume, Masina.roti)",
       "output": "Vega 4",
       "options": ["roti = 4", "self.roti = 4", "Masina.roti = 4", "def roti = 4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02314"]
     },
     {
       "id": "ca-gap-line-cf0cfe",
@@ -130,7 +134,8 @@
       "code": "class Camera:\n    ___\n\n    def __init__(self, nume):\n        self.nume = nume\n\nprint(Camera(\"laborator\").nume, Camera.locuri)",
       "output": "laborator 12",
       "options": ["locuri = 12", "self.locuri = 12", "Camera.locuri = 12", "def locuri = 12"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02314"]
     },
     {
       "id": "ca-gap-line-797d58",
@@ -143,7 +148,8 @@
         "Robot.energie = 100",
         "def energie = 100"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "02314"]
     },
     {
       "id": "ca-bad-07a507",

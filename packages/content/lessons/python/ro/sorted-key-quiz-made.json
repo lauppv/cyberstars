@@ -220,7 +220,8 @@
         "punctaje = punctaje.sort(reverse=True)",
         "punctaje.sort()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-gap-line-ea7229",
@@ -233,7 +234,8 @@
         "temperaturi = temperaturi.sort(key=lambda n: n * n)",
         "temperaturi.sort()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-gap-line-6b26d5",
@@ -246,35 +248,40 @@
         "citiri = citiri.sort(reverse=True)",
         "citiri.sort()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-e50233",
       "text": "Cine vine ultimul? Ce afișează?",
       "code": "piloti = [(\"Kai\", 50), (\"Ada\", 42), (\"Ben\", 50)]\nordine = sorted(piloti, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
       "options": ["Kai", "Ada", "('Kai', 50)", "Ben"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-6b8597",
       "text": "Cine vine ultimul? Ce afișează?",
       "code": "echipaj = [(\"Mia\", 3), (\"Ken\", 8), (\"Tom\", 8), (\"Zoe\", 1)]\nordine = sorted(echipaj, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
       "options": ["Tom", "Zoe", "('Tom', 8)", "Ken"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-f3c4d3",
       "text": "Cine vine ultimul? Ce afișează?",
       "code": "echipe = [(\"rosu\", 7), (\"albastru\", 7), (\"verde\", 4)]\nordine = sorted(echipe, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
       "options": ["rosu", "verde", "('rosu', 7)", "albastru"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sk-last-f4c8c5",
       "text": "Cine vine ultimul? Ce afișează?",
       "code": "orase = [(\"Oslo\", 2), (\"Rome\", 9), (\"Cairo\", 5)]\nordine = sorted(orase, key=lambda p: (p[1], p[0]))\nprint(ordine[-1][0])",
       "options": ["Rome", "Oslo", "('Rome', 9)", "Cairo"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     }
   ]
 }

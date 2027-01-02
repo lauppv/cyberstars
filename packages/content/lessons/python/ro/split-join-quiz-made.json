@@ -32,21 +32,24 @@
       "text": "Ce afișează?",
       "code": "linie = \"Mercur,Venus,Terra,Marte\"\nplanete = linie.split(\",\")\nprint(planete[2])",
       "options": ["Terra", "r", "Venus", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-split-sep-17cb15",
       "text": "Ce afișează?",
       "code": "text = \"10-20-30\"\nbucati = text.split(\"-\")\nprint(bucati[0])",
       "options": ["10", "1", "20", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-split-sep-92811e",
       "text": "Ce afișează?",
       "code": "rand = \"rosu;verde;albastru\"\nculori = rand.split(\";\")\nprint(culori[1])",
       "options": ["verde", "o", "albastru", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-join-8c9d6f",
@@ -143,7 +146,8 @@
         "text = \"\".join(bucati)",
         "text = bucati.split(\":\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-gap-join-c0fdf9",
@@ -156,7 +160,8 @@
         "linie = \"\".join(echipaj)",
         "linie = echipaj.split(\" si \")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-gap-join-2d8c95",
@@ -169,7 +174,8 @@
         "ecuson = \"\".join(coduri)",
         "ecuson = coduri.split(\"-\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sj-bad-split-5a8bf0",

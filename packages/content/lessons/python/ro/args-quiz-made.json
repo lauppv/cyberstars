@@ -6,42 +6,48 @@
       "text": "Ce afișează?",
       "code": "def arata(*valori):\n    print(valori)\n\narata(4, 8, 15)",
       "options": ["(4, 8, 15)", "[4, 8, 15]", "3", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-show-1eb6e7",
       "text": "Ce afișează?",
       "code": "def pune(*obiecte):\n    print(obiecte)\n\npune(\"combustibil\", \"apa\")",
       "options": ["('combustibil', 'apa')", "['combustibil', 'apa']", "2", "combustibil"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-show-31fedf",
       "text": "Ce afișează?",
       "code": "def striga(*nume):\n    print(nume)\n\nstriga(\"Ada\", \"Mia\", \"Ken\")",
       "options": ["('Ada', 'Mia', 'Ken')", "['Ada', 'Mia', 'Ken']", "3", "Ada"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-others-c84220",
       "text": "Ce afișează?",
       "code": "def echipa(capitan, *altii):\n    for x in altii:\n        print(capitan, x)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
       "options": ["Ada Alan\nAda Grace", "Alan\nGrace", "Ada\nAda", "Ada Grace"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ar-others-96ab90",
       "text": "Ce afișează?",
       "code": "def pune(cutie, *obiecte):\n    for x in obiecte:\n        print(cutie, x)\n\npune(7, \"combustibil\", \"apa\")",
       "options": ["7 combustibil\n7 apa", "combustibil\napa", "7\n7", "7 apa"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ar-others-9bf14a",
       "text": "Ce afișează?",
       "code": "def arata(primul, *restul):\n    for x in restul:\n        print(primul, x)\n\narata(1, 2, 3, 4)",
       "options": ["1 2\n1 3\n1 4", "2\n3\n4", "1\n1\n1", "1 3\n1 4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "ar-holds-811340",
@@ -70,7 +76,8 @@
       "code": "def echipa(___):\n    print(capitan, len(altii))\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
       "output": "Ada 2",
       "options": ["capitan, *altii", "capitan, altii", "*capitan, altii", "*altii"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-gap-def-5c3837",
@@ -78,7 +85,8 @@
       "code": "def pune(___):\n    print(cutie, len(obiecte))\n\npune(3, \"combustibil\")",
       "output": "3 1",
       "options": ["cutie, *obiecte", "cutie, obiecte", "*cutie, obiecte", "*obiecte"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-gap-def-e5d653",
@@ -86,7 +94,8 @@
       "code": "def arata(___):\n    print(primul, len(restul))\n\narata(9, 8, 7, 6)",
       "output": "9 3",
       "options": ["primul, *restul", "primul, restul", "*primul, restul", "*restul"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-gap-call-e94e24",
@@ -94,7 +103,8 @@
       "code": "def arata(*numere):\n    print(len(numere), sum(numere))\n\npunctaje = [6, 8, 10]\narata(___)",
       "output": "3 24",
       "options": ["*punctaje", "punctaje", "punctaje[0]", "punctaje*"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "ar-gap-call-706f65",
@@ -102,7 +112,8 @@
       "code": "def total(*valori):\n    print(len(valori), sum(valori))\n\npreturi = [4, 9]\ntotal(___)",
       "output": "2 13",
       "options": ["*preturi", "preturi", "preturi[0]", "preturi*"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "ar-bad-590679",
@@ -159,7 +170,8 @@
         "def echipa(capitan, *altii):\n    print(capitan, *altii)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")",
         "def echipa(capitan, *altii):\n    print(altii, capitan)\n\nechipa(\"Ada\", \"Alan\", \"Grace\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-which-df07d8",
@@ -171,7 +183,8 @@
         "def arata(primul, *restul):\n    print(primul, *restul)\n\narata(5, 6, 7)",
         "def arata(primul, *restul):\n    print(restul, primul)\n\narata(5, 6, 7)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-which-cfe874",
@@ -183,7 +196,8 @@
         "def pune(cutie, *obiecte):\n    print(cutie, *obiecte)\n\npune(2, \"combustibil\", \"apa\")",
         "def pune(cutie, *obiecte):\n    print(obiecte, cutie)\n\npune(2, \"combustibil\", \"apa\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-gap-line-47b19a",
@@ -196,7 +210,8 @@
         "def aduna(numere*):",
         "def aduna(a, numere):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-gap-line-330949",
@@ -209,7 +224,8 @@
         "def cel_mare(greutati*):",
         "def cel_mare(a, greutati):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-gap-line-10f470",
@@ -222,7 +238,8 @@
         "def cate(cuvinte*):",
         "def cate(a, cuvinte):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ar-input-958e2e",

@@ -6,49 +6,56 @@
       "text": "What does this print?",
       "code": "def greet(word, name):\n    print(word, name)\n\ngreet(name=\"Ada\", word=\"hello\")",
       "options": ["hello Ada", "Ada hello", "hello", "Ada"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-named-497b41",
       "text": "What does this print?",
       "code": "def book(seats, window):\n    print(seats, window)\n\nbook(window=True, seats=2)",
       "options": ["2 True", "True 2", "2", "True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-named-d6b59e",
       "text": "What does this print?",
       "code": "def send(text, to):\n    print(text, to)\n\nsend(to=\"Alan\", text=\"bye\")",
       "options": ["bye Alan", "Alan bye", "bye", "Alan"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-named-3e18ab",
       "text": "What does this print?",
       "code": "def paint(wall, color):\n    print(wall, color)\n\npaint(color=\"green\", wall=\"left\")",
       "options": ["left green", "green left", "left", "green"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-defaults-f07607",
       "text": "What does this print?",
       "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\norder(\"rope\", size=\"big\")",
       "options": ["rope 1 big", "rope big small", "rope 1 small", "rope big"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-defaults-b6796f",
       "text": "What does this print?",
       "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\npaint(\"top\", coats=3)",
       "options": ["top white 3", "top 3 1", "top white 1", "top 3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-defaults-591434",
       "text": "What does this print?",
       "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\nbook(\"Mia\", window=True)",
       "options": ["Mia 1 True", "Mia True False", "Mia 1 False", "Mia True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-holds-06b0a3",
@@ -84,7 +91,8 @@
       "code": "def order(item, count=1, size=\"small\"):\n    print(item, count, size)\n\norder(\"cable\", ___)",
       "output": "cable 1 big",
       "options": ["size=\"big\"", "\"big\"", "count=\"big\"", "item=\"big\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-gap-78480c",
@@ -92,7 +100,8 @@
       "code": "def paint(wall, color=\"white\", coats=1):\n    print(wall, color, coats)\n\npaint(\"door\", ___)",
       "output": "door white 2",
       "options": ["coats=2", "2", "color=2", "wall=2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-gap-2de744",
@@ -100,7 +109,8 @@
       "code": "def book(name, seats=1, window=False):\n    print(name, seats, window)\n\nbook(\"Ken\", ___)",
       "output": "Ken 1 True",
       "options": ["window=True", "True", "seats=True", "name=True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-gap-f0952d",
@@ -108,7 +118,8 @@
       "code": "def send(text, to=\"Ada\", urgent=False):\n    print(text, to, urgent)\n\nsend(\"hello\", ___)",
       "output": "hello Ada True",
       "options": ["urgent=True", "True", "to=True", "text=True"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-which-70f673",
@@ -120,7 +131,8 @@
         "def minus(a, b):\n    print(a - b)\n\nminus(a=3, b=10)",
         "def minus(a, b):\n    print(a - b)\n\nminus(10, a=3)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-which-aa6e93",
@@ -132,7 +144,8 @@
         "def describe(planet, moons):\n    print(planet, moons)\n\ndescribe(planet=2, moons=\"Mars\")",
         "def describe(planet, moons):\n    print(planet, moons)\n\ndescribe(\"Mars\", planet=2)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-which-140c39",
@@ -144,7 +157,8 @@
         "def area(width, height):\n    print(width * 10 + height)\n\narea(width=7, height=4)",
         "def area(width, height):\n    print(width * 10 + height)\n\narea(4, width=7)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-bad-f90c9a",
@@ -217,7 +231,8 @@
         "order(size=\"big\", count=4, \"fuel\")",
         "order(\"fuel\", count=\"big\", size=4)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-gap-line-a44054",
@@ -230,7 +245,8 @@
         "paint(coats=2, color=\"green\", \"bottom\")",
         "paint(\"bottom\", color=2, coats=\"green\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-gap-line-42a260",
@@ -243,7 +259,8 @@
         "book(window=True, seats=3, \"Cal\")",
         "book(\"Cal\", seats=True, window=3)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "ka-input-26c708",

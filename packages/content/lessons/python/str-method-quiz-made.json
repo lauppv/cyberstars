@@ -120,7 +120,8 @@
       "code": "class Planet:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"planet \" + self.name\n\nprint(Planet(\"Venus\"))",
       "output": "planet Venus",
       "options": ["__str__", "str", "_str_", "__print__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-gap-b8f1d6",
@@ -128,7 +129,8 @@
       "code": "class Ship:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"ship \" + self.name\n\nprint(Ship(\"Swift\"))",
       "output": "ship Swift",
       "options": ["__str__", "str", "_str_", "__print__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-gap-4ee865",
@@ -136,7 +138,8 @@
       "code": "class City:\n    def __init__(self, name):\n        self.name = name\n\n    def ___(self):\n        return \"city \" + self.name\n\nprint(City(\"Oslo\"))",
       "output": "city Oslo",
       "options": ["__str__", "str", "_str_", "__print__"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-gap-line-840d42",
@@ -226,7 +229,8 @@
         "class Ticket:\n    def __init__(self, price):\n        self.price = price\n\n    def __str__(self):\n        return self.price\n\nprint(Ticket(20))",
         "class Ticket:\n    def __init__(self, price):\n        self.price = price\n\n    def __str__():\n        return f\"{self.price} lei\"\n\nprint(Ticket(20))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-which-eb6a9f",
@@ -238,7 +242,8 @@
         "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\n    def __str__(self):\n        return self.speed\n\nprint(Ship(900))",
         "class Ship:\n    def __init__(self, speed):\n        self.speed = speed\n\n    def __str__():\n        return f\"{self.speed} km\"\n\nprint(Ship(900))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-which-c50e04",
@@ -250,7 +255,8 @@
         "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\n    def __str__(self):\n        return self.weight\n\nprint(Crate(35))",
         "class Crate:\n    def __init__(self, weight):\n        self.weight = weight\n\n    def __str__():\n        return f\"{self.weight} kg\"\n\nprint(Crate(35))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "034125"]
     },
     {
       "id": "st-input-7ca8cb",

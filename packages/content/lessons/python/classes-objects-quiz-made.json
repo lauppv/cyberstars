@@ -105,7 +105,8 @@
       "code": "class Ship:\n    pass\n\n___\nhope.speed = 40\nprint(hope.speed + 1)",
       "output": "41",
       "options": ["hope = Ship()", "hope = ship()", "Ship = hope()", "hope = class(Ship)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "cl-gap-line-651553",
@@ -113,7 +114,8 @@
       "code": "class Dog:\n    pass\n\n___\nrex.age = 6\nprint(rex.age + 1)",
       "output": "7",
       "options": ["rex = Dog()", "rex = dog()", "Dog = rex()", "rex = class(Dog)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "cl-gap-line-8e89e3",
@@ -126,7 +128,8 @@
         "Planet = earth()",
         "earth = class(Planet)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "cl-gap-71c136",

@@ -6,21 +6,24 @@
       "text": "What does this print?",
       "code": "def show(**details):\n    print(details)\n\nshow(planet=\"Mars\", moons=2)",
       "options": ["{'planet': 'Mars', 'moons': 2}", "['planet', 'moons']", "['Mars', 2]", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-prints-f01f01",
       "text": "What does this print?",
       "code": "def order(**options):\n    print(options)\n\norder(size=\"big\", count=3)",
       "options": ["{'size': 'big', 'count': 3}", "['size', 'count']", "['big', 3]", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-prints-e47283",
       "text": "What does this print?",
       "code": "def make(**settings):\n    print(settings)\n\nmake(sound=\"on\", light=\"off\")",
       "options": ["{'sound': 'on', 'light': 'off'}", "['sound', 'light']", "['on', 'off']", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-loop-p-0386b6",
@@ -32,7 +35,8 @@
         "Mia\nrole\nlevel",
         "{'role': 'doctor', 'level': 4}\nrole doctor\nlevel 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "kw-loop-p-56f77a",
@@ -44,7 +48,8 @@
         "landing\nday\nship",
         "{'day': 12, 'ship': 'Hope'}\nday 12\nship Hope"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "kw-loop-p-a75c98",
@@ -56,7 +61,8 @@
         "lamp\ncolor\nsize",
         "{'color': 'red', 'size': 'big'}\ncolor red\nsize big"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "kw-holds-57dd8d",
@@ -90,7 +96,8 @@
       "code": "def badge(name, ___):\n    print(name, details)\n\nbadge(\"Alan\", deck=1)",
       "output": "Alan {'deck': 1}",
       "options": ["**details", "*details", "details", "deck"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-def-8a7ce3",
@@ -98,7 +105,8 @@
       "code": "def log(event, ___):\n    print(event, tags)\n\nlog(\"landing\", ship=\"Hope\")",
       "output": "landing {'ship': 'Hope'}",
       "options": ["**tags", "*tags", "tags", "ship"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-def-c0902c",
@@ -106,7 +114,8 @@
       "code": "def order(item, ___):\n    print(item, options)\n\norder(\"lamp\", color=\"green\")",
       "output": "lamp {'color': 'green'}",
       "options": ["**options", "*options", "options", "color"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-call-ea62ea",
@@ -114,7 +123,8 @@
       "code": "def badge(name, **details):\n    print(name, len(details))\n\ninfo = {\"role\": \"pilot\", \"deck\": 1}\nbadge(\"Grace\", ___)",
       "output": "Grace 2",
       "options": ["**info", "*info", "info", "info=info"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "kw-gap-call-b1b336",
@@ -122,7 +132,8 @@
       "code": "def order(item, **options):\n    print(item, len(options))\n\nsettings = {\"color\": \"red\", \"size\": \"big\", \"count\": 2}\norder(\"lamp\", ___)",
       "output": "lamp 3",
       "options": ["**settings", "*settings", "settings", "info=settings"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "kw-gap-call-6b86bf",
@@ -130,7 +141,8 @@
       "code": "def log(event, **tags):\n    print(event, len(tags))\n\ninfo = {\"day\": 9, \"ship\": \"Vega\"}\nlog(\"dock\", ___)",
       "output": "dock 2",
       "options": ["**info", "*info", "info", "info=info"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "2013"]
     },
     {
       "id": "kw-bad-c6cc10",
@@ -202,7 +214,8 @@
         "def log(*numbers, **tags):\n    print(tags, numbers)\n\nlog(4, 7, ship=\"Hope\")",
         "def log(*numbers, **tags):\n    print(numbers, list(tags))\n\nlog(4, 7, ship=\"Hope\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-which-93ee47",
@@ -214,7 +227,8 @@
         "def show(*numbers, **details):\n    print(details, numbers)\n\nshow(1, 2, 3, size=8)",
         "def show(*numbers, **details):\n    print(numbers, list(details))\n\nshow(1, 2, 3, size=8)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-which-bfe4cf",
@@ -226,7 +240,8 @@
         "def make(*numbers, **options):\n    print(options, numbers)\n\nmake(\"red\", 5, speed=30)",
         "def make(*numbers, **options):\n    print(numbers, list(options))\n\nmake(\"red\", 5, speed=30)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "kw-gap-line-e85e67",
@@ -239,7 +254,8 @@
         "for k in details.items():",
         "for v, k in details.items():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "kw-gap-line-afef46",
@@ -252,7 +268,8 @@
         "for k in options.items():",
         "for v, k in options.items():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "kw-gap-line-418fee",
@@ -265,7 +282,8 @@
         "for k in details.items():",
         "for v, k in details.items():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "kw-input-df2023",
