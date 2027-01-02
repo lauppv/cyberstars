@@ -1,4 +1,3 @@
-import { lessons } from '@cyberstars/content/curriculum';
 import {
   DAY_MS,
   FOREVER_LEVEL,
@@ -9,7 +8,6 @@ import {
   QUIZ_RETRY_MS,
   QUIZ_SAME_TEXT,
   nextRecapAt,
-  planetLessons,
   type LaniakeaPlanet,
   type LaniakeaState,
   type QuizAnswer,
@@ -26,6 +24,7 @@ import * as laniakeaRepo from '../repositories/laniakea.repository.js';
 import type { PlanetRow, StoredQuiz } from '../repositories/laniakea.repository.js';
 import { config } from '../config/index.js';
 import { loadQuiz, quizSlugs, type PoolQuestion, type QuizSpec } from './laniakea-quiz.js';
+import { PLANET_LIST } from './laniakea-planets.js';
 import {
   assignForms,
   formsOf,
@@ -35,14 +34,6 @@ import {
   typedRight,
 } from './laniakea-forms.js';
 
-// The game's planets in their lessons' order, each with the lessons it covers:
-// First steps, whose lessons open the game, then one for each lesson.
-const PLANET_LIST = planetLessons(
-  lessons
-    .filter((l) => l.courseKey === LANIAKEA_COURSE)
-    .sort((a, b) => a.sortOrder - b.sortOrder)
-    .map((l) => l.slug),
-);
 const PLANETS = new Map(PLANET_LIST.map((p) => [p.slug, p.lessons]));
 const FIRST_STEPS = PLANET_LIST[0].lessons;
 
