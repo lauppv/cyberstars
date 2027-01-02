@@ -16,7 +16,19 @@ const TYPED_LENGTH = 60;
 // number, True, False, None, or a string with no quote or backslash in it.
 const PLAIN_VALUE = /^(-?\d+(\.\d+)?|True|False|None|'[^'"\\]*')$/;
 
+// The gap of a question that asks for a missing line or value.
+export const GAP = '___';
+// A program put in order by hand has at most this many lines: the orders are
+// all run when the question is made, 720 for six.
+export const ORDER_LINES = 6;
+
 const rightOf = (q: PoolQuestion) => q.options[q.answer];
+
+// The lines of a program that are put in order: all but the empty ones, each
+// with its indentation.
+export function puzzleLines(program: string): string[] {
+  return program.split('\n').filter((line) => line.trim() !== '');
+}
 
 // What a typed answer to the question would be, or null when it can't be typed.
 export function typedAnswer(q: PoolQuestion): TypedAnswer | null {

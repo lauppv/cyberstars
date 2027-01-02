@@ -7,6 +7,7 @@ import {
   sameQuestions,
   templatePairProblems,
   type ProgramRun,
+  type PuzzleRun,
 } from './laniakea-templates.js';
 
 // A run that printed `out`, or one stopped by `error`
@@ -475,6 +476,79 @@ describe('planTemplate', () => {
       expect(() => plan.build([run])).toThrow("the program doesn't stop with an error");
     }
     expect(() => plan.build([fails('TypeError')])).not.toThrow();
+  });
+
+  // The lines of a program in every order: what each order that ran printed
+  const solved = (orders: [string, string][], tried: number): PuzzleRun => ({
+    ok: true,
+    orders,
+    tried,
+  });
+  const three = {
+    code: 'x = {{a}}\n\ny = x + {{b}}\nprint(y)',
+    mistakes: [
+      ['x + {{b}}', 'x - {{b}}'],
+      ['x + {{b}}', 'x * {{b}}'],
+      ['x + {{b}}', '{{b}}'],
+    ],
+  };
+  const threeRuns = [ok('10'), ok('4'), ok('21'), ok('3')];
+
+  it('plans the lines of a short whole program as a puzzle, empty lines left out', () => {
+    expect(plans(three)[0].puzzle).toEqual(['x = 7', 'y = x + 3', 'print(y)']);
+    expect(plans({ ...three, kind: 'which-program' })[0].puzzle).toEqual([
+      'x = 7',
+      'y = x + 3',
+      'print(y)',
+    ]);
+    expect(plans(gap)[0].puzzle).toEqual(['x = 2', 'if x > 0:', '    print(x * 2)']);
+    const long = 'x = {{a}}\n' + 'x = x * 2\n'.repeat(5) + 'print(x + {{b}})';
+    expect(plans({ code: long })[0].puzzle).toBeNull();
+  });
+
+  it('plans no puzzle for a question that has no whole program with its output', () => {
+    expect(plans(wrongLine)[0].puzzle).toBeNull();
+    expect(plans(holds)[0].puzzle).toBeNull();
+    expect(plans(whichInput)[0].puzzle).toBeNull();
+    expect(plans(whichError)[0].puzzle).toBeNull();
+  });
+
+  it('keeps the orders of the lines that print the same, the program as written first', () => {
+    const [plan] = plans(three);
+    const run = solved([['012', '10\n']], 6);
+    expect(plan.build(threeRuns, run).orders).toEqual(['012']);
+    expect(plan.build(threeRuns).orders).toBeUndefined();
+    expect(plan.build(threeRuns, null).orders).toBeUndefined();
+    // Two lines that can swap: both orders are right
+    const swap = solved(
+      [
+        ['1023', '10 \n\n'],
+        ['0123', '10'],
+        ['0132', '7'],
+      ],
+      24,
+    );
+    expect(plan.build(threeRuns, swap).orders).toEqual(['0123', '1023']);
+  });
+
+  it('keeps no orders when a guess would be right too often, or nobody can say', () => {
+    const [plan] = plans(three);
+    const none = (run: PuzzleRun) => expect(plan.build(threeRuns, run).orders).toBeUndefined();
+    // 2 of 6 orders: more than one in four
+    none(
+      solved(
+        [
+          ['012', '10'],
+          ['102', '10'],
+        ],
+        6,
+      ),
+    );
+    none(solved([['01', '10']], 2));
+    // The program as written isn't one of them
+    none(solved([['102', '10']], 6));
+    none(solved([], 6));
+    none({ ok: false, error: 'an order of its lines never ends' });
   });
 
   it("refuses Romanian code that isn't ASCII", () => {
