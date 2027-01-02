@@ -2181,5 +2181,22 @@
     "title": "ILOVEYOU: the love letter that broke computers",
     "excerpt": "In May 2000, an email said \"I love you\". Many people opened the file that came with it. It was not a letter.",
     "readTime": "3 min"
+  },
+  {
+    "slug": "vlc-the-orange-cone-from-a-student-house",
+    "cat": "oss",
+    "year": "2001",
+    "title": "VLC: how a traffic cone became the face of a video player",
+    "excerpt": "Students in Paris needed a faster network. Their project gave the world a free player with an odd orange sign.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/jean-baptiste-kempf.webp",
+      "alt": "Jean-Baptiste Kempf, who has led the VLC project for many years, photographed in 2025",
+      "credit": "Benjamin Bellamy",
+      "source": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Kempf_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 30%"
+    }
   }
 ]

@@ -1,0 +1,18 @@
+{
+  "slug": "vlc-the-orange-cone-from-a-student-house",
+  "cat": "oss",
+  "year": "2001",
+  "title": "VLC: how a traffic cone became the face of a video player",
+  "excerpt": "Students in Paris needed a faster network. Their project gave the world a free player with an odd orange sign.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/jean-baptiste-kempf.webp",
+    "alt": "Jean-Baptiste Kempf, who has led the VLC project for many years, photographed in 2025",
+    "credit": "Benjamin Bellamy",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Kempf_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 30%"
+  },
+  "fullText": "An orange traffic cone has nothing to do with video. Still, many people click on one to watch a film. It is the sign of VLC, a free video player that opens almost any video or music file.\n\nThe story starts at École Centrale Paris, a school for engineers. There, the students themselves took care of the computer network on the campus. In the middle of the 1990s, that network was slow. The students wanted a faster one.\n\nThey had an idea for a project: send satellite television over the network, and watch it on their computers. That needs a fast network, so it was a good reason to build one. The project was called Network 2000.\n\nLater came a second project, VideoLAN. One part sent the video. The other part received it and showed it on your screen. That second part was called the VideoLAN Client. Today we know it as VLC.\n\nAt first, the code was not open. The students needed the school to say yes. In 2001, the school agreed to publish it under the GPL. This is a licence that lets anyone use, study, change and share a program. Soon, people from outside the school began to help.\n\nJean-Baptiste Kempf arrived at the school in 2003 and joined the work. Students come and go, and the project needed a safer home. So, some years later, he helped to move it out of the school. Now a non-profit organisation takes care of it. It is also called VideoLAN.\n\nAnd the cone? The students around the network loved traffic cones. They collected them and had piles of them. One day a cone became the sign of their program. People tell that first day in different ways. But when VLC became popular, the cone was already too well known to change.\n\nVLC has no ads. The team said no to offers of money for putting ads inside. In January 2025, its makers announced more than 6 billion downloads.\n\nThere is one more small joke. In the last days of December, the cone puts on a red Santa hat."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "vlc-the-orange-cone-from-a-student-house",
+  "cat": "oss",
+  "year": "2001",
+  "title": "VLC: cum a ajuns un con de trafic fața unui player video",
+  "excerpt": "Niște studenți din Paris voiau o rețea mai rapidă. Proiectul lor a dat lumii un player gratuit cu un semn portocaliu ciudat.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/jean-baptiste-kempf.webp",
+    "alt": "Jean-Baptiste Kempf, care a condus mulți ani proiectul VLC, fotografiat în 2025",
+    "credit": "Benjamin Bellamy",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Kempf_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "50% 30%"
+  },
+  "fullText": "Un con de trafic portocaliu nu are nicio legătură cu filmele. Și totuși, mulți oameni dau clic pe unul ca să vadă un film. E semnul lui VLC, un player video gratuit care deschide aproape orice fișier video sau audio.\n\nPovestea începe la École Centrale Paris, o școală de ingineri. Acolo, studenții aveau singuri grijă de rețeaua de calculatoare din campus. Pe la mijlocul anilor '90, rețeaua era lentă. Studenții voiau una mai rapidă.\n\nLe-a venit o idee de proiect: să trimită prin rețea programele de televiziune de la satelit și să le vadă pe calculatoare. Pentru asta e nevoie de o rețea rapidă, deci era un motiv bun să construiască una. Proiectul s-a numit Network 2000.\n\nApoi a venit un al doilea proiect, VideoLAN. O parte trimitea imaginea. Cealaltă o primea și o arăta pe ecranul tău. Partea a doua se numea VideoLAN Client. Azi o știm ca VLC.\n\nLa început, codul nu era deschis. Studenții aveau nevoie de acordul școlii. În 2001, școala a fost de acord să îl publice sub licența GPL. E o licență care lasă pe oricine să folosească, să studieze, să modifice și să dea mai departe un program. Curând, au început să ajute și oameni din afara școlii.\n\nJean-Baptiste Kempf a ajuns la școală în 2003 și a intrat în echipă. Studenții vin și pleacă, iar proiectul avea nevoie de o casă mai sigură. Așa că, după câțiva ani, el a ajutat la mutarea lui în afara școlii. Acum are grijă de el o organizație non-profit. Se numește tot VideoLAN.\n\nȘi conul? Studenții din jurul rețelei iubeau conurile de trafic. Le adunau și aveau grămezi întregi. Într-o zi, un con a ajuns semnul programului lor. Ziua aceea e povestită în mai multe feluri. Dar când VLC a devenit popular, conul era deja prea cunoscut ca să mai fie schimbat.\n\nVLC nu are reclame. Echipa a refuzat oferte de bani ca să pună reclame în el. În ianuarie 2025, autorii au anunțat peste 6 miliarde de descărcări.\n\nMai e o mică glumă. În ultimele zile din decembrie, conul își pune o căciulă roșie de Moș Crăciun."
+}

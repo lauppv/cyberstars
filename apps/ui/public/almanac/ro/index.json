@@ -2181,5 +2181,22 @@
     "title": "ILOVEYOU: scrisoarea de dragoste care a stricat computere",
     "excerpt": "În mai 2000, un email spunea „te iubesc”. Mulți au deschis fișierul care venea cu el. Nu era o scrisoare.",
     "readTime": "3 min"
+  },
+  {
+    "slug": "vlc-the-orange-cone-from-a-student-house",
+    "cat": "oss",
+    "year": "2001",
+    "title": "VLC: cum a ajuns un con de trafic fața unui player video",
+    "excerpt": "Niște studenți din Paris voiau o rețea mai rapidă. Proiectul lor a dat lumii un player gratuit cu un semn portocaliu ciudat.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/jean-baptiste-kempf.webp",
+      "alt": "Jean-Baptiste Kempf, care a condus mulți ani proiectul VLC, fotografiat în 2025",
+      "credit": "Benjamin Bellamy",
+      "source": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Kempf_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "focus": "50% 30%"
+    }
   }
 ]
