@@ -17,9 +17,10 @@ import {
   quizFiles,
   quizPlanets,
   quizSlugs,
+  readsAs,
   type QuizQuestionSpec,
 } from './laniakea-quiz.js';
-import { madeId, parseTemplates, planLesson } from './laniakea-templates.js';
+import { madeId, parseTemplates, planLesson, sameQuestions } from './laniakea-templates.js';
 import { puzzleOf, typedRight } from './laniakea-forms.js';
 
 // Every lesson's questions as they ship: a pool a test can be drawn from, in
@@ -219,7 +220,7 @@ describe('Laniakea planets that borrow their questions', () => {
     expect(off).toEqual([]);
   });
 
-  it.each(borrowing)('%s asks every question of its sources, each under one name', (slug) => {
+  it.each(borrowing)('%s asks every question of its sources once, each under one name', (slug) => {
     const en = loadQuiz(slug, 'en')!;
     const ro = loadQuiz(slug, 'ro')!;
     expect(pairProblems(en, ro)).toEqual([]);
@@ -227,6 +228,8 @@ describe('Laniakea planets that borrow their questions', () => {
     const owners = en.questions.map((q) => questionOwner(slug, q.id).planet);
     expect([...new Set(owners)]).toEqual(sourcesOf(slug));
     for (const lang of ['en', 'ro'] as const) {
+      const pool = (lang === 'en' ? en : ro).questions;
+      const ids = new Set(pool.map((q) => q.id));
       const theirs = sourcesOf(slug).flatMap((planet) =>
         loadQuiz(planet, lang)!.questions.map((q) => ({
           ...q,
@@ -234,7 +237,13 @@ describe('Laniakea planets that borrow their questions', () => {
           template: borrowedId(planet, q.template),
         })),
       );
-      expect((lang === 'en' ? en : ro).questions).toEqual(theirs);
+      expect(pool).toEqual(theirs.filter((q) => ids.has(q.id)));
+      // Those left out read the same as one the planet asks
+      if (lang === 'en') {
+        const asked = new Set(pool.map(readsAs));
+        expect(sameQuestions(pool)).toEqual([]);
+        expect(theirs.filter((q) => !asked.has(readsAs(q)))).toEqual([]);
+      }
     }
   });
 });

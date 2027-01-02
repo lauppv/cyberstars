@@ -33,7 +33,8 @@ import { PLANET_LIST } from './laniakea-planets.js';
 //
 // A recap or a project planet with no quiz file borrows its pool from other
 // planets (quizSources): their questions as they are, each named by its planet
-// and its id there, `strings/q3`.
+// and its id there, `strings/q3`. A question that reads the same on two of them
+// comes from the first one only.
 export interface QuizQuestionSpec {
   id: string;
   text: string;
@@ -149,6 +150,11 @@ export function parseQuiz(quiz: unknown, made: unknown = {}): QuizSpec {
   return { questions };
 }
 
+// How a question reads: two with the same text, code and output are one to the
+// student, whatever their options.
+export const readsAs = (q: Pick<QuizQuestionSpec, 'text' | 'code' | 'output'>) =>
+  JSON.stringify([q.text, q.code, q.output]);
+
 // What makes a Romanian file a translation of the English one, or [] when it is.
 export function pairProblems(en: QuizSpec, ro: QuizSpec): string[] {
   const problems: string[] = [];
@@ -189,11 +195,13 @@ function readJson(file: string): unknown {
 
 // A lesson's pool as its files hold it, kept while they stay as they were: a
 // planet that borrows reads the pool of every planet it borrows from for each
-// answer. `lent` is the pool as another planet asks it.
+// answer. `lent` is the pool as another planet asks it, and `reads` how each of
+// its questions reads, by the id it has there.
 interface Kept {
   stamp: string;
   spec: QuizSpec;
   lent?: PoolQuestion[];
+  reads?: Map<string, string>;
 }
 
 const kept = new Map<string, Kept>();
@@ -235,11 +243,31 @@ function lent(planet: string, pool: Kept): PoolQuestion[] {
   return pool.lent;
 }
 
+function readsOf(planet: string, pool: Kept): Map<string, string> {
+  pool.reads ??= new Map(lent(planet, pool).map((q) => [q.id, readsAs(q)]));
+  return pool.reads;
+}
+
 const PLANET_ORDER = PLANET_LIST.map((p) => p.slug);
 
 // The planets whose questions a planet with none of its own asks.
 function sourcesOf(slug: string): string[] {
   return quizSources(PLANET_ORDER, slug)?.planets ?? [];
+}
+
+// The questions a planet borrows, without those that read the same as one of an
+// earlier source. The English ones tell which, so both languages keep the same.
+function borrowedPool(slug: string, lang: 'en' | 'ro'): PoolQuestion[] {
+  const asked = new Set<string>();
+  return sourcesOf(slug).flatMap((planet) => {
+    const en = ownPool(planet, 'en');
+    const pool = ownQuiz(planet, lang);
+    if (!en || !pool) return [];
+    const reads = readsOf(planet, en);
+    const fresh = lent(planet, pool).filter((q) => !asked.has(reads.get(q.id) ?? ''));
+    for (const read of reads.values()) asked.add(read);
+    return fresh;
+  });
 }
 
 // A planet's questions in the page's language, the English ones where there
@@ -248,10 +276,7 @@ function sourcesOf(slug: string): string[] {
 export function loadQuiz(slug: string, lang: 'en' | 'ro'): QuizSpec | null {
   const own = ownQuiz(slug, lang);
   if (own) return own.spec;
-  const questions = sourcesOf(slug).flatMap((planet) => {
-    const pool = ownQuiz(planet, lang);
-    return pool ? lent(planet, pool) : [];
-  });
+  const questions = borrowedPool(slug, lang);
   return questions.length > 0 ? { questions } : null;
 }
 
