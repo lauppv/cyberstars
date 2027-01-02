@@ -6,14 +6,16 @@
       "text": "What does this print?",
       "code": "word = \"level\"\nif word == word[::-1]:\n    print(\"Palindrome!\")\nelse:\n    print(\"Not a palindrome\")",
       "options": ["Palindrome!", "Not a palindrome", "Palindrome! level", "level"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "pd-slice-112aa5",
       "text": "What does this print?",
       "code": "word = \"orbit\"\nif word == word[::-1]:\n    print(\"Palindrome!\")\nelse:\n    print(\"Not a palindrome\")",
       "options": ["Not a palindrome", "Palindrome!", "Not a palindrome orbit", "tibro"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "pd-func-d57cd0",
@@ -61,7 +63,8 @@
         "r o\no c\nc k",
         "0 5\n1 4\n2 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-pairs-06f61b",
@@ -73,7 +76,8 @@
         "p l\nl a\na n",
         "0 5\n1 4\n2 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-pairs-b32d07",
@@ -85,7 +89,8 @@
         "r a\na c\nc e",
         "0 6\n1 5\n2 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-clean-17690e",
@@ -128,7 +133,8 @@
         "Valid signals: 1",
         "Valid signals: 1\nValid signals: 1\nValid signals: 2\nValid signals: 2\nValid signals: 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-count-2b722c",
@@ -140,7 +146,8 @@
         "Valid signals: 1\nValid signals: 1\nValid signals: 2",
         "Valid signals: 3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-count-884474",
@@ -152,7 +159,8 @@
         "Valid signals: 1\nValid signals: 2\nValid signals: 2\nValid signals: 3",
         "Valid signals: 4"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-checks-b32d07",
@@ -241,7 +249,8 @@
       "code": "def is_palindrome(word):\n    for i in range(len(word) // 2):\n        if word[i] != word[len(word) - 1 - i]:\n            return False\n    ___\n\nprint(is_palindrome(\"level\"), is_palindrome(\"orbit\"))",
       "output": "True False",
       "options": ["return True", "return False", "return word", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-051269",
@@ -249,7 +258,8 @@
       "code": "def is_palindrome(word):\n    for i in range(len(word) // 2):\n        if word[i] != word[len(word) - 1 - i]:\n            return False\n    ___\n\nprint(is_palindrome(\"radar\"), is_palindrome(\"rocket\"))",
       "output": "True False",
       "options": ["return True", "return False", "return word", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-f13757",
@@ -257,7 +267,8 @@
       "code": "def is_palindrome(word):\n    for i in range(len(word) // 2):\n        if word[i] != word[len(word) - 1 - i]:\n            return False\n    ___\n\nprint(is_palindrome(\"noon\"), is_palindrome(\"moon\"))",
       "output": "True False",
       "options": ["return True", "return False", "return word", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-72a0e4",
@@ -265,7 +276,8 @@
       "code": "def is_palindrome(word):\n    for i in range(len(word) // 2):\n        if word[i] != word[len(word) - 1 - i]:\n            return False\n    ___\n\nprint(is_palindrome(\"stats\"), is_palindrome(\"start\"))",
       "output": "True False",
       "options": ["return True", "return False", "return word", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-return-fd6aae",
@@ -273,7 +285,8 @@
       "code": "def is_palindrome(word):\n    for i in range(len(word) // 2):\n        if word[i] != word[len(word) - 1 - i]:\n            return False\n    ___\n\nprint(is_palindrome(\"refer\"), is_palindrome(\"ruler\"))",
       "output": "True False",
       "options": ["return True", "return False", "return word", "print(True)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "pd-gap-half-c9b89b",
@@ -281,7 +294,8 @@
       "code": "word = \"rocket\"\nfor i in range(___):\n    print(word[i] + word[len(word) - 1 - i])",
       "output": "rt\noe\nck",
       "options": ["len(word) // 2", "len(word)", "len(word) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-2a1ec3",
@@ -289,7 +303,8 @@
       "code": "word = \"racecar\"\nfor i in range(___):\n    print(word[i] + word[len(word) - 1 - i])",
       "output": "rr\naa\ncc",
       "options": ["len(word) // 2", "len(word)", "len(word) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-ba9c39",
@@ -297,7 +312,8 @@
       "code": "word = \"planet\"\nfor i in range(___):\n    print(word[i] + word[len(word) - 1 - i])",
       "output": "pt\nle\nan",
       "options": ["len(word) // 2", "len(word)", "len(word) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-3b4b2a",
@@ -305,7 +321,8 @@
       "code": "word = \"orbits\"\nfor i in range(___):\n    print(word[i] + word[len(word) - 1 - i])",
       "output": "os\nrt\nbi",
       "options": ["len(word) // 2", "len(word)", "len(word) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-half-f3172a",
@@ -313,7 +330,8 @@
       "code": "word = \"radar\"\nfor i in range(___):\n    print(word[i] + word[len(word) - 1 - i])",
       "output": "rr\naa",
       "options": ["len(word) // 2", "len(word)", "len(word) - 1", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pd-gap-mirror-121eaa",
@@ -361,7 +379,8 @@
       "code": "text = \"Never odd or even\"\ncleaned = \"\"\nfor char in text:\n    if char.___():\n        cleaned += char.lower()\nprint(cleaned, cleaned == cleaned[::-1])",
       "output": "neveroddoreven True",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-905938",
@@ -369,7 +388,8 @@
       "code": "text = \"Top spot 42\"\ncleaned = \"\"\nfor char in text:\n    if char.___():\n        cleaned += char.lower()\nprint(cleaned, cleaned == cleaned[::-1])",
       "output": "topspot True",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-bd75a8",
@@ -377,7 +397,8 @@
       "code": "text = \"Was it a rat 9\"\ncleaned = \"\"\nfor char in text:\n    if char.___():\n        cleaned += char.lower()\nprint(cleaned, cleaned == cleaned[::-1])",
       "output": "wasitarat False",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-0d2c5d",
@@ -385,7 +406,8 @@
       "code": "text = \"No lemon no melon\"\ncleaned = \"\"\nfor char in text:\n    if char.___():\n        cleaned += char.lower()\nprint(cleaned, cleaned == cleaned[::-1])",
       "output": "nolemonnomelon True",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-gap-clean-f160da",
@@ -393,7 +415,8 @@
       "code": "text = \"Step on no pets 7\"\ncleaned = \"\"\nfor char in text:\n    if char.___():\n        cleaned += char.lower()\nprint(cleaned, cleaned == cleaned[::-1])",
       "output": "steponnopets True",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "pd-bad-neq-f84b6b",

@@ -6,77 +6,88 @@
       "text": "What does this print?",
       "code": "numbers = [5, 3]\nif numbers[0] > numbers[1]:\n    numbers[0], numbers[1] = numbers[1], numbers[0]\nprint(numbers)",
       "options": ["[3, 5]", "[5, 3]", "[3, 3]", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bs-one-compare-8c7306",
       "text": "What does this print?",
       "code": "numbers = [3, 5]\nif numbers[0] > numbers[1]:\n    numbers[0], numbers[1] = numbers[1], numbers[0]\nprint(numbers)",
       "options": ["[3, 5]", "[5, 3]", "3", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0312"]
     },
     {
       "id": "bs-one-compare-530d0a",
       "text": "What does this print?",
       "code": "numbers = [8, 1]\nif numbers[0] > numbers[1]:\n    numbers[0], numbers[1] = numbers[1], numbers[0]\nprint(numbers)",
       "options": ["[1, 8]", "[8, 1]", "[1, 1]", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "bs-one-pass-c4fb20",
       "text": "What does this print?",
       "code": "numbers = [7, 2, 9, 4, 1]\nfor j in range(len(numbers) - 1):\n    if numbers[j] > numbers[j + 1]:\n        numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[2, 7, 4, 1, 9]", "[7, 9, 4, 2, 1]", "[2, 2, 4, 1, 1]", "[2, 7, 9, 4, 1]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bs-one-pass-7e1566",
       "text": "What does this print?",
       "code": "numbers = [4, 1, 3, 2]\nfor j in range(len(numbers) - 1):\n    if numbers[j] > numbers[j + 1]:\n        numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[1, 3, 2, 4]", "[4, 3, 2, 1]", "[1, 1, 2, 2]", "[1, 4, 3, 2]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bs-one-pass-295bae",
       "text": "What does this print?",
       "code": "numbers = [9, 7, 8]\nfor j in range(len(numbers) - 1):\n    if numbers[j] > numbers[j + 1]:\n        numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[7, 8, 9]", "[9, 8, 7]", "[7, 7, 8]", "[7, 9, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bs-one-pass-b8a3c8",
       "text": "What does this print?",
       "code": "numbers = [2, 6, 1, 5]\nfor j in range(len(numbers) - 1):\n    if numbers[j] > numbers[j + 1]:\n        numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[2, 1, 5, 6]", "[6, 2, 5, 1]", "[2, 1, 1, 5]", "[2, 6, 1, 5]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "bs-full-f49fc8",
       "text": "What does this print?",
       "code": "numbers = [5, 3, 8, 1, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[1, 2, 3, 5, 8]", "[8, 5, 3, 2, 1]", "[3, 5, 1, 2, 8]", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-full-7e1566",
       "text": "What does this print?",
       "code": "numbers = [4, 1, 3, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[1, 2, 3, 4]", "[4, 3, 2, 1]", "[1, 3, 2, 4]", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-full-295bae",
       "text": "What does this print?",
       "code": "numbers = [9, 7, 8]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[7, 8, 9]", "[9, 8, 7]", "7", "[7, 7, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-full-b8a3c8",
       "text": "What does this print?",
       "code": "numbers = [2, 6, 1, 5]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[1, 2, 5, 6]", "[6, 5, 2, 1]", "[2, 1, 5, 6]", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-count-swaps-7e1566",
@@ -105,7 +116,8 @@
       "code": "numbers = [5, 3, 8, 1, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[1, 2, 3, 5, 8]",
       "options": [">", "<", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-up-7ba3f8",
@@ -113,7 +125,8 @@
       "code": "numbers = [4, 1, 3, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[1, 2, 3, 4]",
       "options": [">", "<", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-up-5b4d58",
@@ -121,7 +134,8 @@
       "code": "numbers = [9, 7, 8]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[7, 8, 9]",
       "options": [">", "<", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-up-75cf92",
@@ -129,7 +143,8 @@
       "code": "numbers = [2, 6, 1, 5]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[1, 2, 5, 6]",
       "options": [">", "<", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-up-0e8ca0",
@@ -137,7 +152,8 @@
       "code": "numbers = [30, 10, 20]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[10, 20, 30]",
       "options": [">", "<", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-up-a1c421",
@@ -145,7 +161,8 @@
       "code": "numbers = [7, 2, 5]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[2, 5, 7]",
       "options": [">", "<", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-down-652793",
@@ -153,7 +170,8 @@
       "code": "numbers = [3, 5, 1, 8]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[8, 5, 3, 1]",
       "options": ["<", ">", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-down-b196e9",
@@ -161,7 +179,8 @@
       "code": "numbers = [1, 4, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[4, 2, 1]",
       "options": ["<", ">", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-down-e67ac7",
@@ -169,7 +188,8 @@
       "code": "numbers = [6, 2, 9, 4]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[9, 6, 4, 2]",
       "options": ["<", ">", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-down-855b34",
@@ -177,7 +197,8 @@
       "code": "numbers = [10, 40, 20, 30]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] ___ numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "output": "[40, 30, 20, 10]",
       "options": ["<", ">", "==", "="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-swap-b3f62d",
@@ -190,7 +211,8 @@
         "numbers[j + 1] = numbers[j]",
         "numbers[j], numbers[j + 1] = numbers[j], numbers[j + 1]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-swap-b24c7c",
@@ -203,7 +225,8 @@
         "numbers[j + 1] = numbers[j]",
         "numbers[j], numbers[j + 1] = numbers[j], numbers[j + 1]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-swap-e48f83",
@@ -216,7 +239,8 @@
         "numbers[j + 1] = numbers[j]",
         "numbers[j], numbers[j + 1] = numbers[j], numbers[j + 1]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-gap-swap-b79b95",
@@ -229,7 +253,8 @@
         "numbers[j + 1] = numbers[j]",
         "numbers[j], numbers[j + 1] = numbers[j], numbers[j + 1]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-bad-colon-ac29fc",
@@ -288,28 +313,32 @@
       "text": "What does this print?",
       "code": "numbers = [8, 4, 6, 2, 7]\nfor i in range(1):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[4, 6, 2, 7, 8]", "[8, 6, 4, 7, 2]", "[2, 4, 6, 7, 8]", "[4, 2, 6, 7, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-passes-1485c8",
       "text": "What does this print?",
       "code": "numbers = [5, 3, 8, 1, 2]\nfor i in range(2):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[3, 1, 2, 5, 8]", "[8, 5, 3, 2, 1]", "[1, 2, 3, 5, 8]", "[3, 5, 1, 2, 8]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-passes-02fcae",
       "text": "What does this print?",
       "code": "numbers = [4, 3, 2, 1]\nfor i in range(1):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[3, 2, 1, 4]", "[4, 3, 2, 1]", "[1, 2, 3, 4]", "[2, 1, 3, 4]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-passes-d74efc",
       "text": "What does this print?",
       "code": "numbers = [4, 3, 2, 1]\nfor i in range(2):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
       "options": ["[2, 1, 3, 4]", "[4, 3, 2, 1]", "[1, 2, 3, 4]", "[3, 2, 1, 4]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-function-65dd6e",
@@ -342,7 +371,8 @@
         "numbers = [5, 3, 8, 1, 2]\nfor i in range(1):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
         "numbers = [5, 3, 8, 1, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j] = numbers[j + 1]\nprint(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-which-f5dfd8",
@@ -354,7 +384,8 @@
         "numbers = [4, 1, 3, 2]\nfor i in range(1):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
         "numbers = [4, 1, 3, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j] = numbers[j + 1]\nprint(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-which-e39eda",
@@ -366,7 +397,8 @@
         "numbers = [9, 8, 7]\nfor i in range(1):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
         "numbers = [9, 8, 7]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j] = numbers[j + 1]\nprint(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-which-1c1019",
@@ -378,56 +410,64 @@
         "numbers = [6, 4, 2]\nfor i in range(1):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]\nprint(numbers)",
         "numbers = [6, 4, 2]\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        if numbers[j] > numbers[j + 1]:\n            numbers[j] = numbers[j + 1]\nprint(numbers)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "bs-swap-vars-2122d4",
       "text": "What does this print?",
       "code": "a = 1\nb = 2\na, b = b, a\nprint(a, b)",
       "options": ["2 1", "2 2", "1 2", "a b"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bs-swap-vars-fce826",
       "text": "What does this print?",
       "code": "a = 5\nb = 9\na, b = b, a\nprint(a, b)",
       "options": ["9 5", "9 9", "5 9", "a b"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bs-swap-vars-25b7c4",
       "text": "What does this print?",
       "code": "a = 42\nb = 17\na, b = b, a\nprint(a, b)",
       "options": ["17 42", "17 17", "42 17", "a b"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "bs-count-compares-1961c9",
       "text": "What does this print?",
       "code": "numbers = [3, 1, 2]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        comparisons = comparisons + 1\nprint(comparisons)",
       "options": ["6", "9", "1", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bs-count-compares-7e1566",
       "text": "What does this print?",
       "code": "numbers = [4, 1, 3, 2]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        comparisons = comparisons + 1\nprint(comparisons)",
       "options": ["12", "16", "1", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bs-count-compares-f49fc8",
       "text": "What does this print?",
       "code": "numbers = [5, 3, 8, 1, 2]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        comparisons = comparisons + 1\nprint(comparisons)",
       "options": ["20", "25", "1", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bs-count-compares-b1c5e8",
       "text": "What does this print?",
       "code": "numbers = [6, 5, 4, 3, 2, 1]\ncomparisons = 0\nfor i in range(len(numbers)):\n    for j in range(len(numbers) - 1):\n        comparisons = comparisons + 1\nprint(comparisons)",
       "options": ["30", "36", "1", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "bs-holds-pass-b441fd",

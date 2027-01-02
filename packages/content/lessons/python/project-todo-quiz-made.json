@@ -496,7 +496,8 @@
         "True\nTrue",
         "{'name': 'Run diagnostics', 'done': True}\n{'name': 'Chart course', 'done': True}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "td-names-8734c4",
@@ -508,7 +509,8 @@
         "True\nTrue\nTrue",
         "{'name': 'Feed the crew', 'done': True}\n{'name': 'Scan sector 7', 'done': True}\n{'name': 'Log the flight', 'done': True}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "td-names-65bf6a",
@@ -520,7 +522,8 @@
         "True",
         "{'name': 'Charge shields', 'done': True}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "td-pop-twice-2c596f",

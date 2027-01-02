@@ -63,7 +63,8 @@
         "Question 1: {'text': 'What does print() do?'}\nQuestion 2: {'text': 'What starts a comment?'}",
         "Question 2: What does print() do?\nQuestion 2: What starts a comment?"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pq-numbers-ee958a",
@@ -75,7 +76,8 @@
         "Question 1: {'text': 'What does len() return?'}\nQuestion 2: {'text': 'Which keyword defines a function?'}\nQuestion 3: {'text': 'What does input() give back?'}",
         "Question 3: What does len() return?\nQuestion 3: Which keyword defines a function?\nQuestion 3: What does input() give back?"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "pq-feedback-0c8b30",

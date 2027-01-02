@@ -6,7 +6,8 @@
       "text": "What does this print?",
       "code": "grid = [\n    [4, 7, 1],\n    [2, 9, 5],\n    [8, 3, 6],\n]\nprint(grid[1][2])",
       "options": ["5", "3", "[2, 9, 5]", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "032145"]
     },
     {
       "id": "rr-count-c01055",
@@ -69,28 +70,32 @@
       "text": "What does this print?",
       "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(7))",
       "options": ["5040", "0", "28", "2520"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-fact-f63f4d",
       "text": "What does this print?",
       "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
       "options": ["120", "0", "15", "60"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-sum-list-7e9201",
       "text": "What does this print?",
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([3, 5, 2]))",
       "options": ["10", "11", "8", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-sum-list-cbcd5e",
       "text": "What does this print?",
       "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([10, 20, 30, 40]))",
       "options": ["100", "101", "60", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-power-f0b566",
@@ -121,14 +126,16 @@
       "text": "What does this print?",
       "code": "def sum_digits(n):\n    if n < 10:\n        return n\n    return n % 10 + sum_digits(n // 10)\n\nfor code in [1234, 88]:\n    print(f\"{code}: {sum_digits(code)}\")",
       "options": ["1234: 10\n88: 16", "1234: 137\n88: 16", "1234: 9\n88: 8", "1234: 19\n88: 88"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rr-digits-e5a810",
       "text": "What does this print?",
       "code": "def sum_digits(n):\n    if n < 10:\n        return n\n    return n % 10 + sum_digits(n // 10)\n\nfor code in [999, 5]:\n    print(f\"{code}: {sum_digits(code)}\")",
       "options": ["999: 27\n5: 5", "999: 117\n5: 5", "999: 18\n5: 0", "999: 108\n5: 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rr-gap-row-313ae7",
@@ -415,14 +422,16 @@
       "text": "What does this print?",
       "code": "def reverse_str(s):\n    if len(s) <= 1:\n        return s\n    return reverse_str(s[1:]) + s[0]\n\nprint(reverse_str(\"Tommy\"))",
       "options": ["ymmoT", "Tommy", "mmoT", "yymmo"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-reverse-112aa5",
       "text": "What does this print?",
       "code": "def reverse_str(s):\n    if len(s) <= 1:\n        return s\n    return reverse_str(s[1:]) + s[0]\n\nprint(reverse_str(\"orbit\"))",
       "options": ["tibro", "orbit", "ibro", "ttibr"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-holds-count-539054",

@@ -511,7 +511,8 @@
         "True\nTrue",
         "{'nume': 'Ruleaza diagnoza', 'terminat': True}\n{'nume': 'Traseaza cursul', 'terminat': True}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "td-names-8734c4",
@@ -523,7 +524,8 @@
         "True\nTrue\nTrue",
         "{'nume': 'Hraneste echipajul', 'terminat': True}\n{'nume': 'Scaneaza sectorul 7', 'terminat': True}\n{'nume': 'Noteaza zborul', 'terminat': True}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "td-names-65bf6a",
@@ -535,7 +537,8 @@
         "True",
         "{'nume': 'Incarca scuturile', 'terminat': True}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "td-pop-twice-2c596f",

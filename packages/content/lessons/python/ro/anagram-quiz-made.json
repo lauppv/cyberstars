@@ -25,7 +25,8 @@
         "False\nFalse\nFalse",
         "False\nFalse\nTrue"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324"]
     },
     {
       "id": "an-check-f6beec",
@@ -37,7 +38,8 @@
         "False\nFalse\nFalse",
         "False\nFalse\nTrue"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "01324"]
     },
     {
       "id": "an-freq-4fe22d",
@@ -159,7 +161,8 @@
         "def este_anagrama(cuvant1, cuvant2):\n    return cuvant1.lower() == cuvant2.lower()\n\nfor pereche in [(\"amor\", \"roma\"), (\"Rame\", \"Mare\"), (\"amor\", \"Mare\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))",
         "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) != sorted(cuvant2.lower())\n\nfor pereche in [(\"amor\", \"roma\"), (\"Rame\", \"Mare\"), (\"amor\", \"Mare\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-9da220",
@@ -171,7 +174,8 @@
         "def este_anagrama(cuvant1, cuvant2):\n    return cuvant1.lower() == cuvant2.lower()\n\nfor pereche in [(\"mirat\", \"marti\"), (\"Cal\", \"Lac\"), (\"mirat\", \"Lac\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))",
         "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) != sorted(cuvant2.lower())\n\nfor pereche in [(\"mirat\", \"marti\"), (\"Cal\", \"Lac\"), (\"mirat\", \"Lac\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-da2fe5",
@@ -183,7 +187,8 @@
         "def este_anagrama(cuvant1, cuvant2):\n    return cuvant1.lower() == cuvant2.lower()\n\nfor pereche in [(\"car\", \"rac\"), (\"Dop\", \"Pod\"), (\"car\", \"Pod\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))",
         "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) != sorted(cuvant2.lower())\n\nfor pereche in [(\"car\", \"rac\"), (\"Dop\", \"Pod\"), (\"car\", \"Pod\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-81d695",
@@ -195,7 +200,8 @@
         "def este_anagrama(cuvant1, cuvant2):\n    return cuvant1.lower() == cuvant2.lower()\n\nfor pereche in [(\"rase\", \"sare\"), (\"Tors\", \"Rost\"), (\"rase\", \"Rost\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))",
         "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) != sorted(cuvant2.lower())\n\nfor pereche in [(\"rase\", \"sare\"), (\"Tors\", \"Rost\"), (\"rase\", \"Rost\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-which-5a2846",
@@ -207,7 +213,8 @@
         "def este_anagrama(cuvant1, cuvant2):\n    return cuvant1.lower() == cuvant2.lower()\n\nfor pereche in [(\"rec\", \"cer\"), (\"Not\", \"Ton\"), (\"rec\", \"Ton\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))",
         "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) != sorted(cuvant2.lower())\n\nfor pereche in [(\"rec\", \"cer\"), (\"Not\", \"Ton\"), (\"rec\", \"Ton\")]:\n    print(pereche[0], pereche[1], este_anagrama(pereche[0], pereche[1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "an-gap-sorted-6f3250",
@@ -215,7 +222,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) == ___(cuvant2.lower())\n\nprint(este_anagrama(\"roma\", \"amor\"))\nprint(este_anagrama(\"Mare\", \"Rame\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-4a1bd7",
@@ -223,7 +231,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) == ___(cuvant2.lower())\n\nprint(este_anagrama(\"marti\", \"mirat\"))\nprint(este_anagrama(\"Lac\", \"Cal\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-913eec",
@@ -231,7 +240,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) == ___(cuvant2.lower())\n\nprint(este_anagrama(\"rac\", \"car\"))\nprint(este_anagrama(\"Pod\", \"Dop\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-308dd5",
@@ -239,7 +249,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) == ___(cuvant2.lower())\n\nprint(este_anagrama(\"sare\", \"rase\"))\nprint(este_anagrama(\"Rost\", \"Tors\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-sorted-286511",
@@ -247,7 +258,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    return sorted(cuvant1.lower()) == ___(cuvant2.lower())\n\nprint(este_anagrama(\"cer\", \"rec\"))\nprint(este_anagrama(\"Ton\", \"Not\"))",
       "output": "True\nTrue",
       "options": ["sorted", "len", "list", "str"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "0132"]
     },
     {
       "id": "an-gap-freq-2f0349",
@@ -320,7 +332,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    if len(cuvant1) != len(cuvant2):\n        ___\n    return sorted(cuvant1) == sorted(cuvant2)\n\nprint(este_anagrama(\"stea\", \"stele\"))\nprint(este_anagrama(\"marti\", \"mirat\"))",
       "output": "False\nTrue",
       "options": ["return False", "return True", "print(False)", "return cuvant1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-43b675",
@@ -328,7 +341,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    if len(cuvant1) != len(cuvant2):\n        ___\n    return sorted(cuvant1) == sorted(cuvant2)\n\nprint(este_anagrama(\"sare\", \"rase\"))\nprint(este_anagrama(\"racheta\", \"rac\"))",
       "output": "True\nFalse",
       "options": ["return False", "return True", "print(False)", "return cuvant1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-230e34",
@@ -336,7 +350,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    if len(cuvant1) != len(cuvant2):\n        ___\n    return sorted(cuvant1) == sorted(cuvant2)\n\nprint(este_anagrama(\"roma\", \"amorul\"))\nprint(este_anagrama(\"lac\", \"cal\"))",
       "output": "False\nTrue",
       "options": ["return False", "return True", "print(False)", "return cuvant1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-f02495",
@@ -344,7 +359,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    if len(cuvant1) != len(cuvant2):\n        ___\n    return sorted(cuvant1) == sorted(cuvant2)\n\nprint(este_anagrama(\"rac\", \"car\"))\nprint(este_anagrama(\"cometa\", \"comet\"))",
       "output": "True\nFalse",
       "options": ["return False", "return True", "print(False)", "return cuvant1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-gap-early-846ab0",
@@ -352,7 +368,8 @@
       "code": "def este_anagrama(cuvant1, cuvant2):\n    if len(cuvant1) != len(cuvant2):\n        ___\n    return sorted(cuvant1) == sorted(cuvant2)\n\nprint(este_anagrama(\"luna\", \"lunar\"))\nprint(este_anagrama(\"mare\", \"rame\"))",
       "output": "False\nTrue",
       "options": ["return False", "return True", "print(False)", "return cuvant1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "031245"]
     },
     {
       "id": "an-bad-lower-c809b0",

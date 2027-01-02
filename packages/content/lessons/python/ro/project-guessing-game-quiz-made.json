@@ -356,7 +356,8 @@
         "maxim_incercari - 1",
         "maxim_incercari + 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "gg-gap-range-4f45c1",
@@ -369,7 +370,8 @@
         "maxim_incercari - 1",
         "maxim_incercari + 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "gg-gap-range-6e4c3b",
@@ -382,7 +384,8 @@
         "maxim_incercari - 1",
         "maxim_incercari + 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "gg-gap-range-e9dbc9",
@@ -395,7 +398,8 @@
         "maxim_incercari - 1",
         "maxim_incercari + 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "gg-gap-range-001c26",
@@ -408,7 +412,8 @@
         "maxim_incercari - 1",
         "maxim_incercari + 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "gg-bad-check-aa837b",

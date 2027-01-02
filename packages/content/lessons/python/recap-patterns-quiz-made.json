@@ -48,28 +48,32 @@
       "text": "What does this print?",
       "code": "log = \"scan probe scan boot\"\nwords = log.split(\" \")\nprint(sorted(set(words)))",
       "options": ["['boot', 'probe', 'scan']", "['boot', 'probe', 'scan', 'scan']", "3", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rp-unique-9905d6",
       "text": "What does this print?",
       "code": "log = \"up down up\"\nwords = log.split(\" \")\nprint(sorted(set(words)))",
       "options": ["['down', 'up']", "['down', 'up', 'up']", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rp-total-len-3f8ccf",
       "text": "What does this print?",
       "code": "log = \"scan boot ping\"\ntotal = 0\nfor w in log.split(\" \"):\n    total += len(w)\nprint(total)",
       "options": ["12", "4", "3", "14"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "rp-total-len-ac0dc4",
       "text": "What does this print?",
       "code": "log = \"go far away\"\ntotal = 0\nfor w in log.split(\" \"):\n    total += len(w)\nprint(total)",
       "options": ["9", "4", "3", "11"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "rp-report-581b48",
@@ -112,42 +116,48 @@
       "text": "What does this print?",
       "code": "words = \"go probe up radar scan\".split(\" \")\ncount = 0\nfor w in words:\n    if len(w) > 3:\n        count += 1\nprint(count)",
       "options": ["3", "14", "2", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rp-count-long-3a1ba8",
       "text": "What does this print?",
       "code": "words = \"a bb ccc dddd eeeee\".split(\" \")\ncount = 0\nfor w in words:\n    if len(w) > 2:\n        count += 1\nprint(count)",
       "options": ["3", "4", "12", "1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rp-count-long-4b3897",
       "text": "What does this print?",
       "code": "words = \"orbit ion comet sun\".split(\" \")\ncount = 0\nfor w in words:\n    if len(w) > 3:\n        count += 1\nprint(count)",
       "options": ["2", "4", "10", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rp-flag-ad2ce2",
       "text": "What does this print?",
       "code": "words = \"go up on\".split(\" \")\nall_short = True\nfor w in words:\n    if len(w) > 2:\n        all_short = False\nprint(all_short, w)",
       "options": ["True on", "False on", "True ['go', 'up', 'on']", "True 2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023415", "102345"]
     },
     {
       "id": "rp-flag-313365",
       "text": "What does this print?",
       "code": "words = \"scan boot probe\".split(\" \")\nall_short = True\nfor w in words:\n    if len(w) > 4:\n        all_short = False\nprint(all_short, w)",
       "options": ["False probe", "True probe", "False ['scan', 'boot', 'probe']", "False 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "rp-flag-d512cc",
       "text": "What does this print?",
       "code": "words = \"ion sun orbit\".split(\" \")\nall_short = True\nfor w in words:\n    if len(w) > 3:\n        all_short = False\nprint(all_short, w)",
       "options": ["False orbit", "True orbit", "False ['ion', 'sun', 'orbit']", "False 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "rp-which-f21e5f",

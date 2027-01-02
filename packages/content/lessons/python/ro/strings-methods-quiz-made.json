@@ -62,28 +62,32 @@
       "text": "Ce afișează?",
       "code": "apel = \"Ajutor\"\napel = apel.upper()\nprint(apel)",
       "options": ["AJUTOR", "Ajutor", "ajutor", "apel"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-upper-kept-690943",
       "text": "Ce afișează?",
       "code": "eticheta = \"Oaspete VIP\"\neticheta = eticheta.lower()\nprint(eticheta)",
       "options": ["oaspete vip", "Oaspete VIP", "OASPETE VIP", "eticheta"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-upper-kept-52211b",
       "text": "Ce afișează?",
       "code": "semnal = \"Cod Rosu\"\nsemnal = semnal.upper()\nprint(semnal)",
       "options": ["COD ROSU", "Cod Rosu", "cod rosu", "semnal"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-upper-kept-b0e825",
       "text": "Ce afișează?",
       "code": "alerta = \"Bresa in CARENA\"\nalerta = alerta.lower()\nprint(alerta)",
       "options": ["bresa in carena", "Bresa in CARENA", "BRESA IN CARENA", "alerta"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-index-00f82d",
@@ -227,7 +231,8 @@
         "nume = \"sonny\"\nnume = nume.lower()\nprint(nume)",
         "nume = \"sonny\"\nnume = nume.upper()\nprint(\"nume\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-which-upper-b3b7ae",
@@ -239,7 +244,8 @@
         "apel = \"ajutor\"\napel = apel.lower()\nprint(apel)",
         "apel = \"ajutor\"\napel = apel.upper()\nprint(\"apel\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-which-upper-b1fa3c",
@@ -251,7 +257,8 @@
         "planeta = \"neptun\"\nplaneta = planeta.lower()\nprint(planeta)",
         "planeta = \"neptun\"\nplaneta = planeta.upper()\nprint(\"planeta\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-which-upper-2685a7",
@@ -263,7 +270,8 @@
         "echipa = \"rosu cinci\"\nechipa = echipa.lower()\nprint(echipa)",
         "echipa = \"rosu cinci\"\nechipa = echipa.upper()\nprint(\"echipa\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-index-5b9532",
@@ -372,7 +380,8 @@
         "nume == nume.upper()",
         "nume = upper(nume)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-09c4db",
@@ -385,7 +394,8 @@
         "apel == apel.lower()",
         "apel = lower(apel)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-4ed618",
@@ -398,7 +408,8 @@
         "pilot == pilot.upper()",
         "pilot = upper(pilot)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-7903ce",
@@ -411,7 +422,8 @@
         "eticheta == eticheta.lower()",
         "eticheta = lower(eticheta)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-keep-2570cc",
@@ -424,7 +436,8 @@
         "planeta == planeta.upper()",
         "planeta = upper(planeta)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "sm-gap-concat-addea2",
@@ -437,7 +450,8 @@
         "nume_complet = \"prenume nume_familie\"",
         "nume_complet = nume_familie + \" \" + prenume"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-106516",
@@ -450,7 +464,8 @@
         "nume_complet = \"prenume nume_familie\"",
         "nume_complet = nume_familie + \" \" + prenume"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-8f8b7c",
@@ -463,7 +478,8 @@
         "nume_complet = \"prenume nume_familie\"",
         "nume_complet = nume_familie + \" \" + prenume"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-bac74c",
@@ -476,7 +492,8 @@
         "eticheta = \"nava model\"",
         "eticheta = model + \" \" + nava"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-gap-concat-1878d1",
@@ -489,7 +506,8 @@
         "loc = \"oras zona\"",
         "loc = zona + \" \" + oras"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123", "1023"]
     },
     {
       "id": "sm-bad-method-cae8dc",

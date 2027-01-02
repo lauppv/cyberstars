@@ -11,14 +11,16 @@
         "{'name': 'Nova', 'speed': 90, 'crew': 4}\n{'name': 'Nova', 'speed': 90, 'crew': 4}\n{'name': 'Nova', 'speed': 90, 'crew': 4}",
         "3\n3\n3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-keys-d014d2",
       "text": "What does this print?",
       "code": "scores = {\"Ida\": 7, \"Rex\": 9}\nfor name in scores:\n    print(name)",
       "options": ["Ida\nRex", "7\n9", "{'Ida': 7, 'Rex': 9}\n{'Ida': 7, 'Rex': 9}", "2\n2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-values-387901",
@@ -30,7 +32,8 @@
         "{'left': 40, 'right': 25}\n{'left': 40, 'right': 25}",
         "2\n2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-values-adf3a8",
@@ -42,7 +45,8 @@
         "{'Ida': 12, 'Rex': 30, 'Kai': 9}\n{'Ida': 12, 'Rex': 30, 'Kai': 9}\n{'Ida': 12, 'Rex': 30, 'Kai': 9}",
         "3\n3\n3"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-items-64726e",
@@ -54,7 +58,8 @@
         "{item} costs {price}\n{item} costs {price}",
         "tea costs {'tea': 4, 'cake': 6}\ncake costs {'tea': 4, 'cake': 6}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-items-707da4",
@@ -66,21 +71,24 @@
         "{name}: {score}\n{name}: {score}\n{name}: {score}",
         "Tommy: {'Tommy': 88, 'Lance': 95, 'Phil': 70}\nLance: {'Tommy': 88, 'Lance': 95, 'Phil': 70}\nPhil: {'Tommy': 88, 'Lance': 95, 'Phil': 70}"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-total-f7e561",
       "text": "What does this print?",
       "code": "scores = {\"Ida\": 7, \"Rex\": 5, \"Kai\": 8}\ntotal = 0\nfor s in scores.values():\n    total = total + s\nprint(total)",
       "options": ["20", "8", "3", "7\n12\n20"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-total-48d76d",
       "text": "What does this print?",
       "code": "prices = {\"bread\": 3, \"milk\": 2, \"cheese\": 10}\nbill = 0\nfor p in prices.values():\n    bill = bill + p\nprint(bill)",
       "options": ["15", "10", "3", "3\n5\n15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-count-6f3e2a",
@@ -123,21 +131,24 @@
       "text": "What does this print?",
       "code": "scores = {\"Ida\": 7, \"Rex\": 8}\ntotal = 0\nfor s in scores.values():\n    total = total + s\nprint(total / len(scores))",
       "options": ["7.5", "15", "7", "4.0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-average-118325",
       "text": "What does this print?",
       "code": "temps = {\"Mon\": 20, \"Tue\": 25, \"Wed\": 24}\ntotal = 0\nfor t in temps.values():\n    total = total + t\nprint(total / len(temps))",
       "options": ["23.0", "69", "23", "8.0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-average-712d19",
       "text": "What does this print?",
       "code": "grades = {\"math\": 9, \"art\": 10, \"music\": 6, \"sport\": 10}\npoints = 0\nfor g in grades.values():\n    points = points + g\nprint(points / len(grades))",
       "options": ["8.75", "35", "8", "2.5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-top-8d0f10",
@@ -170,7 +181,8 @@
         "['Rex']",
         "['Ida']\n['Ida']\n['Ida', 'Kai']\n['Ida', 'Kai', 'Zoe']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "dl-pass-d00c92",
@@ -182,14 +194,16 @@
         "['Mon', 'Wed']",
         "[]\n['Tue']\n['Tue']\n['Tue', 'Thu']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "dl-pass-8955ce",
       "text": "What does this print?",
       "code": "prices = {\"tea\": 4, \"cake\": 9, \"juice\": 5}\ncheap = []\nfor item in prices:\n    if prices[item] <= 5:\n        cheap.append(item)\nprint(cheap)",
       "options": ["['tea', 'juice']", "[4, 5]", "['cake']", "['tea']\n['tea']\n['tea', 'juice']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "dl-which-values-5be085",
@@ -201,7 +215,8 @@
         "health = {\"Tommy\": 100, \"Lance\": 80}\nfor h in health.values():\n    print(health)",
         "health = {\"Tommy\": 100, \"Lance\": 80}\nfor h in health.values():\nprint(h)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-values-292f90",
@@ -213,7 +228,8 @@
         "prices = {\"bread\": 3, \"milk\": 2, \"jam\": 5}\nfor p in prices.values():\n    print(prices)",
         "prices = {\"bread\": 3, \"milk\": 2, \"jam\": 5}\nfor p in prices.values():\nprint(p)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-values-c26bc2",
@@ -225,7 +241,8 @@
         "homes = {\"Ida\": \"Rome\", \"Rex\": \"Oslo\"}\nfor city in homes.values():\n    print(homes)",
         "homes = {\"Ida\": \"Rome\", \"Rex\": \"Oslo\"}\nfor city in homes.values():\nprint(city)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-items-104123",
@@ -237,7 +254,8 @@
         "ages = {\"Ida\": 12, \"Rex\": 30}\nfor name, age in ages.items():\n    print(\"{name}: {age}\")",
         "ages = {\"Ida\": 12, \"Rex\": 30}\nfor name, age in ages.items():\nprint(f\"{name}: {age}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-items-a1c357",
@@ -249,7 +267,8 @@
         "stock = {\"apples\": 5, \"pears\": 2, \"plums\": 9}\nfor fruit, count in stock.items():\n    print(\"{fruit}: {count}\")",
         "stock = {\"apples\": 5, \"pears\": 2, \"plums\": 9}\nfor fruit, count in stock.items():\nprint(f\"{fruit}: {count}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-which-items-f60a7b",
@@ -261,7 +280,8 @@
         "ranks = {\"Lance\": 1, \"Phil\": 2}\nfor name, rank in ranks.items():\n    print(\"{name}: {rank}\")",
         "ranks = {\"Lance\": 1, \"Phil\": 2}\nfor name, rank in ranks.items():\nprint(f\"{name}: {rank}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-count-1faa32",
@@ -326,7 +346,8 @@
         "for score, name in scores.items():",
         "for name, score in scores.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-loop-ff2a4e",
@@ -339,7 +360,8 @@
         "for price, item in prices.items():",
         "for item, price in prices.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-loop-dbd2de",
@@ -352,7 +374,8 @@
         "for age, name in ages.items():",
         "for name, age in ages.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-loop-f3248c",
@@ -365,7 +388,8 @@
         "for amount, tank in fuel.items():",
         "for tank, amount in fuel.values():"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-4a2f14",
@@ -373,7 +397,8 @@
       "code": "health = {\"Tommy\": 100, \"Lance\": 80, \"Phil\": 45}\nfor name in health:\n    ___",
       "output": "100\n80\n45",
       "options": ["print(health[name])", "print(name)", "print(health)", "print(health[0])"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-fb73c8",
@@ -386,7 +411,8 @@
         "print(capitals)",
         "print(capitals[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-b0a4c6",
@@ -394,7 +420,8 @@
       "code": "prices = {\"bread\": 3, \"milk\": 2}\nfor item in prices:\n    ___",
       "output": "3\n2",
       "options": ["print(prices[item])", "print(item)", "print(prices)", "print(prices[0])"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-value-4a67c3",
@@ -402,7 +429,8 @@
       "code": "speeds = {\"Nova\": 90, \"Comet\": 75, \"Star\": 60}\nfor ship in speeds:\n    ___",
       "output": "90\n75\n60",
       "options": ["print(speeds[ship])", "print(ship)", "print(speeds)", "print(speeds[0])"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-4a30d0",
@@ -410,7 +438,8 @@
       "code": "health = {\"Tommy\": 100, \"Lance\": 80}\nfor x in health.___():\n    print(x)",
       "output": "100\n80",
       "options": ["values", "keys", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-597448",
@@ -418,7 +447,8 @@
       "code": "prices = {\"tea\": 4, \"cake\": 6}\nfor x in prices.___():\n    print(x)",
       "output": "tea\ncake",
       "options": ["keys", "values", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-2e0b3d",
@@ -426,7 +456,8 @@
       "code": "homes = {\"Ida\": \"Rome\", \"Rex\": \"Oslo\"}\nfor x in homes.___():\n    print(x)",
       "output": "Rome\nOslo",
       "options": ["values", "keys", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-method-4ce565",
@@ -434,7 +465,8 @@
       "code": "temps = {\"Mon\": 21, \"Tue\": 30, \"Wed\": 34}\nfor x in temps.___():\n    print(x)",
       "output": "Mon\nTue\nWed",
       "options": ["keys", "values", "items", "len"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "dl-gap-start-60d86f",
@@ -474,7 +506,8 @@
       "code": "scores = {\"Ida\": 6, \"Rex\": 9, \"Kai\": 9}\ntotal = 0\nfor s in scores.values():\n    total = total + s\nprint(total / ___)",
       "output": "8.0",
       "options": ["len(scores)", "len(scores) - 1", "total", "len(total)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-gap-len-f0574f",
@@ -482,7 +515,8 @@
       "code": "temps = {\"Mon\": 20, \"Tue\": 23, \"Wed\": 24, \"Thu\": 25}\ntotal = 0\nfor t in temps.values():\n    total = total + t\nprint(total / ___)",
       "output": "23.0",
       "options": ["len(temps)", "len(temps) - 1", "total", "len(total)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-gap-len-e09974",
@@ -490,7 +524,8 @@
       "code": "prices = {\"tea\": 4, \"cake\": 7}\nbill = 0\nfor p in prices.values():\n    bill = bill + p\nprint(bill / ___)",
       "output": "5.5",
       "options": ["len(prices)", "len(prices) - 1", "bill", "len(bill)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "dl-bad-sum-76954d",

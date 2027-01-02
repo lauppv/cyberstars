@@ -6,14 +6,16 @@
       "text": "What does this print?",
       "code": "text = \"12\"\ntry:\n    n = int(text)\n    print(n * 2)\nexcept ValueError:\n    print(\"Not a number\")",
       "options": ["24", "14", "1212", "Not a number"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "te-ok-c50fcb",
       "text": "What does this print?",
       "code": "fuel = \"40\"\ntry:\n    n = int(fuel)\n    print(n * 3)\nexcept ValueError:\n    print(\"Bad fuel reading\")",
       "options": ["120", "43", "404040", "Bad fuel reading"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "te-bad-bfb5ea",
@@ -182,7 +184,8 @@
         "crew = [\"Tommy\", \"Lance\"]\ntry:\n    print(crew[0])\nexcept IndexError:\n    print(\"No one there\")\nprint(\"Done\")",
         "crew = [\"Tommy\", \"Lance\"]\ntry:\n    print(crew[2])\nexcept IndexError:\n    print(\"No one there\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325", "143205", "143250"]
     },
     {
       "id": "te-which-index-63a902",
@@ -194,7 +197,8 @@
         "planets = [\"Mars\", \"Venus\", \"Earth\"]\ntry:\n    print(planets[0])\nexcept IndexError:\n    print(\"No such planet\")\nprint(\"Scan over\")",
         "planets = [\"Mars\", \"Venus\", \"Earth\"]\ntry:\n    print(planets[5])\nexcept IndexError:\n    print(\"No such planet\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325", "143205", "143250"]
     },
     {
       "id": "te-which-index-8a2e13",
@@ -206,7 +210,8 @@
         "songs = [\"Intro\", \"Wave\"]\ntry:\n    print(songs[0])\nexcept IndexError:\n    print(\"End of the list\")\nprint(\"Stop\")",
         "songs = [\"Intro\", \"Wave\"]\ntry:\n    print(songs[3])\nexcept IndexError:\n    print(\"End of the list\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325", "143205", "143250"]
     },
     {
       "id": "te-which-index-44d776",
@@ -218,7 +223,8 @@
         "cars = [\"Cheetah\", \"Sabre\", \"Infernus\"]\ntry:\n    print(cars[0])\nexcept IndexError:\n    print(\"No car there\")\nprint(\"Garage closed\")",
         "cars = [\"Cheetah\", \"Sabre\", \"Infernus\"]\ntry:\n    print(cars[4])\nexcept IndexError:\n    print(\"No car there\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "014325", "143205", "143250"]
     },
     {
       "id": "te-which-else-ab79ba",
@@ -274,7 +280,8 @@
       "code": "text = \"abc\"\ntry:\n    n = int(text)\n    print(n)\n___\n    print(\"Not a number\")",
       "output": "Not a number",
       "options": ["except ValueError:", "except ZeroDivisionError:", "else:", "except IndexError:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015423", "015432", "154230", "154320"]
     },
     {
       "id": "te-gap-except-448e2b",
@@ -282,7 +289,8 @@
       "code": "age = \"old\"\ntry:\n    n = int(age)\n    print(n)\n___\n    print(\"Type your age in digits\")",
       "output": "Type your age in digits",
       "options": ["except ValueError:", "except ZeroDivisionError:", "else:", "except IndexError:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015423", "015432", "154230", "154320"]
     },
     {
       "id": "te-gap-except-4df62e",
@@ -290,7 +298,8 @@
       "code": "code = \"12a\"\ntry:\n    n = int(code)\n    print(n)\n___\n    print(\"Bad code\")",
       "output": "Bad code",
       "options": ["except ValueError:", "except ZeroDivisionError:", "else:", "except IndexError:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015423", "015432", "154230", "154320"]
     },
     {
       "id": "te-gap-except-4d4ff3",
@@ -298,7 +307,8 @@
       "code": "fuel = \"full\"\ntry:\n    n = int(fuel)\n    print(n)\n___\n    print(\"Fuel must be a number\")",
       "output": "Fuel must be a number",
       "options": ["except ValueError:", "except ZeroDivisionError:", "else:", "except IndexError:"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015423", "015432", "154230", "154320"]
     },
     {
       "id": "te-gap-add-86e892",
@@ -390,7 +400,8 @@
       "code": "try:\n    n = int(\"abc\")\nexcept ___:\n    print(\"Not a number\")\nprint(\"Done\")",
       "output": "Not a number\nDone",
       "options": ["ValueError", "ZeroDivisionError", "IndexError", "KeyError"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "03214"]
     },
     {
       "id": "te-val-error-110be1",
@@ -398,7 +409,8 @@
       "code": "try:\n    print(10 / 0)\nexcept ___:\n    print(\"Math says no\")\nprint(\"Next\")",
       "output": "Math says no\nNext",
       "options": ["ZeroDivisionError", "ValueError", "IndexError", "KeyError"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "03214"]
     },
     {
       "id": "te-val-error-c64c7e",
@@ -406,7 +418,8 @@
       "code": "try:\n    print([\"Tommy\", \"Lance\"][10])\nexcept ___:\n    print(\"No one at that place\")\nprint(\"Bye\")",
       "output": "No one at that place\nBye",
       "options": ["IndexError", "ValueError", "ZeroDivisionError", "KeyError"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "03214"]
     },
     {
       "id": "te-val-error-617750",
@@ -414,7 +427,8 @@
       "code": "try:\n    print({\"Tommy\": 42}[\"Ken\"])\nexcept ___:\n    print(\"No such key\")\nprint(\"End\")",
       "output": "No such key\nEnd",
       "options": ["KeyError", "ValueError", "ZeroDivisionError", "IndexError"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "03214"]
     },
     {
       "id": "te-val-text-af9e45",
@@ -422,7 +436,8 @@
       "code": "text = ___\ntry:\n    n = int(text)\n    print(n * 2)\nexcept ValueError:\n    print(\"Not a number\")",
       "output": "Not a number",
       "options": ["\"ten\"", "\"10\"", "\"5\"", "\"20\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015423", "015432", "154230", "154320"]
     },
     {
       "id": "te-val-text-e7a404",
@@ -430,7 +445,8 @@
       "code": "text = ___\ntry:\n    n = int(text)\n    print(n * 2)\nexcept ValueError:\n    print(\"Bad value\")",
       "output": "42",
       "options": ["\"21\"", "\"42\"", "\"twenty\"", "\"2\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "te-val-text-83e33d",
@@ -438,7 +454,8 @@
       "code": "text = ___\ntry:\n    n = int(text)\n    print(n * 2)\nexcept ValueError:\n    print(\"Type digits\")",
       "output": "14",
       "options": ["\"7\"", "\"14\"", "\"7a\"", "\"0\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "te-val-text-693df2",
@@ -446,7 +463,8 @@
       "code": "text = ___\ntry:\n    n = int(text)\n    print(n * 2)\nexcept ValueError:\n    print(\"Corrupted\")",
       "output": "Corrupted",
       "options": ["\"x5\"", "\"5\"", "\"10\"", "\"55\""],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015423", "015432", "154230", "154320"]
     },
     {
       "id": "te-bad-catch-d43574",

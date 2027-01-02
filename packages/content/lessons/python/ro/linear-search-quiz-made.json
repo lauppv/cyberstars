@@ -67,7 +67,8 @@
         "65 la indexul 0",
         "2 la indexul 95"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ls-first-above-6f9b7e",
@@ -79,7 +80,8 @@
         "10 la indexul 0",
         "1 la indexul 30"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ls-first-above-8b19b2",
@@ -91,7 +93,8 @@
         "7 la indexul 0",
         "2 la indexul 9"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "ls-find-all-d53244",

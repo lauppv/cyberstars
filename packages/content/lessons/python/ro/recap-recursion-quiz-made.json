@@ -6,7 +6,8 @@
       "text": "Ce afișează?",
       "code": "grila = [\n    [4, 7, 1],\n    [2, 9, 5],\n    [8, 3, 6],\n]\nprint(grila[1][2])",
       "options": ["5", "3", "[2, 9, 5]", "2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "032145"]
     },
     {
       "id": "rr-count-c01055",
@@ -69,28 +70,32 @@
       "text": "Ce afișează?",
       "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(7))",
       "options": ["5040", "0", "28", "2520"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-fact-f63f4d",
       "text": "Ce afișează?",
       "code": "def factorial(n):\n    if n == 1:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))",
       "options": ["120", "0", "15", "60"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-sum-list-7e9201",
       "text": "Ce afișează?",
       "code": "def suma_lista(numere):\n    if len(numere) == 0:\n        return 0\n    return numere[0] + suma_lista(numere[1:])\n\nprint(suma_lista([3, 5, 2]))",
       "options": ["10", "11", "8", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-sum-list-cbcd5e",
       "text": "Ce afișează?",
       "code": "def suma_lista(numere):\n    if len(numere) == 0:\n        return 0\n    return numere[0] + suma_lista(numere[1:])\n\nprint(suma_lista([10, 20, 30, 40]))",
       "options": ["100", "101", "60", "0"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-power-f0b566",
@@ -121,14 +126,16 @@
       "text": "Ce afișează?",
       "code": "def suma_cifrelor(n):\n    if n < 10:\n        return n\n    return n % 10 + suma_cifrelor(n // 10)\n\nfor cod in [1234, 88]:\n    print(f\"{cod}: {suma_cifrelor(cod)}\")",
       "options": ["1234: 10\n88: 16", "1234: 137\n88: 16", "1234: 9\n88: 8", "1234: 19\n88: 88"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rr-digits-e5a810",
       "text": "Ce afișează?",
       "code": "def suma_cifrelor(n):\n    if n < 10:\n        return n\n    return n % 10 + suma_cifrelor(n // 10)\n\nfor cod in [999, 5]:\n    print(f\"{cod}: {suma_cifrelor(cod)}\")",
       "options": ["999: 27\n5: 5", "999: 117\n5: 5", "999: 18\n5: 0", "999: 108\n5: 5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rr-gap-row-313ae7",
@@ -435,14 +442,16 @@
       "text": "Ce afișează?",
       "code": "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return s\n    return inverseaza_sir(s[1:]) + s[0]\n\nprint(inverseaza_sir(\"Tommy\"))",
       "options": ["ymmoT", "Tommy", "mmoT", "yymmo"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-reverse-112aa5",
       "text": "Ce afișează?",
       "code": "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return s\n    return inverseaza_sir(s[1:]) + s[0]\n\nprint(inverseaza_sir(\"orbita\"))",
       "options": ["atibro", "orbita", "tibro", "aatibr"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rr-holds-count-539054",

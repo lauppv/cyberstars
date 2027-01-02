@@ -102,14 +102,16 @@
         "['Cortez', 'Tommy', 'Lance']",
         "['Cortez']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-append-bf0ac5",
       "text": "What does this print?",
       "code": "ages = [42, 35]\nages.append(60)\nprint(ages)",
       "options": ["[42, 35, 60]", "[42, 35]", "[60, 42, 35]", "[60]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-append-0d578f",
@@ -121,14 +123,16 @@
         "['food', 'oxygen', 'water']",
         "['food']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-append-fb7e2b",
       "text": "What does this print?",
       "code": "crew = [\"Shadow\"]\ncrew.append(\"Jess\")\nprint(crew)",
       "options": ["['Shadow', 'Jess']", "['Shadow']", "['Jess', 'Shadow']", "['Jess']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-277124",
@@ -140,14 +144,16 @@
         "['Tommy', 'Lance', 'Cortez', 'Ken']",
         "['Tommy', 'Lance', 'Cortez']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-66be5d",
       "text": "What does this print?",
       "code": "ages = [42, 35, 60]\nages[0] = 18\nprint(ages)",
       "options": ["[18, 35, 60]", "[42, 18, 60]", "[42, 35, 60, 18]", "[42, 35, 60]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-1ec82d",
@@ -159,7 +165,8 @@
         "['oxygen', 'water', 'food', 'fuel', 'empty']",
         "['oxygen', 'water', 'food', 'fuel']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-change-4cacad",
@@ -171,7 +178,8 @@
         "['Shadow', 'Jess', 'Quincy', 'Ida']",
         "['Shadow', 'Jess', 'Quincy']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-bad-index-8df106",
@@ -284,7 +292,8 @@
         "names.add(\"Cortez\")",
         "names[1] = \"Cortez\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-151c51",
@@ -297,7 +306,8 @@
         "cargo.add(\"food\")",
         "cargo[1] = \"food\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-00f3fc",
@@ -305,7 +315,8 @@
       "code": "ages = [42, 35]\n___\nprint(ages)",
       "output": "[42, 35, 60]",
       "options": ["ages.append(60)", "ages = [60]", "ages.add(60)", "ages[1] = 60"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-0d0c22",
@@ -318,7 +329,8 @@
         "crew.add(\"Quincy\")",
         "crew[1] = \"Quincy\""
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-gap-append-bcb128",
@@ -326,28 +338,32 @@
       "code": "prices = [3.14, 9.99]\n___\nprint(prices)",
       "output": "[3.14, 9.99, 12.5]",
       "options": ["prices.append(12.5)", "prices = [12.5]", "prices.add(12.5)", "prices[1] = 12.5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-two-appends-42ee2b",
       "text": "What does this print?",
       "code": "cargo = []\ncargo.append(\"oxygen\")\ncargo.append(\"water\")\nprint(cargo)",
       "options": ["['oxygen', 'water']", "['water', 'oxygen']", "2", "['water']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "list-two-appends-89dc8d",
       "text": "What does this print?",
       "code": "names = []\nnames.append(\"Tommy\")\nnames.append(\"Lance\")\nprint(names)",
       "options": ["['Tommy', 'Lance']", "['Lance', 'Tommy']", "2", "['Lance']"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "list-two-appends-b026b8",
       "text": "What does this print?",
       "code": "ages = []\nages.append(42)\nages.append(35)\nprint(ages)",
       "options": ["[42, 35]", "[35, 42]", "2", "[35]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "list-bad-append-ccf421",
@@ -396,28 +412,32 @@
       "text": "What does this print?",
       "code": "names = [\"Tommy\", \"Lance\", \"Cortez\"]\nnames.append(\"Ken\")\nprint(len(names))",
       "options": ["4", "3", "['Tommy', 'Lance', 'Cortez', 'Ken']", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-len-append-bf0ac5",
       "text": "What does this print?",
       "code": "ages = [42, 35]\nages.append(60)\nprint(len(ages))",
       "options": ["3", "2", "[42, 35, 60]", "4"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-len-append-d3aa57",
       "text": "What does this print?",
       "code": "cargo = [\"oxygen\", \"water\", \"food\", \"fuel\"]\ncargo.append(\"ice\")\nprint(len(cargo))",
       "options": ["5", "4", "['oxygen', 'water', 'food', 'fuel', 'ice']", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-len-append-fb7e2b",
       "text": "What does this print?",
       "code": "crew = [\"Shadow\"]\ncrew.append(\"Jess\")\nprint(len(crew))",
       "options": ["2", "1", "['Shadow', 'Jess']", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "list-which-e4b584",

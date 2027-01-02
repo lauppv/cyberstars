@@ -35,7 +35,8 @@
         "All passed: 70",
         "All passed: True"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "023451", "102345"]
     },
     {
       "id": "pf-all-passed-9dde27",
@@ -47,7 +48,8 @@
         "All passed: True\nAll passed: True\nAll passed: True",
         "All passed: 90"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-password-ddf2eb",
@@ -219,7 +221,8 @@
         "crew = [\"Tommy\", \"Lance\", \"Cortez\"]\nfound = False\nfor name in crew:\n    if name != \"Ken\":\n        found = True\nprint(f\"Ken found: {found}\")",
         "crew = [\"Tommy\", \"Lance\", \"Cortez\"]\nfound = False\nfor name in crew:\n    if name == \"Ken\":\n        found = True\nprint(f\"Ken found: {name}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-which-search-43c167",
@@ -231,7 +234,8 @@
         "ships = [\"Pioneer\", \"Voyager\"]\nfound = False\nfor name in ships:\n    if name != \"Juno\":\n        found = True\nprint(f\"Juno found: {found}\")",
         "ships = [\"Pioneer\", \"Voyager\"]\nfound = False\nfor name in ships:\n    if name == \"Juno\":\n        found = True\nprint(f\"Juno found: {name}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-which-search-d17bc5",
@@ -243,7 +247,8 @@
         "crew = [\"Phil\", \"Mercedes\", \"Victor\"]\nfound = False\nfor name in crew:\n    if name != \"Kent\":\n        found = True\nprint(f\"Kent found: {found}\")",
         "crew = [\"Phil\", \"Mercedes\", \"Victor\"]\nfound = False\nfor name in crew:\n    if name == \"Kent\":\n        found = True\nprint(f\"Kent found: {name}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-which-break-5999af",
@@ -343,7 +348,8 @@
       "code": "password = \"Orbit\"\n___\nfor char in password:\n    if char.isdigit():\n        has_digit = True\nprint(f\"Has digit: {has_digit}\")",
       "output": "Has digit: False",
       "options": ["has_digit = False", "has_digit = True", "has_digit = 0", "has_digit = []"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-gap-start-a10c1a",
@@ -351,7 +357,8 @@
       "code": "password = \"lance\"\n___\nfor char in password:\n    if char.isdigit():\n        has_digit = True\nprint(f\"Has digit: {has_digit}\")",
       "output": "Has digit: False",
       "options": ["has_digit = False", "has_digit = True", "has_digit = 0", "has_digit = []"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-gap-start-83b8b6",
@@ -359,7 +366,8 @@
       "code": "password = \"VICE\"\n___\nfor char in password:\n    if char.isdigit():\n        has_digit = True\nprint(f\"Has digit: {has_digit}\")",
       "output": "Has digit: False",
       "options": ["has_digit = False", "has_digit = True", "has_digit = 0", "has_digit = []"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-start-cf88c6",
@@ -391,7 +399,8 @@
       "code": "readings = [40, 90, 75]\ntoo_hot = False\nfor r in readings:\n    if r ___ 90:\n        too_hot = True\nprint(f\"Too hot: {too_hot}\")",
       "output": "Too hot: False",
       "options": [">", ">=", "<", "!="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-cond-a72a64",
@@ -399,7 +408,8 @@
       "code": "readings = [30, 50, 50, 10]\ntoo_hot = False\nfor r in readings:\n    if r ___ 50:\n        too_hot = True\nprint(f\"Too hot: {too_hot}\")",
       "output": "Too hot: False",
       "options": [">", ">=", "<", "!="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-cond-4293a2",
@@ -407,7 +417,8 @@
       "code": "readings = [100, 64, 99]\ntoo_hot = False\nfor r in readings:\n    if r ___ 100:\n        too_hot = True\nprint(f\"Too hot: {too_hot}\")",
       "output": "Too hot: False",
       "options": [">", ">=", "<", "!="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "015234", "023415", "102345", "105234", "150234"]
     },
     {
       "id": "pf-val-method-342694",

@@ -11,7 +11,8 @@
         "Next stop, {planet}!\nNext stop, {planet}!\nNext stop, {planet}!",
         "Next stop, 0!\nNext stop, 1!\nNext stop, 2!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-each-247d05",
@@ -23,7 +24,8 @@
         "Welcome, {member}!\nWelcome, {member}!",
         "Welcome, 0!\nWelcome, 1!"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-index-edff32",
@@ -35,7 +37,8 @@
         "Planet 2: Venus\nPlanet 3: Earth",
         "Planet 1: 0\nPlanet 2: 1\nPlanet 3: 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-index-b9c481",
@@ -47,84 +50,96 @@
         "Step 2: Check engines\nStep 3: Launch",
         "Step 1: 0\nStep 2: 1\nStep 3: 2"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-sum-9d0c99",
       "text": "What does this print?",
       "code": "prices = [5, 15, 25]\ntotal = 0\nfor price in prices:\n    total = total + price\nprint(total)",
       "options": ["45", "25", "3", "5\n20\n45"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-sum-dc56f6",
       "text": "What does this print?",
       "code": "scores = [7, 3, 9, 1]\npoints = 0\nfor s in scores:\n    points = points + s\nprint(points)",
       "options": ["20", "1", "4", "7\n10\n19\n20"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-count-a31631",
       "text": "What does this print?",
       "code": "ages = [12, 18, 30, 15]\ncount = 0\nfor n in ages:\n    if n >= 18:\n        count = count + 1\nprint(count)",
       "options": ["2", "48", "1", "0\n1\n2\n2"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-count-c1d264",
       "text": "What does this print?",
       "code": "temperatures = [21, 35, 30, 28]\nhot_days = 0\nfor n in temperatures:\n    if n > 30:\n        hot_days = hot_days + 1\nprint(hot_days)",
       "options": ["1", "35", "2", "0\n1\n1\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-count-fa3277",
       "text": "What does this print?",
       "code": "grades = [4, 10, 5, 9, 5]\nlow = 0\nfor n in grades:\n    if n < 5:\n        low = low + 1\nprint(low)",
       "options": ["1", "4", "3", "1\n1\n1\n1\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-max-2cf89a",
       "text": "What does this print?",
       "code": "scores = [7, 15, 9]\nbest = scores[0]\nfor n in scores:\n    if n > best:\n        best = n\nprint(best)",
       "options": ["15", "7", "9", "7\n15\n15"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "lf-max-7f4c22",
       "text": "What does this print?",
       "code": "heights = [120, 95, 150, 130]\ntallest = heights[0]\nfor n in heights:\n    if n > tallest:\n        tallest = n\nprint(tallest)",
       "options": ["150", "95", "130", "120\n120\n150\n150"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "lf-max-2806e3",
       "text": "What does this print?",
       "code": "levels = [3, 8, 2, 5]\ntop = levels[0]\nfor n in levels:\n    if n > top:\n        top = n\nprint(top)",
       "options": ["8", "2", "5", "3\n8\n8\n8"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "lf-build-02efbc",
       "text": "What does this print?",
       "code": "numbers = [6, 14, 3, 25]\nbig = []\nfor n in numbers:\n    if n > 10:\n        big.append(n)\nprint(big)",
       "options": ["[14, 25]", "[6, 3]", "[25]", "[]\n[14]\n[14]\n[14, 25]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-build-c974cc",
       "text": "What does this print?",
       "code": "temperatures = [30, 18, 25, 10]\ncold = []\nfor n in temperatures:\n    if n < 20:\n        cold.append(n)\nprint(cold)",
       "options": ["[18, 10]", "[30, 25]", "[10]", "[]\n[18]\n[18]\n[18, 10]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-build-b69d0a",
       "text": "What does this print?",
       "code": "scores = [50, 75, 90, 40]\npassed = []\nfor n in scores:\n    if n >= 50:\n        passed.append(n)\nprint(passed)",
       "options": ["[50, 75, 90]", "[40]", "[90]", "[50]\n[50, 75]\n[50, 75, 90]\n[50, 75, 90]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-upper-c0c660",
@@ -136,7 +151,8 @@
         "['mars', 'moon']",
         "['MARS']\n['MARS', 'MOON']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-upper-69f0eb",
@@ -148,7 +164,8 @@
         "['tommy', 'lance', 'ken']",
         "['TOMMY']\n['TOMMY', 'LANCE']\n['TOMMY', 'LANCE', 'KEN']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-upper-d7de3d",
@@ -160,7 +177,8 @@
         "['rome', 'oslo']",
         "['ROME']\n['ROME', 'OSLO']"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-double-05b0e5",
@@ -172,7 +190,8 @@
         "[10, 40, 60]",
         "[20, 20, 30]\n[20, 40, 30]\n[20, 40, 60]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lf-double-a48016",
@@ -184,14 +203,16 @@
         "[1, 15, 9, 12]",
         "[3, 5, 3, 4]\n[3, 15, 3, 4]\n[3, 15, 9, 4]\n[3, 15, 9, 12]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lf-double-a3e7ca",
       "text": "What does this print?",
       "code": "speeds = [4, 8]\nfor i in range(len(speeds)):\n    speeds[i] = speeds[i] * 10\nprint(speeds)",
       "options": ["[40, 80]", "[14, 18]", "[4, 80]", "[40, 8]\n[40, 80]"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "lf-which-sum-da8df9",
@@ -203,7 +224,8 @@
         "prices = [4, 6, 10]\ntotal = 0\nfor p in prices:\n    total = total + 1\nprint(total)",
         "prices = [4, 6, 10]\ntotal = 0\nfor p in prices:\n    total = total + p\n    print(total)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-which-sum-b5e3c4",
@@ -215,7 +237,8 @@
         "scores = [15, 9, 1]\npoints = 0\nfor s in scores:\n    points = points + 1\nprint(points)",
         "scores = [15, 9, 1]\npoints = 0\nfor s in scores:\n    points = points + s\n    print(points)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-which-sum-588e4a",
@@ -227,7 +250,8 @@
         "ages = [7, 8, 9]\ntotal = 0\nfor a in ages:\n    total = total + 1\nprint(total)",
         "ages = [7, 8, 9]\ntotal = 0\nfor a in ages:\n    total = total + a\n    print(total)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-which-sum-e41dec",
@@ -239,7 +263,8 @@
         "tanks = [100, 50, 25]\nfuel = 0\nfor tank in tanks:\n    fuel = fuel + 1\nprint(fuel)",
         "tanks = [100, 50, 25]\nfuel = 0\nfor tank in tanks:\n    fuel = fuel + tank\n    print(fuel)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-which-each-355d25",
@@ -251,7 +276,8 @@
         "colors = [\"red\", \"green\", \"blue\"]\nfor c in range(len(colors)):\n    print(c)",
         "colors = [\"red\", \"green\", \"blue\"]\nfor c in colors:\n    print(colors[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-which-each-98558c",
@@ -263,7 +289,8 @@
         "names = [\"Tommy\", \"Lance\"]\nfor name in range(len(names)):\n    print(name)",
         "names = [\"Tommy\", \"Lance\"]\nfor name in names:\n    print(names[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-which-each-327eac",
@@ -275,7 +302,8 @@
         "numbers = [7, 3, 9]\nfor n in range(len(numbers)):\n    print(n)",
         "numbers = [7, 3, 9]\nfor n in numbers:\n    print(numbers[0])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-add-c7a046",
@@ -283,7 +311,8 @@
       "code": "prices = [3, 9, 12]\ntotal = 0\nfor p in prices:\n    ___\nprint(total)",
       "output": "24",
       "options": ["total = total + p", "total = p", "total = total + 1", "total + p"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-gap-add-8c0faf",
@@ -291,7 +320,8 @@
       "code": "scores = [20, 5]\npoints = 0\nfor s in scores:\n    ___\nprint(points)",
       "output": "25",
       "options": ["points = points + s", "points = s", "points = points + 1", "points + s"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-gap-add-7216f3",
@@ -299,7 +329,8 @@
       "code": "weights = [6, 6, 1]\nload = 0\nfor w in weights:\n    ___\nprint(load)",
       "output": "13",
       "options": ["load = load + w", "load = w", "load = load + 1", "load + w"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-gap-add-6d83ea",
@@ -307,7 +338,8 @@
       "code": "steps = [11, 22, 33]\nwalked = 0\nfor s in steps:\n    ___\nprint(walked)",
       "output": "66",
       "options": ["walked = walked + s", "walked = s", "walked = walked + 1", "walked + s"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-gap-add-3993a5",
@@ -315,7 +347,8 @@
       "code": "coins = [8, 2, 5, 1]\nmoney = 0\nfor c in coins:\n    ___\nprint(money)",
       "output": "16",
       "options": ["money = money + c", "money = c", "money = money + 1", "money + c"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234", "10234"]
     },
     {
       "id": "lf-gap-loop-0e6459",
@@ -328,7 +361,8 @@
         "for i in range(1, len(crew)):",
         "for i in range(len(crew) - 1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-loop-e5601d",
@@ -341,7 +375,8 @@
         "for i in range(1, len(planets)):",
         "for i in range(len(planets) - 1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-loop-9e103a",
@@ -354,7 +389,8 @@
         "for i in range(1, len(tasks)):",
         "for i in range(len(tasks) - 1):"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-append-968a21",
@@ -362,7 +398,8 @@
       "code": "numbers = [3, 14, 9, 30]\nbig = []\nfor n in numbers:\n    if n > 10:\n        ___\nprint(big)",
       "output": "[14, 30]",
       "options": ["big.append(n)", "big = [n]", "big.append(10)", "print(n)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-gap-append-14a7f5",
@@ -370,7 +407,8 @@
       "code": "levels = [16, 4, 2, 7]\nlow = []\nfor n in levels:\n    if n < 5:\n        ___\nprint(low)",
       "output": "[4, 2]",
       "options": ["low.append(n)", "low = [n]", "low.append(5)", "print(n)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-gap-append-4cb556",
@@ -378,7 +416,8 @@
       "code": "scores = [60, 45, 80]\npassed = []\nfor n in scores:\n    if n >= 50:\n        ___\nprint(passed)",
       "output": "[60, 80]",
       "options": ["passed.append(n)", "passed = [n]", "passed.append(50)", "print(n)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-gap-plus-a2547b",
@@ -386,7 +425,8 @@
       "code": "crew = [\"Mary\", \"Andrew\"]\nfor i in range(len(crew)):\n    print(f\"{i + ___}. {crew[i]}\")",
       "output": "1. Mary\n2. Andrew",
       "options": ["1", "0", "2", "i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-plus-2440df",
@@ -394,7 +434,8 @@
       "code": "planets = [\"Mars\", \"Venus\", \"Earth\"]\nfor i in range(len(planets)):\n    print(f\"{i + ___}. {planets[i]}\")",
       "output": "1. Mars\n2. Venus\n3. Earth",
       "options": ["1", "0", "2", "i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-plus-a6c1bd",
@@ -402,7 +443,8 @@
       "code": "players = [\"Ida\", \"Rex\", \"Kai\"]\nfor i in range(len(players)):\n    print(f\"{i + ___}. {players[i]}\")",
       "output": "1. Ida\n2. Rex\n3. Kai",
       "options": ["1", "0", "2", "i"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-idx-b2d98a",
@@ -410,7 +452,8 @@
       "code": "colors = [\"red\", \"green\", \"blue\"]\nfor i in range(len(colors)):\n    print(colors[___])",
       "output": "red\ngreen\nblue",
       "options": ["i", "i + 1", "0", "len(colors)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-idx-619e77",
@@ -418,7 +461,8 @@
       "code": "numbers = [5, 10, 15, 20]\nfor i in range(len(numbers)):\n    print(numbers[___])",
       "output": "5\n10\n15\n20",
       "options": ["i", "i + 1", "0", "len(numbers)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-idx-b06c60",
@@ -426,7 +470,8 @@
       "code": "names = [\"Tommy\", \"Ken\"]\nfor i in range(len(names)):\n    print(names[___])",
       "output": "Tommy\nKen",
       "options": ["i", "i + 1", "0", "len(names)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "lf-gap-op-eb5723",
@@ -434,7 +479,8 @@
       "code": "ages = [12, 18, 30, 15]\nadults = 0\nfor n in ages:\n    if n ___ 18:\n        adults = adults + 1\nprint(adults)",
       "output": "2",
       "options": [">=", ">", "<=", "=="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-gap-op-58d1ed",
@@ -442,7 +488,8 @@
       "code": "temperatures = [21, 35, 30, 28]\nhot_days = 0\nfor n in temperatures:\n    if n ___ 30:\n        hot_days = hot_days + 1\nprint(hot_days)",
       "output": "1",
       "options": [">", ">=", "<", "<="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-gap-op-6062f2",
@@ -450,7 +497,8 @@
       "code": "speeds = [90, 120, 130, 100]\nsafe = 0\nfor n in speeds:\n    if n ___ 100:\n        safe = safe + 1\nprint(safe)",
       "output": "2",
       "options": ["<=", ">=", "<", "=="],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "lf-bad-index-e3fa74",

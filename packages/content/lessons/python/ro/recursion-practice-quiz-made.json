@@ -20,21 +20,24 @@
       "text": "Ce afișează?",
       "code": "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return s\n    return inverseaza_sir(s[1:]) + s[0]\n\nprint(inverseaza_sir(\"Tommy\"))",
       "options": ["ymmoT", "Tommy", "ymT", "mmoT"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-count-a553b8",
       "text": "Ce afișează?",
       "code": "def numara_caractere(text, tinta):\n    if len(text) == 0:\n        return 0\n    primul = 1 if text[0] == tinta else 0\n    return primul + numara_caractere(text[1:], tinta)\n\nprint(numara_caractere(\"banana\", \"a\"))",
       "options": ["3", "0", "4", "6"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-count-a19d15",
       "text": "Ce afișează?",
       "code": "def numara_caractere(text, tinta):\n    if len(text) == 0:\n        return 0\n    primul = 1 if text[0] == tinta else 0\n    return primul + numara_caractere(text[1:], tinta)\n\nprint(numara_caractere(\"mississippi\", \"s\"))",
       "options": ["4", "7", "0", "5"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-flatten-57bd14",
@@ -60,14 +63,16 @@
       "text": "Ce afișează?",
       "code": "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n % 10 + suma_cifre(n // 10)\n\nfor cod in [1234, 56]:\n    print(f\"{cod}: {suma_cifre(cod)}\")",
       "options": ["1234: 10\n56: 11", "1234: 9\n56: 6", "1234: 127\n56: 11", "1234: 24\n56: 30"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-digits-f1e1a0",
       "text": "Ce afișează?",
       "code": "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n % 10 + suma_cifre(n // 10)\n\nfor cod in [999, 7]:\n    print(f\"{cod}: {suma_cifre(cod)}\")",
       "options": ["999: 27\n7: 7", "999: 18\n7: 0", "999: 108\n7: 7", "999: 729\n7: 7"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-checksums-206b01",
@@ -103,7 +108,8 @@
         "7 1\n42 2\n4070 3",
         "7 1\n42 3\n4070 8"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-count-digits-86304d",
@@ -115,7 +121,8 @@
         "100 2\n9 1\n12345 3",
         "100 1\n9 1\n12345 15"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-which-reverse-bebb1a",
@@ -127,7 +134,8 @@
         "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return s\n    return inverseaza_sir(s[1:]) + s[1]\n\nprint(inverseaza_sir(\"stea\"))",
         "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return \"\"\n    return inverseaza_sir(s[1:]) + s[0]\n\nprint(inverseaza_sir(\"stea\"))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-which-reverse-db1e1a",
@@ -139,7 +147,8 @@
         "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return s\n    return inverseaza_sir(s[1:]) + s[1]\n\nprint(inverseaza_sir(\"Marte\"))",
         "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return \"\"\n    return inverseaza_sir(s[1:]) + s[0]\n\nprint(inverseaza_sir(\"Marte\"))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-which-reverse-fdb89b",
@@ -151,7 +160,8 @@
         "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return s\n    return inverseaza_sir(s[1:]) + s[1]\n\nprint(inverseaza_sir(\"planeta\"))",
         "def inverseaza_sir(s):\n    if len(s) <= 1:\n        return \"\"\n    return inverseaza_sir(s[1:]) + s[0]\n\nprint(inverseaza_sir(\"planeta\"))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-which-digits-e2e738",
@@ -163,7 +173,8 @@
         "def suma_cifre(n):\n    if n < 10:\n        return 0\n    return n % 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(1234))",
         "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n % 10 + n // 10\n\nprint(suma_cifre(1234))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-which-digits-dde90b",
@@ -175,7 +186,8 @@
         "def suma_cifre(n):\n    if n < 10:\n        return 0\n    return n % 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(4070))",
         "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n % 10 + n // 10\n\nprint(suma_cifre(4070))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-which-digits-bf6521",
@@ -187,7 +199,8 @@
         "def suma_cifre(n):\n    if n < 10:\n        return 0\n    return n % 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(305))",
         "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n % 10 + n // 10\n\nprint(suma_cifre(305))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-gap-rest-3e870d",
@@ -200,7 +213,8 @@
         "return inverseaza_sir(s[1:])",
         "return inverseaza_sir(s) + s[0]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-gap-rest-9d1906",
@@ -213,7 +227,8 @@
         "return inverseaza_sir(s[1:])",
         "return inverseaza_sir(s) + s[0]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-gap-rest-39991b",
@@ -226,7 +241,8 @@
         "return inverseaza_sir(s[1:])",
         "return inverseaza_sir(s) + s[0]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-gap-rest-12f832",
@@ -239,7 +255,8 @@
         "return inverseaza_sir(s[1:])",
         "return inverseaza_sir(s) + s[0]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-gap-rest-305dac",
@@ -252,7 +269,8 @@
         "return inverseaza_sir(s[1:])",
         "return inverseaza_sir(s) + s[0]"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-gap-base-6a9989",
@@ -300,7 +318,8 @@
       "code": "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n ___ 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(1234))",
       "output": "10",
       "options": ["%", "//", "*", "+"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-val-digit-07e65a",
@@ -308,7 +327,8 @@
       "code": "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n ___ 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(4070))",
       "output": "11",
       "options": ["%", "//", "*", "+"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-val-digit-12525e",
@@ -316,7 +336,8 @@
       "code": "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n ___ 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(999))",
       "output": "27",
       "options": ["%", "//", "*", "+"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-val-digit-d78334",
@@ -324,7 +345,8 @@
       "code": "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n ___ 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(88))",
       "output": "16",
       "options": ["%", "*", "+", "-"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-val-digit-fb6bb0",
@@ -332,7 +354,8 @@
       "code": "def suma_cifre(n):\n    if n < 10:\n        return n\n    return n ___ 10 + suma_cifre(n // 10)\n\nprint(suma_cifre(516))",
       "output": "12",
       "options": ["%", "//", "*", "+"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "rp-val-ternary-09cc61",
@@ -340,7 +363,8 @@
       "code": "def numara_caractere(text, tinta):\n    if len(text) == 0:\n        return 0\n    primul = 1 if text[0] ___ tinta else 0\n    return primul + numara_caractere(text[1:], tinta)\n\nprint(numara_caractere(\"banana\", \"n\"))",
       "output": "2",
       "options": ["==", "!=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-val-ternary-4da43b",
@@ -348,7 +372,8 @@
       "code": "def numara_caractere(text, tinta):\n    if len(text) == 0:\n        return 0\n    primul = 1 if text[0] ___ tinta else 0\n    return primul + numara_caractere(text[1:], tinta)\n\nprint(numara_caractere(\"racheta\", \"h\"))",
       "output": "1",
       "options": ["==", "!=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-val-ternary-2ab951",
@@ -356,7 +381,8 @@
       "code": "def numara_caractere(text, tinta):\n    if len(text) == 0:\n        return 0\n    primul = 1 if text[0] ___ tinta else 0\n    return primul + numara_caractere(text[1:], tinta)\n\nprint(numara_caractere(\"mississippi\", \"p\"))",
       "output": "2",
       "options": ["==", "!=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-val-ternary-a7a54b",
@@ -364,7 +390,8 @@
       "code": "def numara_caractere(text, tinta):\n    if len(text) == 0:\n        return 0\n    primul = 1 if text[0] ___ tinta else 0\n    return primul + numara_caractere(text[1:], tinta)\n\nprint(numara_caractere(\"cometele\", \"l\"))",
       "output": "1",
       "options": ["==", "!=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-val-ternary-d8d2de",
@@ -372,7 +399,8 @@
       "code": "def numara_caractere(text, tinta):\n    if len(text) == 0:\n        return 0\n    primul = 1 if text[0] ___ tinta else 0\n    return primul + numara_caractere(text[1:], tinta)\n\nprint(numara_caractere(\"cometa\", \"m\"))",
       "output": "1",
       "options": ["==", "!=", "<", ">"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "rp-bad-flatten-e2d6a0",

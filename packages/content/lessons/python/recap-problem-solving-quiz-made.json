@@ -63,7 +63,8 @@
         "onlineissystemnavigation",
         "enilno si metsys noitagivan"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-reverse-words-eb3263",
@@ -75,21 +76,24 @@
         "sectornextthescan",
         "rotces txen eht nacs"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-filter-bf1a2d",
       "text": "What does this print?",
       "code": "readings = [45, 82, 96, 38, 91]\nboosted = [min(r + 5, 100) for r in readings if r >= 50]\nprint(boosted)\nprint(len(boosted))",
       "options": ["[87, 100, 96]\n3", "[87, 101, 96]\n3", "[50, 43]\n2", "[100, 101, 100]\n3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-filter-ec3271",
       "text": "What does this print?",
       "code": "readings = [70, 20, 99, 60]\nboosted = [min(r + 10, 100) for r in readings if r >= 60]\nprint(boosted)\nprint(len(boosted))",
       "options": ["[80, 100, 70]\n3", "[80, 100]\n2", "[80, 109, 70]\n3", "[30]\n1"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-pairs-2ba469",
@@ -139,7 +143,8 @@
         "text = \"Code 7B!\"\nresult = \"\"\nfor char in text:\n    if not char.isalpha():\n        result += char.lower()\nprint(result)",
         "text = \"Code 7B!\"\nresult = \"\"\nfor char in text:\n    if char.islower():\n        result += char.lower()\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-951620",
@@ -151,7 +156,8 @@
         "text = \"R2 D2\"\nresult = \"\"\nfor char in text:\n    if not char.isalpha():\n        result += char.lower()\nprint(result)",
         "text = \"R2 D2\"\nresult = \"\"\nfor char in text:\n    if char.islower():\n        result += char.lower()\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-cc5f9f",
@@ -163,7 +169,8 @@
         "text = \"Mars 3X\"\nresult = \"\"\nfor char in text:\n    if not char.isalpha():\n        result += char.lower()\nprint(result)",
         "text = \"Mars 3X\"\nresult = \"\"\nfor char in text:\n    if char.islower():\n        result += char.lower()\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-a2e9d7",
@@ -175,7 +182,8 @@
         "text = \"Hi 5 Ok\"\nresult = \"\"\nfor char in text:\n    if not char.isalpha():\n        result += char.lower()\nprint(result)",
         "text = \"Hi 5 Ok\"\nresult = \"\"\nfor char in text:\n    if char.islower():\n        result += char.lower()\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-clean-da45b8",
@@ -187,7 +195,8 @@
         "text = \"Zone 51A\"\nresult = \"\"\nfor char in text:\n    if not char.isalpha():\n        result += char.lower()\nprint(result)",
         "text = \"Zone 51A\"\nresult = \"\"\nfor char in text:\n    if char.islower():\n        result += char.lower()\nprint(result)"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-which-reverse-9ed6b7",
@@ -199,7 +208,8 @@
         "sentence = \"red alert now\"\nwords = sentence.split(\" \")\nprint(\" \".join(words))",
         "sentence = \"red alert now\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-ab7614",
@@ -211,7 +221,8 @@
         "sentence = \"the hull is safe\"\nwords = sentence.split(\" \")\nprint(\" \".join(words))",
         "sentence = \"the hull is safe\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-d97330",
@@ -223,7 +234,8 @@
         "sentence = \"fuel low\"\nwords = sentence.split(\" \")\nprint(\" \".join(words))",
         "sentence = \"fuel low\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-d5f413",
@@ -235,7 +247,8 @@
         "sentence = \"dock at gate two\"\nwords = sentence.split(\" \")\nprint(\" \".join(words))",
         "sentence = \"dock at gate two\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-which-reverse-98c0b9",
@@ -247,7 +260,8 @@
         "sentence = \"radio is quiet\"\nwords = sentence.split(\" \")\nprint(\" \".join(words))",
         "sentence = \"radio is quiet\"\nwords = sentence.split(\" \")\nprint(\"\".join(words[::-1]))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "rps-gap-move-5ef9d9",
@@ -300,7 +314,8 @@
         "return sentence[::-1]",
         "return \"\".join(words[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-gap-join-0f1c05",
@@ -313,7 +328,8 @@
         "return sentence[::-1]",
         "return \"\".join(words[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-gap-join-ef5ff0",
@@ -326,7 +342,8 @@
         "return sentence[::-1]",
         "return \"\".join(words[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-gap-join-67e210",
@@ -339,7 +356,8 @@
         "return sentence[::-1]",
         "return \"\".join(words[::-1])"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "rps-val-right-d164e7",
@@ -387,7 +405,8 @@
       "code": "text = \"R2D2 go\"\nresult = \"\"\nfor char in text:\n    if char.___():\n        result += char\nprint(result)",
       "output": "RDgo",
       "options": ["isalpha", "isdigit", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-val-method-b50dff",
@@ -395,7 +414,8 @@
       "code": "text = \"Area 51b\"\nresult = \"\"\nfor char in text:\n    if char.___():\n        result += char\nprint(result)",
       "output": "51",
       "options": ["isdigit", "isalpha", "isupper", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-val-method-795cdc",
@@ -403,7 +423,8 @@
       "code": "text = \"Mars7x\"\nresult = \"\"\nfor char in text:\n    if char.___():\n        result += char\nprint(result)",
       "output": "arsx",
       "options": ["islower", "isalpha", "isdigit", "isupper"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-val-method-fad728",
@@ -411,7 +432,8 @@
       "code": "text = \"abC9De\"\nresult = \"\"\nfor char in text:\n    if char.___():\n        result += char\nprint(result)",
       "output": "CD",
       "options": ["isupper", "isalpha", "isdigit", "islower"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345", "102345"]
     },
     {
       "id": "rps-bad-clean-f78f29",

@@ -6,28 +6,32 @@
       "text": "What does this print?",
       "code": "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([6, 3, 10, 7])\nprint(low)\nprint(high)",
       "options": ["3\n10", "10\n3", "3 10", "(3, 10)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-minmax-381524",
       "text": "What does this print?",
       "code": "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([12, 7, 30, 4])\nprint(low)\nprint(high)",
       "options": ["4\n30", "30\n4", "4 30", "(4, 30)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-tuple-053388",
       "text": "What does this print?",
       "code": "def sum_and_diff(a, b):\n    return a + b, a - b\n\nresult = sum_and_diff(8, 3)\nprint(result)",
       "options": ["(11, 5)", "11", "11 5", "(11, -5)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "mr-tuple-6e9602",
       "text": "What does this print?",
       "code": "def both(a, b):\n    return a + b, a - b\n\nresult = both(10, 4)\nprint(result)",
       "options": ["(14, 6)", "14", "14 6", "(14, -6)"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "mr-stats-e7e743",
@@ -84,7 +88,8 @@
         "Last: Lance\nFirst: Lance",
         "Last: Vance\nFirst: Lance Vance"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "mr-split-eb9bea",
@@ -96,7 +101,8 @@
         "Last: Ken\nFirst: Ken",
         "Last: Rosenberg\nFirst: Ken Rosenberg"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "mr-split-1160ae",
@@ -108,7 +114,8 @@
         "Last: Phil\nFirst: Phil",
         "Last: Cassidy\nFirst: Phil Cassidy"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "mr-parse-5abfdb",
@@ -156,7 +163,8 @@
         "(3, 7)\n2",
         "3\n<class 'tuple'>"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-type-24f465",
@@ -168,7 +176,8 @@
         "(1920, 1080)\n2",
         "1920\n<class 'tuple'>"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-type-5f503f",
@@ -180,7 +189,8 @@
         "('Ida', 12)\n2",
         "Ida\n<class 'tuple'>"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-which-order-39ccd1",
@@ -192,7 +202,8 @@
         "def min_max(numbers):\n    return sum(numbers), max(numbers)\n\nlow, high = min_max([4, 9, 2, 7])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {high}\")",
         "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([4, 9, 2, 7])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {low}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-which-order-233a66",
@@ -204,7 +215,8 @@
         "def min_max(numbers):\n    return sum(numbers), max(numbers)\n\nlow, high = min_max([15, 3, 8])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {high}\")",
         "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([15, 3, 8])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {low}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-which-order-f6a99c",
@@ -216,7 +228,8 @@
         "def min_max(numbers):\n    return sum(numbers), max(numbers)\n\nlow, high = min_max([21, 30, 12, 18])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {high}\")",
         "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([21, 30, 12, 18])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {low}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-which-order-750548",
@@ -228,7 +241,8 @@
         "def min_max(numbers):\n    return sum(numbers), max(numbers)\n\nlow, high = min_max([5, 1, 6])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {high}\")",
         "def min_max(numbers):\n    return min(numbers), max(numbers)\n\nlow, high = min_max([5, 1, 6])\nprint(f\"Smallest: {low}\")\nprint(f\"Largest: {low}\")"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-which-tuple-946f60",
@@ -240,7 +254,8 @@
         "def sum_and_diff(a, b):\n    return a + b, b - a\n\nprint(sum_and_diff(5, 3))",
         "def sum_and_diff(a, b):\n    return [a + b, a - b]\n\nprint(sum_and_diff(5, 3))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mr-which-tuple-1cb3b5",
@@ -252,7 +267,8 @@
         "def both(a, b):\n    return a + b, b - a\n\nprint(both(9, 2))",
         "def both(a, b):\n    return [a + b, a - b]\n\nprint(both(9, 2))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mr-which-tuple-39d941",
@@ -264,7 +280,8 @@
         "def plus_minus(a, b):\n    return a + b, b - a\n\nprint(plus_minus(12, 5))",
         "def plus_minus(a, b):\n    return [a + b, a - b]\n\nprint(plus_minus(12, 5))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mr-which-tuple-4a26fc",
@@ -276,7 +293,8 @@
         "def calc(a, b):\n    return a + b, b - a\n\nprint(calc(6, 1))",
         "def calc(a, b):\n    return [a + b, a - b]\n\nprint(calc(6, 1))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012"]
     },
     {
       "id": "mr-gap-return-5ac423",
@@ -289,7 +307,8 @@
         "return min(numbers)",
         "print(min(numbers), max(numbers))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-return-bd0990",
@@ -302,7 +321,8 @@
         "return min(numbers)",
         "print(min(numbers), max(numbers))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-return-00cff5",
@@ -315,7 +335,8 @@
         "return min(numbers)",
         "print(min(numbers), max(numbers))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-return-32def3",
@@ -328,7 +349,8 @@
         "return min(numbers)",
         "print(min(numbers), max(numbers))"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-unpack-76b59b",
@@ -341,7 +363,8 @@
         "total = stats([4, 9, 2])",
         "total, best = stats"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-unpack-07f139",
@@ -354,7 +377,8 @@
         "total = stats([10, 35, 5])",
         "total, best = stats"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-unpack-51cddf",
@@ -367,7 +391,8 @@
         "total = stats([6, 6, 1, 12])",
         "total, best = stats"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-unpack-c9c17c",
@@ -380,7 +405,8 @@
         "total = stats([25, 50])",
         "total, best = stats"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-gap-split-d38050",
@@ -393,7 +419,8 @@
         "parts = [full]",
         "parts = full.upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "mr-gap-split-3c1b27",
@@ -406,7 +433,8 @@
         "parts = [full]",
         "parts = full.upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "mr-gap-split-191aba",
@@ -419,7 +447,8 @@
         "parts = [full]",
         "parts = full.upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "mr-gap-split-21e1eb",
@@ -432,7 +461,8 @@
         "parts = [full]",
         "parts = full.upper()"
       ],
-      "answer": 0
+      "answer": 0,
+      "orders": ["012345"]
     },
     {
       "id": "mr-val-fn-bda8de",
@@ -440,7 +470,8 @@
       "code": "def stats(scores):\n    return sum(scores), ___(scores)\n\ntotal, best = stats([4, 9, 2])\nprint(total)\nprint(best)",
       "output": "15\n9",
       "options": ["max", "min", "len", "sum"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-val-fn-1883f2",
@@ -448,7 +479,8 @@
       "code": "def stats(scores):\n    return sum(scores), ___(scores)\n\ntotal, worst = stats([15, 30, 25, 10])\nprint(total)\nprint(worst)",
       "output": "80\n10",
       "options": ["min", "max", "len", "sum"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-val-fn-791dfd",
@@ -456,7 +488,8 @@
       "code": "def stats(scores):\n    return sum(scores), ___(scores)\n\ntotal, top = stats([7, 12, 3])\nprint(total)\nprint(top)",
       "output": "22\n12",
       "options": ["max", "min", "len", "sum"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-val-fn-3b636a",
@@ -464,7 +497,8 @@
       "code": "def stats(scores):\n    return sum(scores), ___(scores)\n\ntotal, lowest = stats([50, 20, 80])\nprint(total)\nprint(lowest)",
       "output": "150\n20",
       "options": ["min", "max", "len", "sum"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["01234"]
     },
     {
       "id": "mr-val-index-52a9a5",
@@ -472,7 +506,8 @@
       "code": "def sum_product(a, b):\n    return a + b, a * b\n\nresult = sum_product(3, 4)\nprint(result[___])",
       "output": "12",
       "options": ["1", "0", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "mr-val-index-8d4c94",
@@ -480,7 +515,8 @@
       "code": "def both(a, b):\n    return a + b, a * b\n\nresult = both(5, 6)\nprint(result[___])",
       "output": "11",
       "options": ["0", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "mr-val-index-604692",
@@ -488,7 +524,8 @@
       "code": "def calc(a, b):\n    return a + b, a * b\n\nresult = calc(2, 9)\nprint(result[___])",
       "output": "18",
       "options": ["1", "0", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "mr-val-index-bbb82f",
@@ -496,7 +533,8 @@
       "code": "def combine(a, b):\n    return a + b, a * b\n\nresult = combine(7, 3)\nprint(result[___])",
       "output": "10",
       "options": ["0", "1", "2", "3"],
-      "answer": 0
+      "answer": 0,
+      "orders": ["0123"]
     },
     {
       "id": "mr-bad-max-045395",
