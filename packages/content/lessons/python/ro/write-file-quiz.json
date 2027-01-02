@@ -110,7 +110,7 @@
     },
     {
       "id": "wr-fstring",
-      "text": "Care linie scrie scorul și apoi începe o linie nouă?",
+      "text": "`scor` este numărul 90. Care linie îl scrie și apoi începe o linie nouă?",
       "options": [
         "f.write(f\"{scor}\\n\")",
         "f.write(scor + \"\\n\")",

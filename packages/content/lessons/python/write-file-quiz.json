@@ -110,7 +110,7 @@
     },
     {
       "id": "wr-fstring",
-      "text": "Which line writes the score and then starts a new line?",
+      "text": "`score` is the number 90. Which line writes it and then starts a new line?",
       "options": [
         "f.write(f\"{score}\\n\")",
         "f.write(score + \"\\n\")",
