@@ -567,3 +567,23 @@ export function EmbeddedPicture() {
     </Box>
   );
 }
+
+// A still of the game's own scene, a planet ahead of the ship, so the landing
+// page loads no three.js; its width and height are written, so the page
+// doesn't move while it loads
+export function LaniakeaPicture() {
+  const { t } = useTranslation();
+  return (
+    <div role="img" aria-label={t('landing.features.laniakea.picture')}>
+      <img
+        src="/landing/laniakea-planet.webp"
+        alt=""
+        width={960}
+        height={600}
+        loading="lazy"
+        decoding="async"
+        className="block w-full h-auto"
+      />
+    </div>
+  );
+}

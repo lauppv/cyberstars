@@ -4,11 +4,13 @@ import { NEW_TONE, isMarkedNew } from '../../constants/newMarks';
 import { Reveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
 import { PinnedStory } from './PinnedStory';
-import { FEATURES, FEATURE_FLAGS, WIDE_PICTURES, featureId } from './featureList';
+import { BetaBadge } from '../ui/BetaBadge';
+import { BETA_HINTS, FEATURES, FEATURE_FLAGS, WIDE_PICTURES, featureId } from './featureList';
 
 function Words({ part }: { part: string }) {
   const { t } = useTranslation();
   const flag = FEATURE_FLAGS[part];
+  const betaHint = BETA_HINTS[part];
   return (
     <>
       {flag && PREVIEW_FEATURES[flag] && (
@@ -25,6 +27,11 @@ function Words({ part }: { part: string }) {
         >
           {t('common.new')}
         </span>
+      )}
+      {betaHint && (
+        <div className="mb-3">
+          <BetaBadge hint={t(betaHint)} />
+        </div>
       )}
       <h3 className="text-[24px] sm:text-[28px] font-bold tracking-[-0.4px] leading-[1.15] m-0 mb-2">
         {t(`landing.features.${part}.title`)}

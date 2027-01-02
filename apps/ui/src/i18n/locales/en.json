@@ -453,6 +453,11 @@
         "title": "Programming books",
         "text": "Read them right on the site: Think Python, Pro Git, Eloquent JavaScript and more, almost all of them in Romanian too.",
         "picture": "Three book covers: Think Python by Allen B. Downey, Pro Git by Scott Chacon and Ben Straub, and Eloquent JavaScript by Marijn Haverbeke."
+      },
+      "laniakea": {
+        "title": "Laniakea",
+        "text": "A space game where lessons are planets, for now those of Python. Finish a lesson, fly to its planet and pass a short test to conquer it. You need an account.",
+        "picture": "The view from the ship in Laniakea: a planet ahead, with the stars behind it."
       }
     },
     "free": {

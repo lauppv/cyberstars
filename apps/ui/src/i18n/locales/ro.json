@@ -485,6 +485,11 @@
         "title": "Cărți de programare",
         "text": "Le citești direct pe site: Think Python, Pro Git, Eloquent JavaScript și altele, aproape toate și în română.",
         "picture": "Trei coperți de cărți: Think Python de Allen B. Downey, Pro Git de Scott Chacon și Ben Straub și Eloquent JavaScript de Marijn Haverbeke."
+      },
+      "laniakea": {
+        "title": "Laniakea",
+        "text": "Un joc în spațiu în care lecțiile sunt planete, deocamdată cele de Python. Termini lecția, zbori până acolo și treci un test scurt ca să cucerești planeta. Ai nevoie de cont.",
+        "picture": "Vederea de pe navă în Laniakea: o planetă în față, cu stelele în spatele ei."
       }
     },
     "free": {

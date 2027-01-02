@@ -6,6 +6,7 @@ import {
   CoursesPicture,
   EmbeddedPicture,
   GitPicture,
+  LaniakeaPicture,
   LinuxPicture,
   ProjectsPicture,
   TutorPicture,
@@ -27,6 +28,7 @@ export const FEATURES: [string, ComponentType][] = [
   ['algorithms', AlgorithmsPicture],
   ['linux', LinuxPicture],
   ['tutor', TutorPicture],
+  ['laniakea', LaniakeaPicture],
 ];
 
 // The parts that are a feature behind a flag, by the flag's key
@@ -36,6 +38,11 @@ export const FEATURE_FLAGS: Partial<Record<string, FeatureKey>> = {
   embedded: 'embeddedCourse',
   projects: 'projects',
   books: 'books',
+};
+
+// The parts still being built, marked Beta as in the app, each with its hint
+export const BETA_HINTS: Partial<Record<string, string>> = {
+  laniakea: 'laniakea.betaHint',
 };
 
 // The parts whose picture needs more room than the middle column: Web

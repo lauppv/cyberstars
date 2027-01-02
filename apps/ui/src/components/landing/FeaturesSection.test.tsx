@@ -47,6 +47,7 @@ describe('FeaturesSection', () => {
       'Algorithm challenges',
       'Linux terminal',
       'An AI tutor',
+      'Laniakea',
     ]);
     for (const r of items) {
       expect(within(r).getAllByRole('img')).toHaveLength(1);
@@ -60,6 +61,7 @@ describe('FeaturesSection', () => {
     const pinned = Array.from(document.querySelectorAll('[data-picture]'));
     expect(pinned.map((p) => p.getAttribute('aria-hidden'))).toEqual([
       'false',
+      'true',
       'true',
       'true',
       'true',
@@ -207,6 +209,23 @@ describe('FeaturesSection', () => {
     });
   });
 
+  it('ends with Laniakea, marked Beta, its picture a light still of the game', () => {
+    renderSection();
+    const row = parts().getByRole('heading', { name: 'Laniakea' }).closest('li')!;
+    expect(within(row).getByText('Beta')).toBeDefined();
+    expect(row).toHaveTextContent('for now those of Python');
+    expect(row).toHaveTextContent('You need an account.');
+    const still = within(row)
+      .getByRole('img', { name: /a planet ahead/ })
+      .querySelector('img')!;
+    expect(still).toHaveAttribute('src', '/landing/laniakea-planet.webp');
+    expect(still).toHaveAttribute('width', '960');
+    expect(still).toHaveAttribute('height', '600');
+    expect(still).toHaveAttribute('loading', 'lazy');
+    const file = path.join(import.meta.dirname, '../../../public/landing/laniakea-planet.webp');
+    expect(statSync(file).size).toBeLessThan(20_000);
+  });
+
   it('presents none of the preview features', () => {
     renderSection();
     // the words only: Git's picture has a branch named leaderboard-colors
@@ -215,8 +234,8 @@ describe('FeaturesSection', () => {
     for (const w of words) expect(w.textContent).not.toMatch(/messag|connection|leaderboard/i);
   });
 
-  it('names neither the forum nor Laniakea', () => {
+  it('does not name the forum', () => {
     renderSection();
-    expect(document.body.textContent).not.toMatch(/forum|laniakea|planet/i);
+    expect(document.body.textContent).not.toMatch(/forum/i);
   });
 });
