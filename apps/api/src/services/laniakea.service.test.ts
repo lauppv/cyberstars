@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import type { QuizForm } from '@cyberstars/shared/laniakea';
 import type { CountedAnswer, PlanetRow, StoredQuiz } from '../repositories/laniakea.repository.js';
 
 const mockProgress = { getByCourse: vi.fn() };
@@ -901,6 +902,25 @@ describe('answerQuiz in other ways', () => {
       const view = await service.startQuiz(4, 'print', 'en', NOW, ['type', 'soon']);
       for (const q of view.questions) expect(['choose', 'type']).toContain(q.form);
     }
+  });
+
+  it('asks what is left of a test going on with its options when the page knows no other way', async () => {
+    await service.startQuiz(4, 'print', 'en', NOW);
+    const forms = row.quiz!.ids.map((_, i): QuizForm => (i < 4 ? 'type' : 'choose'));
+    row = { ...row, quiz: { ...row.quiz!, forms, answers: ['x'] } };
+    const before = row.quiz!;
+
+    await service.startQuiz(4, 'print', 'en', NOW, ['choose', 'type']);
+    expect(row.quiz).toEqual(before);
+
+    const view = await service.startQuiz(4, 'print', 'en', NOW, ['choose']);
+    // The answered one stays as it was asked
+    expect(row.quiz!.forms).toEqual(['type', ...Array(9).fill('choose')]);
+    expect(row.quiz!.orders[0]).toEqual(before.orders[0]);
+    expect(row.quiz!.orders[5]).toEqual(before.orders[5]);
+    for (const order of row.quiz!.orders) expect([...order].sort()).toEqual([0, 1, 2, 3]);
+    expect(view.questions.slice(1).every((q) => q.form === 'choose')).toBe(true);
+    expect(row.quiz!.answers).toEqual(['x']);
   });
 
   it('asks at most one question of a drawn test as true or false', async () => {

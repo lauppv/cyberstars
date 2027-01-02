@@ -242,6 +242,27 @@ function answerOf(
   return { reply, correct: reply === right, right };
 }
 
+// A test going on, for a page that can ask only in the ways of `known`: each
+// question still to answer that another page drew in a way this one can't show
+// is asked with its options instead. The same test when there is none.
+function askedAs(
+  quiz: StoredQuiz,
+  known: readonly string[],
+  spec: QuizSpec,
+  shown: QuizSpec,
+): StoredQuiz {
+  const unknown = (form: QuizForm, i: number) =>
+    i >= quiz.answers.length && form !== 'choose' && !known.includes(form);
+  if (!quiz.forms?.some(unknown)) return quiz;
+  return {
+    ...quiz,
+    forms: quiz.forms.map((form, i) => (unknown(form, i) ? 'choose' : form)),
+    orders: quiz.orders.map((order, i) =>
+      unknown(quiz.forms![i], i) ? shownOrder(shownAt(quiz, i, spec, shown), 'choose') : order,
+    ),
+  };
+}
+
 // A reply that fits the question at `index`: an option's place, a line's
 // place in the code, a text, the shown lines' places in another order, or
 // true or false.
@@ -350,8 +371,8 @@ function questionsFor(slug: string): QuizSpec {
 
 // Opens a test on a planet, or the one already going on there, which picks up
 // where it was. The planet must be the student's to reach: the game unlocked and
-// its lessons completed. A new test asks only in the ways of `known`, those the
-// page can show.
+// its lessons completed. It asks only in the ways of `known`, those the page can
+// show.
 export async function startQuiz(
   userId: number,
   slug: string,
@@ -373,7 +394,11 @@ export async function startQuiz(
     // checked in it
     if (live) {
       const shown = loadQuiz(slug, live.lang ?? lang) ?? spec;
-      return { change: null, result: quizView(slug, mode, live, spec, shown) };
+      const quiz = askedAs(live, known, spec, shown);
+      return {
+        change: quiz === live ? null : { quiz },
+        result: quizView(slug, mode, quiz, spec, shown),
+      };
     }
     if (row.retryAt && row.retryAt > now) {
       throw new AppError(409, 'This planet opens for another try soon');
