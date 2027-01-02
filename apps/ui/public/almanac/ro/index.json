@@ -2009,5 +2009,21 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
+  },
+  {
+    "slug": "claude-shannon-and-the-bit",
+    "cat": "legends",
+    "year": "1948",
+    "title": "Claude Shannon: bitul și un șoricel care își găsea drumul",
+    "excerpt": "Nu el a inventat cuvântul bit, dar a arătat de ce contează. Îi plăcea și să construiască mașinării hazlii.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/claude-shannon.webp",
+      "alt": "Claude Shannon într-un portret de studio din jurul anului 1956",
+      "credit": "Bell Telephone Laboratories",
+      "source": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg",
+      "license": "Domeniu public",
+      "focus": "50% 25%"
+    }
   }
 ]

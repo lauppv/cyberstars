@@ -1,0 +1,17 @@
+{
+  "slug": "claude-shannon-and-the-bit",
+  "cat": "legends",
+  "year": "1948",
+  "title": "Claude Shannon: bitul și un șoricel care își găsea drumul",
+  "excerpt": "Nu el a inventat cuvântul bit, dar a arătat de ce contează. Îi plăcea și să construiască mașinării hazlii.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/claude-shannon.webp",
+    "alt": "Claude Shannon într-un portret de studio din jurul anului 1956",
+    "credit": "Bell Telephone Laboratories",
+    "source": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg",
+    "license": "Domeniu public",
+    "focus": "50% 25%"
+  },
+  "fullText": "Oare Claude Shannon a inventat cuvântul „bit”? Nu. În articolul lui celebru din 1948, a scris că John Tukey l-a propus. Totuși, Shannon a arătat lumii de ce contează bitul.\n\nS-a născut în 1916 și a crescut în Gaylord, un orășel din Michigan. Când era băiat, a construit avioane în miniatură și o barcă telecomandată prin radio. A făcut și un telegraf ca să vorbească cu un prieten. Un telegraf trimite semnale printr-un fir.\n\nLa Universitatea din Michigan a studiat inginerie electrică și matematică. Apoi a plecat la MIT, o universitate tehnică. Acolo a scris o lucrare lungă pentru diploma de master. Ea arăta că întrerupătoarele dintr-un circuit pot face logică. Pot lucra cu adevărat și fals. Calculatoarele digitale de azi se bazează pe ideea asta.\n\nMai târziu, Shannon a lucrat la Bell Labs, laboratorul de cercetare al unei companii de telefoane. În 1948 a publicat „A Mathematical Theory of Communication”. Voia să afle cum trimiți bine un mesaj când linia are zgomot. Zgomot înseamnă orice strică semnalul pe drum.\n\nÎntâi avea nevoie de un fel de a măsura informația. Un bit răspunde la o întrebare cu două răspunsuri posibile, ca da sau nu. Apoi a arătat că orice linie are o viteză-limită, numărată în biți pe secundă. Sub limita asta, coduri istețe pot duce mesajele aproape fără erori, chiar și cu zgomot.\n\nLui Shannon îi plăcea și să se joace. La Bell Labs, oamenii își amintesc cum mergea pe monociclu pe holuri în timp ce jongla.\n\nÎn 1950 a construit un șoricel mecanic, numit Theseus. El își căuta drumul printr-un labirint. Șoricelul nu învăța nimic. Memoria era în niște comutatoare electrice de sub podea, iar un magnet de acolo mișca șoricelul. După o căutare reușită, putea ajunge la capăt fără nicio întoarcere greșită.\n\nA construit și o cutie cu un singur întrerupător. Îl porneai și capacul se deschidea. O mână mecanică ieșea, oprea întrerupătorul și intra la loc. Ideea a fost a colegului său Marvin Minsky.\n\nShannon a murit în 2001, la 84 de ani, după mai mulți ani cu boala Alzheimer, care strică memoria. Ideile lui lucrează și azi când telefoanele și calculatoarele trimit date."
+}

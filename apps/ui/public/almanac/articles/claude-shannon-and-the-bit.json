@@ -1,0 +1,17 @@
+{
+  "slug": "claude-shannon-and-the-bit",
+  "cat": "legends",
+  "year": "1948",
+  "title": "Claude Shannon: the bit and a mouse that found its way",
+  "excerpt": "He did not invent the word bit, but he showed why it matters. He also loved to build playful machines.",
+  "readTime": "2 min",
+  "photo": {
+    "src": "/almanac/photos/claude-shannon.webp",
+    "alt": "Claude Shannon in a studio portrait from around 1956",
+    "credit": "Bell Telephone Laboratories",
+    "source": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg",
+    "license": "Public domain",
+    "focus": "50% 25%"
+  },
+  "fullText": "Did Claude Shannon invent the word \"bit\"? No. In his famous paper of 1948, he wrote that John Tukey had suggested it. Still, Shannon showed the world why the bit matters.\n\nHe was born in 1916 and grew up in Gaylord, a small town in Michigan. As a boy, he built model planes and a boat controlled by radio. He also made a telegraph to talk with a friend. A telegraph sends signals along a wire.\n\nAt the University of Michigan, he studied electrical engineering and mathematics. Then he went to MIT, a technical university. There he wrote a long paper for his master's degree. It showed that switches in a circuit can do logic. They can work with true and false. Today's digital computers depend on this idea.\n\nLater, Shannon worked at Bell Labs, the research laboratory of a telephone company. In 1948, he published \"A Mathematical Theory of Communication\". He wanted to know how to send a message well when the line has noise. Noise is anything that damages the signal on the way.\n\nFirst, he needed a way to measure information. One bit answers a question with two possible answers, such as yes or no. Then he showed that every line has a speed limit, counted in bits per second. Below that limit, clever codes can bring messages through almost without errors, even with noise.\n\nShannon also loved to play. At Bell Labs, people remember him riding a unicycle through the halls while he juggled.\n\nIn 1950, he built a mechanical mouse called Theseus. It searched for its way through a maze. The mouse itself learned nothing. The memory was in electric switches under the floor, and a magnet there moved the mouse. After one successful search, it could go to the end without a wrong turn.\n\nHe also built a box with one switch. You turned the switch on, and the lid opened. A mechanical hand came out, turned the switch off and went back inside. The idea came from his colleague Marvin Minsky.\n\nShannon died in 2001, at 84, after years with Alzheimer's disease, an illness that damages memory. His ideas are still at work when phones and computers send data."
+}

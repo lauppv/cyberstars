@@ -2009,5 +2009,21 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
     }
+  },
+  {
+    "slug": "claude-shannon-and-the-bit",
+    "cat": "legends",
+    "year": "1948",
+    "title": "Claude Shannon: the bit and a mouse that found its way",
+    "excerpt": "He did not invent the word bit, but he showed why it matters. He also loved to build playful machines.",
+    "readTime": "2 min",
+    "photo": {
+      "src": "/almanac/photos/claude-shannon.webp",
+      "alt": "Claude Shannon in a studio portrait from around 1956",
+      "credit": "Bell Telephone Laboratories",
+      "source": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg",
+      "license": "Public domain",
+      "focus": "50% 25%"
+    }
   }
 ]
