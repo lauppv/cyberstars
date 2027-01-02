@@ -174,7 +174,7 @@ describe('QuizDialog', () => {
         planet: testPlanet({ level: 2, nextRecapAt: new Date(NOW - 1000).toISOString() }),
       }),
       'Practice done',
-      'it is ready now: its recap grows it.',
+      'it is ready now: start the recap from the board.',
     ],
     [
       'practice on a planet kept for good',

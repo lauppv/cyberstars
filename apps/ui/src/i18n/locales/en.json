@@ -1263,7 +1263,7 @@
       "conqueredBody": "It's yours now. In {{wait}} it is ready to grow: a recap asks two questions about it, and two right answers grow it.",
       "practiceTitle": "Practice done",
       "practiceBody": "Well done. Practice doesn't grow the planet: it can grow again in {{wait}}.",
-      "practiceReadyBody": "Well done. Practice doesn't grow the planet, but it is ready now: its recap grows it.",
+      "practiceReadyBody": "Well done. Practice doesn't grow the planet, but it is ready now: start the recap from the board.",
       "practiceForeverBody": "Well done. This planet is already yours for good."
     },
     "recap": {
