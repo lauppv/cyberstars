@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 import type { FeatureKey } from '@cyberstars/shared/features';
 import {
   AlgorithmsPicture,
+  BooksPicture,
   CoursesPicture,
   EmbeddedPicture,
   GitPicture,
@@ -13,8 +14,8 @@ import {
 
 // The parts of CyberStars the landing page shows under What's inside, in order,
 // each with its picture. Messages, connections and the leaderboard stay off it;
-// Web Development, Git, Embedded Programming and the projects come right
-// after the courses, each marked Coming soon while in preview and New for a
+// Web Development, Git, Embedded Programming, the projects and the books come
+// right after the courses, each marked Coming soon while in preview and New for a
 // while once launched (FEATURE_FLAGS).
 export const FEATURES: [string, ComponentType][] = [
   ['courses', CoursesPicture],
@@ -22,6 +23,7 @@ export const FEATURES: [string, ComponentType][] = [
   ['git', GitPicture],
   ['embedded', EmbeddedPicture],
   ['projects', ProjectsPicture],
+  ['books', BooksPicture],
   ['algorithms', AlgorithmsPicture],
   ['linux', LinuxPicture],
   ['tutor', TutorPicture],
@@ -33,6 +35,7 @@ export const FEATURE_FLAGS: Partial<Record<string, FeatureKey>> = {
   git: 'gitCourse',
   embedded: 'embeddedCourse',
   projects: 'projects',
+  books: 'books',
 };
 
 // The parts whose picture needs more room than the middle column: Web

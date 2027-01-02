@@ -480,6 +480,11 @@
         "title": "Proiecte",
         "text": "Construiești programe adevărate, pas cu pas: un clasament de fotbal, un joc de aventură în text și altele, în Python, C, Java și Linux. Testele îți spun când merge totul.",
         "picture": "Proiectul Clasamentul ligii în Python, ușor: cei șapte pași ai lui, primii trei bifați."
+      },
+      "books": {
+        "title": "Cărți de programare",
+        "text": "Le citești direct pe site: Think Python, Pro Git, Eloquent JavaScript și altele, aproape toate și în română.",
+        "picture": "Trei coperți de cărți: Think Python de Allen B. Downey, Pro Git de Scott Chacon și Ben Straub și Eloquent JavaScript de Marijn Haverbeke."
       }
     },
     "free": {

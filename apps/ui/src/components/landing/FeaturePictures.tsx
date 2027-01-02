@@ -9,8 +9,10 @@ import { useTimesShown } from './useTimesShown';
 import { curriculumCounts } from './curriculumCounts';
 import { DIFF_COLORS } from '../../constants/difficulty';
 import { courseMeta } from '../../constants/courses';
+import type { Book } from '@cyberstars/shared/books';
 import type { GitCommit, GitLabel } from '@cyberstars/shared/terminal';
 import { CommitGraph } from '../terminal/git/CommitGraph';
+import { BookCover } from '../../pages/books/BookCover';
 
 // The pictures for "what's inside", one per place a visitor can go. They are
 // drawn with the app's own pieces and real data, so there are no screenshots
@@ -183,6 +185,28 @@ export function ProjectsPicture() {
           </li>
         ))}
       </ul>
+    </Box>
+  );
+}
+
+// Three of the site's books as the Books page draws their covers. Their titles
+// are written here, as each book.json has them, so the landing page doesn't
+// load the list of every book and chapter; a test holds them to it
+const BOOKS: Pick<Book, 'title' | 'authors' | 'course'>[] = [
+  { title: 'Think Python', authors: ['Allen B. Downey'], course: 'python' },
+  { title: 'Pro Git', authors: ['Scott Chacon', 'Ben Straub'], course: 'git' },
+  { title: 'Eloquent JavaScript', authors: ['Marijn Haverbeke'], course: 'web-dev' },
+];
+
+export function BooksPicture() {
+  const { t } = useTranslation();
+  return (
+    <Box label={t('landing.features.books.picture')} height="h-auto">
+      <div className="grid grid-cols-3 gap-2.5">
+        {BOOKS.map((book) => (
+          <BookCover key={book.title} book={book} />
+        ))}
+      </div>
     </Box>
   );
 }
